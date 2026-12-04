@@ -11,6 +11,7 @@
 | Requirement ของเว็บฝึก (ใช้ออกแบบ test) | [practice-app/REQUIREMENTS.md](practice-app/REQUIREMENTS.md) |
 | Requirement ของ LoanLab — โมดูลฝึกโดเมนสินเชื่อ (มี spoiler ของ Lab 2.6) | [practice-app/REQUIREMENTS-LOANLAB.md](practice-app/REQUIREMENTS-LOANLAB.md) |
 | Templates / Cheat sheets | [docs/templates/](docs/templates/) · [docs/cheatsheets/](docs/cheatsheets/) |
+| **แบบฝึกและ Assignment** (Robot Workbook 0 → โปร, Playwright, ไฟล์เริ่มต้น, เฉลย) | [docs/exercises/](docs/exercises/README.md) |
 | Skills Assessments 1–4 + grader (วัดว่า test จับบั๊กได้กี่ตัว) | [docs/assessments/](docs/assessments/README.md) · [tools/grade_suite.py](tools/grade_suite.py) |
 | เฉลยบั๊กสำหรับผู้สอน | [docs/instructor/bug-catalogue.md](docs/instructor/bug-catalogue.md) |
 | คลังข้อสอบ Final Exam (90 ข้อ) + เครื่องมือสุ่มชุดสอบ — ผู้สอน, spoiler | [docs/instructor/final-exam/](docs/instructor/final-exam/README.md) · [exam_bank.py](<4. script folder/exam_bank.py>) |
@@ -74,30 +75,46 @@ k6 run tests/performance/k6-smoke-load.js
 
 ---
 
-## โครงสร้าง Repository
+## โครงสร้าง Repository — อะไรอยู่ตรงไหน
+
+**สัญลักษณ์:** 📖 เนื้อหาไว้อ่าน · ✍️ แบบฝึก/Assignment/ไฟล์เริ่มต้น · 🔑 เฉลย (⚠️ spoiler — repo เป็น public) · 📦 ตัวอย่างที่ผ่านแล้ว (reference suite) ให้อ่านและเรียนรู้ · 🧪 ระบบที่ใช้ฝึก · 🗂 งานจัดการโปรเจกต์/เครื่องมือผู้สอน
+
 ```
 .
-├── docs/
-│   ├── 00-project-plan.md            แผนงาน + priority + gap analysis + roadmap
-│   ├── 01-course-overview.md         หลักสูตร, การประเมิน, competency matrix, ตารางเรียน 12 สัปดาห์
-│   ├── modules/M01…M22               คู่มือการสอน (ทฤษฎี + labs + quiz + checklist)
-│   ├── templates/                    test plan/case/strategy/summary, bug report, framework review
-│   ├── cheatsheets/                  Playwright, Robot Framework, Locators
-│   └── instructor/                   เฉลย Bug Mode, assessment keys, final-exam bank (⚠️ spoiler — repo นี้เป็น public)
-├── practice-app/                     ShopLab: Express 5 + SQLite (node:sqlite) + HTML/JS
-│   ├── src/                          server, routes, pricing, config (bug mode/chaos), openapi
-│   ├── public/                       UI: shop, cart, checkout, orders, admin, lab, a11y, api-docs
-│   ├── test/pricing.test.js          unit tests (node:test)
-│   ├── REQUIREMENTS.md               SRS พร้อม requirement IDs
-│   └── Dockerfile
-├── tests/
-│   ├── playwright/                   reference framework (TS): config/ api/ pages/ fixtures/ data/ utils/
-│   ├── robot/                        reference framework: libraries/ resources/ tests/{ui,api,db,legacy}
-│   ├── postman/                      collection + environment (Newman)
-│   └── performance/                  k6 smoke/load
-├── .github/workflows/test.yml        CI: unit → Playwright (sharded) + Robot (pabot) + Newman
-└── requirements.txt                  Python deps สำหรับ Robot Framework
+├── 📖 docs/                              เอกสารทั้งหมดของหลักสูตร
+│   ├── 📖 modules/                       M01…M22 + M01b — เนื้อหาเรียน (ทฤษฎี, ตัวอย่าง, lab, quiz)
+│   ├── 📖 cheatsheets/ · templates/      สรุปคำสั่ง · แม่แบบ test plan/case/bug report
+│   ├── ✍️ exercises/                     ดัชนีแบบฝึกทั้งหมด (README.md) แยกตามเครื่องมือ
+│   │   ├── robot/                        Robot Workbook 0 → โปร + Assignments A1–A5, Capstone
+│   │   └── playwright/                   ดัชนีแบบฝึก Playwright (ยังไม่มี workbook แยกเล่ม)
+│   ├── ✍️ assessments/                   Skills Assessment SA1–SA4 (ข้อสอบภาคปฏิบัติท้าย Level)
+│   ├── 🔑 instructor/                    เฉลยผู้สอน, bug catalogue, คลังข้อสอบ Final Exam
+│   ├── 01-course-overview.md · 02-master-curriculum.md · 00-project-plan.md   ภาพรวม/หลักสูตร/แผนงาน
+│   └── audit/                            รายงานตรวจเนื้อหา
+│
+├── tests/                                โค้ดที่รันได้ — อยู่ใกล้ระบบที่ทดสอบเพราะ resource/fixture ต้องหากันเจอ
+│   ├── playwright/
+│   │   ├── 📦 tests/{api,ui,lab,a11y,loanlab,loanlab-eod,visual}   reference suite
+│   │   ├── ✍️🔑 tests/exercises/         starter + เฉลย (*.solution.spec.ts) — เปิดด้วย EXERCISES=1
+│   │   └── src/                          page objects, API client, fixtures, data, config
+│   ├── robot/
+│   │   ├── 📦 tests/{ui,api,db,loanlab,legacy}                     reference suite
+│   │   ├── ✍️ exercises/                 ไฟล์เริ่มต้นของ Robot Workbook
+│   │   ├── 🔑 solutions/                 เฉลยที่รันได้ (Lab 12.2 + workbook/)
+│   │   └── resources/ · libraries/ · data/   keyword กลาง, library, ข้อมูล
+│   ├── postman/ · performance/           Newman collection · k6
+│
+├── 🧪 practice-app/                      ShopLab + LoanLab (ระบบฝึก) และ REQUIREMENTS*.md
+├── 🗂 tools/grade_suite.py               grader: วัดว่า test จับบั๊กที่ฝังไว้ได้กี่ตัว
+├── 🗂 1. memory folder/ … 4. script folder/   ตามกติกาใน CLAUDE.md: change log, แหล่งอ้างอิง, ศัพท์, สคริปต์ตรวจเนื้อหา
+├── 🗂 freelance-qa-kit/                  ชุดแม่แบบ + smoke test สำหรับรับงานตรวจเว็บ (แยกจากหลักสูตร)
+├── 🗂 reports/ · research_notes/         รายงานวิจัยตลาด SDET และบันทึกประกอบ (input ของหลักสูตร)
+├── 🗂 grading/                           ผลลัพธ์ของ grader (อยู่ใน .gitignore)
+├── .github/workflows/test.yml            CI: unit → Playwright (sharded) + Robot (pabot) + Newman
+└── requirements.txt                      Python deps ของ Robot Framework
 ```
+
+> **อยากหาแบบฝึกของ Robot หรือ Playwright?** เริ่มที่ [docs/exercises/](docs/exercises/README.md) · **อยากรู้ว่าไฟล์ไหนเป็นเฉลย?** ดู [docs/instructor/README.md](docs/instructor/README.md) · ทุกโฟลเดอร์ที่ปนกันระหว่างแบบฝึก เฉลย และตัวอย่างมี `README.md` บอกบทบาทของตัวเอง
 
 ## หลักสูตร 22 โมดูล
 
@@ -105,7 +122,7 @@ k6 run tests/performance/k6-smoke-load.js
 |---|---|
 | 1 Foundations | [M01 Testing Fundamentals](docs/modules/M01-testing-fundamentals.md) · [M01b Test Types in Practice](docs/modules/M01b-test-types-in-practice.md) · [M02 Test Design Techniques](docs/modules/M02-test-design-techniques.md) · [M03 Process & Defects](docs/modules/M03-test-process-and-defects.md) · [M04 Agile/DevOps/Pyramid](docs/modules/M04-agile-devops-test-pyramid.md) |
 | 2 Automation Foundations | [M05 Strategy & Tools](docs/modules/M05-automation-strategy.md) · [M06 Git/CLI/Env](docs/modules/M06-toolchain-git-cli.md) · [M07 Web, Locators, HTTP](docs/modules/M07-web-fundamentals-locators.md) · [M08 Programming](docs/modules/M08-programming-for-testers.md) |
-| 3 Tools | [M09 Playwright Fundamentals](docs/modules/M09-playwright-fundamentals.md) · [M10 Playwright Advanced](docs/modules/M10-playwright-advanced.md) · [M11 Robot Fundamentals](docs/modules/M11-robot-framework-fundamentals.md) · [M12 Robot Advanced](docs/modules/M12-robot-framework-advanced.md) · [M13 API & Contract](docs/modules/M13-api-testing.md) · [M14 Database & Data](docs/modules/M14-database-data-testing.md) |
+| 3 Tools | [M09 Playwright Fundamentals](docs/modules/M09-playwright-fundamentals.md) · [M10 Playwright Advanced](docs/modules/M10-playwright-advanced.md) · [M11 Robot Fundamentals](docs/modules/M11-robot-framework-fundamentals.md) · [M12 Robot Advanced](docs/modules/M12-robot-framework-advanced.md) · [Robot Workbook 0 → โปร](docs/exercises/robot/workbook.md) · [M13 API & Contract](docs/modules/M13-api-testing.md) · [M14 Database & Data](docs/modules/M14-database-data-testing.md) |
 | 4 Engineering | [M15 Framework Architecture](docs/modules/M15-framework-architecture.md) · [M16 Test Data & Environments](docs/modules/M16-test-data-environments.md) · [M17 Flaky & Debugging](docs/modules/M17-flaky-tests-debugging.md) · [M18 CI/CD & Reporting](docs/modules/M18-ci-cd-reporting.md) · [M19 Non-functional](docs/modules/M19-non-functional-testing.md) |
 | 5 Expert | [M20 Strategy & Leadership](docs/modules/M20-quality-strategy-leadership.md) · [M21 AI-Assisted Testing](docs/modules/M21-ai-assisted-testing.md) · [M22 Capstone & Career](docs/modules/M22-capstone-and-career.md) |
 

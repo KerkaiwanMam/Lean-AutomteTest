@@ -140,7 +140,7 @@ robot --skiponfailure flaky tests
 เขียน `registration_bdd.robot` 4 scenarios แบบ Given/When/Then ด้วย embedded arguments
 
 ## 🧪 Lab 12.4 — Parallel (30 นาที)
-รัน suite ทั้งหมดแบบปกติและแบบ pabot 2/4/8 processes บันทึกเวลา · ลองลบ `RESET_DATA:False` แล้วอธิบายผลที่เกิดขึ้น
+รัน suite ทั้งหมดแบบปกติและแบบ pabot 2/4/8 processes บันทึกเวลา · ลองลบ `RESET_DATA:False` แล้วอธิบายผลที่เกิดขึ้น · ฝึกต่อเรื่อง lock, value set, setup ครั้งเดียว และลำดับ suite ที่ [Workbook ระดับ 8](../exercises/robot/workbook.md#ระดับ-8--รันขนาน-วัดความเสถียร-และตัดสินใจระดับทีม--8-ชม) (8.1–8.4)
 
 ---
 
@@ -159,6 +159,8 @@ robot --skiponfailure flaky tests
 4. ส่งผลเข้า test management, แจ้ง Slack/Teams, เก็บเวลา keyword, แนบ artifact, เปลี่ยนสถานะ test ตามเงื่อนไข
 5. เมื่อข้อมูลเยอะ/ถูกดูแลโดยคนนอกทีม automation (BA) หรือข้อมูลมาจาก Excel/CSV ที่เปลี่ยนบ่อย
 </details>
+
+> 🏋️ แบบฝึกเพิ่มเติมตั้งแต่ระดับเริ่มต้นถึงระดับโปร (41 แบบฝึก ใช้คู่กับคู่มือ Robot Framework 22 บท และ SeleniumLibrary · ระดับ 8 = pabot, วัด flaky, ด่านกันพลาด, ตัดสินว่าจะ automate อะไร) อยู่ที่ [Robot Framework Workbook](../exercises/robot/workbook.md) · งานที่ให้คะแนน: [Robot Framework Assignments](../exercises/robot/assignments.md)
 
 ## 📋 Skills Checklist
 - [ ] ออกแบบ keyword 3 ชั้นได้

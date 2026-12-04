@@ -83,7 +83,7 @@ Automation = **การตรวจสอบซ้ำ (checking)** ที่ร
 ---
 
 ## 🧪 Lab 05.1 — Automation candidate scoring (45 นาที)
-ให้คะแนน test case จาก Lab 02/03 อย่างน้อย 15 ตัว ตามตารางเกณฑ์ เลือก top 10 ที่จะ automate และระบุ **ชั้น** (unit/API/UI)
+ให้คะแนน test case จาก Lab 02/03 อย่างน้อย 15 ตัว ตามตารางเกณฑ์ เลือก top 10 ที่จะ automate และระบุ **ชั้น** (unit/API/UI) · ฝึกต่อแบบคำนวณจุดคุ้มทุนด้วยสคริปต์และ unit test: [Robot Workbook 8.7](../exercises/robot/workbook.md#87-อะไรควร-automate-ด่านก่อน-เงินทีหลัง)
 
 ## 🧪 Lab 05.2 — Tool selection ADR (45 นาที)
 เขียน **Architecture Decision Record** (ADR) 1 หน้า: "เลือกเครื่องมือ automation สำหรับบริษัท X" (บริบท: ทีม QA 5 คน เขียนโค้ดได้ 2 คน, ทดสอบ web + API + database, ใช้ Jenkins) — ระบุ options, decision, consequences

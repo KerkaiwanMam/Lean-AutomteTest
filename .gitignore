@@ -18,3 +18,7 @@ grading/
 
 # generated final-exam forms + keys (4. script folder/exam_bank.py build) — never commit to the public repo
 exam-forms/
+# written by the Robot Browser library into the working directory of every run
+tests/robot/playwright-log.txt
+# written by pabot into the working directory of every run (Workbook level 8)
+.pabotsuitenames

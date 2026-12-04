@@ -1,0 +1,9 @@
+# Workbook 6.3 — smoke profile: the fast API-only workbook suites, every push.
+# Use from tests/robot:   robot -A solutions/workbook/args/smoke.args
+# One option per line; "#" starts a comment; the last line is the data to run.
+--outputdir results/smoke
+--include level1ORlevel2
+--exclude ui
+--variable SUITE_PROFILE:smoke
+--loglevel INFO
+solutions/workbook

@@ -5,6 +5,104 @@
 
 ---
 
+## 2026-12-02 — CL-027 · Robot Workbook ระดับ 8: pabot, วัด flaky, ด่านกันพลาด, ตัดสินว่าจะ automate อะไร
+
+**ที่มา:** ผู้ใช้ "ทำชุดแนะนำ แล้วปรับปรุงเนื้อหาแบบฝึกการทำ Robot Framework" ต่อจาก CL-026 · ชุดแนะนำ = 4 ชุดที่ประเมินว่า "นำเข้า" (pabot-demo, flaky, safety, automate) จาก `sunline-eps-tests/exercises/` ที่ได้รับยกเว้น
+**การตัดสินใจ (Claude ตัดสินตามที่ได้รับมอบ):** ไม่คัดลอกไฟล์ตรง ๆ แต่ **เขียนใหม่ให้เข้ากับคอร์ส** — ผูกกับ ShopLab/LoanLab และ starter เดิม (`L5_flaky.robot`), ใช้ `unittest` แทน `pytest` (venv ไม่มี pytest), สคริปต์ Python แทน shell (คอร์สใช้ Windows), ข้อความในโค้ดเป็นอังกฤษตามสไตล์ไฟล์ Robot ของคอร์ส, ไฟล์สถานะเขียนลง `results/l8-state/` ที่ git-ignore อยู่แล้ว · ไม่นำเข้า `web-demo/browser`, `pom`, `csv-lib-demo`, `teaching`, `pyramid`, `parity` (ตามผลประเมิน CL-026) · เป็นระดับใหม่แทนการแทรกในระดับเดิม เพราะเลขแบบฝึกเดิมถูกอ้างจาก assignments และ keys
+
+| # | จุดที่แก้ | เดิม | ใหม่ | เหตุผล | อ้างอิง |
+|---|---|---|---|---|---|
+| 1 | `docs/exercises/robot/workbook.md` | 8 ระดับ 34 แบบฝึก ~48 ชม. | เพิ่ม "ระดับ 8 — รันขนาน วัดความเสถียร และตัดสินใจระดับทีม" 8.1–8.7 (9 ระดับ 41 แบบฝึก ~56 ชม.) + แถวในแผนที่บท, ตลาดงาน (CI/CD → ระดับ 8), ตารางไฟล์ | M12 สอน pabot แต่ไม่มีแบบฝึก lock/value set/run-once/ordering · M17/M16/M05 ไม่มีแบบฝึกฝั่ง Robot | REF-023, REF-133 |
+| 2 | `tests/robot/exercises/L8_parallel/` (ใหม่) | – | starter `split/`, `shared/`, `accounts/`, `once/`, `order/` + `libs/counter.py` | ไฟล์เริ่มต้นของ 8.1–8.4 | REF-023 |
+| 3 | `tests/robot/exercises/L8_automate/candidates.csv` (ใหม่) | – | 6 เคส ShopLab/LoanLab ตัวเลขสมมติ | ไฟล์เริ่มต้นของ 8.7 แทนเคสของโปรเจกต์ต้นทาง | – |
+| 4 | `tests/robot/solutions/workbook/` | – | `L8_parallel/` (lock, value set, pool id, run once, ordering), `L8_06_safety_guard.robot`, `resources/wb_safety.resource`, `tools/check_overlap.py`, `run_n.py`, `flake_rate.py`, `automate_score.py`, `test_automate_score.py` | เฉลยที่รันได้ | REF-023, REF-133 |
+| 5 | `docs/instructor/robot-workbook-keys.md` | ระดับ 0–7 · nightly 80 | เพิ่มหัวข้อ "ระดับ 8" พร้อมตัวเลขที่วัด · nightly 90/90 | เฉลยผู้สอน | REF-023, REF-133 |
+| 6 | M05 Lab 05.1, M12 Lab 12.4 + ท้ายบท, M16 Lab 16.3, M17 Lab 17.3, M11 ท้ายบท | ไม่มีลิงก์ | ลิงก์ไปแบบฝึก 8.7 / 8.1–8.4 / 8.6 / 8.5 · "34 แบบฝึก" → "41 แบบฝึก" | ให้ผู้เรียนเจอแบบฝึกจากโมดูล | – |
+| 7 | `docs/01-course-overview.md`, `docs/exercises/README.md`, `docs/exercises/robot/README.md`, `tests/robot/exercises/README.md`, `tests/robot/solutions/README.md`, `solutions/workbook/README.md` | 34 แบบฝึก / 48 ชม. / ระดับ 1–7 | 41 แบบฝึก / 56 ชม. / ระดับ 1–8 + แถวไฟล์ใหม่ | ดัชนีต้องตรงกับเนื้อหา | – |
+| 8 | `.gitignore` | – | `.pabotsuitenames` | pabot เขียนไฟล์นี้ลงโฟลเดอร์ที่รัน | – |
+| 9 | `2. reference folder/references.md` | REF-023 partially verified 2026-11-10 | อ่านซ้ำ 2026-12-02: ordering, value set, run-once, parallel value, ตัวแปร pool id + สิ่งที่เอกสาร **ไม่ได้บอก** · เพิ่ม REF-133 NIST §7.2.4.1 (Wilson) | fact-check ระดับ 8 | REF-023, REF-133 |
+| 10 | `1. memory folder/fact-check-verdicts.csv` | กฎ `robot-workbook.md` ไม่ match ไฟล์ที่ย้ายแล้วใน CL-025 | เพิ่มกฎ `robot/workbook.md` 3 ข้อเดิม + 9 ข้อของระดับ 8 | todo ลดจาก 109 → 61 | REF-130, REF-131, REF-132, REF-133 |
+
+**สิ่งที่ค้นพบระหว่างทำ (บันทึกใน keys ใช้สอนได้):** (1) append log จากหลาย process บน Windows ทำบรรทัดหาย → ใช้ lock file และต้องรับ `PermissionError` (2) `Run Setup Only Once` กับ argument ที่เป็น path บน Windows → backslash หาย (3) ชื่อ suite `01_writer.robot` = "01 Writer" (Robot ตัดเลขนำหน้าเฉพาะ `__`) ordering ที่ชื่อไม่ตรงถูกข้ามโดยไม่ fail (4) lock ที่ไม่ปล่อยค้างจนกว่า process จะจบ — เอกสารไม่ได้บอก วัดเอง (5) พอร์ตที่ไม่มีคนฟังบน Windows ได้ `ConnectTimeout` ไม่ใช่ `ConnectionError`
+
+**การตรวจ (ขั้น 3):** nightly 90/90 · `--dryrun` solutions 123/123 และ starter ระดับ 8 35/35 · `check_keyword_calls.py` 47 + 13 ไฟล์ 0 จุด · unittest 9/9 · ทุกชุด pabot รันซ้ำ 2–3 รอบ · `run_all.py` PASS ทุกด่าน (links 0, lint 0) · anchor ที่ลิงก์จาก M05/M12/M16/M17 ตรงกับหัวข้อ 4/4 · `compare_versions.py` workbook 3394 → 4445 คำ, หัวข้อเดิมไม่หาย ไม่สลับลำดับ, similarity 85.3% (ฉบับเดิมสร้างคืนจากไฟล์ปัจจุบันได้ 368 บรรทัดตรงกับก่อนแก้ เพราะ `docs/exercises/` ยังไม่อยู่ใน git) · ค้นคำ sunline/eps/scb/ธนาคาร/feed file ในไฟล์ใหม่ = 0
+**ยังไม่ได้ทำ:** ไม่ได้รันบน Linux/macOS (ข้อความ error ของเคส "ไม่มีด่าน" อาจต่าง) · ไม่ได้ทดลองกับผู้เรียนจริง · ยังไม่ commit
+
+---
+
+## 2026-12-02 — CL-026 · ยกเว้นกฎ `sunline-eps-tests` เฉพาะโฟลเดอร์ `exercises/` และประเมินว่านำมาเป็นแบบฝึกได้ไหม
+
+**ที่มา:** ผู้ใช้ให้ดู `sunline-eps-tests/exercises` ว่าเพิ่มเป็นแบบฝึกได้ไหม แล้วสั่ง "ยกเว้นกฎใน CLAUDE.md สำหรับโฟลเดอร์ exercises นี้" พร้อมแจ้งว่าเป็นเจ้าของเนื้อหา
+
+| # | จุดที่แก้ | เดิม | ใหม่ | เหตุผล | อ้างอิง |
+|---|---|---|---|---|---|
+| 1 | `CLAUDE.md` หัวข้อ Never | `Never use content from sunline-eps-tests.` | เพิ่มข้อยกเว้นเฉพาะ `sunline-eps-tests/exercises/` และให้ลบตัวระบุของธนาคาร/โปรเจกต์ก่อนนำเข้าคอร์ส | คำสั่งผู้ใช้ (ข้อลบตัวระบุเป็นเงื่อนไขที่ Claude เสนอเพิ่ม เพราะ repo เป็น public) | – |
+
+**ผลประเมิน:** นำมาได้บางชุด (pabot, flake rate, safety guard, automate-or-not, wait strategy) · `csv-lib-demo` ต้องเปลี่ยนชื่อคอลัมน์/ตัวระบุก่อน · ไม่นำ `teaching/`, `pyramid/run_mutations.sh`, `parity/` (ผูกกับโปรเจกต์จริง) · **ยังไม่ได้คัดลอกเนื้อหาเข้าคอร์ส และยังไม่ได้รันโค้ดชุดใด**
+
+---
+
+## 2026-11-29 — CL-025 · จัดระเบียบโฟลเดอร์: แยก เนื้อหาเรียน / แบบฝึก / เฉลย / ตัวอย่าง และแยก Robot กับ Playwright
+
+**ที่มา:** ผู้ใช้ "ช่วยจัดระเบียบไฟล์ โฟลเดอร์ไหนเป็นแบบฝึกหรือ assign ของ robot หรือ playwright โฟลเดอร์ไหนคือเนื้อหาเรียน ไว้อ่าน แสดงโฟลเดอร์ให้ชัดเจน"
+**การตัดสินใจ (Claude ตัดสินตามที่ได้รับมอบ):** **ไม่ย้ายโค้ดที่รันได้และไฟล์ที่มีคนอ้างถึงอยู่แล้ว** เพราะ `tests/playwright/tests/exercises/`, `tests/robot/solutions/` และ `docs/assessments/` ถูกอ้างจาก M12, M15, M17, SA2, instructor keys, `package.json` และ `playwright.config.ts` (project `exercises`) — ย้ายแล้วต้องแก้ path หลายสิบจุดและเสี่ยงพัง CI ทั้งที่ได้ประโยชน์เท่ากับการติดป้าย · ใช้วิธี (1) ย้ายเฉพาะของใหม่ที่ยังไม่มีใครอ้าง (2) ใส่ README บอกบทบาทในทุกโฟลเดอร์ที่ปนกัน (3) ทำแผนที่เดียวที่ root และดัชนีแบบฝึก · ไม่แก้ CLAUDE.md (เป็นกติกาของผู้ใช้)
+
+| # | จุดที่แก้ | เดิม | ใหม่ | เหตุผล | อ้างอิง |
+|---|---|---|---|---|---|
+| 1 | `docs/exercises/robot-workbook.md`, `robot-assignments.md` | วางปนกันที่ `docs/exercises/` | ย้ายเป็น `docs/exercises/robot/workbook.md`, `assignments.md` + แก้ลิงก์ภายในและลิงก์จาก overview, README, M11, M12, solutions README | ให้ฝั่ง Robot และ Playwright มีโฟลเดอร์ของตัวเองเท่ากัน | – |
+| 2 | `docs/exercises/README.md` (ใหม่) | ไม่มีดัชนีรวม | ตาราง อ่าน → ทำ → ตรวจ · Robot · Playwright · งานไม่ผูกเครื่องมือ · ข้อตกลงเรื่องไฟล์ที่ "เป็นแบบฝึก" | จุดเริ่มเดียวสำหรับถามว่าแบบฝึกอยู่ไหน | – |
+| 3 | `docs/exercises/robot/README.md`, `docs/exercises/playwright/README.md` (ใหม่) | – | ดัชนีฝั่งละหน้า · ฝั่ง Playwright ระบุตรงๆ ว่ายังไม่มี workbook แยกเล่ม | ไม่ให้ผู้อ่านเข้าใจว่าสองฝั่งมีของเท่ากัน | – |
+| 4 | README ในโฟลเดอร์โค้ด: `tests/robot/{exercises,solutions,tests}/`, `tests/playwright/tests/` และ `tests/playwright/tests/exercises/` | ไม่มีป้ายบทบาท | แต่ละไฟล์บอกว่าเป็น starter / เฉลย (spoiler) / reference suite พร้อมคำสั่งรัน | โฟลเดอร์เหล่านี้ปนกันระหว่างแบบฝึก เฉลย และตัวอย่าง | – |
+| 5 | `docs/instructor/README.md`, `docs/modules/README.md` (ใหม่) | – | ตารางเฉลยแยกตามเครื่องมือ · ตารางหัวข้อ → โมดูล | บอกบทบาทของโฟลเดอร์ 📖 กับ 🔑 | – |
+| 6 | `README.md` หัวข้อ "โครงสร้าง Repository" | โครงเก่า (ไม่มี exercises, assessments, โฟลเดอร์ 1–4, freelance-qa-kit ฯลฯ) | แผนที่ใหม่ติดสัญลักษณ์ 📖 ✍️ 🔑 📦 🧪 🗂 + แถว "แบบฝึกและ Assignment" ในตารางเริ่มต้น | ผู้ใช้ขอให้แสดงโฟลเดอร์ให้ชัดเจน | – |
+
+**ตรวจหลังแก้ (รันจริง):** `run_all.py` ผ่านทั้ง 7 ขั้น · ตรวจลิงก์สัมพัทธ์ของ 17 ไฟล์ที่แก้/สร้าง 151 ลิงก์ ไม่เสีย · Robot `--dryrun` ของ `tests` (ไม่รวม legacy) 50 test และ `solutions/workbook` 80 test ผ่าน (README ในโฟลเดอร์ไม่ถูก Robot อ่านเป็น suite) · Playwright `--list` ปกติ 172 test ใน 20 ไฟล์ และ `EXERCISES=1` 36 test ใน 5 ไฟล์ (เท่าเดิม) · คำสั่ง SA2 ที่เขียนใน README ทดลองแล้วด้วย `--list`
+**ไม่ได้ทำ:** ไม่ได้ย้าย `docs/assessments/`, `tests/*/exercises/`, `tests/robot/solutions/` · ไม่ได้เขียน workbook ของ Playwright (ระบุเป็นช่องว่างในดัชนี) · ยังไม่ได้ commit
+
+---
+
+## 2026-11-29 — CL-024 · Robot Framework Workbook (0 → โปร) + Assignments + เฉลยที่รันได้
+
+**ที่มา:** ผู้ใช้ "ช่วยทำแบบฝึกและ assign ของ robot-framework-handbook.html ... เริ่มต้น 0 ถึงระดับโปร โดยเน้นให้สามารถใช้ทำงานได้จริง ครอบคลุมทักษะที่ตลาดต้องการ" · handbook อยู่ที่ Downloads ของผู้ใช้ (INP-002)
+**การตัดสินใจ (Claude ตัดสินตามที่ได้รับมอบ):** (1) handbook ระบุว่าตัวอย่างโค้ดมาจาก `sunline-eps-tests` ซึ่ง CLAUDE.md ห้ามใช้ → ใช้ handbook เพื่อจัดหัวข้อตามเลขบทเท่านั้น ไม่คัดลอกโค้ด ชื่อ ข้อมูล หรือหน้าจอ ทุกแบบฝึกใช้ ShopLab/LoanLab (2) UI ใช้ SeleniumLibrary ตาม handbook ส่วน M11–M12 ยังสอน Browser library — ระบุไว้ในหัวเอกสาร (3) เฉลยอยู่นอก `tests/robot/tests/` จึงไม่เข้า CI และ pabot เดิม (4) ไม่แก้ `resources/api/shoplab_api.resource` แม้พบว่าทำรหัสผ่านฝึกหลุดใน log เพราะ suite อ้างอิงอื่นใช้อยู่ — ทำเป็นแบบฝึก 7.5 แทน
+
+| # | จุดที่แก้ | เดิม | ใหม่ | เหตุผล | อ้างอิง |
+|---|---|---|---|---|---|
+| 1 | `docs/exercises/robot/workbook.md` (ใหม่) | ไม่มีแบบฝึกที่ตรงกับ handbook | 8 ระดับ 34 แบบฝึก ~48 ชม. · แผนที่บท handbook 01–22 ↔ แบบฝึก · ตารางทักษะตลาดที่แยกระดับหลักฐาน · แต่ละแบบฝึกมี อ่านก่อน / โจทย์ / เกณฑ์ผ่านที่ตรวจได้ / คำใบ้ | ผู้ใช้ขอแบบฝึก 0 → โปร | REF-021, REF-128..132, INP-002 |
+| 2 | `docs/exercises/robot/assignments.md` (ใหม่) | – | A1–A5 + Capstone: บริบทงานจริง, ขั้นต่ำ, สิ่งที่ต้องส่ง, rubric 100 คะแนน, คำสั่ง grader และรายชื่อบั๊กสำหรับผู้สอน | ผู้ใช้ขอ assign | – |
+| 3 | `docs/instructor/robot-workbook-keys.md` (ใหม่) | – | เฉลยทุกแบบฝึก + ตัวเลขที่วัดได้จริง + ข้อผิดพลาดที่ผมเจอเองตอนทำเฉลย (ใช้สอนได้) + หมายเหตุให้คะแนน | ผู้สอนต้องตรวจงานได้ | REF-021 |
+| 4 | `tests/robot/exercises/` (ใหม่ 5 ไฟล์) | – | starter: ไวยากรณ์พัง 5 จุด, UI แบบไฟล์เดียวที่ผิดทุกกฎ, suite flaky 5 แบบ, ชื่อ keyword ผิดใน TRY และในตัวแปร, ไฟล์ให้ review (anti-pattern ≥ 10) | แบบฝึกที่ต้องแก้ของจริงต้องมีไฟล์เริ่มต้น | – |
+| 5 | `tests/robot/solutions/workbook/` (ใหม่) | – | เฉลยที่รันได้ 16 suite + resource, framework SeleniumLibrary แบบแยกชั้น, Python library 2 ตัว, listener, pre-run modifier, argument file 2 โปรไฟล์, `check_keyword_calls.py`, `run_with_rc.py`, pre-commit hook, Robocop config, CI job, Jenkinsfile + README spoiler | "ใช้ทำงานได้จริง" ต้องมีเฉลยที่รันผ่านจริง | REF-021, REF-128, REF-129 |
+| 6 | M11, M12 (ก่อน Skills Checklist), `01-course-overview.md`, `README.md` | – | ลิงก์ไป workbook และ assignments · overview เพิ่มแถวภาคเสริม 48 ชม. | ให้ผู้เรียนเจอจากโมดูลหลัก | – |
+| 7 | `references.md` | REF-021 partially verified | REF-021 verified สำหรับหัวข้อที่อ่าน (UG 7.5.1) · ใหม่ REF-128 Robocop docs, REF-129 DataDriver (source ที่ติดตั้ง), REF-130–131 ประกาศงานที่เปิดอ่านได้ (ทั้งคู่ปิดรับแล้ว), REF-132 ประกาศผ่านรายงานใน repo (candidate) · INP-002 handbook | อ่านต้นฉบับใน session นี้ | – |
+| 8 | `fact-check-verdicts.csv` | – | 11 rules ของเอกสารใหม่ | todo ของเอกสารใหม่ = 0 | REF-021, REF-130..132 |
+
+**ข้อเท็จจริงที่ทดลองเองบน RF 7.5.1 (ไม่ได้อ้างจากเอกสาร):** `--dryrun` ไม่ตรวจชื่อ keyword ใน TRY/EXCEPT (rc 0) แต่ตรวจนอก TRY (rc 1) · `Run Keyword And Expect Error` ไม่ดัก keyword timeout แต่ `TRY/EXCEPT` ดักได้ · `--dryrun` ตรวจชื่อ keyword แม้อยู่ใน `Run Keyword And Expect Error` · `--include` ใช้กับ test ที่ DataDriver สร้างไม่ได้ (ตรงกับเอกสารของ DataDriver) · tag pattern `R1ORR2` มี WARN ว่าจะเปลี่ยนใน RF 8 · listener อ่าน `${OUTPUT DIR}` ใน `close()` ไม่ได้ · console Windows cp1252 พิมพ์ ✗ ไม่ได้ · option ที่วางหลัง `-A` ถูกอ่านเป็น path · SQLite `mode=ro` ปฏิเสธ UPDATE · RequestsLibrary 0.9.7 log request body ทำให้ Secret ที่ unwrap แล้วหลุด
+**ตรวจหลังแก้ (รันจริง):** nightly profile 80/80 (หลัง reset ข้อมูล) · `--dryrun` 80/80 · keyword checker 35 ไฟล์ 0 จุด และจับ starter ได้ · ชุด UI ระดับ 3 5 รอบติด 12/12 · ชุดแก้ flaky `--randomize tests` 5 รอบ + รันเดี่ยวทีละ test ผ่าน · grader: L4 API 10/10 บั๊ก LoanLab, L1–L2 3/3 (BUG-01, 05, 13) baseline เขียวทั้งคู่ · `run_all.py` ผ่านทั้ง 7 ขั้น (text lint พบคำซ้ำ 4 จุด แก้แล้ว)
+**พบระหว่างทำ:** บัญชี `customer` ถูก lock (HTTP 423) จากการรัน test รหัสผิดซ้ำ (REQ-AUTH-05) → แก้ test ทุกตัวให้ใช้ user ใหม่ และ reset ShopLab · ทั้งชุดเจอรหัสผ่านฝึก 183 ครั้งใน output (ผ่าน `POST On Session` และ `Create Dictionary` ใน resource กลาง) ยกเว้น suite 1.3 ที่เป็น 0
+**ไม่ได้ทำ / ข้อจำกัด:** (1) Robocop ไม่ได้ติดตั้ง → `team/robocop.toml` และด่านที่ 3 ของ pre-commit ยังไม่ได้รันจริง (2) CI job และ Jenkinsfile ไม่ได้รัน (ไม่มี Jenkins, job ไม่ได้ใส่ใน workflow) (3) หลักฐานตลาดงานมีน้อย: อ่านประกาศได้จริง 2 ฉบับและปิดรับแล้วทั้งคู่ ส่วนผลค้นหาอีกราว 20 ฉบับอ่านแค่บทสรุป (4) ยังไม่มีชุดอ้างอิงแบบ SeleniumLibrary สำหรับ Capstone ที่วัดครบ 13 บั๊ก (5) ยังไม่ได้ทดลองกับผู้เรียน (6) ยังไม่ได้ commit — งาน CL-023 รอบก่อนก็ยังไม่ได้ commit อยู่บน branch เดียวกัน
+
+---
+
+## 2026-11-28 — CL-023 · M01b: เพิ่มเนื้อหาสถาปัตยกรรม (§12–13) + ย้าย HTTP ของ CSV spec เข้า API client
+
+**ที่มา:** ผู้ใช้ "ลงรายละเอียดเนื้อหา architecture มากอีกหน่อย และยังสอดคล้องกับเนื้อหาที่มี" · **ขอบเขต (Claude ตัดสินตามที่ได้รับมอบ):** คำว่า architecture กำกวม ตีความเป็น 2 ส่วนที่ M01b ยังขาดและไม่ซ้ำกับของเดิม — (1) สถาปัตยกรรมของระบบที่ทดสอบ ว่าแต่ละประเภททดสอบเข้าทางไหน (2) สถาปัตยกรรมของ automation ที่รันทั้ง 10 ประเภท · ไม่เขียนซ้ำ gTAA (M05 §5), layered architecture (M15 §2) และ pyramid (M04 §3) แต่ชี้ไปและแมปไฟล์จริงของ repo เข้ากับกรอบเหล่านั้น · หมายเหตุ: มี CL-021 สองรายการในไฟล์นี้ (อีกรายการมาจากอีก session) — รายการ M01b เดิมคือ "CL-021 ภาคเสริม M01b" ไม่ได้เปลี่ยนเลขเพราะอยู่ใน commit แล้ว
+
+| # | จุดที่แก้ | เดิม | ใหม่ | เหตุผล | อ้างอิง |
+|---|---|---|---|---|---|
+| 1 | `M01b` §12 (ใหม่) | ไม่มีเนื้อหาสถาปัตยกรรมของระบบ | นิยาม entry/control/observation point · แผนภาพสถาปัตยกรรม ShopLab/LoanLab ตรวจจากโค้ด (server.js, middleware.js, routes, loanlab/service.js, rules.js, db.js) · สิ่งที่ระบบ **ไม่มี** (scheduler, ระบบภายนอก, ไฟล์ feed ของ LoanLab) · ตารางชั้น ↔ ประเภท ↔ control/observation · ตามรอยคำขอชำระหนี้ 8 ขั้น · บั๊กอยู่ชั้นไหนต้องทดสอบชั้นนั้น (จาก bug catalogue) · ภาพสถาปัตยกรรมธนาคารทั่วไป (ระบุว่าเป็นภาพประกอบ ไม่ได้ยืนยันกับแหล่งทางการ) · คำถาม 8 ข้อก่อนวางแผน | ผู้ใช้ขอรายละเอียด architecture | REF-097 |
+| 2 | `M01b` §13 (ใหม่) | – | แมป repo เข้า gTAA และ layer ของ M15 (Playwright และ Robot) · ตาราง 10 ประเภท ↔ ชั้น pyramid ↔ เครื่องมือใน repo · ออกแบบ adapter ของ batch/file · state ร่วมของระบบ → การแบ่ง project ของ test · ADR ย่อเรื่อง hook ตั้ง business date | ให้สอดคล้องกับ M04, M05, M15, M16 | REF-002, REF-097 |
+| 3 | `M01b` ส่วนอื่น | เวลา 6 ชม. · 5 objectives · 4 labs · quiz 9 · §7 ไม่มี service-level test | เวลา 8 ชม. · 7 objectives · Lab 01b.5 (ตามรอย checkout) · quiz 14 พร้อมเฉลย · checklist +3 · §0 ชี้ไป §12–13 · §7 เพิ่ม `loanlab-service.test.js` เป็นตัวอย่าง component integration | เนื้อหาใหม่ต้องมี lab, quiz และ checklist ตามรูปแบบโมดูล | – |
+| 4 | `tests/playwright/src/api/ShopLabApi.ts` | ไม่มี method ของ CSV และลบสินค้า | เพิ่ม `importProductsCsv`, `exportProductsCsv`, `deleteProduct` | spec ของ CSV เรียก HTTP ตรงในไฟล์ test ซึ่งขัดกฎ M15 §2 ข้อ 1 (ข้อที่ผมเขียนเองใน CL-021) — แก้ให้ตรงกับที่หลักสูตรสอน | – |
+| 5 | `tests/playwright/tests/ui/file-interface.admin.spec.ts` | ใช้ `request` + header Bearer เอง และ helper ในไฟล์ | เรียกผ่าน `ShopLabApi` ทั้งหมด · cleanup ใน `afterEach` ล็อกอิน admin ใหม่ | เหตุผลเดียวกับข้อ 4 · พฤติกรรมที่ assert ไม่เปลี่ยน | – |
+| 6 | `docs/01-course-overview.md` | M01b 6 ชม. | 8 ชม. | ตรงกับเวลาในโมดูล | – |
+| 7 | `fact-check-verdicts.csv` | – | เพิ่ม 3 rules (gTAA → REF-002, pyramid → REF-097, ภาพธนาคารทั่วไป → internal พร้อมหมายเหตุ) | claim ใหม่ของ M01b ไม่ค้าง todo | REF-002, REF-097 |
+
+**ตรวจหลังแก้ (รันจริง):** `run_all.py` ผ่านทั้ง 7 ขั้น · `audit_structure.py` M01b: 7 objectives, 5 labs, quiz 14 = เฉลย 14 · `text_lint` พบ "ที่ที่" 3 จุด (ในตาราง นิยาม) แก้เป็น "จุดที่" · `tsc --noEmit` ผ่าน · spec ที่แก้ `--repeat-each=3` ผ่าน 15/15 · สินค้า active ยัง 28 หลังรัน · ข้อความเรื่อง "ไม่พบการเรียก HTTP ขาออก" ตรวจด้วย grep ใน `practice-app/src` (fetch, http, axios, setInterval, cron)
+**ไม่ผ่าน / ข้อจำกัด:** (1) `catalog.spec.ts:97` ('logged-in customer adds a product and the cart badge updates') ล้มซ้ำในการรันหลายรอบ และเมื่อรันเดี่ยวซ้ำ 8 ครั้งล้ม 1 ครั้ง (click timeout) — เป็นความไม่เสถียรที่มีอยู่เดิม ไม่เกี่ยวกับไฟล์ที่แก้ ยังไม่ได้หาสาเหตุ (2) ไม่มี test ของ rollback ใน `atomic()` เพราะไม่มี fault-injection hook — ระบุไว้ใน §12.3 เป็นตัวอย่าง testability ไม่ได้แก้แอป (3) ภาพสถาปัตยกรรมธนาคารทั่วไปใน §12.5 ไม่ได้ยืนยันกับแหล่งทางการ (4) ยังไม่ได้ commit
+
+---
+
 ## 2026-11-28 — CL-022 · TCM generator + เปลี่ยนชื่อ test run log
 
 **ที่มา:** ผู้ใช้สั่ง "สร้างเลย" ตามข้อเสนอใน CL-021 · ใช้แนวคิดทั่วไปจากเทมเพลตภายนอก **โดยไม่คัดลอกเนื้อหา lookup หรือชื่อบุคคล** · ตัวอย่างข้อมูลเป็นเว็บจองคิวร้านทำเล็บ (ชุดเดียวกับเทมเพลต 03/04)

@@ -1,0 +1,12 @@
+# Workbook 6.3 — nightly profile: every workbook suite including the "full" data rows.
+# Use from tests/robot:   robot -A solutions/workbook/args/nightly.args
+--outputdir results/nightly
+--include workbook
+--variable SUITE_PROFILE:full
+# keep DEBUG messages in the log only for failing tests: small log, full detail where it matters
+--loglevel DEBUG:INFO
+# JSON output (RF 7.x) is easier to post-process with a script than XML
+--output output.json
+--xunit xunit.xml
+--listener solutions/workbook/listeners/ResultSummary.py
+solutions/workbook

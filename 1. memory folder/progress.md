@@ -1,12 +1,13 @@
 # Progress & Backlog
 
-_Last updated: 2026-11-28 (CL-021)_
+_Last updated: 2026-11-29 (CL-025)_
 
 ## Status
 | Item | Status |
 |---|---|
 | Course v1.0 (22 modules) | ✅ written · structure audit 22/22 |
-| M01b Test Types in Practice (supplement) | ✅ written (CL-021) · 10 test types incl. Batch Process + File Interface (new topics) · structure audit 23/23 · new Playwright `file-interface.admin.spec.ts` 5 tests green · not piloted with learners · not committed |
+| M01b Test Types in Practice (supplement) | ✅ written (CL-021) + architecture §12–13 (CL-023) · 10 test types incl. Batch Process + File Interface (new topics) · structure audit 23/23 · new Playwright `file-interface.admin.spec.ts` 5 tests green · not piloted with learners · not committed |
+| Robot Framework Workbook + Assignments (supplement) | ✅ written (CL-024): `docs/exercises/robot/workbook.md` 8 levels / 34 exercises, `robot/assignments.md` A1–A5 + Capstone, keys `docs/instructor/robot-workbook-keys.md` · solutions in `tests/robot/solutions/workbook/` run 80/80 · grader L4 10/10 LoanLab bugs · Robocop config, CI job and Jenkinsfile NOT run · not piloted · not committed |
 | ShopLab + reference tests | ✅ green (Playwright 110, Robot 45, unit 12, Newman 29) · Bug Mode 13/13 caught |
 | Content workflow & scripts | ✅ set up (CL-002) |
 | Fact-check rounds 1-2 | done (CL-003, CL-010): queue 105 claims, todo 0 (22 verified, 12 corrected, 10 internal, 61 skip) · references: 60 total — 46 verified, 4 partially verified, 2 superseded, 8 candidate (6 books not opened, Google flaky blog, Marick origin) |
@@ -51,6 +52,10 @@ _Last updated: 2026-11-28 (CL-021)_
 
 ### P2
 10. Run k6 · 11. ESLint/Prettier + Robocop/Robotidy configs · 12. Firefox/WebKit/mobile projects · 13. Robot Bug Mode result table · 14. Visual baselines from CI/Docker
+
+### แบบฝึกจาก `sunline-eps-tests/exercises/` (CL-026, CL-027)
+- ✅ ชุดแนะนำ 4 ชุดเขียนใหม่เป็น Robot Workbook ระดับ 8 (8.1–8.7) พร้อม starter, เฉลย, keys — nightly 90/90 (2026-12-02)
+- เหลือ: ชุด "ดัดแปลง" (`web-demo/browser` wait comparison, `pom` 3 สไตล์, `csv-lib-demo`) ยังไม่ได้ทำ · ทดลองระดับ 8 บน Linux/macOS · pilot กับผู้เรียน · commit
 
 ### P3
 Slides, online quizzes, GraphQL/WebSocket, mobile + Appium, capstone auto-grading (see `docs/00-project-plan.md`)

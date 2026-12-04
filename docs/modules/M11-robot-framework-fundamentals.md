@@ -173,6 +173,8 @@ robot --rerunfailed results/output.xml --output rerun.xml tests     # รัน�
 5. command line ชนะ
 </details>
 
+> 🏋️ แบบฝึกเพิ่มเติมตั้งแต่ระดับเริ่มต้นถึงระดับโปร (41 แบบฝึก ใช้คู่กับคู่มือ Robot Framework 22 บท และ SeleniumLibrary · ระดับ 8 = pabot, วัด flaky, ด่านกันพลาด, ตัดสินว่าจะ automate อะไร) อยู่ที่ [Robot Framework Workbook](../exercises/robot/workbook.md) · งานที่ให้คะแนน: [Robot Framework Assignments](../exercises/robot/assignments.md)
+
 ## 📋 Skills Checklist
 - [ ] เขียน .robot ที่มี Settings/Variables/Test Cases/Keywords ถูกต้อง
 - [ ] ใช้ Browser library + assertion operators

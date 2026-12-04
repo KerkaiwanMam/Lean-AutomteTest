@@ -32,7 +32,7 @@
 | Level | Module | ชื่อ | ชม.* | ความสำคัญ |
 |---|---|---|---|---|
 | **1 Foundations** | [M01](modules/M01-testing-fundamentals.md) | Software Testing Fundamentals | 4 | P0 |
-| | [M01b](modules/M01b-test-types-in-practice.md) | ภาคเสริม: Test Types in Practice — 10 ประเภทการทดสอบในงานจริง | 6 | P1 |
+| | [M01b](modules/M01b-test-types-in-practice.md) | ภาคเสริม: Test Types in Practice — 10 ประเภทการทดสอบในงานจริง | 8 | P1 |
 | | [M02](modules/M02-test-design-techniques.md) | Test Design Techniques | 8 | P0 |
 | | [M03](modules/M03-test-process-and-defects.md) | Test Process, Documentation & Defect Management | 5 | P0 |
 | | [M04](modules/M04-agile-devops-test-pyramid.md) | Agile, DevOps & Test Pyramid | 4 | P0 |
@@ -46,6 +46,7 @@
 | | [M10](modules/M10-playwright-advanced.md) | Playwright Advanced | 10 | P0 |
 | | [M11](modules/M11-robot-framework-fundamentals.md) | Robot Framework Fundamentals | 8 | P0 |
 | | [M12](modules/M12-robot-framework-advanced.md) | Robot Framework Advanced | 8 | P0 |
+| | [Workbook](exercises/robot/workbook.md) | ภาคเสริม: Robot Framework Workbook 0 → โปร (41 แบบฝึก) + [Assignments](exercises/robot/assignments.md) A1–A5, Capstone | 56 | P1 |
 | | [M13](modules/M13-api-testing.md) | API & Contract Testing | 8 | P1 |
 | | [M14](modules/M14-database-data-testing.md) | Database & Data Testing | 4 | P1 |
 | | | 🏁 [**Skills Assessment 3**](assessments/SA3-automate-checkout.md) — automate ShopLab checkout ด้วย 2 เครื่องมือ | 4 | |

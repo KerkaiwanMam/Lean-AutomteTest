@@ -1,0 +1,40 @@
+# Workbook 7.3 — a CI job for the workbook suites (GitHub Actions). NOT active: this file is not in
+# .github/workflows/. Copy the job into .github/workflows/test.yml next to the existing `robot` job to use it.
+# Not run on GitHub as part of the course build; the commands are the ones verified locally (Workbook 6.3, 6.5).
+#
+# What a reviewer should see:
+#   - the secret comes from the CI secret store, never from the YAML
+#   - "tests failed" (exit 1) and "run broken" (exit 2) are reported differently (run_with_rc.py)
+#   - logs are uploaded even when tests fail (if: !cancelled())
+  robot-workbook:
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13', cache: pip }
+      - name: Install
+        run: |
+          npm ci --prefix practice-app
+          pip install -r requirements.txt
+          pip install robotframework-datadriver
+      - name: Start ShopLab
+        run: |
+          npm start --prefix practice-app &
+          npx --yes wait-on http://localhost:3000/api/health
+      - name: Static gates (no browser)
+        working-directory: tests/robot
+        run: bash solutions/workbook/team/pre-commit solutions/workbook
+      - name: Workbook suites (nightly profile)
+        working-directory: tests/robot
+        env:
+          SHOPLAB_PASS: ${{ secrets.SHOPLAB_PRACTICE_PASSWORD }}
+        run: python solutions/workbook/tools/run_with_rc.py --consolecolors off -A solutions/workbook/args/nightly.args
+      - name: Upload results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-workbook-results
+          path: tests/robot/results/nightly

@@ -1,11 +1,11 @@
 import { test, expect } from '../../src/fixtures/test';
-import type { APIRequestContext } from '@playwright/test';
 import { randomSku } from '../../src/data/testData';
 import { env } from '../../src/config/env';
 
 /**
  * File Interface Testing (M01b §6): the product CSV import and export of ShopLab (REQ-ADM-03).
  * These tests drive the file interface through HTTP only — no browser page is opened.
+ * The HTTP calls live in the API client (src/api/ShopLabApi.ts), so this spec holds no URLs (M15 §2, rule 1).
  *
  * The file is named `*.admin.spec.ts` on purpose: it changes the shared product catalogue, so it runs
  * in the `ui-admin` project (after the read-only UI tests), like admin.spec.ts. Every product it
@@ -13,26 +13,20 @@ import { env } from '../../src/config/env';
  */
 
 const HEADER = 'sku,name,category,price,stock';
-const csvFile = (text: string) => ({ name: 'products.csv', mimeType: 'text/csv', buffer: Buffer.from(text, 'utf8') });
 
 test.describe('Product CSV interface (REQ-ADM-03)', () => {
-  let token: string;
   const created: number[] = [];
 
-  test.beforeEach(async ({ newApi }) => {
-    token = await (await newApi()).loginOrFail(env.users.admin);
+  test.afterEach(async ({ newApi }) => {
+    if (!created.length) return;
+    const admin = await newApi();
+    await admin.loginOrFail(env.users.admin);
+    for (const id of created.splice(0)) await admin.deleteProduct(id);
   });
 
-  test.afterEach(async ({ request }) => {
-    for (const id of created.splice(0)) {
-      await request.delete(`/api/products/${id}`, { headers: { Authorization: `Bearer ${token}` } });
-    }
-  });
-
-  const importCsv = (request: APIRequestContext, text: string, auth = token) =>
-    request.post('/api/admin/products/import', { multipart: { file: csvFile(text) }, headers: { Authorization: `Bearer ${auth}` } });
-
-  test('valid rows are created, each invalid row is reported by its line number and not saved', async ({ request, api }) => {
+  test('valid rows are created, each invalid row is reported by its line number and not saved', async ({ newApi, api }) => {
+    const admin = await newApi();
+    await admin.loginOrFail(env.users.admin);
     const [ok, noName, badCat, badPrice, badStock] = Array.from({ length: 5 }, randomSku);
     const file = [
       HEADER,
@@ -44,7 +38,7 @@ test.describe('Product CSV interface (REQ-ADM-03)', () => {
       `${badStock},Lamp,home,10,1.5`,      // line 7
     ].join('\r\n');
 
-    const res = await importCsv(request, file);
+    const res = await admin.importProductsCsv(file);
     expect(res.status(), await res.text()).toBe(200);
     expect(await res.json()).toEqual({
       created: 1,
@@ -67,42 +61,51 @@ test.describe('Product CSV interface (REQ-ADM-03)', () => {
     }
   });
 
-  test('importing the same SKU again updates the product instead of creating a duplicate', async ({ request, api }) => {
+  test('importing the same SKU again updates the product instead of creating a duplicate', async ({ newApi, api }) => {
+    const admin = await newApi();
+    await admin.loginOrFail(env.users.admin);
     const sku = randomSku();
-    expect(await (await importCsv(request, `${HEADER}\n${sku},Desk Fan,home,990,3`)).json()).toMatchObject({ created: 1, updated: 0 });
+    expect(await (await admin.importProductsCsv(`${HEADER}\n${sku},Desk Fan,home,990,3`)).json()).toMatchObject({ created: 1, updated: 0 });
     const id = await api.productIdBySku(sku);
     created.push(id);
 
-    expect(await (await importCsv(request, `${HEADER}\n${sku},Desk Fan,home,1090,7`)).json()).toMatchObject({ created: 0, updated: 1 });
+    expect(await (await admin.importProductsCsv(`${HEADER}\n${sku},Desk Fan,home,1090,7`)).json()).toMatchObject({ created: 0, updated: 1 });
     expect(await (await api.product(id)).json()).toMatchObject({ price: 1090, stock: 7 });
     expect((await (await api.products({ search: sku })).json()).total).toBe(1);
   });
 
-  test('a file without a required column is rejected as a whole', async ({ request }) => {
-    const res = await importCsv(request, `sku,name,category,price\n${randomSku()},No Stock Column,home,10`);
+  test('a file without a required column is rejected as a whole', async ({ newApi }) => {
+    const admin = await newApi();
+    await admin.loginOrFail(env.users.admin);
+    const res = await admin.importProductsCsv(`sku,name,category,price\n${randomSku()},No Stock Column,home,10`);
     expect(res.status()).toBe(400);
-    expect(await res.json()).toMatchObject({ error: { code: 'INVALID_CSV' } });
-    expect((await res.json()).error.message).toContain('stock');
+    const body = await res.json();
+    expect(body).toMatchObject({ error: { code: 'INVALID_CSV' } });
+    expect(body.error.message).toContain('stock');
   });
 
-  test('a request without a file and a non-admin caller are refused', async ({ request, userApi }) => {
-    const noFile = await request.post('/api/admin/products/import', { headers: { Authorization: `Bearer ${token}` } });
+  test('a request without a file and a non-admin caller are refused', async ({ newApi, userApi }) => {
+    const admin = await newApi();
+    await admin.loginOrFail(env.users.admin);
+    const noFile = await admin.importProductsCsv();
     expect(noFile.status()).toBe(400);
     expect(await noFile.json()).toMatchObject({ error: { code: 'FILE_REQUIRED' } });
 
-    const customer = await importCsv(request, `${HEADER}\n${randomSku()},X,home,1,1`, userApi.authToken as string);
+    const customer = await userApi.importProductsCsv(`${HEADER}\n${randomSku()},X,home,1,1`);
     expect(customer.status()).toBe(403);
   });
 
-  test('export is UTF-8 with BOM and quotes a field that holds a comma or a double quote (RFC 4180 rules 6–7)', async ({ request, api }) => {
+  test('export is UTF-8 with BOM and quotes a field that holds a comma or a double quote (RFC 4180 rules 6–7)', async ({ newApi, api }) => {
+    const admin = await newApi();
+    await admin.loginOrFail(env.users.admin);
     const sku = randomSku();
     // Inside a quoted CSV field a double quote is written twice: "Mug, ""Big""" means  Mug, "Big"
-    await importCsv(request, `${HEADER}\n${sku},"Mug, ""Big""",home,250,5`);
+    await admin.importProductsCsv(`${HEADER}\n${sku},"Mug, ""Big""",home,250,5`);
     const id = await api.productIdBySku(sku);
     created.push(id);
     expect((await (await api.product(id)).json()).name).toBe('Mug, "Big"');
 
-    const res = await request.get('/api/admin/products/export.csv', { headers: { Authorization: `Bearer ${token}` } });
+    const res = await admin.exportProductsCsv();
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toContain('text/csv');
     expect(res.headers()['content-disposition']).toContain('products.csv');

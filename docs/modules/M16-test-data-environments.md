@@ -78,7 +78,7 @@ Payment gateway, SMS, email, ระบบ core banking ฯลฯ มักไม
 สร้าง factory `createOrderInStatus(status)` ที่ใช้ API (customer + admin) สร้าง order ในสถานะใดก็ได้ (PENDING/PAID/SHIPPED/DELIVERED/CANCELLED) → ใช้เขียน test UI ของปุ่ม Cancel ว่าแสดงเฉพาะ PENDING/PAID
 
 ## 🧪 Lab 16.3 — สอง environment พร้อมกัน (30 นาที)
-รัน ShopLab 2 instance (port 3000 ปกติ, port 3001 Bug Mode) ด้วย Docker หรือ `PORT=3001 BUG_MODE=1 SHOPLAB_DATA_DIR=./data-bugs npm start` (**ต้องแยก data dir** ไม่งั้นสอง instance เขียน SQLite ไฟล์เดียวกัน — อีกหนึ่งบทเรียนเรื่อง isolation) แล้วรัน suite เดียวกันกับทั้งสองด้วย `BASE_URL` ต่างกัน และ `START_SERVER=0`
+รัน ShopLab 2 instance (port 3000 ปกติ, port 3001 Bug Mode) ด้วย Docker หรือ `PORT=3001 BUG_MODE=1 SHOPLAB_DATA_DIR=./data-bugs npm start` (**ต้องแยก data dir** ไม่งั้นสอง instance เขียน SQLite ไฟล์เดียวกัน — อีกหนึ่งบทเรียนเรื่อง isolation) แล้วรัน suite เดียวกันกับทั้งสองด้วย `BASE_URL` ต่างกัน และ `START_SERVER=0` · เมื่อ suite ชี้ได้หลาย environment ให้ใส่ด่านกันยิงผิดที่ด้วย: [Robot Workbook 8.6](../exercises/robot/workbook.md#86-ด่านกันพลาด-หยุดก่อนยิงระบบที่ไม่ใช่ของฝึก)
 
 ## 🧪 Lab 16.4 — Time control (30 นาที)
 ใช้ `page.clock.setFixedTime()` ทดสอบว่าบัตรที่หมดอายุ "เดือนนี้" ยังใช้ได้ถึงสิ้นเดือน (ฝั่ง client) — แล้วอภิปรายว่าฝั่ง server ต้องควบคุมเวลาอย่างไร
