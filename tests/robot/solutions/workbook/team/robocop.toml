@@ -1,0 +1,17 @@
+# Workbook 7.1 — team rules for Robocop, written down once (handbook chapter 21).
+# NOT YET RUN on this machine: Robocop is not installed in the course venv. Verify with
+#   pip install robotframework-robocop
+#   robocop check --config solutions/workbook/team/robocop.toml solutions/workbook
+# and adjust the keys to what `robocop config init` generates for your version before you rely on it.
+# Facts used (robocop.dev, read 2026-11-29): the linter is `robocop check`, the formatter `robocop format`;
+# configuration is TOML (robocop.toml, robot.toml or [tool.robocop] in pyproject.toml); `select`, `ignore`
+# and `threshold` (I / W / E) filter the rules.
+
+[tool.robocop.lint]
+# Report warnings and errors; info-level style hints only when someone asks for them.
+threshold = "W"
+# Rules the team turned off on purpose — every line needs a reason a newcomer can read:
+ignore = [
+    # Thai test names and documentation are allowed in this course
+    "non-local-variables-should-be-uppercase",
+]

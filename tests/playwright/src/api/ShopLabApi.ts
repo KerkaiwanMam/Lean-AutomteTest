@@ -88,6 +88,24 @@ export class ShopLabApi {
     return p.id;
   }
 
+  /** Soft-deletes a product (admin) — used to clean up data a test created. */
+  deleteProduct(id: number): Promise<APIResponse> {
+    return this.request.delete(`/api/products/${id}`, { headers: this.headers() });
+  }
+
+  // ---------- file interface (REQ-ADM-03) ----------
+  /** Uploads a CSV as multipart field "file". Omit `csvText` to send the request with no file. */
+  importProductsCsv(csvText?: string): Promise<APIResponse> {
+    return this.request.post('/api/admin/products/import', {
+      multipart: csvText === undefined ? undefined : { file: { name: 'products.csv', mimeType: 'text/csv', buffer: Buffer.from(csvText, 'utf8') } },
+      headers: this.headers(),
+    });
+  }
+
+  exportProductsCsv(): Promise<APIResponse> {
+    return this.request.get('/api/admin/products/export.csv', { headers: this.headers() });
+  }
+
   createProduct(data: Record<string, unknown>): Promise<APIResponse> {
     return this.request.post('/api/products', { data, headers: this.headers() });
   }

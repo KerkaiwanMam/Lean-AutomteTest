@@ -1,7 +1,7 @@
 # Working rules for this project (QA Automation Academy)
 
 ## Never
-- Never use content from `sunline-eps-tests`.
+- Never use content from `sunline-eps-tests`. **Only exception** (granted 2026-12-02 by the user, who states they own the content): `sunline-eps-tests/exercises/`. Nothing else in that project is covered. Remove bank/project identifiers (system name, column and menu codes, real project paths) before anything enters the course.
 
 ## Folder roles
 | Folder | Contents |

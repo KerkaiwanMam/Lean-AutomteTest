@@ -1,0 +1,31 @@
+// Workbook 7.3 (stretch, handbook chapter 22) — the same pipeline as robot-workbook-job.yml, for teams on Jenkins.
+// DESIGN EXERCISE ONLY: there is no Jenkins in this course, so this file has never run. Treat it as a
+// sketch to discuss in review, and test it on your own Jenkins before relying on it.
+// Ideas it shows: credentials from the Jenkins store (withCredentials), the exit-code split of
+// run_with_rc.py (1 = UNSTABLE, 2 = FAILURE), and archiving results even when tests fail.
+pipeline {
+  agent { label 'robot' }
+  options { timeout(time: 30, unit: 'MINUTES') }
+  stages {
+    stage('Static gates') {
+      steps { dir('tests/robot') { sh 'bash solutions/workbook/team/pre-commit solutions/workbook' } }
+    }
+    stage('Workbook suites') {
+      steps {
+        dir('tests/robot') {
+          withCredentials([string(credentialsId: 'shoplab-practice-password', variable: 'SHOPLAB_PASS')]) {
+            script {
+              def rc = sh(returnStatus: true,
+                          script: 'python solutions/workbook/tools/run_with_rc.py --consolecolors off -A solutions/workbook/args/nightly.args')
+              if (rc == 1) { unstable('Some tests failed — read the Robot report') }
+              else if (rc != 0) { error('The run itself broke (rc ' + rc + ') — fix the pipeline before reading any report') }
+            }
+          }
+        }
+      }
+    }
+  }
+  post {
+    always { archiveArtifacts artifacts: 'tests/robot/results/nightly/**', allowEmptyArchive: true }
+  }
+}

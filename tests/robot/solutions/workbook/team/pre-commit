@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Workbook 7.2 — a git pre-commit hook for a Robot Framework project (handbook chapters 14 and 21).
+# Install (from the repository root):   cp tests/robot/solutions/workbook/team/pre-commit .git/hooks/pre-commit
+# Try it without installing:            bash tests/robot/solutions/workbook/team/pre-commit
+#
+# Three gates, all without a browser or the application, in seconds:
+#   1. robot --dryrun        — syntax, imports, keyword names (NOT inside TRY/EXCEPT, NOT names in variables)
+#   2. check_keyword_calls   — closes the TRY/EXCEPT hole of --dryrun (Workbook 5.4)
+#   3. robocop check         — team rules, only if Robocop is installed (pip install robotframework-robocop)
+set -u
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "$ROOT/tests/robot" || exit 1
+PY="$ROOT/.venv/Scripts/python"; [ -x "$PY" ] || PY="$ROOT/.venv/bin/python"; [ -x "$PY" ] || PY=python
+TARGET="${1:-solutions/workbook}"
+fail=0
+
+echo "[1/3] robot --dryrun $TARGET"
+"$PY" -m robot --dryrun --output NONE --report NONE --log NONE --console dotted "$TARGET" >/tmp/rf-dryrun.txt 2>&1 \
+  || { tail -20 /tmp/rf-dryrun.txt; fail=1; }
+
+echo "[2/3] keyword calls (TRY/EXCEPT included)"
+"$PY" solutions/workbook/tools/check_keyword_calls.py "$TARGET" || fail=1
+
+echo "[3/3] robocop check"
+if "$PY" -m robocop --version >/dev/null 2>&1; then
+  "$PY" -m robocop check "$TARGET" || fail=1
+else
+  echo "      skipped: Robocop is not installed in this environment"
+fi
+
+[ "$fail" -eq 0 ] && echo "pre-commit: OK" || echo "pre-commit: FAILED — fix the problems above, or commit with --no-verify only if you can explain why"
+exit "$fail"

@@ -1,0 +1,9 @@
+# Workbook 8.3 — PabotLib value sets (INI format, one section = one set). Practice accounts only:
+# a real project keeps passwords out of this file (vault or CI secret, looked up by username).
+[Account1]
+tags=practice-account
+username=tester_01
+
+[Account2]
+tags=practice-account
+username=tester_02

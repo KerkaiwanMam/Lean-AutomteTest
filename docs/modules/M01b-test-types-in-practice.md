@@ -1,6 +1,6 @@
 # M01b — Test Types in Practice: 10 ประเภทการทดสอบที่ใช้ในงานจริง
 
-> **Level 1 · Foundations** · ⏱ 6 ชม. · Prerequisite: M01 · ภาคเสริมของ M01 §4 · ISTQB CTFL v4.0.1 §2.2, §5.1.6–5.1.7, §6.2
+> **Level 1 · Foundations** · ⏱ 8 ชม. · Prerequisite: M01 · ภาคเสริมของ M01 §4 · ISTQB CTFL v4.0.1 §2.2, §5.1.6–5.1.7, §6.2 · สถาปัตยกรรมต่อกับ M05 §5 และ M15 §2
 
 โมดูลนี้ขยาย "ประเภทการทดสอบ" 10 แบบที่ใช้เรียกกันในงาน QA จริง (โดยเฉพาะระบบธนาคารและระบบองค์กร) ให้ครบทั้งนิยาม สิ่งที่ต้องตรวจ ตัวอย่างใน ShopLab และ LoanLab และวิธีประยุกต์ใช้ในโปรเจกต์ แต่ละหัวข้อชี้ไปยังโมดูลที่สอนเชิงลึกต่อ
 
@@ -11,6 +11,8 @@
 3. เลือกชั้นที่เหมาะสม (UI, API, database, file, batch) ในการทดสอบ business rule หนึ่งข้อ และให้เหตุผลได้
 4. ออกแบบ test ของ batch job และ file interface ครอบคลุม input, processing, output, control total และการรันซ้ำ
 5. วางแผน regression และ automation จาก impact analysis และความเสี่ยง
+6. อ่านสถาปัตยกรรมของระบบที่ทดสอบ แล้วระบุ entry point, control point และ observation point ของแต่ละประเภทได้ พร้อมตามรอยคำขอหนึ่งรายการผ่านทุกชั้น
+7. จัด test suite ตามสถาปัตยกรรมของ automation (gTAA, layered architecture) และอธิบายได้ว่า state ที่ใช้ร่วมกันทั้งระบบกำหนดการแบ่ง project ของ test อย่างไร
 
 ---
 
@@ -28,6 +30,8 @@
 | Automation Testing | **Tool support / test automation** (§6) — เป็นวิธีรัน test ใช้ได้กับทุกประเภทข้างบน | ทดสอบ "ด้วยวิธีใด" |
 
 **ผลที่ตามมา:** test case หนึ่งตัวมีได้หลายป้ายพร้อมกัน เช่น "automated **API** **regression** test ของ **functional** rule LL-PAY-06" — ไม่มีป้ายใดผิด เพราะแต่ละป้ายตอบคนละคำถาม
+
+> 🗺 ภาพสถาปัตยกรรมที่แสดงว่าแต่ละประเภทเข้าระบบทางไหนอยู่ที่ **§12** และสถาปัตยกรรมของ automation ที่รันทั้ง 10 ประเภทอยู่ที่ **§13** — ถ้าต้องการเห็นภาพรวมก่อน ให้อ่าน §12.1–12.2 แล้วกลับมาอ่าน §1–10
 
 ```
               ทดสอบอะไร          ผ่านช่องทางไหน           ระดับไหน                 เมื่อไร            ด้วยวิธีใด
@@ -291,7 +295,7 @@ import รับไฟล์ `sku,name,category,price,stock` แถวที่�
 | FI-04 | ไม่แนบไฟล์ / ผู้ใช้ไม่ใช่ admin | 400 `FILE_REQUIRED` / 403 |
 | FI-05 | สินค้าชื่อ `Mug, "Big"` แล้ว export | ไฟล์มี BOM, header ถูก, field ถูก quote ตามกฎ RFC 4180 และทุกบรรทัดมี 7 field |
 
-reference test: `tests/playwright/tests/ui/file-interface.admin.spec.ts` (ครบ FI-01 ถึง FI-05 · ไฟล์นี้อยู่ใน project `ui-admin` เพราะแก้ข้อมูลสินค้าที่ test อื่นใช้ร่วม)
+reference test: `tests/playwright/tests/ui/file-interface.admin.spec.ts` (ครบ FI-01 ถึง FI-05 · ไฟล์นี้อยู่ใน project `ui-admin` เพราะแก้ข้อมูลสินค้าที่ test อื่นใช้ร่วม · การอัปโหลดและดาวน์โหลดอยู่ใน `ShopLabApi` ตามกฎของ M15 — ดู §13.3)
 
 **ข้อสังเกตจากการอ่านโค้ด (`practice-app/src/routes/admin.js`)** — ใช้ฝึกเทียบสเปกกับของจริง
 1. parser ของ import ตัดช่องว่างหน้า/หลังทุก field ซึ่งต่างจาก RFC 4180 ที่ถือว่าช่องว่างเป็นส่วนของข้อมูล
@@ -335,7 +339,8 @@ T0000020000000175050
 | ระดับ | ตัวอย่าง | reference |
 |---|---|---|
 | Component integration | API ของ ShopLab กับ database — สั่งซื้อผ่าน API แล้วตรวจ `orders` และ `order_items` | `tests/robot/tests/db/database_checks.robot` |
-| Component integration | payment service ของ LoanLab กับ EOD — รายการชำระของวันนั้นถูก settle | `eod.api.spec.ts` |
+| Component integration | service ของ LoanLab กับ rules และ SQLite โดยไม่ผ่าน HTTP — ชำระ, reverse, EOD | `practice-app/test/loanlab-service.test.js` |
+| Component integration | payment กับ EOD ผ่าน API — รายการชำระของวันนั้นถูก settle | `eod.api.spec.ts` |
 | System integration (จำลอง) | ShopLab กับผู้ให้บริการชำระเงิน — ใน practice app เป็น fake จึงใช้ฝึกแนวคิด stub/mock | M16 §4 |
 
 **การประยุกต์ใช้ในงานจริง**
@@ -476,6 +481,206 @@ syllabus ระบุความเสี่ยงไว้มากกว่�
 
 ---
 
+## 📖 12. สถาปัตยกรรมของระบบ: แต่ละประเภทเข้าระบบทางไหน
+
+10 ประเภทข้างต้นต่างกันที่ **ทางเข้า (entry point)** ที่ใช้กระตุ้นระบบ และ **จุดสังเกต (observation point)** ที่ใช้ดูผล ก่อนเลือกประเภทการทดสอบจึงต้องรู้ก่อนว่าระบบประกอบด้วยอะไรและข้อมูลไหลผ่านอะไรบ้าง
+
+| คำ | ความหมาย | ตัวอย่างใน LoanLab |
+|---|---|---|
+| **Entry point** | จุดที่ test ส่ง input เข้าระบบ | หน้าเว็บ, `POST /api/loanlab/loans/:id/payments`, ไฟล์ CSV ที่อัปโหลด, การสั่ง `POST /api/loanlab/eod` |
+| **Control point** | จุดที่ test ตั้งสภาพของระบบให้ตรงกับขั้น Arrange | test hook ตั้ง business date (LL-TST-05), สร้าง Account/Loan ในสถานะที่ต้องการ (LL-TST-03), บังคับ outstanding เพื่อจำลอง break (LL-TST-04) |
+| **Observation point** | จุดที่ test อ่านผลเพื่อ Assert | status code และ `error.code`, แถวใน `ll_transactions`, ผลของ EOD ที่ `GET /api/loanlab/eod-runs`, ข้อความบนหน้าจอ |
+
+ระบบที่ไม่มี control point หรือ observation point คือระบบที่ **ทดสอบยาก (low testability)** — ต้องขอจาก dev ตั้งแต่ช่วงออกแบบ (M16 เรื่อง test hook)
+
+### 12.1 สถาปัตยกรรมของ ShopLab และ LoanLab (ตรวจจากโค้ดวันที่ 2026-11-28)
+
+```
+ ผู้ใช้ / test script
+   │
+   │ [UI]  browser ──► หน้า static HTML + JS   (practice-app/public/ , public/loanlab/)
+   │                          │ fetch('/api/...')  · cookie sl_token หรือ Authorization: Bearer
+   ▼                          ▼
+ ┌──────────────────────── Express app  (src/server.js) ─────────────────────────────┐
+ │  /api router:  chaos ─► authenticate ─► [test hooks*] ─► routes ─► 404 JSON         │
+ │                                                                                    │
+ │  routes/*.js   ชั้น HTTP: อ่าน input, ตรวจสิทธิ์ (requireAuth / requireAdmin),       │
+ │       │        แปลงผลเป็น status code + { error: { code, message } }                  │
+ │       │                                                                            │
+ │       ├─ ShopLab : pricing.js (pure) + SQL เรียกตรงจาก routes                       │
+ │       └─ LoanLab : loanlab/service.js  ── atomic(): BEGIN / COMMIT / ROLLBACK        │
+ │                        ├─ loanlab/rules.js   กฎธุรกิจแบบ pure function ไม่มี I/O      │
+ │                        └─ loanlab/schema.js  DDL, seed, สร้างเลขอ้างอิง              │
+ │                                │                                                   │
+ │                                ▼                                                   │
+ │   db.js ── SQLite ไฟล์เดียว  data/shoplab.db   (node:sqlite, WAL, foreign_keys ON)   │
+ └────────────────────────────────────────────────────────────────────────────────────┘
+   * test hooks (/api/test/*) เปิดเมื่อ NODE_ENV ไม่ใช่ production เท่านั้น (LL-SEC-04)
+```
+
+**สิ่งที่ระบบนี้ไม่มี** (ต้องรู้ เพื่อไม่ให้ตอบเกินจริงว่าฝึกเรื่องใดไปแล้ว)
+- **ไม่มีตัวตั้งเวลา (scheduler/cron)** — EOD ไม่รันเอง ต้องมีคนหรือ test สั่ง `POST /api/loanlab/eod` (LL-EOD-09) · ผู้เรียนฝึกตรรกะของ batch ได้ แต่ไม่ได้ฝึกเรื่องการตั้งเวลาและ dependency ระหว่าง job
+- **ไม่เรียกระบบภายนอก** — ค้นโค้ดใน `practice-app/src` ไม่พบการเรียก HTTP ขาออก การตรวจบัตรของ ShopLab เป็นกฎในโค้ดเอง (`routes/orders.js`) ไม่ใช่ payment gateway จริง จึงใช้ฝึกแนวคิด stub และการจัดการ error ของ dependency ได้ แต่ยังไม่ใช่ system integration จริง
+- **LoanLab ไม่มีไฟล์ feed** — ไฟล์ที่มีจริงคือ CSV สินค้าและใบแจ้งหนี้ของ ShopLab (REQ-ADM-03, REQ-ORD-08)
+
+### 12.2 ชั้นของระบบ ↔ ประเภทการทดสอบ ↔ control / observation point
+
+| ชั้น | ไฟล์ | ประเภทที่เข้าทางนี้ | Control point | Observation point |
+|---|---|---|---|---|
+| หน้าเว็บ | `public/**/*.html`, `public/js/*.js`, `public/loanlab/*` | UI, End-to-End | login ด้วยการฝัง cookie (fixture `adminPage`, `userPage`) แทนการกรอกฟอร์ม · เตรียมข้อมูลผ่าน API | DOM, URL, screenshot, ผล axe |
+| HTTP boundary | `middleware.js`, `routes/*.js` | API, Functional, Security | `loginOrFail` ได้ token · test hook สร้าง user/account | status, body, `error.code`, header · schema ที่ `GET /api/openapi.json` |
+| กฎธุรกิจ | `loanlab/rules.js`, `pricing.js` | Functional (ระดับ unit) | เรียกฟังก์ชันตรงด้วยค่าที่กำหนด | ค่าที่ฟังก์ชันคืน — `practice-app/test/loanlab-rules.test.js`, `pricing.test.js` |
+| Service + transaction | `loanlab/service.js` | Component integration | สร้างข้อมูลผ่าน service หรือ hook | แถวในฐานข้อมูล — `practice-app/test/loanlab-service.test.js` (rules + SQLite ไม่ผ่าน HTTP) |
+| ฐานข้อมูล | `db.js`, `loanlab/schema.js`, ตาราง `ll_*` | Database | SQL เขียน/อ่านตรงเฉพาะตอนเตรียมข้อมูลที่ตั้งใจ · hook `PATCH /api/test/loanlab/loans/:id` | SQL แบบ read-only — `tests/robot/tests/db/database_checks.robot` |
+| Batch | `svc.runEod()` ผ่าน route และ hook | Batch | hook ตั้ง business date, hook สั่งรัน EOD | `GET /api/loanlab/eod-runs`, ตาราง `ll_eod_runs`, `settlement_date` ใน `ll_transactions`, หน้า Back Office |
+| File interface | `routes/admin.js` (import/export), `routes/orders.js` (ใบแจ้งหนี้) | File Interface | อัปโหลด multipart ที่ field `file` | response (ไบต์ของไฟล์) + ข้อมูลที่ถูกบันทึก |
+| ข้ามชั้น | `middleware.js` `chaos`, `config.js` | Non-functional, flaky analysis | `POST /api/test/config` ตั้ง `latencyMs` และ `failureRate` (ล้มเฉพาะ `GET /products`) | response time, 503 (M17) |
+
+ทั้ง 10 ประเภทประกอบจากตารางนี้: **Integration** คือการทดสอบรอยต่อระหว่างแถว (HTTP ↔ service ↔ database) · **End-to-End** คือการวิ่งผ่านทุกแถวในเส้นทางธุรกิจเดียว · **Regression** และ **Automation** ไม่ใช่แถว แต่เป็นวิธีเลือกและวิธีรัน test ของแถวเหล่านี้
+
+### 12.3 ตามรอยหนึ่งคำขอ: ชำระหนี้ผ่านทุกชั้น
+
+`POST /api/loanlab/loans/:id/payments` ตามลำดับที่โค้ดทำจริง (`routes/loanlab.js`, `loanlab/service.js`, `loanlab/rules.js`)
+
+| ขั้น | ชั้น | สิ่งที่เกิด | ถ้าผิดจะเห็นเป็น | ประเภทที่จับได้ |
+|---|---|---|---|---|
+| 1 | หน้าเว็บ | ฟอร์ม Payment ส่ง `{ amount }` | hint ใต้ช่อง amount ผิด, ปุ่มไม่ทำงาน | UI |
+| 2 | `chaos` | หน่วงเวลาถ้าตั้ง `latencyMs` | timeout ใน test ที่รอไม่ถูกวิธี | Non-functional, flaky (M17) |
+| 3 | `authenticate` + `requireAuth` | อ่าน token แล้วใส่ `req.user` · ไม่ login = 401 | ผู้ไม่ login ทำรายการได้ | API (security) |
+| 4 | route: `parseAmount` | ตรวจ amount > 0 และไม่เกิน 2 ตำแหน่ง · ผิด = 400 `VALIDATION_ERROR` | ลำดับตรวจผิดจาก LL-PAY-11 | API, unit |
+| 5 | route: `loadLoan` | Loan ของคนอื่น = 404 (LL-PAY-01, LL-SEC-02) | อ่านหรือชำระ Loan ของผู้อื่นได้ (LL-BUG-08 อยู่ที่ `canRead`) | API สองผู้ใช้ — UI สร้างคำขอแบบนี้เองไม่ได้ |
+| 6 | `postPayment` → `decidePayment` | ตรวจสถานะ Account, Loan, ยอดเกิน, ยอดขั้นต่ำ ตามลำดับ | LL-BUG-01 ถึง LL-BUG-05 | Unit, API, decision table |
+| 7 | `atomic()` | `UPDATE ll_loans` และ `INSERT ll_transactions` อยู่ใน transaction เดียว สำเร็จทั้งคู่หรือ rollback ทั้งคู่ | outstanding เปลี่ยนแต่ไม่มี transaction (หรือกลับกัน) | Database, component integration |
+| 8 | response | `201 { transaction, loan }` · หน้าเว็บแสดงยอดใหม่ | ยอดบนหน้าไม่ตรงกับในฐานข้อมูล | UI + Database |
+
+**ข้อสังเกตเชิงออกแบบ test**
+- **ลำดับของการตรวจ** ในโค้ด (ขั้น 3 → 4 → 5 → 6) คือเหตุผลที่ LL-PAY-11 ระบุลำดับ error ไว้ — ถ้า test ส่งข้อมูลที่ผิดสองอย่างพร้อมกัน จะรู้ว่าต้องได้ error ตัวไหน
+- **ขอบเขต transaction** (ขั้น 7) ทดสอบด้วยการสั่งให้ขั้นหลังล้มได้ยากเมื่อไม่มี fault injection — เป็นตัวอย่างของ testability ที่ควรขอ (practice app มี hook ปรับ outstanding แต่ไม่มี hook ทำให้ INSERT ล้มกลางทาง จึงยังไม่มี test ของ rollback ใน repo)
+- ขั้น 3–7 ทั้งหมดเป็น **ชั้นที่ API test เข้าถึงได้โดยตรง** แต่ UI test เห็นเฉพาะขั้น 1 และ 8
+
+### 12.4 บั๊กอยู่ชั้นไหน → ต้องทดสอบที่ชั้นนั้น
+
+ข้อมูลจาก [bug catalogue](../instructor/bug-catalogue.md) (คอลัมน์ "Where in code")
+
+| บั๊ก | อยู่ที่ | ประเภทที่จับได้ | จับไม่ได้ด้วย |
+|---|---|---|---|
+| LL-BUG-01 (ชำระ 500.00 ไม่ได้) | `rules.js` `decidePayment` | Unit, API, UI | – (ทุกชั้นเห็นได้ แต่ unit เร็วที่สุด) |
+| LL-BUG-03 (Account `FROZEN` ชำระได้) | `rules.js` `decidePayment` | Unit, API | UI-only suite — หน้าเว็บซ่อนปุ่มเอง |
+| LL-BUG-08 (IDOR) | `routes/loanlab.js` `canRead` | API สองผู้ใช้ | UI-only suite |
+| LL-BUG-10 (reverse หลัง EOD ได้) | `rules.js` `decideReversal` | Batch + API (ต้องคุม business date) | Test ที่ไม่ใช้ hook ตั้งวันที่ |
+| LL-BUG-11 (T+1 เป็นวันปฏิทิน) | `rules.js` `nextBusinessDay` | Batch + ค่าขอบของวันที่ (ศุกร์) | Test ที่รันเฉพาะวันกลางสัปดาห์ |
+| LL-BUG-12 (reconciliation รายงาน BALANCED เสมอ) | `rules.js` `reconcile` | Batch + fault injection (บังคับให้ต่าง 0.01) | Test ที่ตรวจแค่ว่า EOD จบ |
+
+บทเรียน: **บั๊กอยู่ชั้นใด test ต้องเข้าถึงชั้นนั้น** — และ business rule เดียวมักต้องมี test มากกว่าหนึ่งชั้น (M04: ทดสอบกฎที่ชั้นต่ำสุดที่ทำได้ แล้วใช้ชั้นบนยืนยันว่าต่อกันถูก)
+
+### 12.5 สถาปัตยกรรมทั่วไปของระบบสินเชื่อ/ธนาคาร (ภาพประกอบ)
+
+> ภาพนี้เป็นตัวอย่างประกอบของหลักสูตร **ไม่ได้ยืนยันกับแหล่งทางการ** และระบบจริงแต่ละองค์กรต่างกัน — ให้ขอ architecture diagram จริงของโปรเจกต์ในสัปดาห์แรก LoanLab ย่อภาพนี้ลงเป็นแอปเดียวที่ไม่มี gateway, คิว, scheduler และระบบภายนอก
+
+```
+ Channels                 API Gateway             Services                     Core / Ledger
+ (Mobile, Web, สาขา) ──►  (auth, rate limit) ──►  (Loan, Payment, Customer) ──► (บัญชีหลัก, ฐานข้อมูล)
+        │                                              │      ▲                      ▲
+        │                                              ▼      │                      │
+        │                                       Message queue / events               │
+        │                                                                             │
+        │            Batch scheduler (EOD, ดอกเบี้ย, statement, จัดชั้นหนี้) ──────────┤
+        │                                                                             │
+        └──────────  File gateway (SFTP) ◄──► หน่วยงานภายนอก, payment network ────────┘
+```
+
+| ลูกศรหรือส่วน | ประเภทการทดสอบหลัก |
+|---|---|
+| Channel → Gateway | UI, API |
+| Gateway → Services | API, Contract, Component integration |
+| Services → Core / ระบบภายนอก | System integration (ต้อง environment ใกล้ production) |
+| Services ↔ Queue | Integration แบบ async: ข้อความมาซ้ำ, ไม่เรียง, ตอบช้า |
+| Batch scheduler → ฐานข้อมูล | Batch, Database |
+| File gateway | File interface |
+| ตลอดเส้นทาง Channel → Core | End-to-End |
+
+### 12.6 คำถาม 8 ข้อกับสถาปัตยกรรมก่อนวางแผนทดสอบ
+1. มี **entry point** อะไรบ้าง (หน้าจอ, API, ไฟล์, คิว, ตัวตั้งเวลา) และแต่ละทางอยู่ในขอบเขตทดสอบหรือไม่
+2. ข้อมูลหนึ่งรายการไหลผ่านกี่ระบบ และระบบไหนเป็นเจ้าของข้อมูลจริง (system of record)
+3. **ขอบเขต transaction** อยู่ที่ไหน มีส่วนที่ทำแบบ async หรือผ่านคิวไหม
+4. มี **state ที่ใช้ร่วมกันทั้งระบบ** ไหม (business date, config, cache) — ถ้ามี test ที่แก้ state นี้ต้องแยกรัน (ดู §13.4)
+5. มี **control point** พอไหม — ตั้งวันที่ สร้างข้อมูล และจำลอง dependency ล่มได้หรือไม่
+6. มี **observation point** พอไหม — อ่านฐานข้อมูล ไฟล์ และ log ได้ด้วยสิทธิ์อะไร
+7. ระบบภายนอกตัวไหนมี sandbox ตัวไหนต้อง stub และ contract ที่ตกลงกันอยู่ที่ไหน
+8. ส่วนไหนเปลี่ยนบ่อยหรือเสี่ยงสูง และการเปลี่ยนส่วนนี้กระทบ component ใดบ้าง (ใช้ทำ impact analysis ของ regression ตาม §9)
+
+---
+
+## 📖 13. สถาปัตยกรรมของ test automation ที่รัน 10 ประเภทนี้
+
+สถาปัตยกรรมของ **ระบบที่ถูกทดสอบ** (§12) กำหนดว่า test เข้าได้ทางไหน ส่วนสถาปัตยกรรมของ **test automation** กำหนดว่าโค้ด test จัดอย่างไรให้ดูแลง่าย — หัวข้อนี้ต่อกับ gTAA ใน M05 §5 และ layered architecture ใน M15 §2
+
+### 13.1 repo นี้จัดตามกรอบ gTAA อย่างไร
+
+M05 §5 ใช้ gTAA ตาม CTAL-TAE v2.0 ที่แบ่งเป็น capabilities (Test Generation ซึ่งไม่บังคับ, Test Definition, Test Execution, Test Adaptation) และ interfaces 4 ทาง (REF-002) ตารางนี้ชี้ว่าแต่ละส่วนอยู่ที่ไฟล์ใดสำหรับ LoanLab และ file interface
+
+| Capability / ชั้น | Playwright | Robot Framework |
+|---|---|---|
+| **Test Definition** | `tests/playwright/tests/loanlab/*.spec.ts` (API + UI), `loanlab-eod/eod.api.spec.ts` (batch), `ui/file-interface.admin.spec.ts` (file) | `tests/robot/tests/loanlab/loanlab_acceptance.robot`, `tests/robot/tests/db/database_checks.robot` |
+| **Test Execution** | `playwright.config.ts` — projects `api`, `ui`, `ui-admin`, `loanlab`, `loanlab-eod` | `pabot` แบบขนาน (CI job `robot`) |
+| **Test Adaptation** | `src/api/ShopLabApi.ts` (รวม `importProductsCsv`, `exportProductsCsv`), `src/api/LoanLabApi.ts` (รวม `runEod`, `businessDate`), `src/pages/LoanLabPages.ts` | `resources/api/loanlab_api.resource`, `resources/pages/loanlab_page.resource` |
+| Fixtures / DI (M15 ชั้น 2) | `src/fixtures/loanlab.ts` — `newLoan`, `hooks`, `loanApi`, `officerApi` | keyword setup/teardown ใน `resources/common.resource` |
+| Test data (M15 ชั้น 4) | `src/data/loanlab.ts`, `src/data/testData.ts` (`randomSku`) | `tests/robot/data/` |
+| Config (M15 ชั้น 6) | `src/config/env.ts` | `resources/variables.py` |
+| Test Generation (ไม่บังคับ) | ไม่ได้ใช้ใน repo นี้ | ไม่ได้ใช้ |
+
+**Interfaces ของ gTAA** — SUT: HTTP, หน้าเว็บ และฐานข้อมูล · configuration management: Git, CI (`.github/workflows/test.yml` jobs `unit`, `playwright` แบบ shard, `robot`, `api-newman`) · project management และ test management: repo นี้ยังไม่ผูกกับเครื่องมือใด
+
+### 13.2 แต่ละประเภทอยู่ชั้นไหนของ pyramid และรันด้วยอะไรใน repo
+
+| ประเภท | ชั้น pyramid (M04) | เครื่องมือและตัวอย่างใน repo | ความเร็วโดยประมาณ |
+|---|---|---|---|
+| Functional (กฎธุรกิจ) | Unit | Node test runner — `practice-app/test/loanlab-rules.test.js` | เร็วที่สุด |
+| Integration (ภายในระบบ) | Integration | `practice-app/test/loanlab-service.test.js` (rules + SQLite) | เร็ว |
+| API | Service / API | Playwright `tests/api`, `tests/loanlab/*.api.spec.ts` · Robot RequestsLibrary · Newman (`tests/postman`) | เร็ว |
+| Database | Service / API | Robot DatabaseLibrary — `database_checks.robot` | เร็ว |
+| Batch | Service / API (ควบคุมด้วย hook) | Playwright project `loanlab-eod` | เร็วแต่รันแบบอนุกรม |
+| File Interface | Service / API | Playwright `file-interface.admin.spec.ts` | เร็ว |
+| UI | UI | Playwright `tests/ui`, `tests/loanlab/*.ui.spec.ts` · Robot Browser | ช้ากว่า |
+| End-to-End | UI (บนสุด) | `payment-flow.ui.spec.ts`, `checkout.spec.ts` | ช้าที่สุด จึงมีน้อยตัว |
+| Regression | ไม่ใช่ชั้น — เป็นวิธีเลือก test | tag `@smoke` + CI รันทุก push | – |
+| Automation | ไม่ใช่ชั้น — เป็นวิธีรัน | pipeline ใน `.github/workflows/test.yml` | – |
+
+ลำดับความเร็วอ้างตามหลัก pyramid (ชั้นบนช้ากว่าและต้องมีน้อยกว่า — CTFL §5.1.6, REF-097) ไม่ใช่ตัวเลขที่วัดจาก repo นี้
+
+### 13.3 ออกแบบ adapter ของ batch และ file ให้ตรงกับ M15
+
+M15 §2 กำหนดว่า test ไม่ควรมี URL หรือ HTTP โดยตรง และ M15 §4.2 ให้ใช้ Service Object เป็นตัวกลาง
+
+- **File interface** — `ShopLabApi.importProductsCsv(csvText?)` รับข้อความ CSV แล้วอัปโหลดแบบ multipart คืน `APIResponse` ให้ test ตัดสินเอง และ `exportProductsCsv()` คืนไบต์ของไฟล์ · spec จึงไม่มี URL หรือโค้ดสร้าง multipart (ฉบับแรกของ spec เขียนไว้ใน test เอง และถูกย้ายมาที่ adapter เพื่อให้ตรงกฎนี้)
+- **Batch** — `LoanLabApi.runEod()` และ `businessDate()` เป็น adapter ของการสั่งรันและอ่านผล · ผลที่ได้ถูก assert ใน test ผ่านข้อมูลจริงในฐานข้อมูลและ response
+- **ในโปรเจกต์จริง** ที่มี scheduler, SFTP และไฟล์ fixed-width ควรเพิ่ม adapter 3 ชนิดตามรูปแบบเดียวกัน (เป็นข้อเสนอของหลักสูตร ไม่ใช่สิ่งที่ repo นี้มี):
+
+| Adapter | หน้าที่ | ตัวอย่างวิธีทำ |
+|---|---|---|
+| Job runner | สั่งรัน batch และรอจนจบ | เรียก CLI หรือ API ของ scheduler (Robot `SSHLibrary` ตาม M12) แล้ว poll สถานะด้วย `expect.poll` (M10) ไม่ใช้ `sleep` ตายตัว |
+| File builder / parser | สร้างไฟล์ input จากออบเจกต์ และอ่านไฟล์ output กลับเป็นออบเจกต์ | Builder pattern (M15 §4.3) สำหรับ CSV/fixed-width · parser ที่รู้ layout ตามสเปก |
+| Source-to-target comparator | เทียบไฟล์กับฐานข้อมูล | อ่านไฟล์ด้วย parser แล้วเทียบกับผลจาก query (control total, ค่ารายฟิลด์) |
+
+### 13.4 สถาปัตยกรรมของระบบกำหนดการแบ่ง project ของ test
+
+| State ร่วมของระบบ | ผลต่อ test | การแก้ใน `playwright.config.ts` |
+|---|---|---|
+| Business date และ EOD ของ LoanLab | test ที่เลื่อนวันหรือรัน EOD ทำให้ test ชำระแล้ว reverse ที่รันพร้อมกันผิดเพี้ยน | project `loanlab-eod` อยู่หลัง `loanlab` (dependency) และรันแบบอนุกรม |
+| แคตตาล็อกสินค้าของ ShopLab | test admin เพิ่มสินค้าทำให้ assertion "28 สินค้า" ใน test อื่นผิด | project `ui-admin` อยู่หลัง `ui` · `file-interface.admin.spec.ts` soft-delete สินค้าที่สร้างหลังทุก test |
+| ข้อมูลรายผู้ใช้ (ตะกร้า, Loan) | – | ทุก test สร้าง user และ Loan ของตัวเอง (`freshUser`, `newLoan`) จึงรันขนานได้เต็มที่ |
+
+หลักคิด: **state ที่ใช้ร่วมกันทั้งระบบ = ตัวบังคับให้ test ต้องรันแยกหรืออนุกรม** ยิ่งระบบมี state ร่วมมาก (วันที่ของระบบ, ตารางอ้างอิง, config) suite ยิ่งขนานได้น้อย — คำถามข้อ 4 ใน §12.6 จึงต้องถามก่อนออกแบบ suite
+
+### 13.5 บันทึกการตัดสินใจ (ADR ย่อ): ทดสอบ batch ด้วยวันที่ของระบบที่ตั้งได้
+
+- **บริบท:** EOD ต้องทดสอบหลายวัน (ศุกร์ → จันทร์) และ LL-EOD-01 กำหนดให้ business date เป็นค่าเดียวของระบบ ไม่ผูกกับนาฬิกา
+- **ตัวเลือก:** (1) รอให้ถึงวันจริง (2) เปลี่ยนนาฬิกาเครื่อง (3) ให้ระบบเปิด hook ตั้ง business date
+- **การตัดสินใจของ LoanLab:** เลือก (3) — hook `POST /api/test/loanlab/business-date` (รับเฉพาะวันจันทร์–ศุกร์) ปิดเมื่อ `NODE_ENV=production`
+- **ผลที่ตามมา:** test ตั้งวันที่ศุกร์ได้ทันที แต่ต้องรันแบบอนุกรม (§13.4) และ hook เป็นช่องทางที่ต้องไม่หลุดไป production (LL-SEC-04) · ในระบบจริงที่แก้โค้ดไม่ได้ ทางเลือกมักเป็นการตั้งเวลาของ server ใน test environment (M16 ระบุไว้ในรายการสิ่งที่ขอ dev ทำ)
+
+---
+
 ## 🧪 Lab 01b.1 — จัดหมวดและเลือกชั้นที่ทดสอบ (30 นาที)
 สำหรับกฎ 6 ข้อนี้: REQ-PRC-03 (ส่งฟรี), REQ-ADM-03 (import CSV), LL-PAY-03 (Account ต้อง ACTIVE), LL-REV-09 (duplicate reversal), LL-EOD-04 (T+1), LL-RPT-04 (แสดง "Pending settlement")
 1. ระบุว่าควรทดสอบหลักที่ชั้นใด (unit / API / UI / DB / batch / file) และชั้นใดควรมี test เสริม
@@ -508,6 +713,15 @@ syllabus ระบุความเสี่ยงไว้มากกว่�
 
 **เกณฑ์ผ่าน:** query ที่สามถูก และอธิบายได้ว่าทำไม query ที่ 1 จับ break ได้
 
+## 🧪 Lab 01b.5 — ตามรอยสถาปัตยกรรมของ checkout (60 นาที)
+1. อ่าน `practice-app/src/routes/orders.js` (`POST /api/orders`), `practice-app/src/pricing.js` และ [REQUIREMENTS.md](../../practice-app/REQUIREMENTS.md) หมวด REQ-PRC และ REQ-ORD
+2. วาดแผนภาพแบบ §12.1 เฉพาะเส้นทาง checkout แล้วทำตารางตามรอยแบบ §12.3 อย่างน้อย 6 ขั้น **ตามลำดับที่โค้ดตรวจจริง** (คอลัมน์: ชั้น, สิ่งที่เกิด, ถ้าผิดจะเห็นเป็น, ประเภทที่จับได้)
+3. ระบุ entry point, control point และ observation point ของ checkout อย่างละอย่างน้อย 2 รายการ (เช่น ตะกร้าเตรียมผ่าน API, ผล order ที่ `GET /api/orders/:id`, แถวใน `orders` และ `order_items`)
+4. ผู้สอนให้คำอธิบายบั๊ก 3 ข้อ (ค่าส่งฟรีที่ขอบ 1,000 ฿ ตาม REQ-PRC-03 · VAT คิดก่อนหักส่วนลด ตาม REQ-PRC-05 · ผู้ใช้อ่าน order ของคนอื่นได้) ให้ทายก่อนว่าบั๊กแต่ละข้ออยู่ชั้นใดของแผนภาพ แล้วตรวจจากโค้ดว่าทายถูกไหม
+5. เติมตารางแบบ §13.2 สำหรับ checkout: แต่ละประเภทใน 10 ประเภทมี test อะไรใน repo (หรือยังไม่มี) และอยู่ชั้นใดของ pyramid
+
+**เกณฑ์ผ่าน:** ตารางตามรอยเรียงตามโค้ดจริง · อธิบายได้ว่าทำไมบั๊กข้อที่สามหา UI test ไม่เจอแต่ API test เจอ · ตารางข้อ 5 บอกช่องว่างของ coverage อย่างน้อย 1 รายการ
+
 ---
 
 ## ✅ Check Your Understanding
@@ -520,6 +734,11 @@ syllabus ระบุความเสี่ยงไว้มากกว่�
 7. ทำไมทีมไม่ควรเขียน E2E test สำหรับทุกค่าขอบของยอดชำระ
 8. แก้ฟังก์ชัน `nextBusinessDay()` แล้ว ควรเลือก regression test อย่างไร และ syllabus แนะนำให้ทำอะไรก่อน
 9. ยกประโยชน์ 2 ข้อและความเสี่ยง 2 ข้อของ test automation ตาม CTFL v4.0.1 §6.2
+10. control point ต่างจาก observation point อย่างไร ยกตัวอย่างอย่างละหนึ่งข้อจากการทดสอบ EOD ของ LoanLab
+11. ทำไม LL-BUG-08 (อ่าน Loan ของคนอื่นได้) UI-only suite หาไม่เจอ แต่ API test หาเจอ โดยอธิบายจากชั้นที่บั๊กอยู่
+12. ทำไม project `loanlab-eod` ต้องอยู่หลัง `loanlab` และรันแบบอนุกรม และ state ใดของระบบเป็นต้นเหตุ
+13. ทำไม `importProductsCsv` อยู่ใน `ShopLabApi` ไม่ได้เขียนไว้ใน spec และตรงกับกฎข้อใดของ M15 §2
+14. practice app ไม่มี scheduler และไม่เรียกระบบภายนอก — ผู้เรียนฝึกอะไรเกี่ยวกับ batch และ integration ได้ และยังฝึกอะไรไม่ได้
 
 <details><summary>เฉลย</summary>
 
@@ -532,6 +751,11 @@ syllabus ระบุความเสี่ยงไว้มากกว่�
 7. E2E ช้าและเปราะ ตรวจ functionality ชิ้นใหญ่ จึงควรมีน้อยตัว (ชั้นบนของ pyramid) · ค่าขอบทดสอบที่ API/unit ได้เร็ว เสถียร และบอกตำแหน่งที่ผิดชัดกว่า
 8. ทำ **impact analysis** ก่อน (syllabus แนะนำ) เพื่อหาส่วนที่ได้รับผล: settlement, business date, หน้าต่าง reverse, เลขอ้างอิง, หน้า history → รัน `eod.api.spec`, `reversal.api.spec`, `payment-flow.ui.spec` และ unit test ของ rules
 9. ประโยชน์ เช่น ลดงานซ้ำด้วยมือ, ความสม่ำเสมอ, feedback เร็วขึ้น, tester มีเวลาออกแบบ test ลึกขึ้น · ความเสี่ยง เช่น คาดหวังเกินจริง, ประมาณการดูแล script ต่ำไป, ใช้ในงานที่ manual เหมาะกว่า, พึ่งเครื่องมือจนละการคิดของคน, พึ่งผู้ขายหรือ open source ที่อาจถูกทิ้ง
+10. **Control point** คือที่ตั้งสภาพก่อนทดสอบ เช่น hook ตั้ง business date เป็นวันศุกร์ (LL-TST-05) หรือ hook บังคับ outstanding ให้ต่างจาก ledger 0.01 (LL-TST-04) · **Observation point** คือที่อ่านผล เช่น `GET /api/loanlab/eod-runs` หรือ `settlement_date` ในตาราง `ll_transactions`
+11. บั๊กอยู่ที่ฟังก์ชัน `canRead` ในชั้น HTTP (ขั้น 5 ของ §12.3) ซึ่งตรวจฝั่ง server ว่า Loan เป็นของใคร · หน้าเว็บไม่สร้างคำขอที่อ้าง Loan ของผู้อื่นเอง UI test จึงไม่เคยเข้าเส้นทางนั้น ส่วน API test ล็อกอินเป็นผู้ใช้ A แล้วเรียก Loan ของผู้ใช้ B ตรง ๆ
+12. ต้นเหตุคือ **state ที่ใช้ร่วมทั้งระบบ**: business date มีค่าเดียว และ EOD เลื่อนวันของทุกคน · ถ้า test ที่รัน EOD ทำงานขนานกับ test ชำระแล้ว reverse รายการจะตกเป็น "หลัง EOD" และถูกปฏิเสธ (LL-REV-05) จึงต้องรันหลัง `loanlab` จบ และรันทีละ test
+13. M15 §2 กฎข้อ 1: tests ไม่มี selector, URL ภายใน หรือ HTTP โดยตรง · adapter แบบ Service Object (M15 §4.2) เก็บ URL และการสร้าง multipart ไว้ที่เดียว ถ้า endpoint เปลี่ยนก็แก้ที่เดียว
+14. ฝึกได้: ตรรกะของ batch (เลือกรายการ, settlement T+1, reconciliation, control total, ศุกร์ → จันทร์) ผ่าน hook และแนวคิด stub กับการจัดการ error ของ dependency จากเลขบัตรทดสอบที่ถูกปฏิเสธ · ยังฝึกไม่ได้: scheduler และลำดับ job, การรอและ restart ของ job, ไฟล์ feed ข้ามระบบ, system integration กับระบบภายนอกจริง ซึ่งต้องฝึกกับ environment ของโปรเจกต์จริง
 </details>
 
 ## 📋 Skills Checklist
@@ -542,6 +766,9 @@ syllabus ระบุความเสี่ยงไว้มากกว่�
 - [ ] ทดสอบไฟล์ CSV ตาม checklist และอ่านกฎของ RFC 4180 ได้
 - [ ] เขียน SQL ตรวจ reconciliation และ integrity หลังทำรายการได้
 - [ ] ทำ impact analysis ง่ายๆ แล้วเลือกชุด regression ได้
+- [ ] วาดสถาปัตยกรรมของระบบที่ทดสอบ และระบุ entry, control, observation point ของแต่ละประเภทได้
+- [ ] ตามรอยคำขอหนึ่งรายการผ่านทุกชั้น และบอกได้ว่าบั๊กของแต่ละชั้นต้องใช้ test ประเภทใดจับ
+- [ ] จัด suite ของโปรเจกต์เข้ากรอบ gTAA และ layer ของ M15 และอธิบายได้ว่า state ร่วมของระบบกำหนดการแบ่ง project อย่างไร
 
 ## 🚀 Real-world Notes
 - ประกาศรับสมัครงาน QA ในไทยมักเขียนรายการแบบ 10 ประเภทนี้ — ตอนสัมภาษณ์ให้เล่าเป็น **เรื่องเดียวที่ต่อกัน** (ฟีเจอร์หนึ่ง → ทดสอบที่ชั้นไหน → regression อย่างไร → automate อะไร) จะดีกว่าท่องนิยามทีละข้อ

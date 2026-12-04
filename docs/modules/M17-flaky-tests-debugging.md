@@ -89,7 +89,7 @@ npx playwright test tests/exercises/flaky.spec.ts --project=exercises --repeat-e
 Test 1–2 ถูกทำให้ช้าแบบ **ทำซ้ำได้** ตาม `testInfo.repeatEachIndex` (รอบที่ 0 = ไม่ช้า → "รันที่เครื่องฉันผ่าน") · **เป้าหมาย:** ทั้ง 6 ตัวผ่าน 20/20 โดย **ไม่เพิ่ม timeout และไม่ลบ assertion** · เฉลยสำหรับผู้สอน: `flaky.solution.spec.ts` + [instructor/exercise-keys.md](../instructor/exercise-keys.md)
 
 ## 🧪 Lab 17.3 — Quarantine policy (30 นาที)
-เขียนนโยบาย flaky test 1 หน้าสำหรับทีม: นิยาม, การตรวจจับ, SLA, owner, metrics
+เขียนนโยบาย flaky test 1 หน้าสำหรับทีม: นิยาม, การตรวจจับ, SLA, owner, metrics · ส่วน "การตรวจจับ" วัดเป็นอัตราพร้อมช่วงความเชื่อมั่นได้ตาม [Robot Workbook 8.5](../exercises/robot/workbook.md#85-วัด-flaky-เป็นตัวเลข-ไม่ใช่ความรู้สึก)
 
 ---
 
