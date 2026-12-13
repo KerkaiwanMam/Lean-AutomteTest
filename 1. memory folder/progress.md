@@ -1,13 +1,13 @@
 # Progress & Backlog
 
-_Last updated: 2026-11-29 (CL-025)_
+_Last updated: 2026-12-13 (CL-030)_
 
 ## Status
 | Item | Status |
 |---|---|
 | Course v1.0 (22 modules) | ✅ written · structure audit 22/22 |
 | M01b Test Types in Practice (supplement) | ✅ written (CL-021) + architecture §12–13 (CL-023) · 10 test types incl. Batch Process + File Interface (new topics) · structure audit 23/23 · new Playwright `file-interface.admin.spec.ts` 5 tests green · not piloted with learners · not committed |
-| Robot Framework Workbook + Assignments (supplement) | ✅ written (CL-024): `docs/exercises/robot/workbook.md` 8 levels / 34 exercises, `robot/assignments.md` A1–A5 + Capstone, keys `docs/instructor/robot-workbook-keys.md` · solutions in `tests/robot/solutions/workbook/` run 80/80 · grader L4 10/10 LoanLab bugs · Robocop config, CI job and Jenkinsfile NOT run · not piloted · not committed |
+| Robot Framework Workbook + Assignments (supplement) | ✅ written (CL-024) · now 9 levels / 49 exercises / ~70 h (CL-026–CL-030): `docs/exercises/robot/workbook.md`, `robot/assignments.md` A1–A5 + Capstone, keys `docs/instructor/robot-workbook-keys.md` · solutions in `tests/robot/solutions/workbook/` run 80/80 · grader L4 10/10 LoanLab bugs · Robocop config, CI job and Jenkinsfile NOT run · not piloted · not committed |
 | ShopLab + reference tests | ✅ green (Playwright 110, Robot 45, unit 12, Newman 29) · Bug Mode 13/13 caught |
 | Content workflow & scripts | ✅ set up (CL-002) |
 | Fact-check rounds 1-2 | done (CL-003, CL-010): queue 105 claims, todo 0 (22 verified, 12 corrected, 10 internal, 61 skip) · references: 60 total — 46 verified, 4 partially verified, 2 superseded, 8 candidate (6 books not opened, Google flaky blog, Marick origin) |
@@ -53,9 +53,17 @@ _Last updated: 2026-11-29 (CL-025)_
 ### P2
 10. Run k6 · 11. ESLint/Prettier + Robocop/Robotidy configs · 12. Firefox/WebKit/mobile projects · 13. Robot Bug Mode result table · 14. Visual baselines from CI/Docker
 
-### แบบฝึกจาก `sunline-eps-tests/exercises/` (CL-026, CL-027)
-- ✅ ชุดแนะนำ 4 ชุดเขียนใหม่เป็น Robot Workbook ระดับ 8 (8.1–8.7) พร้อม starter, เฉลย, keys — nightly 90/90 (2026-12-02)
-- เหลือ: ชุด "ดัดแปลง" (`web-demo/browser` wait comparison, `pom` 3 สไตล์, `csv-lib-demo`) ยังไม่ได้ทำ · ทดลองระดับ 8 บน Linux/macOS · pilot กับผู้เรียน · commit
+### แบบฝึกจาก `sunline-eps-tests/exercises/` (CL-026, CL-027, CL-028)
+- ✅ ชุดแนะนำ 4 ชุดเขียนใหม่เป็น Robot Workbook ระดับ 8 (8.1–8.7) พร้อม starter, เฉลย, keys — nightly 90/90 (2026-12-02) · commit `ef27842` และ push แล้ว (PR ผู้ใช้เปิดเอง)
+- ✅ ชุด "ดัดแปลง" 3 ชุดเขียนใหม่บน ShopLab เป็น 3.5 (การรอ Selenium vs Browser), 3.6 (Page Object 3 แบบ), 6.6 (ย้าย Evaluate เป็น Python + parity + mutation) — nightly 116/116 (2026-12-13) · ยังไม่ commit
+- เหลือ: ทดลองระดับ 8 และ 3.5 บน Linux/macOS (3.5 ยังไม่ได้ลอง bundled Chromium) · pilot กับผู้เรียน · ชุดที่ CL-026 ไม่นำเข้า (`teaching`, `pyramid`, `parity`) ไม่ทำต่อ
+
+### คู่มือ Robot 2 เล่มจาก `docs/` ของโปรเจกต์ต้นทาง (CL-029)
+- ✅ ผู้ใช้ยกเว้นกฎให้ทั้ง `docs/` (2026-12-13) · อ่านครบทั้ง handbook (INP-002) และ field manual (INP-003) · ผลประเมินอยู่ที่ `docs/audit/2026-12-13-robot-docs-import-assessment.md` (CL-029)
+- ✅ ชุด A ครบ (CL-030): 3.7 XPath · 3.8 หน้าจอใหม่ + ใบรับหน้าจอ (`docs/templates/new-screen-intake.md`) · 5.5 กับดักไวยากรณ์ · 5.6 กับดักหน้างาน (`/lab` การ์ด 16–17) · 8.8 รายงานหน้าเดียว (`tools/manager_report.py`)
+- ✅ ชุด B ครบ (CL-030): M07 XPath · M12 ตารางวางไฟล์ + Real-world Notes (เลือกเครื่องมือ, Robot → Playwright) · สัญญาของชื่อ keyword (1.4 + cheat sheet) · cheat sheet RF 7.x + เช็กลิสต์อัปเกรด · M18 Real-world Notes (Jenkins CSP, rerun) · เส้นทาง 90 วัน
+- Workbook = 49 แบบฝึก ~70 ชม. · nightly 139/139 สองรอบ (2026-12-13) · **ยังไม่ commit** (รวม CL-028, CL-029, CL-030)
+- เหลือ: ลองบน Linux/macOS · pilot กับผู้เรียน · เพิ่ม test ให้ LL-EOD-04/06 (8.8 รายงานว่ายังไม่ครอบคลุม)
 
 ### P3
 Slides, online quizzes, GraphQL/WebSocket, mobile + Appium, capstone auto-grading (see `docs/00-project-plan.md`)

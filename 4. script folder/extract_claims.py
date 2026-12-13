@@ -16,6 +16,7 @@ from _common import ROOT, iter_markdown, prose_lines, rel
 
 QUEUE = ROOT / "1. memory folder" / "fact-check-queue.csv"
 FIELDS = ["id", "file", "line", "category", "claim", "status", "ref_ids", "note"]
+STATUSES = {"todo", "verified", "corrected", "outdated", "unverifiable", "internal", "skip"}
 
 CATEGORIES = [
     ("standard", r"\b(ISTQB|CTFL|CTAL|TAE|RFCP|WCAG|OWASP|DORA|TMMi|TPI|POUR|W3C|PDPA|ISO ?\d+)\b"),
@@ -53,6 +54,11 @@ def main(argv):
         for no, cat, text, refs in extract(path):
             cid = claim_id(rel(path), text)
             prev = old.get(cid, {})
+            if prev and (prev.get("status") not in STATUSES or None in prev):
+                # A row whose cells shifted (status like " 3.6", extra cells) must not carry its bad
+                # values forward forever: start it again as todo so apply_verdicts.py re-decides it.
+                print(f"reset malformed row {cid} ({rel(path)}:{no}): status={prev.get('status')!r}")
+                prev = {}
             rows.append({"id": cid, "file": rel(path), "line": no, "category": cat, "claim": text,
                          "status": prev.get("status", "todo"), "ref_ids": prev.get("ref_ids") or ";".join(refs),
                          "note": prev.get("note", "")})

@@ -10,3 +10,5 @@ ${LOGIN_BUTTON}             css:[data-testid="login-button"]
 ${LOGIN_ERROR}              css:[data-testid="login-error"]
 # Header after login shows "👤 <username>" — read with Element Should Contain, never compare the emoji
 ${NAV_USERNAME}             css:[data-testid="nav-username"]
+# Message under one field; {field} = username | password (added for Exercise 3.6)
+${LOGIN_FIELD_ERROR}        css:[data-testid="error-{field}"]

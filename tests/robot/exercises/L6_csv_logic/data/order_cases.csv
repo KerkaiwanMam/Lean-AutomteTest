@@ -1,0 +1,7 @@
+﻿Test Case ID,username,product,quantity,coupon
+TC-01,customer,Agile Testing,1,
+TC-02, jane ,"27"" 4K Monitor",2,SAVE10
+
+TC-03,customer,"Lessons Learned in Software Testing",3,FREESHIP
+,,,,
+TC-04,jane,Agile Testing,99,

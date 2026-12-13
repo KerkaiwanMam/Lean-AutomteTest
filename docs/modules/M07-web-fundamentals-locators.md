@@ -59,6 +59,34 @@ tr:nth-child(2) td:nth-child(4)                 /* ตำแหน่ง — ใ
 //*[@data-testid="product-card"][.//text()[contains(.,"Mouse")]]
 ```
 
+### อ่าน XPath ให้ออก: 3 ส่วน และ 4 กับดัก
+XPath หนึ่งประโยคคือ **ขั้น (step) ต่อกัน** แต่ละขั้นมี 3 ส่วน (REF-135 §2.1–2.5):
+
+| ส่วน | ตอบคำถาม | ตัวอย่าง |
+|---|---|---|
+| axis — ทิศทาง | เดินไปทางไหน | `//` = ลูกหลานทุกชั้น · `/` = ลูกชั้นเดียว · `..` = พ่อ · `ancestor::` · `following-sibling::` |
+| node test — ชนิด | หาอะไร | `div`, `input`, `*`, `text()` |
+| predicate — เงื่อนไข | ตัวไหนที่ใช่ | `[@role='tab']`, `[normalize-space(.)='Amount']` |
+
+**เล็งพ่อก่อน แล้วค่อยลงลูก:** ฟอร์มมี `<input>` หน้าตาเหมือนกันเป็นสิบช่อง สิ่งที่แยกมันออกจากกันคือ label ที่อยู่ **ข้าง** ช่อง ไม่ได้อยู่ **ใน** ช่อง จึงต้องเลือก "กล่องที่มี label นั้น" ก่อน แล้วค่อยหยิบช่องกรอกในกล่อง — ถ้าอ่านออกเสียงเป็นประโยคไม่ได้ แปลว่ายังไม่ดีพอ
+```xpath
+//div[contains(concat(' ', normalize-space(@class), ' '), ' ll-item ')][span[normalize-space(.)='Amount']]//input
+```
+*"ช่องกรอกในกล่องฟอร์ม ที่ label เขียนว่า Amount พอดี"* — ทดลองได้ที่ `/lab` การ์ด 16
+
+| กับดัก | ผลที่วัดได้บน `/lab` การ์ด 16 | ทางแก้ |
+|---|---|---|
+| `text()` ไม่ใช่ `.` — `text()` คือ text node ลูกตรงเท่านั้น (REF-135 §2.3) ส่วน `.` ในฟังก์ชันคือข้อความทั้งหมดข้างใน | แท็บ `<div><span>Loan</span> details</div>`: `normalize-space(text())='Loan details'` เจอ **0** · `normalize-space(.)='Loan details'` เจอ **1** | ใช้ `.` เมื่อข้อความอาจถูกห่อด้วย tag ข้างใน |
+| `.//` ใน predicate ของ element ที่ซ้อนกัน — `.//` คือลูกหลานทุกชั้นของตัวมันเอง (REF-135 §2.5) | `//li[...][.//span='Customer search']` เจอ **2** (เมนูลูก และเมนูแม่ที่มีเมนูลูกอยู่ข้างใน) — คลิกตัวแรกคือคลิกเมนูแม่ | เล็งที่ตัว title เอง หรือใช้ `./div` ให้เป็นลูกชั้นเดียว |
+| `contains()` / `starts-with()` ชนชื่อที่ขึ้นต้นเหมือนกัน | `contains(.,'100-200-1')` เจอ 3 แถว (`-1`, `-10`, `-11`) · `contains(@class,'ll-item')` จับกล่องแม่ `ll-items` ไปด้วย · `starts-with(...,'Amount')` จับ `Amount due` และข้อความ Note | เทียบตรงตัวด้วย `normalize-space(.)='...'` · class ใช้ `concat(' ', normalize-space(@class), ' ')` · การเทียบข้อความแยกตัวพิมพ์เล็ก-ใหญ่ (REF-135 §3.4) |
+| อิง attribute ที่ระบบสร้างเอง | `id` และ `data-v-xxxxxx` เปลี่ยนทุกครั้งที่กด Re-render — locator ที่ก๊อปจาก DevTools เจอ **0** | ข้อความที่ผู้ใช้เห็น · `role` · `data-testid` ที่ขอทีม dev ใส่ให้ |
+
+**เทคนิคที่ใช้บ่อย:** หาแถวจากค่าในคอลัมน์แรก แล้วหาคอลัมน์จาก **ชื่อหัวคอลัมน์** แทนเลขตำแหน่ง — `//tr[td[1][normalize-space(.)='100-200-10']]/td[count(//th[normalize-space(.)='Status']/preceding-sibling::th)+1]` (ถ้าใช้ `contains(.,'Status')` จะนับ `Status changed` ด้วย แล้วได้คอลัมน์ถัดไป)
+
+**ห้ามใช้ "Copy XPath" ของ DevTools ลงโค้ด** — ได้ path แบบ `/html/body/div[2]/...` ที่พังทันทีเมื่อมี element เพิ่มตรงกลาง ใช้ได้แค่ตอนสำรวจว่า element อยู่ตรงไหน · ทดสอบ XPath ด้วย `$x("...")` ใน Console ซึ่งคืน array ของ element ที่ตรง (REF-136) — **เป้าหมายคือ 1 ตัว** และนับซ้ำในสภาพหน้าจอที่ต่างกัน (เปิด dialog, เปิดแท็บอื่น) เพราะ XPath ที่เจอ 1 ตัวตอนหน้าเปล่าอาจเจอ 2 ตัวตอนเปิด dialog
+
+**เมื่อไหร่ใช้ CSS แทน:** หาจาก id/class/attribute ล้วน ๆ → CSS สั้นกว่า · ต้องกรองด้วย **ข้อความ** หรือ **เดินขึ้นไปหาพ่อ** → XPath (Playwright ใช้ `filter({ hasText })` แทนได้ ดูหัวข้อถัดไป)
+
 ### Chaining & filtering (แนวทางสมัยใหม่แทน XPath ยาวๆ)
 ```ts
 page.getByTestId('cart-row').filter({ hasText: 'Wireless Mouse' }).getByRole('button', { name: /Remove/ })
@@ -132,6 +160,9 @@ Content-Type: application/json; charset=utf-8
 ## 🧪 Lab 07.3 — HTTP ด้วยมือ (30 นาที)
 ใช้ curl/Postman ทำให้ได้ status ครบ: 200, 201, 204, 400, 401, 403, 404, 409, 423 — จดคำสั่งที่ใช้
 
+## 🧪 Lab 07.4 — นับให้ได้ 1 ตัว (30 นาที)
+ที่ `/lab` การ์ด 16 "Locator lab" เขียน XPath ของ (1) ช่อง Amount (2) แท็บ "Loan details" (3) เมนู "Customer search" (4) ปุ่ม Details ของบัญชี `100-200-1` (5) ค่า Status ของบัญชี `100-200-10` จากชื่อหัวคอลัมน์ — ทดสอบด้วย `$x()` ให้ได้ **1 ตัว** แล้วกด "Re-render" และ "Open quick-search dialog" แล้วนับซ้ำ จดว่าตัวไหนเปลี่ยนและเพราะอะไร (ฝั่ง Robot ทำต่อใน Workbook 3.7)
+
 ---
 
 ## ✅ Check Your Understanding
@@ -152,6 +183,7 @@ Content-Type: application/json; charset=utf-8
 
 ## 📋 Skills Checklist
 - [ ] เขียน locator ที่ทนทานได้ทุกประเภทใน Elements Lab
+- [ ] อ่าน XPath เป็นประโยคได้ และพิสูจน์ด้วย `$x()` ว่าเจอ 1 ตัวในทุกสภาพหน้าจอ
 - [ ] อธิบาย HTTP method/status/header และ cookie vs token
 - [ ] ใช้ DevTools Network เก็บหลักฐาน (HAR, cURL) ได้
 

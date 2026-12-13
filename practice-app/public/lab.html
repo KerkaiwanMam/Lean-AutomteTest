@@ -12,7 +12,7 @@
   <main>
     <h1>Elements Lab</h1>
     <p class="muted">Each card is a classic "hard to automate" UI pattern. Some cards intentionally have <strong>no</strong> <code>data-testid</code> so you must practise role/text/CSS/XPath locators. Jump to:
-      <a href="#alerts">alerts</a> · <a href="#dynamic">dynamic</a> · <a href="#iframe">iframe</a> · <a href="#windows">windows</a> · <a href="#shadow">shadow DOM</a> · <a href="#dnd">drag &amp; drop</a> · <a href="#table">table</a> · <a href="#files">files</a></p>
+      <a href="#alerts">alerts</a> · <a href="#dynamic">dynamic</a> · <a href="#iframe">iframe</a> · <a href="#windows">windows</a> · <a href="#shadow">shadow DOM</a> · <a href="#dnd">drag &amp; drop</a> · <a href="#table">table</a> · <a href="#files">files</a> · <a href="#locators">locator lab</a> · <a href="#field-traps">field traps</a></p>
 
     <div class="lab-grid">
       <!-- 1. Native dialogs -->
@@ -188,9 +188,27 @@
         <p>This card is stable in normal mode. In bug mode its layout and colour change slightly — can your screenshot comparison catch it?</p>
         <button class="btn primary" type="button">Primary action</button> <button class="btn" type="button">Secondary</button>
       </section>
+
+      <!-- 16. locator lab (Robot Workbook 3.7) -->
+      <section class="card" id="locators" style="grid-column:1/-1">
+        <h2>16. Locator lab (XPath)</h2>
+        <p class="hint">Built like many in-house apps: no <code>data-testid</code>, labels not linked to their inputs, and ids plus <code>data-v-*</code> attributes that change on every render. Find each element from what the user sees.</p>
+        <p><button class="btn small" type="button" id="ll-rerender">Re-render (simulate a new build)</button>
+          <button class="btn small" type="button" id="ll-open-dialog">Open quick-search dialog</button></p>
+        <div id="ll-root"></div>
+        <p>Result: <output id="ll-result" role="status">-</output></p>
+      </section>
+
+      <!-- 17. field traps (Robot Workbook 5.5) -->
+      <section class="card" id="field-traps" style="grid-column:1/-1">
+        <h2>17. Field traps</h2>
+        <p class="hint">Order search that keeps its old values, a loading mask that appears a moment after the click, error dialogs with codes, and a scrolling sidebar.</p>
+        <div id="ft-root"></div>
+      </section>
     </div>
   </main>
   <script src="/js/common.js"></script>
   <script src="/js/lab.js"></script>
+  <script src="/js/lab-traps.js"></script>
 </body>
 </html>

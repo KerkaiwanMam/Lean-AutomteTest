@@ -39,14 +39,27 @@ Login Via API
     Update Session    ${alias}    headers=${headers}
     RETURN    ${token}
 
-Get Product Id By Sku
+Find Product Id By Sku
+    [Documentation]    Naming contract (Workbook 1.4): ``Find`` returns ``${None}`` when nothing matches, so the
+    ...    caller decides whether "not there" is an error. Use it to check that a product does NOT exist.
     [Arguments]    ${sku}    ${alias}=shoplab
     ${params}=    Create Dictionary    search=${sku}    pageSize=50
     ${resp}=    GET On Session    ${alias}    /api/products    params=${params}    expected_status=200
     FOR    ${p}    IN    @{resp.json()}[items]
-        IF    '${p}[sku]' == '${sku}'    RETURN    ${p}[id]
+        IF    $p['sku'] == $sku    RETURN    ${p}[id]
     END
-    Fail    Product ${sku} not found
+    RETURN    ${None}
+
+Get Product Id By Sku
+    [Documentation]    Naming contract: ``Get`` returns the value or FAILS. Built on ``Find``, so the search
+    ...    logic exists once.
+    [Arguments]    ${sku}    ${alias}=shoplab
+    ${id}=    Find Product Id By Sku    ${sku}    ${alias}
+    IF    $id is None
+        Fail    Product ${sku} not found: /api/products?search=${sku} has no item with exactly this SKU.
+        ...    Check the SKU in the test data, then whether the seed data was reset.
+    END
+    RETURN    ${id}
 
 Get Product Stock
     [Arguments]    ${product_id}    ${alias}=shoplab

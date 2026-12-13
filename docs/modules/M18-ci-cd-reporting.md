@@ -115,3 +115,14 @@ npx playwright merge-reports --reporter html ./all-blob-reports
 - [ ] ใช้ parallel/sharding ได้
 - [ ] ส่งผลเป็น JUnit/HTML/Allure ได้
 - [ ] ออกแบบ quality gates ของ PR และ release
+
+## 🚀 Real-world Notes
+- **เปิด `log.html` ของ Robot ใน Jenkins แล้วหน้าว่าง:** Jenkins ส่ง header Content-Security-Policy กับไฟล์ใน workspace และไฟล์ที่ archive ไว้ ค่าเริ่มต้นคือ `sandbox allow-same-origin; default-src 'none'; img-src 'self'; style-src 'self';` ซึ่งไม่ให้ JavaScript ทำงานเลย แต่ `log.html` และ `report.html` ของ Robot สร้างหน้าด้วย JavaScript ทั้งหมด หน้า plugin Robot Framework ของ Jenkins ก็บอกตรง ๆ ว่าสาเหตุที่เป็นไปได้มากที่สุดคือ CSP เข้มเกินไป
+  - **ทางที่ Jenkins แนะนำ:** ให้ผู้ดูแลตั้ง **Resource Root URL** (เปิดไฟล์ของผู้ใช้จากอีกโดเมนหนึ่ง) แทนการแก้ CSP
+  - **ทางที่อันตราย:** แก้ system property `hudson.model.DirectoryBrowserSupport.CSP` — เอกสาร Jenkins เตือนว่าอาจไม่ปลอดภัยมาก และควรทำหลังทบทวนความปลอดภัยของทั้งระบบแล้วเท่านั้น · อย่าแนะนำให้ทีมปิด CSP เพื่อให้เปิด log ได้
+  - **ทางเลี่ยงที่ไม่ต้องแตะ Jenkins:** ส่งผลเข้า JUnit (`--xunit xunit.xml`) ให้เห็นว่า test ไหนพัง แล้วให้คนดาวน์โหลด `log.html` ไปเปิดในเครื่อง
+- **รันซ้ำเพื่อ "วิเคราะห์" ไม่ใช่เพื่อ "เปลี่ยนผล":** `robot --rerunfailed output.xml --output rerun.xml` แล้ว `rebot --merge` ทำให้ test ที่พังรอบแรกแต่ผ่านรอบสองกลายเป็น **PASS** ในไฟล์รวม (วัดบน RF 7.5.1: สถานะเก่า FAIL เหลือแค่ในข้อความ "Test has been re-executed and results merged.") ถ้าใช้ไฟล์รวมเป็นผลหลัก ความไม่เสถียรจะหายไปจากรายงาน นโยบายที่ปลอดภัย:
+  1. ผลหลักคือรอบแรกเสมอ — สี build และ JUnit มาจากรอบแรก
+  2. รอบซ้ำเขียนลงโฟลเดอร์แยก ไว้ดูอย่างเดียว: ถ้ารอบซ้ำผ่าน แปลว่าน่าจะ flaky ให้วัดอัตราตาม M17 / Workbook 8.5
+  3. รันซ้ำเฉพาะเมื่อรอบแรกมี test พัง — ถ้าทุก test ผ่านอยู่แล้ว `--rerunfailed` จบด้วย exit code 252 (วัดบน 7.5.1) ซึ่ง pipeline ที่ไม่ได้เตรียมไว้จะเข้าใจว่าล้มเหลว
+- รายงานถึงคนตัดสินใจ: อัตราผ่านตัวเดียวหลอกได้ — ตัวอย่างใน [Workbook 8.8](../exercises/robot/workbook.md) ผ่าน 100% แต่ยัง "ไม่พร้อมปล่อย" เพราะ requirement สำคัญยังไม่มี test

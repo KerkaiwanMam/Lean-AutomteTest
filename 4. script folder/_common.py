@@ -30,7 +30,8 @@ def rel(p: Path) -> str:
 
 
 def prose_lines(text: str):
-    """Yield (line_no, line) for lines outside fenced code blocks, with inline `code` removed."""
+    """Yield (line_no, line) for lines outside fenced code blocks, with inline `code` and HTML <code>…</code>
+    removed (hints inside <details> use <code> because Markdown backticks do not render there)."""
     in_code = False
     for no, line in enumerate(text.splitlines(), start=1):
         if line.lstrip().startswith("```"):
@@ -38,4 +39,4 @@ def prose_lines(text: str):
             continue
         if in_code:
             continue
-        yield no, re.sub(r"`[^`]*`", "", line)
+        yield no, re.sub(r"<code>.*?</code>", "", re.sub(r"`[^`]*`", "", line))
