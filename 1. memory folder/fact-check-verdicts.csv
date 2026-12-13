@@ -1,4 +1,4 @@
-﻿file_suffix,match,status,ref_ids,note
+file_suffix,match,status,ref_ids,note
 # --- broad rules first: course-design choices, roadmap, lab instructions, quiz questions are not factual claims ---
 00-project-plan.md,*,skip,,Course design / roadmap decision
 01-course-overview.md,*,skip,,Course design (weights, schedule, tool list)
@@ -91,6 +91,7 @@ bank-F-leadership-ai-banking.md,*,internal,,"Final exam question: wrong options 
 final-exam/README.md,*,skip,,Exam design (blueprint, quotas, scoring) — course-design choice (CL-018)
 # --- CL-012: audit report and master curriculum (broad rule first, then the lines the text itself marks as unchecked) ---
 2026-11-10-content-audit-report.md,*,skip,,Audit report: quotes original text and records findings; its evidence is listed in section 8
+2026-12-13-robot-docs-import-assessment.md,*,skip,,CL-029 import assessment: maps source chapters to course sections and proposes work; behaviour claims are re-checked when the content is written
 02-master-curriculum.md,*,skip,,Structure / mapping / course-practice row; sourced statements carry an inline REF and are picked up automatically
 02-master-curriculum.md,ยังไม่ตรวจ,todo,,Marked in the text as not yet checked against an official source
 02-master-curriculum.md,ยังไม่ได้ตรวจ,todo,,Marked in the text as not yet checked against an official source
@@ -148,3 +149,50 @@ robot/workbook.md,รัน suite เดิมซ้ำ N รอบ,skip,,Lab in
 robot/workbook.md,เขียนสคริปต์อ่านผลทุกรอบด้วย,skip,,Lab instruction
 robot/workbook.md,อย่างละ 20 รอบด้วย,skip,,Lab instruction
 robot/workbook.md,เรียกด่านใน Suite Setup แล้วรัน suite ด้วย,skip,,Lab pass criterion (measured in instructor key 8.6)
+# --- CL-028 (2026-12-13): Workbook 3.5, 3.6, 6.6 (adapted from the user's exercises/ web-demo browser + pom, csv-lib-demo) ---
+robot/workbook.md,**เครื่องมือ:** handbook ใช้ **SeleniumLibrary**,internal,REF-022,The difference in waiting is measured in Workbook 3.5 (instructor key table; 3 runs 2026-12-13)
+robot/workbook.md,"สถาปัตยกรรมแยกชั้น | 3.4, 3.6",skip,,Course map row (internal cross-reference)
+robot/workbook.md,"การรอ | 3.2, 3.3, 3.5",skip,,Course map row (internal cross-reference)
+robot/workbook.md,"variable file | 1.2, 3.4, 3.6",skip,,Course map row (internal cross-reference)
+robot/workbook.md,"listener | 6.1, 6.2, 6.6",skip,,Course map row (internal cross-reference)
+robot/workbook.md,ปุ่ม Start เรียก API ที่ใช้เวลา 2.5 วินาที,internal,,practice-app/public/js/lab.js: /lab/delay?ms=2500 and delayed-enable after 3000 ms; #loaded-text is in lab.html from the start (hidden)
+robot/workbook.md,ทำไม Selenium คลิกปุ่มที่ disable แล้ว,internal,REF-022,Measured 2026-12-13: Selenium click on the disabled button gives no error (starter E fails one step later); Browser retry_assertions_for default 1 s read in installed source
+robot/workbook.md,เขียน 4 test เดิมด้วย **resource แยกชั้น**,skip,,Lab instruction
+robot/workbook.md,เขียน **parity test** ที่รันของเดิมกับของใหม่,skip,,Lab instruction
+robot/workbook.md,ไฟล์เริ่มต้นของ 3.5,skip,,File table row
+robot/workbook.md,ไฟล์เริ่มต้นของ 3.6,skip,,File table row
+robot/workbook.md,ไฟล์เริ่มต้นของ 6.6,skip,,File table row
+M11-robot-framework-fundamentals.md,(49 แบบฝึก,internal,,Counted: 49 exercise headings (### 0.1–8.8) in docs/exercises/robot/workbook.md on 2026-12-13 (CL-030)
+M12-robot-framework-advanced.md,(49 แบบฝึก,internal,,Counted: 49 exercise headings (### 0.1–8.8) in docs/exercises/robot/workbook.md on 2026-12-13 (CL-030)
+# --- CL-030 (2026-12-13): workbook 3.7/3.8/5.5/5.6/8.8 and M12/M18/cheat sheet/README additions ---
+robot-cheatsheet.md,"returns /, changes nothing",skip,,"Naming convention of this course (field manual §01, adapted)"
+robot-cheatsheet.md,writes JSON results (7.2),verified,REF-141,RF 7.2 notes: robot --output output.json
+robot-cheatsheet.md,Traps (all reproduced on 7.5.1),internal,REF-141,"Probe rf7.robot run on RF 7.5.1, 2026-12-13: 3 FAIL messages and 2 leaks in output.xml exactly as listed (CL-030)"
+robot-cheatsheet.md,7.0 renamed,verified,REF-074,rf-7.0.rst: starttime/endtime -> start/elapsed; xml.etree vs JSON from handbook ch 30 experiment
+robot-cheatsheet.md,it does not run keywords,internal,,Workbook 5.4 dry-run gap measured in CL-024
+robot-cheatsheet.md,Since 7.1,verified,REF-141,rf-7.1.rst: VAR logs the value; --max-assign-length
+robot-cheatsheet.md,Deprecated in 7.5,verified,REF-141,rf-7.5.rst: Testdoc and Telnet library deprecated
+exercises/robot/README.md,วันที่ 1–30,skip,,Course design: 90-day path (adapted from the course author's field manual §10)
+exercises/robot/README.md,วันที่ 31–60,skip,,Course design: 90-day path
+exercises/robot/README.md,วันที่ 61–90,skip,,Course design: 90-day path
+exercises/robot/README.md,เครื่องมือเปลี่ยนทุกไม่กี่ปี,skip,,"Author's opinion, marked as advice"
+robot/workbook.md,คัดลอกไฟล์ test ไปไว้ใน,skip,,Lab instruction (3.8)
+robot/workbook.md,**อัตรา flaky** จากการรันซ้ำ N รอบ,skip,,Lab instruction (8.8)
+robot/workbook.md,อัตราผ่าน 100% แต่สถานะยัง,internal,,"manager_report.py on nightly output.json 2026-12-13: 139/139 pass, status NOT READY (LL-EOD-04 not covered)"
+robot/workbook.md,เพิ่ม test ให้ LL-EOD-04,skip,,Lab extension (8.8)
+robot/workbook.md,"1.2, 1.3, 5.5",skip,,Course map row (internal cross-reference)
+robot/workbook.md,"3.1, 3.7",skip,,Course map row (internal cross-reference)
+robot/workbook.md,"5.1, 5.2, 5.6",skip,,Course map row (internal cross-reference)
+robot/workbook.md,"3.3, 5.3, 5.6",skip,,Course map row (internal cross-reference)
+M12-robot-framework-advanced.md,ตารางนี้ดัดแปลงจากคู่มือหน้างาน,skip,,Attribution note for content the user owns (CLAUDE.md docs/ exception 2026-12-13)
+M12-robot-framework-advanced.md,Robot ไม่ใช่คู่แข่งของ Playwright,verified,"REF-080,REF-138",SeleniumLibrary drives WebDriver (REF-080); Browser library uses Playwright (course M11); runner vs driver distinction
+M12-robot-framework-advanced.md,ทีมถนัดภาษาอะไร,verified,"REF-138,REF-088",Playwright languages page; Cypress trade-offs: JavaScript only (re-read 2026-12-13)
+M12-robot-framework-advanced.md,ต้องรองรับ browser/อุปกรณ์แค่ไหน,verified,"REF-138,REF-137","Playwright browsers + emulation; Cypress WebKit experimental, cy.viewport size/orientation only"
+M12-robot-framework-advanced.md,ต้องการหลายแท็บ หลาย origin,verified,"REF-137,REF-088","One browser at a time; one superdomain per test, cy.origin; --parallel needs --record"
+M12-robot-framework-advanced.md,เล็งกล่องแม่ก่อนลงลูก,skip,,Concept mapping table (course design)
+M12-robot-framework-advanced.md,"ความเข้าใจผิดที่พบบ่อย: ""Playwright รอให้เองแล้ว",verified,REF-070,"Actionability checks are about the element, not business state; Workbook 3.8 latency experiment"
+M18-ci-cd-reporting.md,ค่าเริ่มต้นคือ,verified,"REF-139,REF-140",Default CSP header quoted from the Jenkins doc; Robot plugin page names CSP as the most probable cause
+M18-ci-cd-reporting.md,ทางที่อันตราย,verified,REF-139,"""potentially very unsafe""; Resource Root URL recommended instead"
+M18-ci-cd-reporting.md,"รันซ้ำเพื่อ ""วิเคราะห์""",internal,,"Probe 2026-12-13 on RF 7.5.1: merged.xml shows the flaky test PASS with ""Test has been re-executed and results merged."""
+M18-ci-cd-reporting.md,exit code 252,internal,,Probe 2026-12-13: --rerunfailed on an all-pass output.xml exits 252
+new-screen-intake.md,*,skip,,"Template (fill-in form), not factual claims"

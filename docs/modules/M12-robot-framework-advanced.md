@@ -34,6 +34,35 @@ tests/robot/
 └── tests/{ui,api,db,legacy}/*.robot
 ```
 
+### โค้ดนี้ควรไปอยู่ไฟล์ไหน — และห้ามใส่อะไร
+คำถามที่ทีมถามกันบ่อยที่สุดคือ "โค้ดนี้วางที่ไหน" ตารางนี้ใช้ชื่อชั้นตามเฉลย workbook ระดับ 3 (`tests/robot/solutions/workbook/L3_layers/`) ซึ่งเป็นโครง 5 ชั้น `locators/ → core/ → pages/ → flows/ → tests/`
+
+| กำลังจะเขียน… | ไปไฟล์ |
+|---|---|
+| ชื่อ test · tag · "test นี้พิสูจน์อะไร" | `tests/*.robot` |
+| ลำดับงานข้ามหลายหน้าจอ (เช่น ค้นสินค้า → ใส่ตะกร้า → ชำระเงิน) | `flows/*_flow.resource` |
+| หน้านี้กรอกช่องไหน กดอะไร ตรวจอะไร | `pages/<หน้า>_keywords.resource` |
+| CSS / XPath / `data-testid` ของ element | `locators/<หน้า>_locators.resource` |
+| เปิด/ปิด browser · login ด้วย token | `core/browser.resource` |
+| การรอที่ไลบรารีไม่มีให้ (เช่น รอจนจำนวนนิ่ง) | `core/waits.resource` |
+| หา/คลิก element พร้อมข้อความ fail ที่บอกต้นเหตุ | `core/elements.resource` |
+| timeout ทุกตัว พร้อมเหตุผล | `core/timeouts.resource` |
+| ตรรกะที่ unit test ได้โดยไม่เปิด browser (เทียบค่า แปลงวันที่) | `libraries/*.py` |
+| ข้อมูลทดสอบ | `data/*.csv` หรือสร้างผ่าน API ใน setup |
+| สคริปต์ประกอบ เช่น สรุปผล วัด flaky | `tools/*.py` |
+| ใบรับหน้าจอใหม่ ([แม่แบบ](../templates/new-screen-intake.md)) | `intake/<หน้า>.md` |
+
+| ไฟล์ | ห้ามมี | เพราะ |
+|---|---|---|
+| `tests/*.robot` | locator · URL · `Sleep` · ลูปยาว | test ต้องอ่านเหมือนเอกสาร 3–5 บรรทัดจบ |
+| `locators/*` | keyword · `IF` · การคำนวณ | เป็นข้อมูลล้วน มีตรรกะเมื่อไรแปลว่าวางผิดชั้น |
+| `core/*` | ความรู้ของหน้าจอใดหน้าจอหนึ่ง | core ใช้ได้กับทุกหน้าจอ ถ้าต้องรู้จักหน้าใดหน้าหนึ่ง ตรรกะนั้นควรอยู่ใน `pages/` |
+| `core/core.resource` | keyword ของตัวเอง แม้แต่ตัวเดียว | เป็นไฟล์รวม import ล้วน วันที่มี keyword ตัวแรก มันจะกลายเป็นถังรวมของทุกอย่าง |
+| `libraries/*.py` | การ import Selenium / Browser | แตะ browser เมื่อไร unit test ไม่ได้ ก็หมดเหตุผลที่แยกออกมา |
+| ทุกไฟล์ | รหัสผ่าน · token · ข้อมูลลูกค้าจริง | ไฟล์ถูกคัดลอก แชร์ และแนบไปกับผลทดสอบได้ง่ายกว่าที่คิด — ใช้ตัวแปรสภาพแวดล้อม |
+
+> ตารางนี้ดัดแปลงจากคู่มือหน้างานของผู้เขียนคอร์ส เปลี่ยนชื่อไฟล์ให้ตรงกับเฉลย workbook · ฝึกใช้จริงใน [Workbook 3.4 และ 3.8](../exercises/robot/workbook.md)
+
 ## 📖 2. Custom Python library
 ```python
 from robot.api.deco import keyword, library
@@ -160,7 +189,7 @@ robot --skiponfailure flaky tests
 5. เมื่อข้อมูลเยอะ/ถูกดูแลโดยคนนอกทีม automation (BA) หรือข้อมูลมาจาก Excel/CSV ที่เปลี่ยนบ่อย
 </details>
 
-> 🏋️ แบบฝึกเพิ่มเติมตั้งแต่ระดับเริ่มต้นถึงระดับโปร (41 แบบฝึก ใช้คู่กับคู่มือ Robot Framework 22 บท และ SeleniumLibrary · ระดับ 8 = pabot, วัด flaky, ด่านกันพลาด, ตัดสินว่าจะ automate อะไร) อยู่ที่ [Robot Framework Workbook](../exercises/robot/workbook.md) · งานที่ให้คะแนน: [Robot Framework Assignments](../exercises/robot/assignments.md)
+> 🏋️ แบบฝึกเพิ่มเติมตั้งแต่ระดับเริ่มต้นถึงระดับโปร (49 แบบฝึก ใช้คู่กับคู่มือ Robot Framework 22 บท และ SeleniumLibrary · 3.8 เพิ่มหน้าจอใหม่ด้วยใบรับ · 6.6 ย้ายตรรกะจาก Evaluate เป็น Python library พร้อม parity test · ระดับ 8 = pabot, วัด flaky, ด่านกันพลาด, ตัดสินว่าจะ automate อะไร, รายงานหน้าเดียว) อยู่ที่ [Robot Framework Workbook](../exercises/robot/workbook.md) · งานที่ให้คะแนน: [Robot Framework Assignments](../exercises/robot/assignments.md)
 
 ## 📋 Skills Checklist
 - [ ] ออกแบบ keyword 3 ชั้นได้
@@ -171,3 +200,25 @@ robot --skiponfailure flaky tests
 ## 🚀 Real-world Notes
 - องค์กรใหญ่มักมี **"keyword library กลาง"** เป็น Python package แยก version — หลายทีมใช้ร่วมกัน
 - ใช้ **Robot Framework + Browser** สำหรับ web, **RequestsLibrary** สำหรับ API, **SSHLibrary** สำหรับ server/batch job, **DatabaseLibrary** สำหรับ data — ทั้งหมดใน report เดียว คือจุดขายที่ Playwright ทำไม่ได้ง่ายๆ
+
+- **Robot ไม่ใช่คู่แข่งของ Playwright — อยู่คนละชั้น:** Robot Framework เป็น **ตัวรันเทสต์** (suite, setup/teardown, tag, รายงาน) และไม่รู้จักเว็บเลย ส่วนการคุม browser เป็นงานของ **SeleniumLibrary** (คุยผ่าน W3C WebDriver) หรือ **Browser library** (ใช้ Playwright ข้างใน) การเลือก Robot จึงไม่ได้ผูกทีมไว้กับ Selenium
+- **เลือกเครื่องมือด้วย 4 คำถาม** (ตอบด้วยข้อกำหนดของงาน ไม่ใช่ "บริษัทใช้อันนี้"):
+
+  | ถาม | ถ้าคำตอบคือ… | เครื่องมือที่เหมาะ |
+  |---|---|---|
+  | ใครต้องอ่านและแก้ test | tester ที่ไม่เขียนโค้ด หรือต้องส่งหลักฐานให้ผู้ตรวจ | Robot Framework (+ Browser หรือ SeleniumLibrary) |
+  | ทีมถนัดภาษาอะไร | JS/TS ทั้งทีม · หรือ Python/Java/.NET | Playwright (มีทุกภาษานี้) · Cypress เขียนด้วย JavaScript เท่านั้น |
+  | ต้องรองรับ browser/อุปกรณ์แค่ไหน | ต้องมี WebKit (Safari) หรือจำลองมือถือ | Playwright — มี Chromium, Firefox, WebKit และจำลองอุปกรณ์ในตัว · Cypress รองรับ WebKit แบบทดลองเท่านั้น และ `cy.viewport` เปลี่ยนแค่ขนาดหน้าจอ |
+  | ต้องการหลายแท็บ หลาย origin หรือรันขนาน | หลายแท็บ / หลายโดเมนในเทสต์เดียว | Playwright หรือ Robot · Cypress คุมได้ทีละ browser, ผูกแต่ละเทสต์กับ superdomain เดียว (ข้ามด้วย `cy.origin()`) และ `--parallel` ต้องบันทึกผลขึ้น Cypress Cloud |
+
+- **แปลงแนวคิดจาก Robot ไป Playwright** — สิ่งที่เรียนใน M11–M12 ย้ายไปได้แทบทั้งหมด เปลี่ยนแค่ชื่อคำสั่ง:
+
+  | แนวคิด | Robot + SeleniumLibrary | Playwright (M09–M10) |
+  |---|---|---|
+  | หา element จากสิ่งที่ผู้ใช้เห็น | `xpath://button[normalize-space(.)='Search']` | `page.getByRole('button', { name: 'Search' })` |
+  | เล็งกล่องแม่ก่อนลงลูก | predicate ใน XPath (Workbook 3.7) | `locator('.item').filter({ hasText: 'Amount' }).locator('input')` |
+  | รอจนพร้อม | เขียน `Wait Until ...` เอง | รอ actionability ให้อัตโนมัติ — แต่ **สถานะทางธุรกิจ** (ข้อมูลโหลดครบ) ยังต้องรอเอง |
+  | แยก locator ออกจาก test | `locators/*.resource` | Page Object Model — แนวคิดเดียวกัน |
+  | หลักฐานตอนพัง | `run_on_failure` + `Capture Page Screenshot` | `trace: 'retain-on-failure'` + Trace Viewer |
+
+  ความเข้าใจผิดที่พบบ่อย: "Playwright รอให้เองแล้ว จะไม่มี flaky" — ไม่จริง มันรอให้ element พร้อมรับคำสั่ง แต่ไม่รู้ว่าตารางโหลดครบหรือ backend ตอบแล้วหรือยัง (ดูหน้าที่ไม่มีสัญญาณหลังเปลี่ยน filter ใน Workbook 3.8)

@@ -46,7 +46,7 @@
 | | [M10](modules/M10-playwright-advanced.md) | Playwright Advanced | 10 | P0 |
 | | [M11](modules/M11-robot-framework-fundamentals.md) | Robot Framework Fundamentals | 8 | P0 |
 | | [M12](modules/M12-robot-framework-advanced.md) | Robot Framework Advanced | 8 | P0 |
-| | [Workbook](exercises/robot/workbook.md) | ภาคเสริม: Robot Framework Workbook 0 → โปร (41 แบบฝึก) + [Assignments](exercises/robot/assignments.md) A1–A5, Capstone | 56 | P1 |
+| | [Workbook](exercises/robot/workbook.md) | ภาคเสริม: Robot Framework Workbook 0 → โปร (49 แบบฝึก) + [Assignments](exercises/robot/assignments.md) A1–A5, Capstone | 70 | P1 |
 | | [M13](modules/M13-api-testing.md) | API & Contract Testing | 8 | P1 |
 | | [M14](modules/M14-database-data-testing.md) | Database & Data Testing | 4 | P1 |
 | | | 🏁 [**Skills Assessment 3**](assessments/SA3-automate-checkout.md) — automate ShopLab checkout ด้วย 2 เครื่องมือ | 4 | |
@@ -135,7 +135,7 @@
 - **Requirement ของระบบ:** [practice-app/REQUIREMENTS.md](../practice-app/REQUIREMENTS.md) — ใช้แทนเอกสาร BRD/SRS ในบริษัทจริง
 - **Bug Mode:** เปิดด้วย `POST /api/test/config {"bugMode": true}` — มีบั๊กฝังไว้ 13 ตัว (ผู้สอนดูเฉลยที่ [instructor/bug-catalogue.md](instructor/bug-catalogue.md))
 - **Chaos:** `{"latencyMs": 800}` ทำให้ API ช้า · `{"failureRate": 0.3}` ทำให้ list สินค้า fail 30% — ใช้ฝึก waits/retry/flaky
-- **Elements Lab:** `/lab` — รวม UI ที่ automate ยาก 15 แบบ
+- **Elements Lab:** `/lab` — รวม UI ที่ automate ยาก 17 แบบ (16 = locator lab สำหรับ XPath · 17 = กับดักจากหน้างาน)
 - **API docs:** `/api-docs` และ `/api/openapi.json`
 
 ## 10. การจับคู่กับใบรับรอง (Certification Mapping)

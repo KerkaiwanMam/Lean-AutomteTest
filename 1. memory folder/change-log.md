@@ -5,6 +5,91 @@
 
 ---
 
+## 2026-12-13 — CL-030 · เพิ่มเนื้อหาจากคู่มือ Robot 2 เล่มครบทั้งชุด A และ B (Workbook 3.7, 3.8, 5.5, 5.6, 8.8 + M07, M12, M18, cheat sheet, เส้นทาง 90 วัน)
+
+**ที่มา:** ผู้ใช้ "Start with XPath (A1+B1) แล้วอยากเพิ่มเนื้อหาที่ยังขาดอยู่ให้ครบถ้วน" — ทำตามข้อเสนอใน `docs/audit/2026-12-13-robot-docs-import-assessment.md` (CL-029) ทุกข้อ
+**การตัดสินใจ (Claude ตัดสินตามที่ได้รับมอบ):** (1) กับดักไวยากรณ์เป็น **5.5** และกับดักหน้างานเป็น **5.6** แทน 1.5/5.5 ตามที่เสนอ — ทั้งคู่ต้องเปิด browser และต้องใช้วิธีคิดแบบ debug จึงเข้ากับระดับ 5 มากกว่าระดับ 1 (2) ทุกตัวอย่างเขียนใหม่บน ShopLab/LoanLab โดยเพิ่มการ์ด 16–17 ใน `/lab` แทนการยกหน้าจอของต้นฉบับ (3) ข้อของ field manual ที่ทดลองซ้ำบน RF 7.5.1 แล้ว **ไม่เกิด** ไม่นำมาสอนเป็นกับดัก
+
+| # | จุดที่แก้ | เดิม | ใหม่ | เหตุผล | อ้างอิง |
+|---|---|---|---|---|---|
+| 1 | `practice-app/public/lab.html`, `js/lab-traps.js` (ใหม่), `css/style.css` | `/lab` 15 การ์ด | การ์ด 16 "Locator lab" (label ไม่ผูก input, id/`data-v-*` เปลี่ยนทุก re-render, เมนูซ้อน, แท็บที่ข้อความครึ่งหนึ่งอยู่ใน `<span>`, ตารางเลขบัญชีขึ้นต้นเหมือนกัน, หัวคอลัมน์ Status/Status changed, dialog ที่มีช่องซ้ำ) · การ์ด 17 "Field traps" (ฟอร์มไม่ล้างค่า, mask โผล่หลังคลิก 80 ms, dialog error E-NODATA/E-SESSION, เมนูข้างที่เลื่อนได้) | ให้กับดักของ field manual เกิดซ้ำได้บนระบบฝึก ไม่ใช้หน้าจอธนาคาร | INP-003 |
+| 2 | Workbook **3.7** + `exercises/L3_xpath/`, `solutions/workbook/L3_xpath/` | – | 8 locator ที่ผิดคนละแบบ (เจอ 0 / หลายตัว / ผิดตัว) · starter พัง 8/8 · เฉลยผ่าน 8/8 สามรอบ | A1 | REF-135, REF-136 |
+| 3 | M07 | ไม่มีหัวข้ออ่าน XPath | "อ่าน XPath ให้ออก: 3 ส่วน และ 4 กับดัก" (ตัวเลขที่นับจากการ์ด 16) + Lab 07.4 + ข้อใน Skills checklist | B1 | REF-135, REF-136 |
+| 4 | Workbook **5.5** + `exercises/L5_syntax_traps.robot`, `L5_05_syntax_traps_fixed.robot` | – | 6 กับดัก: comment `//` ใน Execute Javascript · `${var}` ใน IF · `007` · `and` ตัวเล็กใน Run Keywords · argument บังตัวแปร suite · dict ใน IF (ข้อความแนะนำของ Robot ผิด) · starter พัง 6/6 · เฉลยผ่าน 6/6 · `--dryrun` จับได้ 1/6 | A2 | INP-003, REF-021 |
+| 5 | Workbook **5.6** + `exercises/L5_field_traps.robot`, `L5_06_field_traps_fixed.robot` | – | 5 กับดักซ้อนชั้น: ฟอร์มค้าง · mask มาช้า · ไม่มี allowlist ของรหัส error · dialog ไม่ถูกปิด (โดมิโน) · ตัวตรวจเข้มกว่าตัวทำ · starter พัง 5/5 · เฉลยผ่าน 5/5 สามรอบ ×2 ชุด | A3 | INP-003 |
+| 6 | Workbook **3.8** + `exercises/L3_new_screen/`, `L3_layers/locators/history_locators.resource`, `pages/history_keywords.resource`, `tests/L3_04_loanlab_history.robot`, `intake/payment-history.md` | – | เพิ่มหน้า LoanLab Payment History เข้าเฟรมเวิร์กเดิม 4 ที่ ไม่แตะ `core/` · test template "1 test = 1 ชุดข้อมูล" · tag LL-RPT-01/02/04 | A4 | INP-003 |
+| 7 | `docs/templates/new-screen-intake.md` (ใหม่) | – | ใบรับหน้าจอใหม่ 8 หัวข้อ (หน้าจอ · ข้อมูล · element · สัญญาณ · รูปแบบ · ความเสี่ยง · การออกแบบ test · ผลกระทบต่อเฟรมเวิร์ก) | A4 | INP-003 |
+| 8 | Workbook **8.8** + `exercises/L8_report/scope.csv`, `tools/manager_report.py`, `tools/test_manager_report.py` | – | รายงานหน้าเดียว 5 ตัวชี้วัดจาก output.xml/json · 12 unit test (รวม end-to-end ที่สร้างไฟล์ผลด้วย `robot.run`) · ผลกับ nightly จริง: ผ่าน 139/139 แต่ **NOT READY** เพราะ LL-EOD-04 ไม่มี test | A5 | INP-002 (บท 30) |
+| 9 | M12 §1 | มีแค่ผังชั้น | ตาราง "กำลังจะเขียน X → ไปไฟล์ Y" + กฎ "ห้ามใส่" ต่อชั้น (ชื่อชั้นตาม `L3_layers`) | B2 | INP-003 |
+| 10 | Workbook 1.4 + `cheatsheets/robot-cheatsheet.md` + `resources/api/shoplab_api.resource` | `Get Product Id By Sku` ค้นและ fail ในตัวเดียว · เทียบด้วย `'${p}[sku]' == '${sku}'` | ข้อ 5 สัญญาของชื่อ · เพิ่ม `Find Product Id By Sku` (คืน `${None}`) แล้วให้ `Get` เรียก `Find` · เทียบด้วย `$p['sku'] == $sku` · cheat sheet หัวข้อ "Keyword naming contract" | B3 | INP-003 |
+| 11 | M12 Real-world Notes | 2 ข้อ | + Robot กับ Playwright อยู่คนละชั้น · ตาราง 4 คำถามเลือกเครื่องมือ · ตารางแปลงแนวคิด Robot → Playwright | B4 — ข้อเท็จจริงของ Cypress/Playwright ตรวจกับเอกสารปัจจุบัน | REF-137, REF-138, REF-088, REF-070, REF-080 |
+| 12 | cheat sheet | ไม่มีหัวข้อ RF 7 | "Robot Framework 7.x" (VAR, GROUP, ชนิดตัวแปร, Secret) + กับดัก 5 ข้อ + "Before upgrading" 7 ข้อ | B5 — ทดลองซ้ำทุกข้อบน 7.5.1 | REF-074, REF-141 |
+| 13 | M18 | ไม่มี Real-world Notes | เพิ่ม: log.html ใน Jenkins กับ CSP (ทาง Resource Root URL vs แก้ property) · นโยบาย rerun เพื่อวิเคราะห์ (ผลรอบแรกเป็นผลหลัก, exit code 252) | B6 + โครงโมดูลที่ขาดหัวข้อ Real-world Notes | REF-139, REF-140 |
+| 14 | `docs/exercises/robot/README.md` | ตารางไฟล์ | + เส้นทาง 90 วัน 3 ช่วงพร้อมเกณฑ์ที่วัดได้ ผูกกับแบบฝึก | B7 | INP-003 |
+| 15 | จำนวนแบบฝึก/ชั่วโมง (workbook, 01-course-overview, exercises/README, robot/README, M11, M12, exercises/README ของ tests, solutions README) | 44 แบบฝึก ~61 ชม. · ระดับ 3 = 11 · ระดับ 5 = 6 · ระดับ 8 = 8 · `/lab` 15 แบบ | 49 แบบฝึก ~70 ชม. · ระดับ 3 = 15.5 · ระดับ 5 = 9 · ระดับ 8 = 9.5 · `/lab` 17 แบบ | นับหัวข้อ `###` ได้ 49 และผลรวมชั่วโมงรายระดับ = 70 | – |
+| 16 | `docs/instructor/robot-workbook-keys.md` | ถึง 3.6, 5.4, 8.7 | + key ของ 1.4 ข้อ 5, 3.7, 3.8, 5.5, 5.6, 8.8 พร้อมตัวเลขที่วัด · ลบ path ภายในโปรเจกต์ต้นทางที่หลงเหลือในหมายเหตุของ 6.6 | ตามกฎ CLAUDE.md เรื่องตัด path ของโปรเจกต์ | – |
+| 17 | `4. script folder/_common.py` | `prose_lines` ตัดเฉพาะ inline `` `code` `` | ตัด `<code>…</code>` ด้วย (คำใบ้ใน `<details>` ใช้ HTML) → text lint ไม่รายงานชื่อ keyword `Execute Javascript` ผิดว่าเป็นคำสะกดผิด | ปรับสคริปต์แทนการแก้เนื้อหาที่ถูก | – |
+| 18 | `3. asset folder/lint-allowlist.txt` | – | + `ต้องรองรับ` (DUP-TH false positive "องรอง") | ภาษาไทยถูกต้อง | – |
+| 19 | `1. memory folder/fact-check-verdicts.csv` | กฎ "(44 แบบฝึก" | กฎ "(49 แบบฝึก" + กฎใหม่ 31 ข้อของ CL-030 (match ที่มีจุลภาคครอบ `"`) | queue todo 104 → 53 (HEAD = 61; ที่เหลือเป็นของเดิม) | REF-074, REF-137–141 |
+
+**ข้อของ field manual ที่ล้าสมัย/ไม่เกิดบน RF 7.5.1 (บันทึกไว้ ไม่สอนเป็นกับดัก):** `IF ${element}` กับ WebElement ผ่านได้ · `[Arguments] ${report}=${REPORT}` ได้ค่าของตัวแปร suite ถูกต้อง ("weekly") · ตารางเทียบเครื่องมือที่ว่า Cypress รองรับ Electron — เอกสาร Cypress ปัจจุบันบอกว่า "Electron is deprecated as a test browser" (REF-137)
+
+**สิ่งที่ค้นพบระหว่างทำ:** (1) dialog ของการ์ด 16 เดิมมี input ซ้ำอยู่ใน DOM ตลอด จึงนับได้ 2 เสมอ → เปลี่ยนเป็นสร้างตอนเปิด (ปิด 1 / เปิด 2 / ปิดอีก 1) (2) 5.6 รุ่นแรกออกแบบให้ backdrop ที่กำลัง fade บังการคลิก แต่ Chrome 158 + chromedriver คลิกทะลุได้ (3 รอบ) แม้ `elementFromPoint` คืนกล่อง dialog — ส่วน dialog ที่เปิดเต็มบังทุกครั้ง จึงเปลี่ยนกับดักเป็น "dialog ไม่ถูกปิด" และให้กล่อง dialog หายทันทีที่กด OK (3) 3.8 บนเครื่อง local ไม่ใส่การรอก็ผ่าน — พิสูจน์ด้วย `/api/test/config {"latencyMs":600}`: ไม่มีการรอ test template พัง, เฉลยผ่าน 4/4 (ตั้งกลับเป็น 0 แล้ว) (4) `check_keyword_calls.py` จับได้ว่า `history_keywords.resource` ใช้ `Lists Should Be Equal` โดยไม่ import Collections (ผ่านเพราะผู้เรียก import ทางอ้อม) → แก้แล้ว (5) comment ในเฉลย 5.5 ที่เขียนจากความจำ ("expected 0 arguments", "10 == '010'") ไม่ตรงกับที่วัด → แก้เป็นข้อความที่วัดได้
+
+**Verification (ขั้นที่ 3):** nightly 139/139 สองรอบ (เดิม 116) · `tests/api` + `tests/loanlab` 17/17 และ `tests/ui` 29/29 หลังแก้ `shoplab_api.resource` · `--dryrun` ไฟล์ใหม่ 42 test (starter 5.5 พัง 1 ตามที่ตั้งใจ) · `check_keyword_calls.py solutions/workbook` 60 ไฟล์ 0 unknown · unit test ใน `tools/` 21/21 · `run_all.py`: structure, TOC, links, exam bank PASS · text lint 0 หลังปรับสคริปต์ · `compare_versions.py` 7 ไฟล์เทียบ HEAD: ไม่มีหัวข้อหาย (หัวข้อที่ "หาย" คือหัวระดับที่เปลี่ยนชั่วโมง) · grep รหัสเมนู 6 หลักจากต้นฉบับ 0 จุด
+
+**ยังไม่ได้ทำ / ข้อจำกัด:** ยังไม่ได้ลองบน Linux/macOS · การ์ด 16–17 ทดลองบน Chrome 158 เท่านั้น · ไม่ได้เปิดเอกสาร Jenkins/Cypress เอง ใช้ web-fetch agent อ่านและยกข้อความมา · ยังไม่ commit
+
+---
+
+## 2026-12-13 — CL-029 · ยกเว้นกฎให้ทั้งโฟลเดอร์ `docs/` ของโปรเจกต์ต้นทาง และประเมินคู่มือ Robot 2 เล่ม (ยังไม่เขียนเนื้อหา)
+
+**ที่มา:** ผู้ใช้ "ยกเว้นทั้งโฟลเดอร์ docs ฉันเป็นเจ้าของเนื้อหา" · ให้อ่าน handbook และ field manual ประเมินว่าอะไรคอร์สยังไม่มี/อะไรซ้ำกับ M11–M12 หรือ Workbook · ตัดตัวระบุของธนาคารแล้วเขียนตัวอย่างใหม่บน ShopLab/LoanLab · **เสนอรายการก่อนลงมือ**
+
+| # | จุดที่แก้ | เดิม | ใหม่ | เหตุผล | อ้างอิง |
+|---|---|---|---|---|---|
+| 1 | `CLAUDE.md` หัวข้อ Never | ยกเว้นเฉพาะ `exercises/` (2026-12-02) | ยกเว้น `exercises/` (2026-12-02) และ `docs/` (2026-12-13) · ส่วนอื่นของโปรเจกต์ยังห้าม · ต้องตัดตัวระบุธนาคาร/โปรเจกต์ก่อนเข้าคอร์ส | ผู้ใช้สั่ง และยืนยันว่าเป็นเจ้าของเนื้อหา | INP-002, INP-003 |
+| 2 | `docs/audit/2026-12-13-robot-docs-import-assessment.md` (ใหม่) | – | ตารางรายหัวข้อของทั้งสองเล่ม (มีแล้ว/บางส่วน/ขาด/เฉพาะธนาคาร) · ข้อเสนอชุด A (แบบฝึกใหม่ 5 ข้อ ~10 ชม.) และชุด B (เสริมของเดิม 7 จุด) · รายการไม่นำเข้า · รายการตัวระบุที่ต้องตัด | ขั้นที่ 3 ของคำสั่ง: เสนอก่อนลงมือ | INP-002, INP-003 |
+| 3 | `2. reference folder/references.md` | INP-002 = ใช้เฉพาะโครงบท | INP-002 เพิ่มผลประเมิน 2026-12-13 · เพิ่ม INP-003 field manual | บันทึกแหล่งใหม่ | – |
+| 4 | `1. memory folder/fact-check-verdicts.csv` บรรทัด 154–157 (กฎของ CL-028) | `match` มีจุลภาคแต่ไม่ครอบด้วย `"` → คอลัมน์เลื่อน สถานะกลายเป็น `" 3.6"`, `" 3.3"`, `" 3.4"`, `" 6.2"` ใน 4 แถวของ queue | ครอบ `match` ด้วย `"` · เพิ่มกฎ `2026-12-13-robot-docs-import-assessment.md,*,skip` | บั๊กที่ CL-028 สร้างเอง ตรวจเจอจาก `by status` ใน run_all | – |
+| 5 | `4. script folder/apply_verdicts.py`, `extract_claims.py` | ไม่ตรวจค่า status → กฎที่คอลัมน์เลื่อนเขียนสถานะมั่วลง queue และ extract คัดลอกค่าเสียนั้นต่อไปทุกรอบ | `apply_verdicts` พิมพ์ `BAD RULE` และข้ามกฎที่ status ไม่อยู่ในชุดที่ README กำหนด (todo/verified/corrected/outdated/unverifiable/internal/skip) · `extract_claims` รีเซ็ตแถวที่ status เสียเป็น todo | ปิดช่องไม่ให้เกิดซ้ำ (ขั้น 2 ของ workflow: ปรับสคริปต์แทนแก้มือ) · ทดลองแล้ว: กฎที่มีจุลภาคไม่ครอบ `"` ถูกตรวจเจอ | – |
+
+**ผลประเมินโดยสรุป:** handbook ซ้ำกับคอร์สเกือบทั้งเล่ม (บท 01–22 เป็น "อ่านก่อน" ของ workbook อยู่แล้ว, บทหลังนำเข้าผ่าน `exercises/` แล้ว) เหลือของใหม่ในบท 31, 32 และ 2 เรื่องจากบท 23 · field manual มีของใหม่มากกว่า: XPath เชิงลึก, ตารางไฟล์ไหนใส่อะไร, แบบฟอร์มก่อนเพิ่มหน้าจอ, การย้ายโครง, กับดักไวยากรณ์ Robot และเทคนิคหน้างาน 5 ข้อที่ workbook ยังไม่มี
+
+**สิ่งที่ตรวจพบระหว่างประเมิน:** ร่างแรกอ้างว่า LoanLab มีหัวคอลัมน์ที่ขึ้นต้นเหมือนกันในหน้าเดียวกัน (`Settled`/`Settlement`, `Reversals`/`Reversal reference`) — grep แอปแล้วพบว่าอยู่คนละหน้า แก้ข้อความใน A1 แล้วว่าต้องเพิ่มกรณีชนจริงใน `/lab`
+
+**เครื่องมือ:** สคริปต์ชั่วคราวใน scratchpad (ไม่ใช่ไฟล์ของ repo เพราะอ่านไฟล์ภายนอก): `html_outline.py` (HTML → ข้อความ + โครงหัวข้อ) และ `chapter_profile.py` (ขนาด, สัดส่วนโค้ด, คำเฉพาะของต้นทางต่อบท) · grep 40 หัวข้อเทียบ M07/M11/M12/M15/M17/M18/workbook/keys
+
+**ยังไม่ได้ทำ:** ไม่ได้เขียนเนื้อหาคอร์สใด ๆ · ยังไม่ได้อ่านบท 31, 32 ของ handbook แบบละเอียด (ดูแค่โครงหัวข้อ) · ข้อเท็จจริงเรื่อง Cypress/Jenkins CSP/RF 7 ยังไม่ได้ตรวจกับเอกสารทางการ · งาน CL-028 ยังไม่ commit
+
+---
+
+## 2026-12-13 — CL-028 · Robot Workbook 3.5, 3.6, 6.6: ชุด "ดัดแปลง" จาก `exercises/`
+
+**ที่มา:** ผู้ใช้ "ทำชุดดัดแปลงที่เหลือต่อ" — 3 ชุดที่ CL-026 ประเมินว่า "ดัดแปลง": `web-demo/browser` (เทียบการรอ), `web-demo/pom` (Page Object 3 สไตล์), `csv-lib-demo` (ย้ายตรรกะเป็น Python library) จาก `sunline-eps-tests/exercises/` ที่ได้รับยกเว้น (2026-12-02)
+**การตัดสินใจ (Claude ตัดสินตามที่ได้รับมอบ):** เขียนใหม่ทั้งหมดบน ShopLab — ไม่ใช้เซิร์ฟเวอร์เดโมของต้นฉบับ (หน้า `/lab` และ `/login` ของ ShopLab มีพฤติกรรมเดียวกันอยู่แล้ว), ไม่ใช้คอลัมน์/ชื่อ report/ข้อความ error ของต้นฉบับ (ออกแบบข้อมูล "order cases" ใหม่) · แทรกเป็น 3.5, 3.6 (ต่อท้ายระดับ 3) และ 6.6 (ต่อท้ายระดับ 6) ไม่เปลี่ยนเลขแบบฝึกเดิมที่ assignments และ keys อ้างถึง · เคส "double click ระหว่าง mask" ของต้นฉบับตัดออกเพราะ ShopLab ใช้ปุ่ม disable แทน mask — แทนด้วยเคส "คลิกปุ่มที่ยัง disable" ซึ่งแสดงความต่างของสองไลบรารีได้ชัดกว่า
+
+| # | จุดที่แก้ | เดิม | ใหม่ | เหตุผล | อ้างอิง |
+|---|---|---|---|---|---|
+| 1 | `docs/exercises/robot/workbook.md` | 9 ระดับ 41 แบบฝึก ~56 ชม. · ระดับ 3 = 8 ชม. · ระดับ 6 = 8 ชม. · "เครื่องมือ: ... ต่างกันที่ชื่อ keyword" | 44 แบบฝึก ~61 ชม. · เพิ่ม 3.5, 3.6 (ระดับ 3 = 11 ชม.) และ 6.6 (ระดับ 6 = 10 ชม.) · "เรื่องการรอต่างกันจริง ไม่ใช่แค่ชื่อ keyword: แบบฝึก 3.5 วัดให้เห็น" · แถวแผนที่บท 08, 11, 16, 19 · เช็กลิสต์ระดับ 3 และ 6 · ตารางไฟล์ | ข้อความเดิมว่า "ต่างกันที่ชื่อ keyword" ไม่จริงเรื่องการรอ (วัดแล้ว: 3 ใน 6 เคสให้ผลต่างกัน — D, E, F) | REF-022, REF-070, REF-134 |
+| 2 | `tests/robot/exercises/L3_waits/` (ใหม่) | – | `sel_waits.robot`, `pw_waits.robot` 6 เคสต่อไลบรารี | starter 3.5 | REF-022, REF-070 |
+| 3 | `tests/robot/exercises/L3_pom/flat_login.robot` (ใหม่) | – | 4 test ของ `/login` แบบแบน | starter 3.6 | – |
+| 4 | `tests/robot/exercises/L6_csv_logic/` (ใหม่) | – | `order_cases_keywords.resource` (ของเดิมที่ใช้ Evaluate), `order_cases_usage.robot`, `data/` 2 ไฟล์ปกติ, `data/bad/` 10 ไฟล์ผิด | starter 6.6 | REF-134 |
+| 5 | `tests/robot/solutions/workbook/` | – | `L3_waits/` (2 ฉบับแก้), `L3_pom/` (`LoginPage.py` + 2 suite), `L6_csv_logic/` (`order_cases.py`, resource บาง, unit test 26 ตัว, `parity.robot`, `run_mutations.py`) | เฉลยที่รันได้ | REF-022, REF-134 |
+| 6 | `solutions/workbook/L3_layers/locators/login_locators.resource`, `pages/login_keywords.resource` | ไม่มี locator และ keyword ของ error ใต้ช่อง | เพิ่ม `${LOGIN_FIELD_ERROR}`, `Submit Empty Login Form`, `Field Error Should Be` | สไตล์ "แยกชั้น" ของ 3.6 ใช้ชั้นของ 3.4 ซ้ำ — suite ของ 3.4 ยังผ่าน 3 รอบ | – |
+| 7 | `solutions/workbook/tools/check_keyword_calls.py` | ข้าม `Resource ${VAR}` ทุกกรณีโดยไม่บอก → รายงาน keyword ของ resource นั้นว่า unknown | resolve `${CURDIR}`, `${/}` และค่า default ใน `*** Variables ***` ของไฟล์ · path ที่ตั้งได้แค่ตอนรัน → พิมพ์คำเตือนว่าไม่ได้ตรวจ | `parity.robot` import ของเดิมผ่านตัวแปร (เพื่อให้ `run_mutations.py` ชี้ไฟล์ได้) · ทดลองแล้ว: typo ผ่าน import แบบตัวแปรถูกจับ, path จาก command line ได้คำเตือน, starter 5.4 ยังถูกจับ | REF-134 |
+| 8 | `docs/instructor/robot-workbook-keys.md` | ผลวัด 2026-12-02 (nightly 90) | ผลวัด 2026-12-13 (nightly 116/116 สองรอบ) + หัวข้อ 3.5 (ตารางผล 12 เคส), 3.6 (ตารางเปรียบเทียบ 4 มิติ), 6.6 (unit/parity/mutation + ต่อยอด) | เฉลยผู้สอน | REF-021, REF-022, REF-070, REF-134 |
+| 9 | `docs/01-course-overview.md`, `docs/exercises/README.md`, `docs/exercises/robot/README.md`, M11 + M12 ท้ายบท, `tests/robot/exercises/README.md`, `solutions/workbook/README.md` | 41 แบบฝึก / 56 ชม. | 44 แบบฝึก / 61 ชม. + แถวไฟล์ใหม่ + หมายเหตุ `BROWSER_CHANNEL=chrome` | ดัชนีต้องตรงกับเนื้อหา | – |
+| 10 | `2. reference folder/references.md` | REF-022 ไม่มีเรื่อง assertion retry | REF-022 เพิ่ม `retry_assertions_for` (ค่าเริ่ม 1 วินาที นับจากครั้งแรกที่ไม่ผ่าน) · เพิ่ม REF-134 BuiltIn/OperatingSystem/`utils/error.py` (source 7.5.1) | fact-check 3.5, 6.6 | REF-022, REF-134 |
+| 11 | `1. memory folder/fact-check-verdicts.csv` | – | กฎ CL-028 14 ข้อ | todo 61 → 57 | REF-022 |
+
+**สิ่งที่ค้นพบระหว่างทำ (บันทึกใน keys ใช้สอนได้):** (1) Browser library ที่ "รอเอง" พังกับงาน 2.5 วินาที เพราะ assertion ลองซ้ำแค่ 1 วินาที — เดโมต้นฉบับใช้ 1 วินาทีจึงไม่เห็นจุดนี้ (2) Selenium คลิกปุ่มที่ disable ไม่ error (3) Page Object แบบคลาส Python: log ไม่แสดงขั้นตอนย่อย และ **ไม่ได้ screenshot ตอนพัง** เพราะเรียก SeleniumLibrary ตรง ๆ ข้าม run_on_failure (4) `--variable` เปลี่ยน locator ของแบบแยกชั้นได้ แต่ไม่ถึงค่าคงที่ในคลาส (5) `Run Keyword And Expect Error` กับข้อความที่มี `['...']` ไม่ตรงแบบ glob — starter รุ่นแรกพังเพราะจุดนี้ แก้ด้วย `STARTS:` (6) ของเดิมนับเลขบรรทัดหลังตัดแถวว่าง (ผิดเมื่อมีแถวว่างก่อนจุดผิด) และรับเลขไทย `๓` — เก็บเป็นโจทย์ต่อยอด ไม่แก้เงียบ ๆ
+
+**การตรวจ (ขั้น 3):** starter 3.5 รัน 3 รอบต่อไลบรารี ผลเหมือนกันทุกรอบ · ฉบับแก้ 3.5 ผ่าน 5/5 รอบ · 3.6 ทั้งสามแบบ 4/4 และเฉลย + suite 3.4 ผ่าน 3/3 รอบ · 6.6 unit 26/26, parity 14/14, mutation 8/8 จับได้ และพิสูจน์ว่ารายงานบั๊กที่หลุดได้ (isdigit → isdecimal = survived, exit 1) · สลับ `Resource` ของ usage suite เป็นของใหม่ ผ่าน 3/3 ไม่มี WARN · `--dryrun` ไฟล์ใหม่ 45/45 · nightly 116/116 สองรอบ (ต้องตั้ง `SHOPLAB_PASS` และ `BROWSER_CHANNEL=chrome`) · `check_keyword_calls.py` 58 ไฟล์ 0 จุด · รหัสผ่านฝึกใน output ของไฟล์ใหม่ = 0 (183 จุดที่เจอเป็นของ suite เดิมตามที่ 7.5 บันทึกไว้) · `run_all.py` PASS ทุกด่าน · `compare_versions.py` workbook 4445 → 5081 คำ similarity 92.4% (หัวข้อที่ "หาย" คือหัวระดับ 3/6 ที่เปลี่ยนชั่วโมง), keys 2412 → 3084 คำ · ค้น sunline/scb/ธนาคาร/feed file/report_0 ในไฟล์ใหม่ = 0
+**ยังไม่ได้ทำ:** ไม่ได้รันบน Linux/macOS · Browser library รันกับ Chrome ที่ติดตั้ง (`BROWSER_CHANNEL=chrome`) ไม่ได้ลอง bundled Chromium · ไม่ได้ทดลองกับผู้เรียน · ยังไม่ commit
+
+---
+
 ## 2026-12-02 — CL-027 · Robot Workbook ระดับ 8: pabot, วัด flaky, ด่านกันพลาด, ตัดสินว่าจะ automate อะไร
 
 **ที่มา:** ผู้ใช้ "ทำชุดแนะนำ แล้วปรับปรุงเนื้อหาแบบฝึกการทำ Robot Framework" ต่อจาก CL-026 · ชุดแนะนำ = 4 ชุดที่ประเมินว่า "นำเข้า" (pabot-demo, flaky, safety, automate) จาก `sunline-eps-tests/exercises/` ที่ได้รับยกเว้น

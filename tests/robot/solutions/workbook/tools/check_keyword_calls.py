@@ -10,11 +10,15 @@ Exit code 0 = every call resolved, 1 = at least one unknown keyword (use it as a
 How it works: robot.api.parsing reads each file; the script follows Resource imports, collects the
 user keywords they define, asks libdoc for the keyword names of every imported library (BuiltIn always),
 then checks every keyword call — in tests, keywords, setups/teardowns, templates and every block.
+A Resource path in a variable is followed when ${CURDIR}, ${/} and the file's own *** Variables ***
+defaults resolve it (Workbook 6.6 parity.robot); a path only the command line sets is reported and skipped.
 Not checked (by design, say so in the report): names held in a variable (Run Keyword ${name}) — guard those
-with `Keyword Should Exist` — and keywords of libraries that fail to load.
+with `Keyword Should Exist` — names passed as arguments to your own keywords, and keywords of libraries
+that fail to load.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
@@ -47,6 +51,7 @@ class Collector(ModelVisitor):
         self.calls: list[tuple[str, int]] = []
         self.resources: list[str] = []
         self.libraries: list[str] = []
+        self.variables: dict[str, str] = {}
 
     def visit_Keyword(self, node):
         self.defined.append(node.name)
@@ -80,6 +85,12 @@ class Collector(ModelVisitor):
         if node.value:
             self.calls.append((node.value, node.lineno))
 
+    def visit_Variable(self, node):
+        # Only one-value scalars from the *** Variables *** section: enough to follow
+        # "Resource    ${LEGACY}" where ${LEGACY} is built from ${CURDIR} and ${/}
+        if node.name and node.name.startswith("${") and len(node.value) == 1:
+            self.variables[node.name[2:-1].lower()] = node.value[0]
+
     def visit_ResourceImport(self, node):
         self.resources.append(node.name)
 
@@ -105,6 +116,28 @@ def library_keywords(name: str, base: Path, cache: dict) -> set[str]:
     return cache[target]
 
 
+def resolve_import_path(value: str, current: Path, variables: dict[str, str]) -> str | None:
+    """Replaces ${CURDIR}, ${/} and the file's own scalar variables (default values only).
+
+    Returns None when a variable is still left, e.g. one that only the command line sets.
+    A --variable given at run time can point the import elsewhere: this checks the DEFAULT target.
+    """
+    builtins = {"curdir": str(current.parent), "/": os.sep}
+    for _ in range(10):  # variables may refer to each other; 10 levels is plenty
+        names = re.findall(r"\$\{([^}]+)\}", value)
+        if not names:
+            return value
+        for name in names:
+            key = name.lower()
+            if key in builtins:
+                value = value.replace("${" + name + "}", builtins[key])
+            elif key in variables:
+                value = value.replace("${" + name + "}", variables[key])
+            else:
+                return None
+    return None
+
+
 def check_file(path: Path, lib_cache: dict) -> list[str]:
     defined_exact: set[str] = set()
     embedded: list[re.Pattern] = []
@@ -128,8 +161,11 @@ def check_file(path: Path, lib_cache: dict) -> list[str]:
             libs |= library_keywords(lib, current.parent, lib_cache)
             lib_names.add(norm(Path(lib).stem))
         for res in c.resources:
-            if "${" not in res:
-                todo.append((current.parent / res).resolve())
+            target = resolve_import_path(res, current, c.variables) if "${" in res else res
+            if target is None:
+                print(f"  ! {current}: cannot follow 'Resource {res}' (path set only at run time) — its keywords are not checked")
+                continue
+            todo.append((current.parent / target).resolve())
     problems = []
     for name, line in parse(path).calls:
         if "${" in name or "@{" in name:

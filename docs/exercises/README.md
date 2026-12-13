@@ -14,7 +14,7 @@
 
 | ส่วน | อยู่ที่ | สถานะ |
 |---|---|---|
-| คำอธิบายและโจทย์ | [robot/workbook.md](robot/workbook.md) — 9 ระดับ 41 แบบฝึก ตามบทของ handbook (ระดับ 8 อิง M05, M12, M16, M17) | ✅ |
+| คำอธิบายและโจทย์ | [robot/workbook.md](robot/workbook.md) — 9 ระดับ 49 แบบฝึก ตามบทของ handbook (ระดับ 8 อิง M05, M12, M16, M17) | ✅ |
 | งานที่ให้คะแนน | [robot/assignments.md](robot/assignments.md) — A1–A5 + Capstone | ✅ |
 | ไฟล์เริ่มต้น (starter) | [`tests/robot/exercises/`](../../tests/robot/exercises/README.md) | ✅ 5 ไฟล์ + โฟลเดอร์ระดับ 8 (`L8_parallel/`, `L8_automate/`) |
 | เฉลยที่รันได้ ⚠️ spoiler | [`tests/robot/solutions/`](../../tests/robot/solutions/README.md) | ✅ |

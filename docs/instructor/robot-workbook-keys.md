@@ -9,7 +9,7 @@ $env:SHOPLAB_PASS = "<practice password จาก practice-app/src/seed-data.js>
 ..\..\.venv\Scripts\robot --consolecolors off -A solutions/workbook/args/nightly.args
 ```
 
-**ผลที่วัดได้ (2026-12-02, หลังเพิ่มระดับ 8):** nightly 90 test ผ่าน 90 (49 วินาที) · `--dryrun` ทั้ง `solutions/workbook` 123/123 (รวมชุด pabot ที่ไม่อยู่ใน nightly) · `check_keyword_calls.py` 47 ไฟล์ 0 จุด · **(2026-11-29):** nightly 80 test ผ่าน 80 · `--dryrun` 80/80 · `check_keyword_calls.py` 35 ไฟล์ 0 จุด · ชุด UI ระดับ 3 รัน 5 รอบติด 12/12 ทุกรอบ (~34 วินาทีต่อรอบ) · ชุดแก้ flaky `--randomize tests` 5 รอบผ่านทุกรอบ และทุก test ผ่านเมื่อรันเดี่ยว
+**ผลที่วัดได้ (2026-12-13, หลังเพิ่ม 3.5, 3.6, 6.6):** nightly 116 test ผ่าน 116 สองรอบ (~75 วินาทีรวมเปิด browser, `BROWSER_CHANNEL=chrome`) · `--dryrun` ของไฟล์ใหม่ทั้งหมด (starter + เฉลย) 45/45 · Browser library 21.0.0, Chrome ที่ติดตั้งในเครื่อง · **(2026-12-02, หลังเพิ่มระดับ 8):** nightly 90 test ผ่าน 90 (49 วินาที) · `--dryrun` ทั้ง `solutions/workbook` 123/123 (รวมชุด pabot ที่ไม่อยู่ใน nightly) · `check_keyword_calls.py` 47 ไฟล์ 0 จุด · **(2026-11-29):** nightly 80 test ผ่าน 80 · `--dryrun` 80/80 · `check_keyword_calls.py` 35 ไฟล์ 0 จุด · ชุด UI ระดับ 3 รัน 5 รอบติด 12/12 ทุกรอบ (~34 วินาทีต่อรอบ) · ชุดแก้ flaky `--randomize tests` 5 รอบผ่านทุกรอบ และทุก test ผ่านเมื่อรันเดี่ยว
 
 **Grader กับเฉลย** (`tools/grade_suite.py`, ShopLab สะอาดต่อบั๊กหนึ่งตัว):
 
@@ -35,6 +35,7 @@ $env:SHOPLAB_PASS = "<practice password จาก practice-app/src/seed-data.js>
 **1.3** → `L1_03_secret_login.robot` · ผลที่วัดได้: แบบตรงไปตรงมา (Secret → `.value` → `POST On Session`) **หลุด 1 ครั้ง** ใน `output.xml` จาก request body ที่ RequestsLibrary log ไว้ · แบบเฉลย (ปิด log level รอบเดียวด้วย `Set Log Level NONE` + `TRY/FINALLY`) **0 ครั้ง** ในทั้ง 3 ไฟล์ · ระวัง: อย่าเขียนรหัสผ่านตัวอย่างใน `Documentation` ของ suite — ผมเคยพลาดเอง และนั่นคือจุดเดียวที่ค้นเจอในรอบแรก · test รหัสผิดใช้ user ใหม่: รหัสผิด 5 ครั้งติด = lock (REQ-AUTH-05) ระหว่างทำเฉลย บัญชี `customer` ถูก lock จริงจากการรันซ้ำ (HTTP 423) จนต้อง reset ShopLab
 
 **1.4** → `L1_04_keywords.robot` + `resources/wb_quote.resource` · Grader: BUG-01 ถูกจับโดย "Exactly The Threshold Ships Free"
+- ข้อ 5 (สัญญาของชื่อ) → ตัวอย่างอยู่ใน `tests/robot/resources/api/shoplab_api.resource`: `Find Product Id By Sku` คืน `${None}` · `Get Product Id By Sku` เรียก Find แล้ว fail ด้วย "Product X not found: ... Check the SKU in the test data, then whether the seed data was reset." · ทดลอง 2026-12-13: BOOK-001 เจอ · NOPE-999 → Find = None, Get = fail · `BOOK-00` → None (ค้นแบบ search คืน BOOK-001 ด้วย แต่เทียบ SKU ตรงตัว) · ผู้เรียนที่เขียน `Get` ซ้ำตรรกะการค้นแทนการเรียก `Find` = ยังไม่ผ่านข้อนี้
 
 ## ระดับ 2
 
@@ -71,6 +72,56 @@ $env:SHOPLAB_PASS = "<practice password จาก practice-app/src/seed-data.js>
 - ตั้งชื่อ keyword ช่วยซ้ำกับ library (เช่น `Append To List` ชนกับ Collections) — เฉลยรุ่นแรกของผมมีจุดนี้และแก้แล้ว
 - "เพิ่มหน้าจอใหม่ต้องแตะกี่ไฟล์": locator 1 + page keywords 1 + test 1 (+ flow ถ้ามีลำดับร่วม)
 
+**3.5** → `L3_waits/sel_waits_fixed.robot`, `L3_waits/pw_waits_fixed.robot` · ผล starter ที่วัดได้ (3 รอบ ผลเหมือนกันทุกรอบ, 2026-12-13):
+
+| เคส | SeleniumLibrary | Browser library | เหตุผลที่ควรได้จากผู้เรียน |
+|---|---|---|---|
+| A ไม่รอ / ใช้ assertion operator | FAIL `but it was ''` | **FAIL** `Text '' (str) should be ...` | Selenium อ่านทันที · Browser ลองซ้ำได้แค่ `retry_assertions_for` = 1 วินาที (นับจากครั้งแรกที่ไม่ผ่าน) แต่งานใช้ 2.5 วินาที |
+| B รอปุ่ม enable แล้วตรวจทันที / อ่านค่าแล้วเทียบเอง | FAIL | FAIL `!= Hello World!...` | รอผิดสิ่ง (ปุ่ม Start enable อยู่แล้ว) · `Get Text` ที่ไม่มี operator ไม่ลองซ้ำเลย |
+| C รอผลลัพธ์ / รอ state แล้วค่อย assert | PASS | PASS | รอสัญญาณที่พิสูจน์ผล |
+| D implicit wait 5 วินาที / `Set Retry Assertions For 5s` | FAIL | PASS | implicit wait รอแค่ "หา element เจอ" — `#loaded-text` อยู่ใน DOM ตั้งแต่แรก · Browser ผ่านแต่ทำให้ assertion ที่ผิดจริงทุกตัวช้าลง |
+| E คลิกปุ่มที่ยัง disable | FAIL `but it was 'Wait for me'` | **PASS** | Selenium คลิกปุ่ม disable **ไม่ error** และไม่มีอะไรเกิดขึ้น — ความผิดไปโผล่ที่ขั้นถัดไป · Playwright รอให้ element enabled ก่อนคลิก (actionability) |
+| F รอ enable แล้วคลิก / timeout 1 วินาที | PASS | FAIL `locator.click: Timeout 1000ms exceeded` | การรอของ action ใช้ timeout ของไลบรารี ต้องยาวกว่า 3 วินาที |
+
+แหล่ง: `retry_assertions_for` = 1 วินาที นับจากครั้งแรกที่ไม่ผ่าน (REF-022, source ของ Browser 21.0.0) · เงื่อนไขก่อนคลิกของ Playwright: visible, stable, receives events, enabled (REF-070) · พฤติกรรมของ Selenium เมื่อคลิกปุ่ม disable มาจากการวัด ไม่ได้อ่านจากเอกสาร
+
+กฎที่ควรได้ (ข้อ 5): (1) `Wait Until Element Is Enabled/Visible` ก่อน **คลิกหรือพิมพ์** ลบได้เมื่อย้ายไป Browser (2) การรอ **ผลลัพธ์ที่ช้ากว่า 1 วินาที** ห้ามลบ — เปลี่ยนเป็น `Wait For Elements State` หรือ `Wait For Response` พร้อม timeout ที่มีชื่อ (3) `${x}= Get Text` แล้วเทียบเองไม่ลองซ้ำ — ใช้ assertion operator · ฉบับแก้รัน 5 รอบติด 4/4 ทุกรอบ · ข้อสังเกต: เดโมต้นฉบับที่ดัดแปลงมาใช้ API 1 วินาที เคส A ของ Browser จึงผ่าน ส่วน ShopLab ใช้ 2.5 วินาที A จึงพัง — ใช้เป็นคำถามได้ว่า "ผ่านเพราะถูก หรือผ่านเพราะเร็วพอ"
+
+**3.6** → `L3_pom/LoginPage.py`, `L3_pom/pom_python_tests.robot`, `L3_pom/pom_layered_tests.robot` (ใช้ `L3_layers/` ของ 3.4 + เพิ่ม `Submit Empty Login Form`, `Field Error Should Be` และ `${LOGIN_FIELD_ERROR}`) · ทั้งสามแบบผ่าน 4/4, รันเฉลย + suite ของ 3.4 สามรอบติดผ่านทุกรอบ · ตารางที่วัดได้:
+
+| วัด | แบน | คลาส Python | แยกชั้น (3.4) |
+|---|---|---|---|
+| `data-testid="login-button"` เปลี่ยนชื่อ ต้องแก้ | 4 บรรทัด | 1 บรรทัด | 1 บรรทัด |
+| ขั้นตอนย่อยใน log เมื่อ test พัง | เห็นทุกขั้น (ใน test เอง) | **ไม่เห็น** — มีแค่ `Log In As`, `Login Error Should Be` และข้อความของ Selenium | เห็นทุกขั้น ซ้อนตามชั้น |
+| screenshot ตอนพัง | ได้ (run_on_failure ปกติของ SeleniumLibrary) | **ไม่ได้** — เรียก method ของ SeleniumLibrary ตรงจาก Python จึงข้าม run_on_failure | ได้ (`Capture Failure Evidence` ใน `core/selenium.resource`) |
+| เปลี่ยน locator จาก command line (`--variable LOGIN_BUTTON:...`) | ไม่ได้ | ไม่ได้ (ค่าคงที่ในคลาส) | **ได้** — ทดสอบด้วยค่าที่ผิดแล้ว test แยกชั้นพัง ส่วนแบบ Python ยังผ่าน (ตัวแปรจาก command line ชนะตัวแปรใน resource: REF-021 §2.6.5) |
+
+คำตอบที่ดีของข้อ 4 ไม่ใช่ "แบบไหนดีที่สุด" แต่ระบุเงื่อนไข: แบบ Python เหมาะเมื่อหน้าจอมีตรรกะมาก (คำนวณ, วนตาราง) และทีมถนัด Python — ต้องเติมการจับภาพเองใน `except` · แบบแยกชั้นอ่าน log ง่ายกว่าสำหรับคนที่ไม่ได้เขียน · scope ของคลาส: เฉลยใช้ `GLOBAL` เพราะไม่มี state — ถ้าผู้เรียนเก็บค่า (เช่น ชื่อผู้ใช้ล่าสุด) ไว้ใน `self` ต้องเป็น `TEST`
+
+**3.7** → `L3_xpath/xpath_locators.resource` + `L3_xpath/xpath_tests_fixed.robot` (สำเนาของ test ใน starter ที่ import locator ของเฉลย — **แก้ test ที่ใดต้องแก้อีกไฟล์ให้ตรงกัน**) · การ์ด `/lab` หัวข้อ 16 อยู่ใน `practice-app/public/js/lab-traps.js` — ความไม่สะดวกทุกจุดตั้งใจ อย่า "แก้" · ผล starter (2026-12-13): 8 test พังทั้ง 8 ด้วยสาเหตุไม่ซ้ำกัน · เฉลยผ่าน 8/8:
+
+| test | locator ของ starter | ผลที่วัดได้ | กลุ่ม | ทางแก้ในเฉลย |
+|---|---|---|---|---|
+| Amount | `contains(@class,'ll-item')][.//span[contains(.,'Amount')]]//input` | **5** ตัว — กล่องแม่ `ll-items` ก็ตรง แล้ว `//input` ใต้กล่องแม่คือทุกช่อง | หลายตัว | class แบบคำเต็มด้วย `concat(' ', normalize-space(@class), ' ')` + label เทียบตรงตัว |
+| Account no. | `css:#ll-3f9a2c` (ก๊อปจาก DevTools) | **0** — id สุ่มใหม่ทุก render | 0 ตัว | หาจาก label |
+| Tab | `normalize-space(text())='Loan details'` | **0** — text node ลูกตรงคือ `" details"` | 0 ตัว | `normalize-space(.)` |
+| Submenu | `//li[ll-sub][.//span='Customer search']/div` | **2** — `<li>` แม่ก็มี span นั้นในลูกหลาน ตัวแรกคือ title "Customers" คลิกแล้วเมนูแม่พับ | หลายตัว | เล็งที่ `div.ll-sub-title` เอง (หรือ `./div`) |
+| Details | `//tr[td[contains(.,'{account}')]]//button` | **3** (`-1`, `-10`, `-11`) — ตัวแรกบังเอิญถูกเพราะแถว `-1` อยู่บนสุด: ถ้าไม่นับ test นี้ **ผ่าน** | หลายตัว (ผ่านเพราะโชค) | `td[1][normalize-space(.)=...]` |
+| Status | `td[count(//th[contains(.,'Status')]/preceding-sibling::th)+1]` | **1** ตัวแต่ผิด: ได้ `2026-09-30` แทน `Active` — union ของพี่น้องก่อนหน้าของ 2 หัวคอลัมน์ = 3 → `td[4]` | 1 ตัวแต่ผิด | หัวคอลัมน์เทียบตรงตัว |
+| Read-only | `//div[ll-readonly]//span[2]` | **2** (Branch และ Note) | หลายตัว | label → `following-sibling::span[1]` |
+| Dialog | locator เดียวกับช่องบนหน้า | ปิด dialog = 1 · **เปิด = 2** (ช่องของ dialog ถูกสร้างตอนเปิด) | ขึ้นกับสภาพหน้าจอ | scope ด้วย `//div[@class='ll-main']` กับ `//div[@role='dialog']` |
+
+ข้อ 5 (ลืม `\[`) วัดบน RF 7.5.1: ตอน import Robot พิมพ์ `[ ERROR ] ... Setting variable '${AMOUNT_INPUT}' failed: String '${ITEM}' used with invalid index ... it needs to be escaped like '\[...'` แต่ข้อความใน test คือ `Variable '${AMOUNT_INPUT}' not found.` — สอนว่า **อ่าน ERROR ด้านบนของ console ก่อนข้อความของ test** · ต่อยอด (2): `Ann Lee` มี 2 แถว (`100-200-1` Active, `100-200-11` Dormant) ต้องเพิ่มเงื่อนไขอีกคอลัมน์ เช่น Status · โครง oracle: test ไม่ได้เชื่อ locator ที่ทดสอบ แต่อ่าน label ของกล่องที่ element นั้นอยู่ด้วย JavaScript (`Label Of Form Item Should Be`) — ถ้าผู้เรียนถามว่าทำไมไม่ใช้ locator ตรวจ locator ให้ชี้ว่านั่นคือการให้ตัวทำตรวจตัวเอง
+
+**3.8** → `L3_layers/locators/history_locators.resource` · `pages/history_keywords.resource` · `tests/L3_04_loanlab_history.robot` · ใบรับที่กรอกแล้ว `L3_layers/intake/payment-history.md` · ผ่าน 4/4 (2026-12-13)
+- starter ที่ยังไม่มี locator/page: `Resource file '..\pages\history_keywords.resource' does not exist.` แล้วทุก test พัง — ตั้งใจ
+- **การรอหลังเปลี่ยน filter** คือหัวใจของข้อนี้: หน้าไม่มีสัญญาณระหว่างโหลด เฉลยรอ "ผลที่คาด" ด้วย `Wait Until Keyword Succeeds ${DEFAULT_TIMEOUT} 0.2s` · วัดแล้ว: เครื่อง local ไม่ใส่การรอก็ผ่าน 2/2 รอบ (API ตอบเร็ว) แต่ตั้ง `latencyMs` 600 แล้ว test template พัง (`Several failures occurred`) ส่วนเฉลยผ่าน 4/4 — ใช้ข้อนี้สอนว่า "ผ่านบนเครื่องเรา" ไม่ได้พิสูจน์การรอ
+- test ที่ไม่ต้องรอ: test แรกเพราะ Test Setup เลือก All ทับ All (ไม่เกิด `change`) · test ว่างเพราะ `History Should Be Empty` รอ element ที่มองเห็นอยู่แล้ว
+- แถวที่ 5 `All / POSTED` → `REVERSAL    PAYMENT` (รายการกลับเป็น POSTED และการจ่าย 2,500 ยัง POSTED เรียงใหม่ไปเก่า) — วัดแล้วผ่าน
+- ผู้เรียนที่แตะ `core/` (เช่น เพิ่ม timeout ใหม่ หรือ keyword "Select Filter" กลาง) ให้ถามว่าหน้าจออื่นใช้ด้วยหรือไม่ ถ้าไม่ใช้ ให้ย้ายกลับไป `pages/` · ผู้เรียนที่ใช้ `Sleep` หลัง filter = ไม่ผ่าน
+- รัน `tools/check_keyword_calls.py solutions/workbook` แล้วเจอจริงตอนทำเฉลย: `pages/history_keywords.resource` เรียก `Lists Should Be Equal` โดยไม่ import Collections — รันผ่านเพราะไฟล์ test import Collections มาทางอ้อม (ผ่าน resource ของ API) แก้แล้วด้วย `Library Collections` ในไฟล์ page · ใช้สอนว่า resource ต้อง import สิ่งที่ตัวเองใช้ ไม่พึ่งผู้เรียก
+- ใบรับหัวข้อ 6 ที่ดี: ขอ `aria-busy` บนตารางระหว่างโหลด + ทางเลี่ยงคือรอผลที่คาด · หัวข้อ 2 ต้องบอกว่าเลขสินเชื่อ/เลขอ้างอิงอ่านจาก response ของ API
+
 ## ระดับ 4
 
 **4.1** → `L4_01_payment_rules_data_driven.robot` + `data/payment_rules.csv` + `libraries/WorkbookData.py` · คำตอบเรื่อง `--include R4`: Robot กรอง tag ก่อน DataDriver สร้าง test ทำให้ placeholder (ไม่มี tag R4) ถูกตัดทิ้งก่อน — RF 7.5.1 ตอบ "contains no tests matching tag 'R4'" · ทางแก้ที่ DataDriver บอกไว้ในเอกสารของมันเอง: option `include=` → เฉลยใช้ `--variable ROWS:R4` · ผล: `ROWS:R4` = 2 test, `"ROWS:R1 OR R2"` = 2 test, `SUITE_PROFILE:full` = 10 test (ปกติ 9 ผ่าน 1 skip)
@@ -91,6 +142,31 @@ $env:SHOPLAB_PASS = "<practice password จาก practice-app/src/seed-data.js>
 
 **5.4** → `L5_04_dryrun_guarded.robot` + `tools/check_keyword_calls.py` · ผลที่วัดได้: starter `--dryrun` ผ่าน (rc 0) · checker เจอ `Get Prodcut Id By Sku` ใน EXCEPT (rc 1) · checker กับเฉลยทั้งหมด 35 ไฟล์ 0 จุด · ชื่อที่อยู่ในตัวแปร (`Price Shuold Be Positive`) checker ตั้งใจไม่ตรวจ — ต้องอุดด้วย `Keyword Should Exist`
 
+**5.5** → `L5_05_syntax_traps_fixed.robot` · starter พัง 6/6 (2026-12-13, RF 7.5.1 + SeleniumLibrary 6.9.0) · เฉลยผ่าน 6/6:
+
+| test | ข้อความที่วัดได้ | ต้นเหตุ | ทางแก้ |
+|---|---|---|---|
+| 1 JS `//` | `Evaluating expression 'None >= 17' failed: TypeError` | บรรทัด `...` ถูกต่อเป็นโค้ดบรรทัดเดียว `//` จึงกิน `return` ไปด้วย → keyword คืน `None` เงียบ ๆ | ลบ comment `//` อธิบายใน `#` ของ Robot แทน |
+| 2 หัวข้อหน้า | `Evaluating expression "Elements Lab == 'Elements Lab'" failed: SyntaxError` | `${heading}` ถูกวางเป็นข้อความดิบ | `$heading == $TITLE` |
+| 3 รหัส `007` | `SyntaxError: leading zeros in decimal integer literals are not permitted` | `007` กลายเป็นตัวเลขของ Python | `$line_code == '007'` |
+| 4 `and` | `No keyword with name 'and' found.` | ไม่มี `AND` ตัวใหญ่ → ทุกช่องคือชื่อ keyword ที่ไม่มี argument | `AND` |
+| 5 argument บังตัวแปร | `Element 'id:loaded-text' not visible after 1 second.` | `${timeout}` กับ `${TIMEOUT}` คือตัวเดียวกันภายใน keyword (Robot ไม่สนตัวพิมพ์/ช่องว่าง/`_`) | ตั้งชื่อ argument ให้ต่างจริง (`${button_timeout}`) |
+| 6 dict ใน IF | `NameError: name 'Active' is not defined` + คำแนะนำ `Try using "$account == 'Active'"` | `${account}[status]` ถูกวางเป็นข้อความดิบ — **คำแนะนำของ Robot ผิด** (เทียบทั้ง dict กับข้อความ) | `$account['status'] == 'Active'` |
+
+`robot --dryrun` จับได้ 1 ใน 6 ข้อ (test 4 `and`) อีก 5 ข้อผ่าน dryrun เพราะพังตอนประเมินค่าขณะรัน (วัด 2026-12-13) — ใช้ต่อกับบทเรียน 5.4 · ข้อ 4 ของโจทย์: `VAR ${c} 10` แล้ว `IF ${c} == '10'` → `10 == '10'` เป็น False **ไม่มี error** เข้า ELSE (วัดแล้ว) · ข้อที่ field manual ยกมาแต่ **ไม่เกิดบน RF 7.5.1** จึงไม่ใส่ในแบบฝึก: `IF ${element}` กับ WebElement ผ่านได้ และ `[Arguments] ${report}=${REPORT}` ได้ค่าของตัวแปร suite ถูกต้อง · ข้อ `$var` ใน list comprehension กับ Python < 3.12 ทดลองไม่ได้ (เครื่องมี 3.13) จึงไม่ใส่
+
+**5.6** → `L5_06_field_traps_fixed.robot` · การ์ด `/lab` หัวข้อ 17 ใน `practice-app/public/js/lab-traps.js` · เฉลยผ่าน 5/5 สามรอบติด สองชุด (ก่อนและหลังปรับ dialog) · ผล starter ที่วัดได้ (2026-12-13) เป็นชั้น ๆ:
+
+| test | starter | แก้ mask อย่างเดียว | แก้ mask + ปิด dialog | กับดักของ test นั้นเอง |
+|---|---|---|---|---|
+| 1 เกณฑ์ของตัวเอง | พัง: 0 แทน 3 (mask) | พัง: 0 แทน 1 | พัง: 0 แทน 1 | ฟอร์มค้าง `C003` → ค้น `C003 + O-1001` → `E-NODATA` |
+| 2 อ่านหลังโหลดเสร็จ | พัง: 0 แทน 2 | **ผ่าน** | ผ่าน | mask โผล่หลังคลิก ~80 ms — `Wait Until Element Is Not Visible` ผ่านทันทีก่อนเริ่มโหลด |
+| 3 session หมดอายุ | พัง: `ElementClickInterceptedException` ที่ checkbox | พังแบบเดิม | พัง: `Expected error ... did not occur` | ไม่มี allowlist → `E-SESSION` ถูกบันทึกว่า "ไม่มีข้อมูล" |
+| 4 ค้นต่อหลัง dialog | พัง: intercepted ที่ปุ่ม Search | พังแบบเดิม | **ผ่าน** | ปิด dialog ด้วย `text()='Ok'` (ปุ่มเขียน `OK`) ใน `Run Keyword And Ignore Error` → dialog ค้างบังทุกอย่างถัดไป (โดมิโน: test 3 พังเพราะ dialog ของบรรทัดแรกใน test เดียวกัน) |
+| 5 เมนูยาว | พัง: `Group "Reports" did not expand after 3 clicks` | พังแบบเดิม | พังแบบเดิม | ตัวตรวจบังคับให้รายการอยู่ในกรอบเมนู ทั้งที่ Click Element เลื่อนหาเอง → คลิกซ้ำ = กาง/พับ/กาง แล้ว fail |
+
+ภาพหลักฐาน: ถ้าแก้ลำดับไม่ครบ (ปิด dialog ก่อนแคป) ภาพเหลือแค่ตารางว่าง (วัดแล้ว — กล่อง dialog หายทันทีที่กด OK) · เฉลยใช้ `Capture Element Screenshot` ของกล่อง dialog ก่อนปิด ได้ `evidence/dialog-C009-E-NODATA.png` และ `dialog-C001-E-SESSION.png` · ข้อ 3 ของโจทย์: ราย 3–50 = 48 ราย ถูกบันทึกว่า "ไม่มีข้อมูล" พร้อมภาพ และ suite PASS ทั้ง 50 · **สิ่งที่ค้นพบตอนทำเฉลย:** รุ่นแรกออกแบบให้ backdrop ที่กำลัง fade บังการคลิก แต่ Chrome 158 + chromedriver ปล่อยให้ WebDriver คลิกทะลุ backdrop ที่ fade อยู่ได้ (วัด 3 รอบ test ผ่าน) ทั้งที่ `elementFromPoint` ใน DevTools คืนกล่อง dialog — ส่วน dialog ที่ **เปิดอยู่เต็ม** บังทุกครั้ง จึงเปลี่ยนกับดักเป็น "dialog ไม่ถูกปิด" · `Close Error Dialog` ยังรอให้ backdrop หายเพราะใช้เวลาไม่เกิน 0.6 วินาที แต่ไม่ได้อ้างว่าเป็นทางแก้
+
 ## ระดับ 6
 
 **6.1** → `libraries/LoanLabRules.py` + `L6_01_python_library.robot` · Robot แปลง `"300"` เป็น `Decimal` และ `"2026-01-09"` เป็น `date` จาก type hint · ทุกค่าขอบตรงกับ API
@@ -102,6 +178,11 @@ $env:SHOPLAB_PASS = "<practice password จาก practice-app/src/seed-data.js>
 **6.4** ทดลองแล้วบน RF 7.5.1: `--output results/x/output.json` เขียน JSON · `--rerunfailed output.json` รับ JSON ได้ · `rebot --merge` รวม JSON สองไฟล์ได้ · Libdoc สร้าง HTML ของทั้ง library และ resource
 
 **6.5** → `tools/run_with_rc.py` · ทดลองแล้ว: ปกติ rc 0 → exit 0 · `--variable SHIPPING_FEE:99` rc 2 → exit 1 (FAILED) · `--nosuchoption` rc 252 → exit 2 (BROKEN)
+
+**6.6** → `L6_csv_logic/order_cases.py`, `order_cases_library.resource`, `test_order_cases.py`, `parity.robot`, `run_mutations.py` · ผลที่วัดได้ (2026-12-13): unit test 26/26 ใน 0.1 วินาที · parity 14/14 (13 ไฟล์ + 1 test เลือก ID 5 กรณี) · ใส่บั๊ก 8 แบบ จับได้ 8 (unit และ parity จับได้ทั้งคู่ทุกแบบ) ใช้เวลา ~11 วินาที · ตรวจว่าสคริปต์รายงานบั๊กที่หลุดได้จริง: `isdigit` → `isdecimal` ไม่มี test ครอบ ผลคือ "1 survived" และ exit 1 · เปลี่ยนบรรทัด `Resource` ของ `order_cases_usage.robot` เป็นของใหม่แล้วผ่าน 3/3 ไม่มี WARN
+- จุดที่ผู้เรียนมักพลาด: (1) ข้อความ error ที่ฝัง list — Robot พิมพ์ `${missing}` เป็น `['quantity']` (แบบ repr ของ list) ไม่ใช่ `quantity` (2) ลืม `ROBOT_SUPPRESS_NAME` → ข้อความขึ้นต้นด้วย `DataFileError:` parity จับได้ (3) `Run Keyword And Expect Error` กับข้อความที่มี `['TC-9']` แบบ glob ไม่มีวันตรง เพราะ `[...]` คือกลุ่มตัวอักษร (glob เป็นค่า default, มี `EQUALS:`/`STARTS:` ให้ใช้: REF-134) — starter รุ่นแรกของผมพังเพราะจุดนี้เอง แก้ด้วย `STARTS:` (4) เลือก ID แล้วคืนตามลำดับที่พิมพ์ ไม่ใช่ลำดับในไฟล์
+- ต่อยอด (1): parity จะพังทันทีที่แก้เลขบรรทัด — ขั้นตอนที่ปลอดภัยคือ แก้ test ที่ล็อกพฤติกรรมเดิม (`test_line_number_ignores_dropped_blank_rows_known_legacy_quirk`) ให้คาดค่าใหม่ → แก้โค้ด → ตัดแถวนั้นออกจาก parity พร้อมบันทึกว่า "ตั้งใจต่าง" → แจ้งคนที่อ่านข้อความ error · ต่อยอด (2): `'๓'.isdigit()` เป็น True และ `int('๓')` = 3 (ตรวจบน Python 3.13) ของเดิมจึงรับเลขไทย — ไม่มีคำตอบเดียว แต่ต้องมี test ที่ล็อกการตัดสินใจ
+- ที่มา: ดัดแปลงจากชุดทดลองของผู้ใช้ (โฟลเดอร์ exercises ที่เจ้าของเนื้อหาอนุญาต 2026-12-02) — เขียนใหม่ทั้งหมดบนข้อมูล ShopLab (คอลัมน์, ข้อความ error, ไฟล์ข้อมูล) ไม่มีชื่อระบบหรือคอลัมน์ของต้นฉบับ
 
 ## ระดับ 7
 
@@ -180,6 +261,13 @@ $env:SHOPLAB_PASS = "<practice password จาก practice-app/src/seed-data.js>
 **8.6** → `resources/wb_safety.resource` + `L8_06_safety_guard.robot` · 10 test ผ่าน · `--dryrun` ผ่าน · `--variable BASE_URL:https://shop.example.com` → suite setup fail, 0 ผ่าน 10 fail และไม่มีคำขอออกไป · เคสเทียบ "ไม่มีด่าน" บน Windows 11 ได้ `ConnectTimeout` หลัง 2 วินาที ไม่ใช่ `ConnectionError` (รุ่นแรกของเฉลยคาด `*ConnectionError*` แล้วพัง) จึงใช้ pattern `*Connect*`
 
 **8.7** → `tools/automate_score.py` + `tools/test_automate_score.py` · `python -m unittest discover -s solutions/workbook/tools -p "test_*.py"` = 9 test ผ่าน · ผลกับ `candidates.csv`: regression ชำระเงิน = automate (12 รอบ, 1.5 เดือน) · decision table LoanLab = automate (11 รอบ, 2.8 เดือน) · ตรวจความสวยงาม = manual (oracle) · หน้าโปรโมชัน = wait-until-stable · login OTP = blocked · รายงานสิ้นปี = manual-review-later (15 รอบ = 187.5 เดือน) · ผลบน console ตั้ง UTF-8 เอง เพราะชื่อเคสเป็นภาษาไทย (บทเรียนเดียวกับ 6.2)
+
+**8.8** → `tools/manager_report.py` + `tools/test_manager_report.py` (12 test ผ่าน) · ผลกับ nightly จริง (2026-12-13, 139/139 ผ่าน):
+- สถานะ `NOT READY` — `LL-EOD-04 (Settlement on T+1) is not covered` · อัตราผ่าน 100.0% (139 of 139) · ความครอบคลุม 83.3% ของ 12 ข้อ (ขาด LL-EOD-04 High และ LL-EOD-06 Medium) · flaky "not measured" · nightly 106.0 วินาที
+- นี่คือคำตอบของเกณฑ์ "100% แต่ไม่พร้อม": ตัวหารมาจาก `scope.csv` ไม่ใช่จาก test ที่มี · ผู้เรียนที่คำนวณความครอบคลุมจาก tag ที่เจอใน output จะได้ 100% เสมอ = ไม่ผ่าน
+- กฎสถานะในเฉลย (นโยบายตัวอย่าง): High ที่ไม่ใช่ `passing` → NOT READY · fail อื่น หรือกักกันเกิน 14 วัน/ไม่มีวันที่ → READY WITH RISKS · ไม่มี scope → UNKNOWN (exit code 2)
+- 3.8 ติด tag `LL-RPT-01/02/04` ให้ test ของหน้า Payment History เพื่อให้รายงานนับได้ — ชี้ให้ผู้เรียนเห็นว่าความครอบคลุมขึ้นกับ **tag requirement ที่ติดไว้ตั้งแต่ตอนเขียน test**
+- สคริปต์อ้าง `classify` จาก `flake_rate.py` (8.5) เพื่อให้นิยาม FLAKY มีที่เดียว
 
 ---
 

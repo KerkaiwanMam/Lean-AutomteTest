@@ -150,3 +150,31 @@ th.sortable { cursor: pointer; user-select: none; }
 .stars { color: #e3a008; letter-spacing: 1px; }
 .review { border-top: 1px solid var(--border); padding: .6rem 0; }
 footer.site-footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 2rem 1rem; }
+
+/* Elements Lab 16: locator lab */
+.ll-layout { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; }
+.ll-menu, .ll-menu ul { list-style: none; margin: 0; padding-left: .8rem; }
+.ll-menu { padding: 0; }
+.ll-sub-title, .ll-leaf { cursor: pointer; padding: .2rem 0; }
+.ll-sub-title span { font-weight: 600; }
+.ll-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .5rem; margin-bottom: .75rem; }
+.ll-item { display: flex; flex-direction: column; gap: .2rem; }
+.ll-label { font-size: .85rem; color: #4a5470; }
+.ll-readonly .ll-value { padding: .35rem 0; }
+.ll-tabs { display: flex; gap: .25rem; border-bottom: 1px solid #d5dbea; }
+.ll-tabs [role="tab"] { padding: .35rem .7rem; cursor: pointer; }
+.ll-tabs [role="tab"][aria-selected="true"] { border-bottom: 2px solid var(--primary); }
+.ll-panel { padding: .5rem 0 .75rem; }
+
+/* Elements Lab 17: field traps */
+.ft-form { align-items: flex-end; gap: .75rem; flex-wrap: wrap; }
+.ft-results { position: relative; min-height: 80px; margin: .5rem 0; }
+.ft-mask { position: absolute; inset: 0; background: rgba(255, 255, 255, .8); display: flex; align-items: center; justify-content: center; }
+.ft-layout { display: flex; gap: 1rem; align-items: flex-start; }
+.ft-sidebar { height: 140px; width: 220px; overflow: auto; border: 1px solid #d5dbea; border-radius: 8px; padding: .25rem; }
+.ft-sidebar ul { list-style: none; margin: 0; padding-left: 1rem; }
+.ft-group-title, .ft-leaf { display: block; width: 100%; text-align: left; background: none; border: 0; padding: .3rem; cursor: pointer; }
+.ft-group-title { font-weight: 600; }
+.ft-backdrop { transition: opacity .6s; }
+.ft-backdrop.ft-fading .modal { display: none; }
+.ft-backdrop.ft-fading { opacity: 0; }

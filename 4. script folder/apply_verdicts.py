@@ -46,6 +46,13 @@ def main():
         fields = list(rows[0].keys()) if rows else []
     with VERDICTS.open(encoding="utf-8-sig", newline="") as f:
         rules = [r for r in csv.DictReader(f) if r["file_suffix"] and not r["file_suffix"].startswith("#")]
+    # A `match` with an unquoted comma shifts every later cell, so the status becomes part of the match
+    # text (e.g. " 3.6"). Refuse such rules instead of writing a made-up status into the queue.
+    bad = [r for r in rules if r["status"] not in {"todo", "verified", "corrected", "outdated", "unverifiable", "internal", "skip"}]
+    for r in bad:
+        print(f"BAD RULE (status {r['status']!r}; quote a match that contains commas): "
+              f"{r['file_suffix']},{r['match']}")
+    rules = [r for r in rules if r not in bad]
 
     cited = {row["id"]: sorted(set(REF.findall(row["claim"] + " " + row["ref_ids"]))) for row in rows}
     specific = set()

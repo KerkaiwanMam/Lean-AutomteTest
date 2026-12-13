@@ -1,0 +1,13 @@
+id,title,priority
+LL-PAY-09,Every accepted payment is recorded with a reference,High
+LL-PAY-10,A rejected payment does not change the balance,High
+LL-REV-01,Only an officer can reverse,High
+LL-REV-04,Partial reversal,High
+LL-REV-07,Effect of a reversal on balance and status,Medium
+LL-REV-09,Duplicate reversal is refused,High
+LL-SEC-02,A customer sees only their own loans,High
+LL-RPT-01,Transaction history of a loan,Medium
+LL-RPT-02,Filter history by type and status,Low
+LL-RPT-04,Payment status and settlement shown,Medium
+LL-EOD-04,Settlement on T+1,High
+LL-EOD-06,EOD run result BALANCED or not,Medium
