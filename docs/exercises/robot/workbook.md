@@ -1,6 +1,6 @@
 # Robot Framework Workbook — แบบฝึกจาก 0 ถึงระดับโปร
 
-> ใช้คู่กับ **คู่มือช่าง Robot Framework** (`robot-framework-handbook.html`, 22 บท) และ **คู่มือช่าง ภาค 2 · Field Manual** (`robot-framework-field-manual.html`, 11 หัวข้อ) และโมดูล M11–M12 ของคอร์ส · 9 ระดับ (0–8) · 49 แบบฝึก · ⏱ รวมประมาณ 70 ชม. · งานที่ให้คะแนน (assignments) อยู่ใน [assignments.md](assignments.md)
+> ใช้คู่กับ **[คู่มือช่าง Robot Framework](../../site/handbook/robot-framework-handbook.html)** (22 บท) และ **[คู่มือช่าง ภาค 2 · Field Manual](../../site/handbook/robot-framework-field-manual.html)** (11 หัวข้อ) และโมดูล M11–M12 ของคอร์ส · 9 ระดับ (0–8) · 49 แบบฝึก · ⏱ รวมประมาณ 70 ชม. · งานที่ให้คะแนน (assignments) อยู่ใน [assignments.md](assignments.md)
 
 ## วิธีใช้เอกสารนี้
 

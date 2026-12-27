@@ -1,0 +1,1401 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือช่าง ภาค 2 · ลงมือเขียนเอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F2F5F2; --surface:#FFFFFF; --surface-2:#E8EEE9;
+  --ink:#131E19; --ink-2:#33443C; --muted:#5E6E67; --faint:#8A9992; --rule:#D2DDD5;
+  --accent:#16643F; --accent-2:#0E4A2E; --accent-soft:#DDEBE1;
+  --signal:#A6371F; --signal-soft:#F6E4DE; --brass:#836216; --brass-soft:#F2EBD8;
+  --code-bg:#12211B; --code-ink:#DCE7E0; --code-dim:#7C9187; --code-str:#B7D9A8;
+  --code-var:#8FD0C4; --code-sec:#E6C27A; --code-kw:#9DC0F0; --code-ctl:#E3A08A;
+  --shadow:0 1px 2px rgba(19,30,25,.05), 0 8px 24px -12px rgba(19,30,25,.18);
+  --sans:"IBM Plex Sans Thai","Segoe UI",system-ui,sans-serif;
+  --serif:"Noto Serif Thai",Georgia,serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans Thai",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0E1512; --surface:#151E1A; --surface-2:#1C2823;
+  --ink:#E2EAE5; --ink-2:#C2D0CA; --muted:#94A69E; --faint:#6D8078; --rule:#28352F;
+  --accent:#5DBF8E; --accent-2:#8AD6AD; --accent-soft:#1B2E25;
+  --signal:#E0937C; --signal-soft:#2E1F1A; --brass:#D4B265; --brass-soft:#2A2418;
+  --code-bg:#0A100D;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}}
+:root[data-theme="dark"]{
+  --paper:#0E1512; --surface:#151E1A; --surface-2:#1C2823;
+  --ink:#E2EAE5; --ink-2:#C2D0CA; --muted:#94A69E; --faint:#6D8078; --rule:#28352F;
+  --accent:#5DBF8E; --accent-2:#8AD6AD; --accent-soft:#1B2E25;
+  --signal:#E0937C; --signal-soft:#2E1F1A; --brass:#D4B265; --brass-soft:#2A2418;
+  --code-bg:#0A100D;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.78;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent-soft);color:var(--ink)}
+
+/* shell */
+.shell{display:grid;grid-template-columns:272px minmax(0,1fr)}
+.rail{position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;border-right:1px solid var(--rule);background:var(--surface);padding:24px 18px 60px 24px}
+.rail::-webkit-scrollbar{width:8px}.rail::-webkit-scrollbar-thumb{background:var(--rule);border-radius:8px}
+.brand span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.brand b{display:block;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.3;margin-top:2px}
+.toc{display:flex;flex-direction:column;gap:1px;margin-top:18px}
+.toc .part{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:16px 0 6px;padding-bottom:5px;border-bottom:1px solid var(--rule)}
+.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink-2);font-size:13.4px;line-height:1.45;padding:5px 7px;border-radius:6px;border-left:2px solid transparent}
+.toc a em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--faint);min-width:14px}
+.toc a:hover{background:var(--surface-2);color:var(--ink)}
+.toc a.on{background:var(--accent-soft);color:var(--accent-2);border-left-color:var(--accent);font-weight:600}
+.railfoot{margin-top:24px;padding-top:12px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--faint);line-height:1.6}
+.main{min-width:0;padding-bottom:110px}
+.wrap{max-width:820px;margin:0 auto;padding:0 34px}
+
+/* masthead */
+.mast{background:var(--surface);border-bottom:1px solid var(--rule);padding:60px 0 44px;position:relative;overflow:hidden}
+.mast::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--rule) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(180deg,var(--rule) 1px,transparent 1px) 0 0/32px 32px;opacity:.38;mask-image:radial-gradient(120% 80% at 82% 0%,#000 0%,transparent 66%)}
+.mast .wrap{position:relative}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent);margin-bottom:13px}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.8vw,46px);line-height:1.2;letter-spacing:-.015em;margin:0 0 16px;text-wrap:balance}
+.lede{font-size:17.5px;color:var(--muted);margin:0;max-width:62ch}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px;margin-top:28px}
+.num{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:11px 13px}
+.num b{display:block;font-family:var(--serif);font-size:23px;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+.num span{font-size:11.5px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+
+/* sections */
+section{padding:56px 0 0;scroll-margin-top:12px}
+section+section{border-top:1px solid var(--rule);margin-top:52px}
+.shead{display:flex;gap:16px;align-items:flex-start;margin-bottom:22px}
+.snum{font-family:var(--serif);font-weight:600;font-size:38px;line-height:.92;color:var(--accent);opacity:.32;min-width:54px;font-variant-numeric:tabular-nums;padding-top:3px}
+.shead h2{font-family:var(--serif);font-weight:700;font-size:clamp(24px,3.2vw,31px);line-height:1.26;margin:0 0 5px;letter-spacing:-.01em;text-wrap:balance}
+.shead .sub{font-size:14.5px;color:var(--muted);margin:0;line-height:1.6}
+h3{font-size:19px;font-weight:700;margin:34px 0 11px;text-wrap:balance}
+h4{font-size:16px;font-weight:600;margin:24px 0 7px}
+p{margin:0 0 15px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:7px}
+li::marker{color:var(--faint)}
+a{color:var(--accent-2);text-underline-offset:3px}
+strong{font-weight:600}
+em.t{font-style:normal;font-weight:600;color:var(--accent-2)}
+hr.soft{border:0;border-top:1px solid var(--rule);margin:32px 0}
+code{font-family:var(--mono);font-size:.875em;background:var(--surface-2);border:1px solid var(--rule);padding:1.5px 5px;border-radius:4px;white-space:nowrap}
+
+/* code */
+.code{background:var(--code-bg);border-radius:9px;margin:18px 0;overflow:hidden;box-shadow:var(--shadow)}
+.code .cap{display:flex;justify-content:space-between;gap:12px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:11.5px;color:var(--code-dim)}
+.code .cap b{color:var(--code-sec);font-weight:500}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;color:var(--code-ink);font-family:var(--mono);font-size:13px;line-height:1.7}
+.code pre::-webkit-scrollbar{height:9px}.code pre::-webkit-scrollbar-thumb{background:#2E3F38;border-radius:9px}
+.cli{font-family:var(--mono);font-size:12.8px;background:var(--code-bg);color:var(--code-ink);padding:12px 15px;border-radius:8px;margin:16px 0;overflow-x:auto;box-shadow:var(--shadow);line-height:1.75}
+.cli .p{color:var(--code-str)}.cli .c{color:var(--code-dim)}
+
+/* boxes */
+.box{border-radius:8px;padding:15px 18px;margin:20px 0;background:var(--surface);border:1px solid var(--rule);border-left:3px solid var(--accent)}
+.box .lbl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.box p:last-child,.box ul:last-child,.box ol:last-child{margin-bottom:0}
+.box.warn{border-left-color:var(--signal);background:var(--signal-soft)}.box.warn .lbl{color:var(--signal)}
+.box.say{border-left-color:var(--brass);background:var(--brass-soft)}.box.say .lbl{color:var(--brass)}
+.box.say q{font-style:normal;quotes:"“" "”";display:block;font-size:16px;line-height:1.75}
+
+/* tables */
+.tw{overflow-x:auto;margin:20px 0;border:1px solid var(--rule);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:10px 13px;border-bottom:1px solid var(--rule);background:var(--surface-2);white-space:nowrap}
+td{padding:10px 13px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.58}
+tr:last-child td{border-bottom:0}
+.tw.narrow table{min-width:0}
+
+/* figures */
+figure{margin:24px 0;padding:0}
+figure svg{display:block;width:100%;max-width:100%;height:auto;background:var(--surface);border:1px solid var(--rule);border-radius:9px}
+figcaption{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.6}
+figcaption b{color:var(--ink);font-weight:600}
+.dg-box{fill:var(--surface);stroke:var(--rule);stroke-width:1.2}
+.dg-fill{fill:var(--surface-2);stroke:var(--rule);stroke-width:1.2}
+.dg-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4}
+.dg-warn{fill:var(--signal-soft);stroke:var(--signal);stroke-width:1.2}
+.dg-zone{fill:none;stroke:var(--faint);stroke-width:1;stroke-dasharray:5 4}
+.dg-t{font-family:var(--sans);font-size:12.5px;font-weight:600;fill:var(--ink)}
+.dg-s{font-family:var(--sans);font-size:10.5px;fill:var(--muted)}
+.dg-m{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.dg-lbl{font-family:var(--sans);font-size:10.5px;fill:var(--accent-2);font-weight:600}
+.dg-cap{font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.12em;fill:var(--faint)}
+.dg-line{stroke:var(--faint);stroke-width:1.3;fill:none}
+.dg-line-acc{stroke:var(--accent);stroke-width:1.6;fill:none}
+.dg-dash{stroke-dasharray:5 4}
+.dg-head{fill:var(--faint)}
+.dg-head-acc{fill:var(--accent)}
+
+/* pills / lanes */
+.lanes{display:flex;flex-direction:column;gap:8px;margin:22px 0}
+.lane{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:center;border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:11px 14px}
+.lane b{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);background:var(--accent-soft);padding:4px 7px;border-radius:5px;text-align:center;font-weight:600}
+.lane span{font-size:14px;line-height:1.55;color:var(--ink-2)}
+.arr{text-align:center;color:var(--faint);font-family:var(--mono);font-size:13px;line-height:1;margin:-3px 0}
+
+/* qa */
+.qa{border:1px solid var(--rule);border-radius:9px;background:var(--surface);margin:12px 0;overflow:hidden}
+.qa summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:15.3px;line-height:1.55;list-style:none;display:flex;gap:11px;align-items:flex-start}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::before{content:"?";flex:0 0 20px;height:20px;border-radius:5px;background:var(--accent-soft);color:var(--accent-2);font-family:var(--mono);font-size:12px;font-weight:700;display:grid;place-items:center;margin-top:3px}
+.qa[open] summary{border-bottom:1px solid var(--rule);background:var(--surface-2)}
+.qa .body{padding:14px 16px 16px}
+.qa .body p:last-child,.qa .body ul:last-child{margin-bottom:0}
+.qa .body .short{font-weight:600;color:var(--accent-2);margin-bottom:10px}
+.qa summary:hover{background:var(--surface-2)}
+
+/* script */
+.step{display:grid;grid-template-columns:62px 1fr;gap:16px;border-top:1px solid var(--rule);padding:14px 0}
+.step:first-of-type{border-top:0}
+.step .t{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600;padding-top:4px;font-variant-numeric:tabular-nums}
+.step h4{margin:0 0 5px}
+.step p{margin:0 0 8px;font-size:14.6px}
+.step .say{font-size:14.3px;color:var(--ink-2);border-left:2px solid var(--brass);padding-left:12px;margin:0}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:18px 0}
+.check li{display:flex;gap:11px;align-items:flex-start;padding:10px 13px;margin:0 0 7px;background:var(--surface);border:1px solid var(--rule);border-radius:7px;font-size:14.4px;line-height:1.58}
+.check li::before{content:"";flex:0 0 14px;height:14px;margin-top:5px;border:1.5px solid var(--accent);border-radius:3.5px;background:var(--accent-soft)}
+
+.topbar{display:none}
+@media (max-width:920px){
+  .shell{grid-template-columns:1fr}
+  .rail{position:fixed;z-index:40;left:0;top:0;width:284px;transform:translateX(-100%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  .rail.open{transform:none}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--rule);padding:10px 16px}
+  .topbar button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:7px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+  .topbar b{font-family:var(--serif);font-size:15px}
+  .wrap{padding:0 20px}
+  .mast{padding:38px 0 30px}
+  .snum{font-size:29px;min-width:42px}
+  .step{grid-template-columns:52px 1fr;gap:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media print{.rail,.topbar{display:none}.shell{grid-template-columns:1fr}.qa .body{display:block!important}section{break-inside:avoid}}
+</style>
+<style>
+/* --- xpath anatomy --- */
+.xp{background:var(--code-bg);border-radius:9px;padding:16px 18px;margin:20px 0;overflow-x:auto;box-shadow:var(--shadow);
+    font-family:var(--mono);font-size:13.4px;line-height:2.05;color:var(--code-ink);white-space:pre-wrap;word-break:break-all}
+.xp i{font-style:normal;padding:2px 3px;border-radius:4px;border-bottom:2px solid}
+.xp .n{display:inline-block;min-width:15px;height:15px;line-height:15px;text-align:center;border-radius:4px;
+    font-size:10px;font-weight:700;margin-right:3px;vertical-align:1px;color:#0B140F}
+.x1{background:rgba(157,192,240,.14);border-color:#9DC0F0;color:#CADCF7}
+.x2{background:rgba(230,194,122,.14);border-color:#E6C27A;color:#F0DBB3}
+.x3{background:rgba(183,217,168,.14);border-color:#B7D9A8;color:#D3E8C8}
+.x4{background:rgba(227,160,138,.14);border-color:#E3A08A;color:#EFC6B7}
+.x5{background:rgba(143,208,196,.14);border-color:#8FD0C4;color:#BCE3DB}
+.n1{background:#9DC0F0}.n2{background:#E6C27A}.n3{background:#B7D9A8}.n4{background:#E3A08A}.n5{background:#8FD0C4}
+.xleg{display:flex;flex-direction:column;gap:8px;margin:16px 0 24px}
+.xleg > div{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;border:1px solid var(--rule);border-radius:8px;background:var(--surface);padding:11px 14px}
+.xleg b{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#0B140F;font-family:var(--mono)}
+.xleg span{font-size:14.2px;line-height:1.6}
+.xleg code{white-space:normal}
+
+/* --- do / dont --- */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.dd > div{border:1px solid var(--rule);border-radius:9px;background:var(--surface);overflow:hidden}
+.dd h5{margin:0;padding:9px 14px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+.dd .no h5{color:var(--signal);background:var(--signal-soft)}
+.dd .yes h5{color:var(--accent);background:var(--accent-soft)}
+.dd .bd{padding:12px 14px;font-size:14px}
+.dd .bd p:last-child{margin-bottom:0}
+.dd .code{margin:0;border-radius:0;box-shadow:none}
+.dd .code pre{font-size:12.2px}
+@media (max-width:760px){.dd{grid-template-columns:1fr}}
+
+/* --- numbered steps --- */
+.sflow{counter-reset:sf;margin:22px 0}
+.sflow > li{list-style:none;position:relative;padding:0 0 22px 46px;border-left:2px solid var(--rule);margin:0}
+.sflow > li:last-child{border-left-color:transparent;padding-bottom:0}
+.sflow > li::before{counter-increment:sf;content:counter(sf);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:8px;
+  background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-2);font-family:var(--mono);font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.sflow h4{margin:2px 0 6px;font-size:16.5px}
+.sflow p{margin:0 0 10px;font-size:14.8px}
+.sflow .code,.sflow .cli{margin:10px 0}
+.sflow > li > *:last-child{margin-bottom:0}
+
+/* --- chips --- */
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.chip{font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:100px;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2)}
+.chip.ok{background:var(--accent-soft);border-color:transparent;color:var(--accent-2)}
+.chip.no{background:var(--signal-soft);border-color:transparent;color:var(--signal)}
+.chip.mid{background:var(--brass-soft);border-color:transparent;color:var(--brass)}
+
+/* --- form template --- */
+.form{border:1px solid var(--rule);border-radius:9px;background:var(--surface);margin:20px 0;overflow:hidden}
+.form .fh{padding:10px 15px;background:var(--surface-2);border-bottom:1px solid var(--rule);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.form .fr{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:11px 15px;border-bottom:1px solid var(--rule);font-size:14.2px;align-items:start}
+.form .fr:last-child{border-bottom:0}
+.form .fr b{font-weight:600;color:var(--ink)}
+.form .fr span{color:var(--muted);line-height:1.58}
+@media (max-width:700px){.form .fr{grid-template-columns:1fr;gap:3px}}
+</style>
+
+</head>
+<body><!-- sanitized-by: sanitize_handbooks.py --><div style="position:sticky;top:0;z-index:9999;background:#10223a;color:#fff;font:14px/1.45 system-ui,sans-serif;padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center"><a href="../index.html#home" style="color:#fff;font-weight:700;text-decoration:underline">&larr; กลับ QA Automation Academy</a><span style="opacity:.85">ฉบับในคอร์ส: ชื่อระบบ ธนาคาร หน้าจอ เมนู ฟิลด์ คอลัมน์ และรหัสของโปรเจกต์ต้นทาง ถูกแทนด้วยชื่อสมมติ (CoreApp, Payee, 9000xx) — โค้ดสำหรับฝึกจริงให้ใช้กับ ShopLab/LoanLab</span></div>
+<div class="shell">
+<aside class="rail" id="rail">
+  <div class="brand"><span>Field Manual · ภาค 2</span><b>ลงมือเขียน<br>Robot ด้วยตัวเอง</b></div>
+  <nav class="toc" id="toc"></nav>
+  <div class="railfoot">ตัวอย่างทุกบรรทัดมาจาก<br><code style="font-size:10.5px">app-ui-tests</code><br>ของจริง ไม่ใช่ตัวอย่างสมมติ</div>
+</aside>
+<div class="main">
+<div class="topbar"><button id="menu">☰ สารบัญ</button><b>คู่มือช่าง ภาค 2</b></div>
+
+<header class="mast"><div class="wrap">
+  <div class="eyebrow">จากหัวหน้าสาย Automation ถึงน้องในทีม</div>
+  <h1>อ่านจบแล้วต้องเขียนเองได้<br>ไม่ใช่แค่แก้ของเดิมเป็น</h1>
+  <p class="lede">XPath ให้ลึกถึงระดับที่แกะเองได้ · ไฟล์ไหนใส่อะไร · ตัวแปรสำคัญทุกตัว · ขั้นตอนเขียนครั้งแรก 10 ขั้น · เพิ่มหน้าใหม่ต้องกรอกอะไร · ย้ายไปเว็บอื่นทำยังไง · และเทียบกับ Playwright / Cypress ว่าเมื่อไหร่ควรใช้อะไร</p>
+  <div class="nums">
+    <div class="num"><b>10</b><span>ขั้นตอนเขียนครั้งแรก</span></div>
+    <div class="num"><b>12</b><span>แพตเทิร์น XPath จากงานจริง</span></div>
+    <div class="num"><b>4</b><span>ที่ที่ต้องแตะตอนเพิ่มหน้า</span></div>
+    <div class="num"><b>12</b><span>เทคนิคจากการพังจริง</span></div>
+  </div>
+</div></header>
+
+<section id="s0"><div class="wrap">
+  <div class="shead"><div class="snum">00</div><div>
+    <h2>อ่านคู่มือนี้ยังไง</h2>
+    <p class="sub">พี่เขียนเรียงตามลำดับที่น้องจะเจอจริง ไม่ได้เรียงตามความยาก</p>
+  </div></div>
+
+<p>เอกสารนี้ไม่ใช่ reference ที่เปิดหาทีละหัวข้อ แต่เป็น<strong>ลำดับงานที่น้องจะทำจริง</strong> — ตั้งแต่เปิดเว็บที่ยังไม่เคยเห็น ไปจนถึงส่งมอบเทสต์ที่คนอื่นดูแลต่อได้</p>
+
+<div class="tw"><table>
+<thead><tr><th>ถ้าตอนนี้น้องอยู่ตรงนี้</th><th>อ่านหัวข้อ</th></tr></thead>
+<tbody>
+<tr><td>ยังไม่เคยเขียนเลย อยากเริ่มจากศูนย์</td><td><strong>05</strong> แล้วค่อยย้อนกลับมา <strong>02</strong> เมื่อติด locator</td></tr>
+<tr><td>เขียนได้แล้ว แต่ locator พังบ่อย</td><td><strong>02</strong> ทั้งหัวข้อ แล้วต่อ <strong>09</strong></td></tr>
+<tr><td>ไม่รู้ว่าโค้ดที่เขียนควรไปอยู่ไฟล์ไหน</td><td><strong>03</strong> และ <strong>04</strong></td></tr>
+<tr><td>ได้รับมอบหมายให้เพิ่มหน้าจอใหม่</td><td><strong>06</strong> อย่างเดียวพอ มีแบบฟอร์มให้กรอก</td></tr>
+<tr><td>จะเอาโครงนี้ไปใช้กับโปรเจกต์อื่น</td><td><strong>07</strong></td></tr>
+<tr><td>ทีมใหม่ถามว่าทำไมไม่ใช้ Playwright</td><td><strong>08</strong></td></tr>
+</tbody></table></div>
+
+<div class="box"><span class="lbl">กฎข้อเดียวที่พี่อยากให้จำก่อนอย่างอื่น</span>
+<p><em class="t">"เทสต์ที่พังแล้วบอกไม่ได้ว่าทำไม มีค่าเท่ากับเทสต์ที่ไม่ได้รัน"</em></p>
+<p style="margin-top:8px">ทุกการตัดสินใจในคู่มือนี้ — ตั้งแต่การเลือก XPath ไปจนถึงการวาง <code>TRY</code> — ย้อนกลับมาที่ประโยคนี้เสมอ ถ้าน้องเลือกไม่ถูกว่าจะทำแบบไหน ให้ถามว่า "แบบไหนทำให้คนที่มาเจอตอนตี 2 แก้เองได้"</p></div>
+</div></section>
+
+<section id="s1"><div class="wrap">
+  <div class="shead"><div class="snum">01</div><div>
+    <h2>หลักการเขียน Robot 7 ข้อ</h2>
+    <p class="sub">พี่ตัดสินใจทุกอย่างในโปรเจกต์นี้จาก 7 ข้อนี้ — ถ้าจำได้หมด น้องจะตัดสินใจแทนพี่ได้</p>
+  </div></div>
+
+<h3>1 · เขียนให้คนอ่าน ไม่ใช่ให้เครื่องรัน</h3>
+<p>เครื่องรันโค้ดห่วย ๆ ได้สบาย คนต่างหากที่รับไม่ไหว — และคนที่จะมาเจอโค้ดนี้อีก 6 เดือนก็คือน้องเอง</p>
+<div class="dd">
+<div class="no"><h5>✗ เครื่องเข้าใจ คนไม่เข้าใจ</h5><div class="code"><pre>Input Text    ${LOC1}    ${target}[0]
+Click Element    ${LOC2}
+Sleep    3
+Capture Page Screenshot</pre></div></div>
+<div class="yes"><h5>✓ อ่านแล้วรู้เรื่องทันที</h5><div class="code"><pre>Input Account Balance Search Fields
+...    ${target}[payee_account_number]
+...    ${target}[Linked_Account_Number]
+Click Account Balance Search Button
+Capture Account Balance Basic Summary
+...    account_balance_basic.png</pre></div></div>
+</div>
+
+<h3>2 · keyword หนึ่งตัวต้องอธิบายได้ใน 1 ประโยคโดยไม่ใช้คำว่า "และ"</h3>
+<p>ถ้าอธิบายแล้วต้องพูดว่า <em>"กรอกฟอร์ม และกดปุ่ม และรอผล และแคปภาพ"</em> แปลว่าควรแตกเป็น 4 ตัว แล้วมีตัวที่ 5 เป็นตัวเรียงลำดับ</p>
+<p>ข้อดีที่เห็นทันทีคือ <code>log.html</code> จะกางดูได้เป็นชั้น ๆ และตอนพังจะรู้ทันทีว่าพังที่ขั้นไหน</p>
+
+<h3>3 · ตั้งชื่อให้เดาได้โดยไม่ต้องเปิดไฟล์</h3>
+<div class="tw"><table>
+<thead><tr><th>ขึ้นต้นด้วย</th><th>สัญญาว่า</th><th>ตัวอย่างจริง</th></tr></thead>
+<tbody>
+<tr><td><code>Get ...</code></td><td>คืนค่า และ <strong>fail ถ้าไม่เจอ</strong></td><td><code>Get Visible Element</code></td></tr>
+<tr><td><code>Find ...</code></td><td>คืนค่า และ <strong>คืน <code>${None}</code> ถ้าไม่เจอ</strong></td><td><code>Find Visible Element</code></td></tr>
+<tr><td><code>Is ...</code></td><td>คืน <code>${TRUE}</code>/<code>${FALSE}</code> ไม่เปลี่ยนแปลงอะไร</td><td><code>Is Any Loading Mask Visible</code></td></tr>
+<tr><td><code>Wait Until ...</code></td><td>รอจนเงื่อนไขจริง หรือหมดเวลา</td><td><code>Wait Until Page Ready</code></td></tr>
+<tr><td><code>Capture ... For Target</code></td><td>เก็บหลักฐานของ 1 เป้าหมาย (สัญญากับชั้น flow)</td><td><code>Capture Account Balance For Target</code></td></tr>
+</tbody></table></div>
+<p>คู่ <code>Get</code>/<code>Find</code> คุ้มมาก เพราะผู้เรียกเลือกได้ตามสถานการณ์ — และ <code>Get</code> เขียนทับบน <code>Find</code> ได้เลย ไม่ต้องเขียนตรรกะซ้ำ</p>
+
+<h3>4 · คอมเมนต์ต้องตอบว่า "ทำไม" ไม่ใช่ "ทำอะไร"</h3>
+<p>"ทำอะไร" อ่านออกจากชื่อ keyword อยู่แล้ว สิ่งที่อ่านไม่ออกคือเหตุผล</p>
+<div class="code"><div class="cap"><span>resources/keywords/account_balance_keywords.resource</span><b>คอมเมนต์ที่มีค่า</b></div><pre># ทำไมต้องกรอกทั้งคู่เสมอ: หน้านี้ไม่รีเฟรชฟอร์มระหว่าง test case ถ้ากรอกแค่ช่องเดียว
+# ค่าของอีกช่องจะค้างจากเป้าหมายก่อนหน้า แล้ว Search จะกรองด้วยคู่ค่าที่ไม่สัมพันธ์กันจริง
+# ทำให้ได้ "ไม่มีข้อมูล" ทั้งที่บัญชีนั้นมีข้อมูลจริง (บั๊กจริงที่ผู้ใช้รายงาน)</pre></div>
+<p>คอมเมนต์แบบนี้ทำให้คนถัดไป<strong>ไม่ไป "แก้" สิ่งที่ตั้งใจทำ</strong> — ซึ่งเป็นความเสียหายที่เจอบ่อยกว่าที่คิด</p>
+
+<h3>5 · พังให้เร็วที่สุด และพังให้ชัดที่สุด</h3>
+<p>เรียงงานจาก "ตัวที่ตรวจได้ถูกที่สุด" ไปหา "ตัวที่แพงที่สุด" เสมอ — เห็นได้ชัดที่สุดใน Suite Setup 4 ขั้น</p>
+<div class="chips"><span class="chip ok">1 · ตรวจชื่อ environment (ไม่ใช้อะไรเลย)</span><span class="chip ok">2 · อ่าน CSV (ไม่ใช้ browser)</span><span class="chip mid">3 · ล้างโฟลเดอร์ (ต้องรู้ข้อ 2 ก่อน)</span><span class="chip no">4 · เปิด browser (แพงสุด พังบ่อยสุด)</span></div>
+<p>และเมื่อพัง ข้อความต้องมี 3 ส่วน: <strong>อะไรพัง</strong> · <strong>หลักฐานประกอบ</strong> · <strong>ไปเช็คอะไรต่อ</strong></p>
+
+<h3>6 · แยก "ข้อมูล" ออกจาก "กลไก" เสมอ</h3>
+<p>นี่คือแพตเทิร์นที่ทรงพลังที่สุดในโปรเจกต์นี้ และใช้ได้กับทุกอย่าง</p>
+<div class="tw narrow"><table>
+<thead><tr><th>ข้อมูล (แก้บ่อย)</th><th>กลไก (แทบไม่แก้)</th></tr></thead>
+<tbody>
+<tr><td><code>menu_map.resource</code> — เส้นทางเมนูของแต่ละหน้า</td><td><code>menu_actions.resource</code> — วิธีคลิกเมนูที่ใช้ได้กับทุกเส้นทาง</td></tr>
+<tr><td><code>locators/*.resource</code> — element อยู่ตรงไหน</td><td><code>core/elements.resource</code> — วิธีหา element ที่มองเห็นจริง</td></tr>
+<tr><td><code>test_data/*.csv</code> — เลขบัญชีที่จะทดสอบ</td><td><code>flows/evidence_flow.resource</code> — โครงการวนทุกเป้าหมาย</td></tr>
+</tbody></table></div>
+<p>ผลคือ <strong>เมนูที่ซ้อน 2 ชั้นกับ 4 ชั้นใช้โค้ดตัวเดียวกัน</strong> และการเพิ่มหน้าจอที่ 20 ไม่ได้เพิ่มโค้ดสักบรรทัด</p>
+
+<h3>7 · อะไรที่ unit test ได้ ให้ย้ายออกจาก Robot</h3>
+<p>เกณฑ์เดียว: <em class="t">"เขียน unit test ให้มันได้โดยไม่ต้องเปิดเบราว์เซอร์ไหม"</em> ได้ → ย้ายไป <code>.py</code></p>
+<p>ในโปรเจกต์นี้ที่ย้ายออกไปคือกฎเทียบค่าของหน้า <code>[900005]</code> — ซึ่งซับซ้อนจริง (วันที่ <code>20260801</code> ต้องถือว่าเท่ากับ <code>01/08/2026</code>, สถานะ <code>A-Active</code> ต้องเท่ากับ <code>Active</code>) ถ้าเขียนไว้ในไวยากรณ์ตาราง จะทั้งอ่านยากและทดสอบไม่ได้</p>
+<div class="box"><span class="lbl">ผลตอบแทนที่แท้จริง</span>
+<p>ไม่ใช่ความสวยงาม แต่คือ <strong>น้องทดสอบกฎนั้นได้ใน 0.2 วินาที</strong> แทนที่จะต้องต่อ VPN แล้วรอ 5 นาที — และพอเจอรูปแบบข้อมูลใหม่ ก็เพิ่มเทสต์ก่อนแล้วค่อยแก้โค้ดได้</p></div>
+</div></section>
+
+<section id="s2"><div class="wrap">
+  <div class="shead"><div class="snum">02</div><div>
+    <h2>XPath — แกะเองให้เป็น ไม่ใช่ก๊อปมาแล้วภาวนา</h2>
+    <p class="sub">หัวข้อนี้ยาวที่สุดในคู่มือโดยตั้งใจ เพราะ 70% ของเวลาที่น้องจะเสียไปกับ automation อยู่ตรงนี้</p>
+  </div></div>
+
+<h3>2.1 · XPath คืออะไรจริง ๆ</h3>
+<p>HTML ที่เบราว์เซอร์โหลดมาไม่ได้เป็นข้อความ แต่เป็น<strong>ต้นไม้</strong> (DOM tree) ที่มี node ซ้อนกันเป็นชั้น ๆ XPath คือภาษาสำหรับ "เดินไปบนต้นไม้นั้นแล้วหยิบกิ่งที่ต้องการ"</p>
+<p>ประโยค XPath หนึ่งประโยคประกอบด้วย 3 ส่วนวนซ้ำไปเรื่อย ๆ:</p>
+
+<div class="tw narrow"><table>
+<thead><tr><th>ส่วน</th><th>ตอบคำถามว่า</th><th>ตัวอย่าง</th></tr></thead>
+<tbody>
+<tr><td><strong>ตัวเชื่อม (axis)</strong></td><td>เดินไปทางไหน</td><td><code>//</code> ลูกหลานทุกชั้น · <code>/</code> ลูกชั้นเดียว · <code>..</code> พ่อ</td></tr>
+<tr><td><strong>ชนิด node</strong></td><td>หาอะไร</td><td><code>div</code>, <code>input</code>, <code>span</code>, <code>*</code> (อะไรก็ได้)</td></tr>
+<tr><td><strong>เงื่อนไข (predicate)</strong></td><td>ตัวไหนที่ใช่</td><td><code>[@id='x']</code>, <code>[contains(@class,'y')]</code></td></tr>
+</tbody></table></div>
+
+<h3>2.2 · แกะ XPath จริงจากโปรเจกต์ทีละชิ้น</h3>
+<p>นี่คือ locator ของช่อง "Payee Account Number" ในหน้า <code>[900003]</code> ซึ่งเป็นแพตเทิร์นที่ใช้ซ้ำแทบทุกหน้าในโปรเจกต์นี้ พี่แบ่งสีไว้ 5 ส่วน</p>
+
+<div class="xp"><i class="x1"><span class="n n1">1</span>//div</i><i class="x2"><span class="n n2">2</span>[contains(@class,'el-form-item')]</i><i class="x3"><span class="n n3">3</span>[.//span[contains(@class,'field_label')]</i><i class="x4"><span class="n n4">4</span>[starts-with(normalize-space(text()),'Payee Account Number')]]</i><i class="x5"><span class="n n5">5</span>//input</i></div>
+
+<div class="xleg">
+<div><b class="n1">1</b><span><code>//div</code> — หา <code>&lt;div&gt;</code> ที่อยู่ <strong>ชั้นไหนก็ได้</strong> ในเอกสาร ไม่สนว่าซ้อนอยู่ลึกแค่ไหน (<code>//</code> = descendant-or-self)</span></div>
+<div><b class="n2">2</b><span><code>[contains(@class,'el-form-item')]</code> — เอาเฉพาะ div ที่ <code>class</code> มีคำว่า <code>el-form-item</code> ต้องใช้ <code>contains</code> เพราะ class จริงมีหลายคำปนกัน เช่น <code>"el-form-item is-required app-form-item"</code></span></div>
+<div><b class="n3">3</b><span><code>[.//span[contains(@class,'field_label')]</code> — <strong>เงื่อนไขซ้อน</strong>: div ตัวนั้นต้องมี <code>&lt;span&gt;</code> ที่เป็น label อยู่ข้างใน จุด <code>.</code> หน้า <code>//</code> แปลว่า "นับจากตัวมันเอง" ไม่ใช่นับจากรากเอกสาร — <strong>ลืมจุดนี้คือบั๊กที่หาสาเหตุนานที่สุด</strong></span></div>
+<div><b class="n4">4</b><span><code>[starts-with(normalize-space(text()),'Payee Account Number')]]</code> — span ตัวนั้นต้องมีข้อความขึ้นต้นด้วยชื่อนี้ <code>normalize-space()</code> ยุบช่องว่างซ้อนให้เหลือช่องเดียวแล้วตัดหัวท้าย · ใช้ <code>starts-with</code> เพราะ label ในระบบนี้มักมีช่องว่างต่อท้าย</span></div>
+<div><b class="n5">5</b><span><code>//input</code> — พอได้กล่องฟอร์มที่ถูกตัวแล้ว ค่อยหยิบ <code>&lt;input&gt;</code> ที่อยู่ข้างในกล่องนั้น</span></div>
+</div>
+
+<div class="box"><span class="lbl">อ่านออกเสียงเป็นภาษาคนได้ว่า</span>
+<p>"หากล่องฟอร์มที่<strong>ข้างในมี label เขียนว่า Payee Account Number</strong> แล้วเอาช่องกรอกที่อยู่ในกล่องนั้น"</p>
+<p style="margin-top:8px">ถ้าน้องอ่าน XPath ของตัวเองออกเสียงเป็นประโยคภาษาคนไม่ได้ แปลว่ามันยังไม่ดีพอ — เขียนใหม่</p></div>
+
+<h3>2.3 · ทำไมต้อง "เล็งพ่อก่อนแล้วค่อยลงลูก"</h3>
+<p>นี่คือหลักที่สำคัญที่สุดของหัวข้อนี้ ฟอร์มบนหน้าเว็บมี <code>&lt;input&gt;</code> เป็นสิบตัวที่หน้าตาเหมือนกันหมด สิ่งเดียวที่แยกพวกมันออกจากกันได้คือ <strong>label ที่มนุษย์อ่าน</strong> ซึ่งไม่ได้อยู่ในตัว input แต่อยู่ใน span ข้าง ๆ</p>
+
+<figure>
+<svg viewBox="0 0 940 368" role="img" aria-label="เปรียบเทียบการเล็ง input ตรง ๆ ที่เจอหลายตัว กับการเล็งกล่องฟอร์มที่มี label ถูกต้องแล้วค่อยลง input">
+  <text x="14" y="20" class="dg-cap">DOM จริงของฟอร์มค้นหา — input 2 ตัวหน้าตาเหมือนกันทุกอย่าง</text>
+
+  <rect x="14" y="32" width="440" height="128" rx="9" class="dg-zone"/>
+  <text x="30" y="52" class="dg-m">div.el-form-item</text>
+  <rect x="30" y="62" width="408" height="38" rx="6" class="dg-fill"/>
+  <text x="46" y="86" class="dg-t">span.field_label → "Customer Number "</text>
+  <rect x="30" y="110" width="408" height="38" rx="6" class="dg-box"/>
+  <text x="46" y="134" class="dg-t">input</text>
+
+  <rect x="486" y="32" width="440" height="128" rx="9" class="dg-zone"/>
+  <text x="502" y="52" class="dg-m">div.el-form-item</text>
+  <rect x="502" y="62" width="408" height="38" rx="6" class="dg-acc"/>
+  <text x="518" y="86" class="dg-t">span.field_label → "Payee Account Number "</text>
+  <rect x="502" y="110" width="408" height="38" rx="6" class="dg-acc"/>
+  <text x="518" y="134" class="dg-t">input  ← ตัวที่เราต้องการ</text>
+
+  <rect x="14" y="184" width="912" height="52" rx="8" class="dg-warn"/>
+  <text x="30" y="206" class="dg-m">//input</text>
+  <text x="30" y="226" class="dg-s">✗ match 2 ตัว — Selenium หยิบตัวแรกให้ = กรอกลงช่อง Customer Number โดยไม่มี error อะไรเลย</text>
+
+  <rect x="14" y="252" width="912" height="72" rx="8" class="dg-acc"/>
+  <text x="30" y="274" class="dg-m">//div[contains(@class,'el-form-item')][.//span[contains(@class,'field_label')]</text>
+  <text x="30" y="292" class="dg-m">[starts-with(normalize-space(text()),'Payee Account Number')]]//input</text>
+  <text x="30" y="314" class="dg-s">✓ match 1 ตัว — เพราะกรองที่ "กล่องพ่อ" ด้วย label ที่มนุษย์อ่าน ก่อนจะลงไปหยิบลูก</text>
+
+  <text x="14" y="352" class="dg-s">หลัก: ตัวที่ระบุตัวตนได้ (label) กับตัวที่เราจะสั่งงาน (input) มักเป็นคนละ node — ให้เล็งตัวแรกก่อนเสมอ</text>
+</svg>
+<figcaption><b>แผ่นที่ 1</b> · สาเหตุที่ locator "สั้น ๆ" อย่าง <code>//input</code> อันตรายกว่า locator ยาว ๆ คือมันไม่ได้พังให้เห็น — มันหยิบตัวแรกที่เจอแล้วทำงานต่อเงียบ ๆ</figcaption>
+</figure>
+
+<h3>2.4 · 10 ฟังก์ชันและสัญลักษณ์ที่ใช้จริง (นอกนั้นแทบไม่ได้ใช้)</h3>
+<div class="tw"><table>
+<thead><tr><th>เขียน</th><th>แปลว่า</th><th>ใช้ตอนไหน</th></tr></thead>
+<tbody>
+<tr><td><code>//</code></td><td>ลูกหลานชั้นไหนก็ได้</td><td>เริ่มต้น locator แทบทุกตัว</td></tr>
+<tr><td><code>/</code></td><td>ลูกโดยตรงชั้นเดียว</td><td>เมื่อต้องกันไม่ให้ไปเจอลูกที่ซ้อนลึกกว่า</td></tr>
+<tr><td><code>.</code></td><td>ตัวมันเอง (context node)</td><td><code>.//span</code> = span ที่อยู่ใน<em>ตัวนี้</em> ไม่ใช่ทั้งหน้า</td></tr>
+<tr><td><code>@attr</code></td><td>ค่า attribute</td><td><code>@class</code>, <code>@id</code>, <code>@placeholder</code>, <code>@role</code></td></tr>
+<tr><td><code>text()</code></td><td>ข้อความของ node <strong>ตัวนั้นโดยตรง</strong></td><td>เทียบชื่อปุ่ม/label</td></tr>
+<tr><td><code>.</code> (ในฟังก์ชัน)</td><td>ข้อความของ node <strong>รวมลูกหลานทั้งหมด</strong></td><td><code>normalize-space(.)</code> เมื่อข้อความกระจายอยู่ในลูกหลายตัว</td></tr>
+<tr><td><code>contains(a, b)</code></td><td>a มี b อยู่ข้างใน</td><td>เทียบ class ที่มีหลายคำปนกัน</td></tr>
+<tr><td><code>starts-with(a, b)</code></td><td>a ขึ้นต้นด้วย b</td><td>label ที่มีช่องว่าง/เครื่องหมายต่อท้าย</td></tr>
+<tr><td><code>normalize-space(a)</code></td><td>ยุบช่องว่างซ้อนเหลือช่องเดียว + ตัดหัวท้าย</td><td><strong>ใส่แทบทุกครั้งที่เทียบข้อความ</strong></td></tr>
+<tr><td><code>not(...)</code></td><td>ไม่เข้าเงื่อนไข</td><td>ตัดตัวที่ไม่ต้องการออก</td></tr>
+</tbody></table></div>
+
+<h3>2.5 · 4 กับดักที่น้องจะเจอแน่ ๆ</h3>
+
+<h4>กับดักที่ 1 · <code>text()</code> กับ <code>.</code> ไม่เหมือนกัน</h4>
+<p>ถ้า HTML เป็น <code>&lt;div&gt;&lt;span&gt;Account&lt;/span&gt; Details&lt;/div&gt;</code></p>
+<div class="tw narrow"><table><tbody>
+<tr><td><code>normalize-space(text())</code> ของ div</td><td>ได้ <code>"Details"</code> — เอาเฉพาะข้อความที่เป็นลูกตรงของ div</td></tr>
+<tr><td><code>normalize-space(.)</code> ของ div</td><td>ได้ <code>"Account Details"</code> — รวมข้อความของลูกหลานทั้งหมด</td></tr>
+</tbody></table></div>
+<p>ในโปรเจกต์นี้ locator ของแท็บใช้ <code>normalize-space(.)</code> เพราะชื่อแท็บอาจถูกห่อด้วย span ข้างใน ส่วน locator ของ label ใช้ <code>normalize-space(text())</code> เพราะต้องการเฉพาะข้อความของ span ตัวนั้น ไม่อยากให้ค่าที่แสดงอยู่ข้าง ๆ ปนเข้ามา</p>
+<div class="code"><div class="cap"><span>resources/core/interactions.resource</span><b>locator ของแท็บ</b></div><pre>${locator}=    Set Variable    xpath://div[@role='tab'][normalize-space(.)='${tab_name}']</pre></div>
+
+<h4>กับดักที่ 2 · <code>./</code> กับ <code>.//</code> ให้ผลคนละเรื่อง</h4>
+<div class="dd">
+<div class="no"><h5>✗ ใช้ .// ผิดที่</h5><div class="bd"><p><code>[.//div[contains(@class,'el-submenu__title')]//span[...]]</code></p><p style="margin-top:8px">เมนูแม่ที่มีเมนูลูกซ้อนอยู่ข้างใน จะไป match <strong>ข้อความของเมนูลูก</strong> ด้วย → คลิกผิดตัวโดยไม่มี error</p></div></div>
+<div class="yes"><h5>✓ ใช้ ./ ลูกชั้นเดียว</h5><div class="bd"><p><code>[./div[contains(@class,'el-submenu__title')]//span[...]]</code></p><p style="margin-top:8px">บังคับว่า title ต้องเป็นลูกโดยตรงของ <code>&lt;li&gt;</code> ตัวนั้นเท่านั้น — เมนูลูกที่ซ้อนอยู่ลึกกว่าถูกตัดออก</p></div></div>
+</div>
+<p style="font-size:14px;color:var(--muted)">มาจาก <code>Get Sidebar Parent Locator</code> ใน <code>menu_actions.resource</code> — พี่เจอบั๊กนี้ตอนเมนู "Account Services" ไปคลิกโดน "Account Search" ที่อยู่ข้างใน</p>
+
+<h4>กับดักที่ 3 · <code>contains()</code> ชนกับชื่อที่ขึ้นต้นเหมือนกัน</h4>
+<p>หน้า <code>[900004]</code> มีฟิลด์ชื่อคล้ายกันเพียบ ถ้าใช้ <code>contains()</code> หรือ <code>starts-with()</code> จะไฮไลต์ผิดช่องทันที</p>
+<div class="tw"><table>
+<thead><tr><th>ถ้าเขียน</th><th>จะไปโดนอะไรด้วย</th></tr></thead>
+<tbody>
+<tr><td><code>starts-with(., 'Linked Account Status')</code></td><td>ชนกับ <code>Linked Account Status Updated On</code></td></tr>
+<tr><td><code>contains(., 'Balance')</code></td><td>ชนกับ <code>Pending Balance</code></td></tr>
+<tr><td><code>contains(., 'Repayment')</code></td><td>ชนกับ <code>Early Repayment</code></td></tr>
+<tr><td><code>contains(., 'Staff Program Code')</code></td><td>ชนกับ <strong>ค่าใน dropdown</strong> ของฟิลด์อื่นที่แสดงว่า <code>S-Staff Program Code</code></td></tr>
+</tbody></table></div>
+<div class="box warn"><span class="lbl">กฎที่พี่ตั้งไว้ในโปรเจกต์</span>
+<p><strong>ช่องกรอก</strong> (ที่ label มักมีช่องว่างต่อท้าย) → ใช้ <code>starts-with()</code> ได้ &nbsp;·&nbsp; <strong>ฟิลด์แสดงผลในแท็บ</strong> (ที่ชื่อชนกันเยอะ) → ใช้ <code>normalize-space(text())=</code> แบบตรงเป๊ะ <u>ห้ามใช้ starts-with เด็ดขาด</u></p></div>
+
+<h4>กับดักที่ 4 · อิง attribute ที่ระบบสร้างเอง</h4>
+<div class="dd">
+<div class="no"><h5>✗ พังทุก build</h5><div class="bd">
+<p><code>//*[@data-v-7f3a9c1]</code> — Vue สร้าง scoped id ใหม่ทุกครั้งที่ build</p>
+<p><code>//*[@data-uid='a8f3...']</code> — hash ที่เปลี่ยนทุกครั้งที่โหลดหน้า</p>
+<p><code>/div[3]/div[2]/span[1]</code> — เพิ่ม element เดียวตรงกลางก็เลื่อนหมด</p>
+<p><code>//*[@id='el-id-2394-17']</code> — Element-UI สร้าง id แบบรันไทม์</p>
+</div></div>
+<div class="yes"><h5>✓ ทนการเปลี่ยนแปลง</h5><div class="bd">
+<p>ข้อความที่ <strong>ผู้ใช้มองเห็น</strong> — เปลี่ยนเมื่อ business เปลี่ยน ซึ่งเป็นการเปลี่ยนที่เราควรรู้อยู่แล้ว</p>
+<p><code>@role</code> — <code>role="tab"</code>, <code>role="menuitem"</code> เป็นมาตรฐาน accessibility ไม่ค่อยเปลี่ยน</p>
+<p>class ที่มาจาก UI library (<code>el-form-item</code>, <code>el-table</code>) — เปลี่ยนเมื่ออัปเกรด library เท่านั้น</p>
+<p><code>data-testid</code> ที่<strong>ขอทีมพัฒนาใส่ให้</strong> — ทนที่สุด ถ้าขอได้ต้องขอ</p>
+</div></div>
+</div>
+
+<h3>2.6 · 12 แพตเทิร์นจากงานจริง — ก๊อปไปใช้ได้เลย</h3>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>ต้องการ</th><th>เขียนแบบนี้</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ช่องกรอกที่รู้แต่ชื่อ label</td><td><code>//div[contains(@class,'el-form-item')][.//span[starts-with(normalize-space(text()),'ชื่อ')]]//input</code></td></tr>
+<tr><td>2</td><td>ปุ่มที่รู้แต่ข้อความบนปุ่ม</td><td><code>//button[.//span[normalize-space(text())='Search']]</code></td></tr>
+<tr><td>3</td><td>แท็บตามชื่อ (ตรงเป๊ะ)</td><td><code>//div[@role='tab'][normalize-space(.)='ชื่อแท็บ']</code></td></tr>
+<tr><td>4</td><td>เมนูแม่ที่กางลูกได้</td><td><code>//li[@role='menuitem'][contains(@class,'el-submenu')][./div[contains(@class,'el-submenu__title')]//span[normalize-space(text())='ชื่อ']]</code></td></tr>
+<tr><td>5</td><td>เมนูปลายทางที่คลิกแล้วเปิดหน้า</td><td><code>//li[@role='menuitem'][contains(@class,'el-menu-item')][.//span[normalize-space(text())='ชื่อ']]</code></td></tr>
+<tr><td>6</td><td>ฟิลด์แสดงผล ไม่เอาช่องค้นหา</td><td><code>//div[contains(@class,'el-form-item')][not(.//input[starts-with(@placeholder,'Please Enter')])]</code></td></tr>
+<tr><td>7</td><td>รับได้หลายชื่อ (label เปลี่ยนไปมา)</td><td><code>[normalize-space(text())='Home Branch' or normalize-space(text())='Registered Branch']</code></td></tr>
+<tr><td>8</td><td>แถวในตารางที่คอลัมน์หนึ่งมีค่าที่ต้องการ</td><td><code>//tr[td[normalize-space(.)='H-Home Address']]</code></td></tr>
+<tr><td>9</td><td>ปุ่มในแถวนั้นของตาราง</td><td><code>//tr[td[normalize-space(.)='ค่า']]//button[contains(@class,'detail')]</code></td></tr>
+<tr><td>10</td><td>กล่องที่มีทั้ง class A และข้อความ B</td><td><code>//div[contains(@class,'A')][contains(normalize-space(.),'B')]</code> — predicate ซ้อนกัน = AND</td></tr>
+<tr><td>11</td><td>เดินขึ้นไปหาพ่อ</td><td><code>//span[text()='ชื่อ']/ancestor::div[contains(@class,'el-form-item')]</code></td></tr>
+<tr><td>12</td><td>element ถัดไปที่อยู่ระดับเดียวกัน</td><td><code>//label[text()='ชื่อ']/following-sibling::input[1]</code></td></tr>
+</tbody></table></div>
+
+<div class="box"><span class="lbl">แพตเทิร์นที่ 11 และ 12 ใช้เมื่อไหร่</span>
+<p><code>ancestor::</code> และ <code>following-sibling::</code> มีประโยชน์มากกับฟอร์มที่ label กับ input <strong>ไม่ได้อยู่ในกล่องเดียวกัน</strong> (พบบ่อยใน Bootstrap และ Ant Design) — แต่ในโปรเจกต์นี้ไม่ได้ใช้ เพราะ Element-UI ห่อ label กับ input ไว้ใน <code>el-form-item</code> เดียวกันอยู่แล้ว ซึ่งเสถียรกว่า</p></div>
+
+<h3>2.7 · วิธีหาและทดสอบ XPath ที่เร็วที่สุด</h3>
+<ol class="sflow">
+<li><h4>เปิด DevTools แล้วคลิกขวาที่ element → Inspect</h4>
+<p>ดู HTML จริงก่อน อย่าเพิ่งเขียน XPath — หาว่า <strong>อะไรคือสิ่งที่ระบุตัวตนของมัน</strong> (label? role? ข้อความ?) และ<strong>อะไรที่หน้าตาเหมือนกันอยู่ในหน้าเดียวกัน</strong></p></li>
+<li><h4>ทดสอบใน Console ด้วย <code>$x()</code></h4>
+<div class="cli">&gt; <span class="p">$x</span>("//div[@role='tab'][normalize-space(.)='Contract']")<br>&lt; <span class="c">(1) [div.el-tabs__item]</span>   <span class="c">← เจอ 1 ตัว = ใช้ได้</span><br><br>&gt; <span class="p">$x</span>("//input")<br>&lt; <span class="c">(14) [input, input, input, …]</span>   <span class="c">← เจอ 14 ตัว = ยังไม่พอ</span></div>
+<p><strong>เป้าหมายคือให้ได้ 1 ตัว</strong> ถ้าได้มากกว่านั้น ให้ถามว่า "ตัวที่ไม่ต้องการมันต่างจากตัวที่ต้องการตรงไหน" แล้วเติมเงื่อนไขนั้นเข้าไป</p></li>
+<li><h4>หรือใช้ Ctrl+F ในแท็บ Elements</h4>
+<p>วาง XPath ลงช่องค้นหา มันจะบอกว่า <code>1 of 3</code> และไฮไลต์ให้ดูทีละตัว — เห็นภาพกว่า Console และไม่ต้องพิมพ์ <code>$x()</code></p></li>
+<li><h4>อย่าใช้ "Copy XPath" ของ DevTools</h4>
+<p>มันจะได้ <code>/html/body/div[2]/div/div[3]/form/div[5]/div/input</code> ซึ่งพังทันทีที่ dev เพิ่ม div เดียว — ใช้ได้แค่ตอนสำรวจว่า element อยู่ตรงไหน ห้ามเอาลงโค้ด</p></li>
+<li><h4>ทดสอบตอนหน้าอยู่ในสภาพจริง</h4>
+<p>สภาพที่ต่างกันให้ผลต่างกัน: ก่อนกดค้นหา / หลังกดค้นหา / ตอนเปิดแท็บอื่นค้างไว้ / ตอนเปิด popup — XPath ที่เจอ 1 ตัวตอนหน้าเปล่า อาจเจอ 3 ตัวตอนเปิดหลายแท็บ</p></li>
+</ol>
+
+<div class="box warn"><span class="lbl">เรื่องที่ต้องรู้เฉพาะแอปแบบนี้</span>
+<p>แอป Vue/React ที่เปิดหลายแท็บค้างไว้ จะมี element ชุดเดียวกัน<strong>ซ้ำหลายชุดใน DOM</strong> โดยชุดที่ไม่ได้แสดงถูก "ดันออกนอกจอ" ไม่ได้ถูก <code>display:none</code> — แปลว่า <code>$x()</code> เจอ 3 ตัวเป็นเรื่องปกติ และ <code>is_displayed()</code> ของ Selenium ก็ยังตอบว่ามองเห็นทั้ง 3</p>
+<p style="margin-top:8px">โปรเจกต์นี้จึงไม่ได้แก้ที่ XPath แต่แก้ที่ชั้น <code>core/elements.resource</code> ซึ่งคัดเฉพาะตัวที่ <strong>กรอบซ้อนทับ viewport จริง</strong> — น้องเขียน XPath ให้แคบที่สุดเท่าที่ทำได้ แล้วปล่อยให้ชั้น core จัดการที่เหลือ</p></div>
+
+<h3>2.8 · CSS selector — เมื่อไหร่ใช้แทน XPath</h3>
+<div class="tw"><table>
+<thead><tr><th>สถานการณ์</th><th>ใช้</th><th>เพราะ</th></tr></thead>
+<tbody>
+<tr><td>หาจาก class / id / attribute ล้วน ๆ</td><td><strong>CSS</strong> <code>css:.el-message-box</code></td><td>สั้นกว่า อ่านง่ายกว่า เร็วกว่าเล็กน้อย</td></tr>
+<tr><td>ต้องกรองด้วย <strong>ข้อความ</strong></td><td><strong>XPath</strong></td><td>CSS ทำไม่ได้เลย — ไม่มี <code>:contains()</code> ในมาตรฐาน</td></tr>
+<tr><td>ต้องเดินขึ้นไปหาพ่อ</td><td><strong>XPath</strong> <code>ancestor::</code></td><td>CSS เดินลงอย่างเดียว (<code>:has()</code> ช่วยได้บางกรณีแต่รองรับไม่ทั่ว)</td></tr>
+<tr><td>ต้องใช้เงื่อนไขซ้อนหลายชั้น</td><td><strong>XPath</strong></td><td>predicate ซ้อนได้ไม่จำกัด</td></tr>
+</tbody></table></div>
+<p>ในโปรเจกต์นี้ใช้ CSS เฉพาะที่ <code>common_locators.resource</code> สำหรับกล่อง error (<code>css:.el-message-box</code>) ที่เหลือเป็น XPath หมด เพราะเกือบทุกที่ต้องกรองด้วยข้อความ</p>
+</div></section>
+
+<section id="s3"><div class="wrap">
+  <div class="shead"><div class="snum">03</div><div>
+    <h2>ไฟล์ไหนใส่อะไร — และห้ามใส่อะไร</h2>
+    <p class="sub">คำถามที่น้องจะถามพี่บ่อยที่สุดคือ "โค้ดนี้ควรไปอยู่ไหน" — ตารางนี้ตอบให้จบ</p>
+  </div></div>
+
+<h3>3.1 · ตารางตัดสินใจ — เปิดดูตอนไม่แน่ใจ</h3>
+<div class="tw"><table>
+<thead><tr><th>ถ้ากำลังจะเขียน…</th><th>ไปไฟล์</th></tr></thead>
+<tbody>
+<tr><td>"หน้านี้ทดสอบอะไร" · tag · ชื่อ test case</td><td><code>tests/*.robot</code></td></tr>
+<tr><td>ลำดับงานที่ <strong>ทุกหน้าใช้เหมือนกัน</strong> (วนเป้าหมาย, ดักพลาด, สลับโฟลเดอร์)</td><td><code>flows/evidence_flow.resource</code></td></tr>
+<tr><td>"หน้านี้กรอกช่องไหน กดปุ่มอะไร วนแท็บไหน"</td><td><code>keywords/&lt;หน้า&gt;_keywords.resource</code></td></tr>
+<tr><td>XPath / CSS ของ element</td><td><code>locators/&lt;หน้า&gt;_locators.resource</code></td></tr>
+<tr><td>"หน้านี้อยู่ใต้เมนูอะไร" (ข้อมูลล้วน)</td><td><code>navigation/menu_map.resource</code></td></tr>
+<tr><td>กลไกการคลิกเมนู (ใช้ได้ทุกหน้า)</td><td><code>navigation/menu_actions.resource</code></td></tr>
+<tr><td>เปิด/ปิด browser · ตรวจ environment</td><td><code>core/browser.resource</code></td></tr>
+<tr><td>การรอทุกชนิด</td><td><code>core/waits.resource</code></td></tr>
+<tr><td>หา element ที่ "มองเห็นได้จริง"</td><td><code>core/elements.resource</code></td></tr>
+<tr><td>กรอก / คลิก / สลับแท็บ ที่ใช้ร่วมกันได้ทุกหน้า</td><td><code>core/interactions.resource</code></td></tr>
+<tr><td>กล่อง error ของระบบ · การบันทึกว่าเป้าหมายพัง</td><td><code>core/dialogs.resource</code></td></tr>
+<tr><td>แคปภาพ · จัดโฟลเดอร์ภาพ</td><td><code>core/screenshots.resource</code></td></tr>
+<tr><td>ตารางที่มีแถบแบ่งหน้า (ใช้ร่วมทุกหน้า)</td><td><code>core/tables.resource</code></td></tr>
+<tr><td>วาดกรอบไฮไลต์ลงภาพ</td><td><code>core/highlights.resource</code></td></tr>
+<tr><td>ค่าคงที่ที่ใช้ร่วมทั้งโปรเจกต์</td><td><code>global_variables.resource</code></td></tr>
+<tr><td>ตรรกะที่ <strong>unit test ได้โดยไม่ต้องเปิด browser</strong></td><td><code>libraries/*.py</code></td></tr>
+<tr><td>ข้อมูลทดสอบ (เลขบัญชี, ค่าที่คาดหวัง)</td><td><code>test_data/*.csv</code></td></tr>
+<tr><td>สคริปต์ประกอบคำสั่ง / ทำรายงาน</td><td><code>tools/*.py</code></td></tr>
+</tbody></table></div>
+
+<h3>3.2 · กฎ "ห้ามใส่" ของแต่ละชั้น</h3>
+<p>การรู้ว่า<strong>ห้ามใส่อะไร</strong> สำคัญกว่ารู้ว่าใส่อะไรได้ เพราะโปรเจกต์พังจากการใส่ของผิดที่ ไม่ใช่จากการเขียนโค้ดผิด</p>
+
+<div class="tw"><table>
+<thead><tr><th>ไฟล์</th><th>ห้ามมี</th><th>เพราะ</th></tr></thead>
+<tbody>
+<tr><td><code>tests/*.robot</code></td><td>XPath · ตรรกะ · ลูปยาว ๆ</td><td>เคสต้องอ่านได้เหมือนเอกสาร 3–4 บรรทัดจบ</td></tr>
+<tr><td><code>locators/*</code></td><td>keyword ใด ๆ · <code>IF</code> · การคำนวณ</td><td>เป็น<strong>ข้อมูลล้วน</strong> ถ้ามีตรรกะเมื่อไหร่แปลว่าวางผิดชั้น</td></tr>
+<tr><td><code>menu_map.resource</code></td><td>keyword · locator</td><td>เก็บแค่ "ลำดับ label ที่ต้องคลิก" — locator ถูกประกอบให้เอง</td></tr>
+<tr><td><code>core/*</code></td><td><strong>ความรู้เกี่ยวกับหน้าจอใดหน้าจอหนึ่ง</strong></td><td>ถ้า core ต้องรู้ว่า "หน้า [900004] ทำงานยังไง" แปลว่าตรรกะนั้นควรอยู่ที่ <code>keywords/</code></td></tr>
+<tr><td><code>core/core.resource</code></td><td>keyword ของตัวเอง (แม้แต่ตัวเดียว)</td><td>เป็นไฟล์รวม import เท่านั้น — วันที่มี keyword ตัวแรกโผล่ มันจะกลายเป็นถังรวมภายใน 3 เดือน</td></tr>
+<tr><td><code>libraries/*.py</code></td><td>การ import Selenium</td><td>ถ้าแตะ Selenium เมื่อไหร่ = เขียน unit test ไม่ได้ = หมดเหตุผลที่แยกออกมา</td></tr>
+<tr><td>ทุกไฟล์</td><td>รหัสผ่าน · token · เลขบัญชีจริงของลูกค้า</td><td>ไฟล์ถูกก๊อป/แชร์/แนบไปกับผลทดสอบได้ง่ายกว่าที่คิด</td></tr>
+</tbody></table></div>
+
+<h3>3.3 · หน้าตาของไฟล์ที่เขียนดี — 3 แบบ</h3>
+
+<h4>ไฟล์ locators — ข้อมูล + เหตุผล ไม่มีตรรกะ</h4>
+<div class="code"><div class="cap"><span>resources/locators/&lt;หน้า&gt;_locators.resource</span><b>โครงมาตรฐาน</b></div><pre>*** Settings ***
+Documentation    Locators ของหน้า [รหัส]ชื่อหน้า
+...              บอกด้วยว่าหน้านี้มี element ที่ชนกับหน้าอื่นไหม และต้อง scope ยังไง
+
+*** Variables ***
+# ช่องกรอก "ชื่อฟิลด์"
+# หา input จาก label ของ form-item แทนการอิง placeholder เพราะ label เป็นข้อความที่ผู้ใช้เห็นและเสถียรกว่า
+# ใช้ starts-with() เพราะ label ในระบบนี้มักมีช่องว่างต่อท้าย
+# ไม่อิง data-v-xxxx / data-uid เพราะเป็นค่าที่เปลี่ยนทุก build
+${ชื่อฟิลด์_INPUT}    xpath://div[contains(@class,'el-form-item')][...]//input
+
+# locator สำรอง เผื่อโครงสร้าง label เปลี่ยน
+${ชื่อฟิลด์_INPUT_BY_PLACEHOLDER}    xpath://input[@placeholder='Please Enter ...']</pre></div>
+
+<div class="box"><span class="lbl">สังเกต 3 อย่างในไฟล์นี้</span>
+<ol style="margin-bottom:0">
+<li><strong>ทุก locator มีคอมเมนต์บอกว่าทำไมเลือกแบบนี้</strong> ไม่ใช่บอกว่ามันคืออะไร (ชื่อตัวแปรบอกอยู่แล้ว)</li>
+<li><strong>มี locator สำรอง</strong> ไว้ให้คนที่มาเจอตอน UI เปลี่ยน สลับใช้ได้ทันทีโดยไม่ต้องไปนั่งแกะ DOM ใหม่</li>
+<li><strong>บอกสิ่งที่รู้จาก HTML จริง</strong> เช่น "ยืนยันจากภาพหน้าจอจริงของ TC 021" — ทำให้คนถัดไปไม่ต้องไปเปิดดูซ้ำ</li>
+</ol></div>
+
+<h4>ไฟล์ keywords — ประกอบของกลางเป็นขั้นตอนของหน้านั้น</h4>
+<div class="code"><div class="cap"><span>resources/keywords/&lt;หน้า&gt;_keywords.resource</span><b>โครงมาตรฐาน</b></div><pre>*** Settings ***
+Documentation    Keywords ของหน้า [รหัส]ชื่อหน้า
+...              เก็บหลักฐาน 1 เป้าหมาย = กรอก X -> กด Search -> แคปแท็บ A, B, C
+...              **ทุก element ที่แตะบนหน้านี้ต้อง scope อยู่ใต้หน้าของตัวเอง** (ถ้าหน้านี้มีช่องชื่อซ้ำกับหน้าอื่น)
+Library          SeleniumLibrary
+Resource         ../locators/&lt;หน้า&gt;_locators.resource
+Resource         ../global_variables.resource
+Resource         ../core/core.resource          # บรรทัดเดียวได้ของกลางครบ
+
+*** Variables ***
+# ชื่อแท็บบนหน้าจอ — ต้องสะกดตรงกับที่แสดงจริง
+${แท็บ_1}    Basic Summary
+
+*** Keywords ***
+Input &lt;หน้า&gt; &lt;ฟิลด์&gt;
+    [Arguments]    ${value}
+    Input Text Into Field    ${LOCATOR}    ${value}    ชื่อฟิลด์ (หน้า [รหัส])
+
+Capture &lt;หน้า&gt; For Target
+    [Documentation]    จุดเข้าที่ flow เรียก — 1 เป้าหมาย = 1 ครั้ง
+    [Arguments]    ${target}
+    Input &lt;หน้า&gt; &lt;ฟิลด์&gt;    ${target}[คอลัมน์ใน CSV]
+    Click Search Button
+    ${no_data}=    Handle No Data Error Dialog    ชื่อไฟล์ภาพ.png    ${target}[Test Case ID]
+    IF    ${no_data}    RETURN
+    Capture Screenshot    ชื่อไฟล์ภาพ.png</pre></div>
+
+<div class="box"><span class="lbl">ชื่อ <code>Capture &lt;หน้า&gt; For Target</code> คือ "สัญญา" ระหว่างชั้น</span>
+<p>ชั้น <code>flows/</code> เรียก keyword นี้ด้วยชื่อที่ส่งมาเป็นตัวแปร (<code>Run Keyword ${capture_keyword}</code>) โดยส่ง <code>${target}</code> ให้ 1 ตัว — ทุกหน้าจอจึงต้องมี keyword ที่รับ argument เดียวชื่อรูปแบบนี้ ไม่งั้น flow เรียกไม่ได้</p>
+<p style="margin-top:8px">และเพราะเป็นการเรียกด้วยชื่อที่เป็นตัวแปร <code>robot --dryrun</code> จึงตรวจไม่ได้ — โค้ดจึงเรียก <code>Keyword Should Exist</code> ก่อน และมี unit test <code>test_flow_wiring.py</code> ตรวจซ้ำอีกชั้น</p></div>
+
+<h4>ไฟล์ test — สั้นที่สุดในโปรเจกต์</h4>
+<div class="code"><div class="cap"><span>tests/*.robot</span><b>1 เคส = 3–5 บรรทัด</b></div><pre>[รหัส] ชื่อหน้าจอ
+    [Documentation]    อธิบายว่าเคสนี้ทำอะไร คนอ่านที่ไม่เคยเห็นโค้ดต้องเข้าใจ
+    [Tags]    screen:&lt;ชื่อหน้าจอ&gt;
+    Capture Evidence For Screen    &lt;ชื่อหน้าจอ&gt;    Capture &lt;หน้า&gt; For Target
+    ...    required_field=&lt;ชื่อคอลัมน์ใน test_targets.csv&gt;</pre></div>
+</div></section>
+
+<section id="s4"><div class="wrap">
+  <div class="shead"><div class="snum">04</div><div>
+    <h2>ตัวแปรสำคัญ — ทุกตัวที่ต้องรู้จัก</h2>
+    <p class="sub">แบ่งเป็น 3 กลุ่ม: ของ Robot เอง · ของโปรเจกต์ · ของหน้าจอ</p>
+  </div></div>
+
+<h3>4.1 · ตัวแปรที่ Robot ให้มาฟรี</h3>
+<div class="tw"><table>
+<thead><tr><th>ตัวแปร</th><th>ค่า</th><th>ใช้ตอนไหน</th></tr></thead>
+<tbody>
+<tr><td><code>${CURDIR}</code></td><td>โฟลเดอร์ของ <strong>ไฟล์ที่เขียนบรรทัดนี้</strong></td><td>ทำ path ที่ไม่ผูกกับตำแหน่งที่สั่งรัน</td></tr>
+<tr><td><code>${OUTPUT DIR}</code></td><td>โฟลเดอร์ที่ส่งผ่าน <code>--outputdir</code></td><td>ตั้งที่เก็บภาพหลักฐาน</td></tr>
+<tr><td><code>${/}</code></td><td>ตัวคั่น path ของ OS</td><td>ต่อ path ให้ทำงานได้ทั้ง Windows และ Linux</td></tr>
+<tr><td><code>${TRUE}</code> <code>${FALSE}</code></td><td>bool จริงของ Python</td><td><strong>ต่างจาก</strong> <code>True</code>/<code>False</code> ที่เป็นสตริง</td></tr>
+<tr><td><code>${None}</code></td><td><code>None</code> ของ Python</td><td>คืนค่าเมื่อ "หาไม่เจอแต่ไม่ถือว่าพัง"</td></tr>
+<tr><td><code>${EMPTY}</code></td><td>สตริงว่าง</td><td>ใช้แทนการเว้นช่องเปล่าซึ่งมองด้วยตาไม่เห็น</td></tr>
+<tr><td><code>${SPACE}</code></td><td>ช่องว่าง 1 ตัว</td><td>เมื่อต้องการช่องว่างจริงในค่า</td></tr>
+</tbody></table></div>
+
+<div class="code"><div class="cap"><span>ใช้จริง 3 ตัวในบรรทัดเดียวกัน</span></div><pre>${SCREENSHOT_ROOT}    ${OUTPUT DIR}${/}screenshots
+${KEEP_SCREENSHOTS}   ${FALSE}
+${REPORT}             ${EMPTY}</pre></div>
+
+<h3>4.2 · ตัวแปรของโปรเจกต์ — <code>global_variables.resource</code></h3>
+<p>ไฟล์นี้คือ "แผงควบคุม" ของทั้งระบบ ทุกค่ามีคอมเมนต์บอกว่า<strong>ต้องแก้ไหม และแก้แล้วกระทบอะไร</strong></p>
+
+<div class="tw"><table>
+<thead><tr><th>ตัวแปร</th><th>ความหมาย</th><th>แก้เมื่อไหร่</th></tr></thead>
+<tbody>
+<tr><td><code>@{KNOWN_ENVIRONMENTS}</code></td><td>รายชื่อ environment ที่รู้จัก (<code>uat</code>, <code>sit</code>)</td><td>เมื่อมี environment ใหม่ — <strong>แก้ที่นี่ที่เดียว</strong></td></tr>
+<tr><td><code>${ENVIRONMENT}</code></td><td>environment ที่จะทดสอบ (default <code>uat</code>)</td><td>ไม่ต้องแก้ไฟล์ — ใช้ <code>--variable ENVIRONMENT:sit</code></td></tr>
+<tr><td><code>${BASE_URL}</code></td><td>URL — <strong>ประกอบจาก</strong> <code>${ENVIRONMENT}</code> อัตโนมัติ</td><td>เมื่อรูปแบบ hostname เปลี่ยน</td></tr>
+<tr><td><code>${BROWSER}</code></td><td><code>chrome</code></td><td>เมื่อเปลี่ยนเบราว์เซอร์</td></tr>
+<tr><td><code>${DEFAULT_TIMEOUT}</code></td><td>15s — เวลารอ element สูงสุด</td><td>เมื่อเน็ตช้าจริง ๆ (ไม่ใช่เพื่อกลบ flaky)</td></tr>
+<tr><td><code>${DEFAULT_IMPLICIT_WAIT}</code></td><td>5s — implicit wait ของ Selenium</td><td>ปกติไม่แตะ</td></tr>
+<tr><td><code>${LOADING_TIMEOUT}</code></td><td>30 — <strong>เพดานกรณีแย่สุด</strong> ของการรอ loading mask</td><td>ถ้าเห็น WARN บ่อยแปลว่ามี mask ค้างจริง เพิ่มค่าไม่ช่วย</td></tr>
+<tr><td><code>${RENDER_SETTLE_WAIT}</code></td><td>2s — หน่วงให้ Vue เรนเดอร์จบก่อนแคป</td><td>ถ้าภาพยังติด animation</td></tr>
+<tr><td><code>${TAB_SWITCH_SETTLE_WAIT}</code></td><td>0.5s — หน่วงหลังคลิกแท็บ ให้ mask โผล่ทัน</td><td>แทบไม่ต้องแก้ — ดูเหตุผลในหัวข้อ 09</td></tr>
+<tr><td><code>${TABLE_ROW_STABLE_SAMPLES}</code></td><td>4 — จำนวนครั้งที่แถวต้องนิ่งติดกันก่อนยอมรับ</td><td>ถ้ากรอบไฮไลต์คลุมไม่ครบแถว ให้เพิ่มค่า</td></tr>
+<tr><td><code>${HIGHLIGHT_LOOKUP_TIMEOUT}</code></td><td>2s — <strong>สั้นกว่าปกติโดยตั้งใจ</strong></td><td>ไม่ควรเพิ่ม — ไฮไลต์คือของตกแต่ง ไม่ใช่การตรวจผล</td></tr>
+<tr><td><code>${ZOOM_LEVEL}</code></td><td>80% — ย่อหน้าเว็บให้เห็นเนื้อหามากขึ้นต่อ 1 ภาพ</td><td>เมื่อภาพหลักฐานตัดเนื้อหาไป</td></tr>
+<tr><td><code>${PAGE_LOAD_WAIT}</code></td><td>20s — รอหน้าแรกโหลด widget ครบ</td><td>เมื่อระบบช้าลงจริง</td></tr>
+<tr><td><code>${SCREENSHOT_ROOT}</code></td><td>โฟลเดอร์แม่ของภาพทั้งหมด</td><td>ไม่ต้องแก้</td></tr>
+<tr><td><code>${SCREENSHOT_DIR}</code></td><td>โฟลเดอร์ปลายทาง <strong>ปัจจุบัน</strong> — สลับไปมาระหว่างรัน</td><td><strong>ห้ามอ้างเป็นโฟลเดอร์แม่</strong> ให้ใช้ <code>${SCREENSHOT_ROOT}</code></td></tr>
+<tr><td><code>${KEEP_SCREENSHOTS}</code></td><td>ห้ามล้างโฟลเดอร์ภาพรอบก่อน</td><td>ตั้งอัตโนมัติเมื่อใช้ <code>--screen</code></td></tr>
+<tr><td><code>@{NO_DATA_ERROR_CODES}</code></td><td>รหัส error ที่แปลว่า "ไม่มีข้อมูลจริง" (<code>100404</code>)</td><td>เมื่อเจอรหัสใหม่ที่แปลว่าไม่มีข้อมูล — <strong>คิดให้ดีก่อนเพิ่ม</strong></td></tr>
+<tr><td><code>${DEBUGGER_ADDRESS}</code></td><td><code>localhost:9222</code></td><td>เมื่อเปลี่ยนพอร์ตตอนเปิด Chrome</td></tr>
+<tr><td><code>${REPORT}</code></td><td>เลือกรันเฉพาะ report เดียว (default ว่าง = ทุกอัน)</td><td>ไม่ต้องแก้ — ใช้ <code>--variable REPORT:...</code></td></tr>
+</tbody></table></div>
+
+<h3>4.3 · กฎ 4 ข้อของการตั้งตัวแปรใหม่</h3>
+<ol class="sflow">
+<li><h4>ค่าเดียวกันโผล่ 2 ที่เมื่อไหร่ = ต้องเป็นตัวแปร</h4>
+<p>ไม่ใช่เพราะความสวยงาม แต่เพราะ<strong>วันหนึ่งจะมีที่ที่ลืมแก้</strong> ดูตัวอย่าง <code>${BASE_URL}</code> ที่ประกอบจาก <code>${ENVIRONMENT}</code> แทนการฮาร์ดโค้ด URL เต็ม 2 ชุด — เดิมเคยมี 2 ชุดแล้วสลับ environment ทีก็ fail ทุกครั้งเพราะเช็คกับ host ที่ฮาร์ดโค้ดไว้</p></li>
+<li><h4>ตัวแปรที่เป็น "เวลา" ต้องมีคอมเมนต์บอกว่าทำไมเป็นค่านี้</h4>
+<p>ตัวเลขเวลาที่ไม่มีเหตุผลกำกับ จะถูกคนถัดไปเพิ่มขึ้นเรื่อย ๆ ทุกครั้งที่เจอ flaky จนเทสต์ช้าเป็นชั่วโมงโดยไม่มีใครกล้าลด</p>
+<div class="code"><pre># ค่านี้คือ "เพดานกรณีแย่สุด" ไม่ใช่เวลาที่รอทุกครั้ง — ปกติจะผ่านทันทีที่ mask หาย
+# ถ้าเห็น WARN บ่อย ๆ แปลว่ามี mask ค้างจริง ไม่ใช่แค่รอไม่พอ การเพิ่มค่านี้จะยิ่งช้าลงโดยไม่ช่วยอะไร
+${LOADING_TIMEOUT}    30</pre></div></li>
+<li><h4>ตั้งชื่อ argument อย่าให้ชนกับตัวแปรระดับ suite</h4>
+<p>Robot มองชื่อตัวแปรแบบ<strong>ไม่สนตัวพิมพ์เล็ก/ใหญ่ ช่องว่าง และ underscore</strong> — <code>${REPORT}</code> กับ <code>${report}</code> คือตัวเดียวกัน ถ้าตั้ง argument ชื่อ <code>${report}</code> มันจะบัง <code>${REPORT}</code> ระดับ suite ไปเลย</p>
+<div class="dd">
+<div class="no"><h5>✗ บั๊กที่เจอจริง</h5><div class="bd"><p><code>[Arguments]    ${report}=${REPORT}</code></p><p style="margin-top:6px">ค่า default อ่านตัวเองที่ยังเป็น <code>None</code> อยู่</p></div></div>
+<div class="yes"><h5>✓ ทางแก้</h5><div class="bd"><p><code>[Arguments]    ${report_filter}=${None}</code><br>แล้วเช็คข้างในว่าถ้า <code>None</code> ค่อยอ่านจาก <code>${REPORT}</code></p></div></div>
+</div></li>
+<li><h4>ใช้ global ให้น้อยที่สุด — แต่ใช้ให้ถูกที่</h4>
+<p>ทั้งโปรเจกต์ใช้ <code>Set Global Variable</code> แค่ 3 ที่: ข้อมูลทดสอบที่โหลดครั้งเดียวตอน Suite Setup (<code>${TEST_TARGETS}</code>, <code>${REPORT_SCREENS}</code>) และโฟลเดอร์ภาพปัจจุบัน (<code>${SCREENSHOT_DIR}</code>) — ทั้งสามเป็นของที่ "ทุกเคสต้องเห็นค่าเดียวกัน" จริง ๆ</p></li>
+</ol>
+
+<h3>4.4 · การส่งค่าเข้าจากบรรทัดคำสั่ง</h3>
+<p>ค่าใน <code>*** Variables ***</code> คือ<strong>ค่าเริ่มต้นเท่านั้น</strong> — <code>--variable</code> ทับได้เสมอ นี่คือกลไกที่ทำให้ไม่ต้องแก้ไฟล์เพื่อเปลี่ยน environment</p>
+<div class="cli"><span class="p">robot</span> --variable ENVIRONMENT:sit --variable REPORT:report_0101 \<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--outputdir results tests/loan_services_tests.robot</div>
+<p>และที่สำคัญ — โค้ดต้อง<strong>ตรวจค่าที่ส่งมาว่าถูกต้องไหม</strong> ไม่ใช่รับแล้วใช้เลย:</p>
+<div class="code"><div class="cap"><span>resources/core/browser.resource</span><b>Validate Environment</b></div><pre>${known}=    Evaluate    $ENVIRONMENT in $KNOWN_ENVIRONMENTS
+IF    not ${known}
+    Fail    ไม่รู้จัก environment "${ENVIRONMENT}" — ที่รองรับตอนนี้: @{KNOWN_ENVIRONMENTS}
+    ...    (ตั้งค่าผ่าน --variable ENVIRONMENT:&lt;ชื่อ&gt;) ถ้าเป็น environment ใหม่จริง
+    ...    ให้เพิ่มชื่อลงใน @{KNOWN_ENVIRONMENTS} ที่ resources/global_variables.resource ก่อน
+END</pre></div>
+<p>ถ้าไม่มีบรรทัดนี้ การพิมพ์ <code>UAT</code> ตัวใหญ่จะทำให้ได้ URL ที่ไม่มีจริง แล้วไปพังตอนรอหน้าโหลดด้วยข้อความที่ชวนให้เข้าใจผิดว่าเป็นปัญหา VPN</p>
+</div></section>
+
+<section id="s5"><div class="wrap">
+  <div class="shead"><div class="snum">05</div><div>
+    <h2>เขียนครั้งแรก — ทำอะไรก่อน ทำอะไรหลัง</h2>
+    <p class="sub">สมมติว่าน้องได้เว็บที่ไม่เคยเห็นมาหนึ่งหน้า และต้องทำให้มันทดสอบอัตโนมัติได้</p>
+  </div></div>
+
+<h3>5.1 · วงจรที่น้องจะวนอยู่ตลอด — และทำไมลำดับสำคัญ</h3>
+
+<figure>
+<svg viewBox="0 0 940 320" role="img" aria-label="วงจรการเขียนเทสต์หนึ่งหน้าจอ จากการสำรวจ DOM ไปจนถึงการรันจริงและอ่าน log แล้ววนกลับ">
+  <defs><marker id="pa1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker>
+  <marker id="pa2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head-acc"/></marker></defs>
+
+  <rect x="14" y="34" width="206" height="60" rx="8" class="dg-box"/>
+  <text x="30" y="58" class="dg-t">① สำรวจ DOM</text>
+  <text x="30" y="78" class="dg-s">DevTools · $x() · หา 1 ตัว</text>
+
+  <rect x="254" y="34" width="206" height="60" rx="8" class="dg-box"/>
+  <text x="270" y="58" class="dg-t">② เขียน locator</text>
+  <text x="270" y="78" class="dg-s">ไฟล์ locators + คอมเมนต์เหตุผล</text>
+
+  <rect x="494" y="34" width="206" height="60" rx="8" class="dg-box"/>
+  <text x="510" y="58" class="dg-t">③ เขียน keyword</text>
+  <text x="510" y="78" class="dg-s">ประกอบของกลางจาก core/</text>
+
+  <rect x="734" y="34" width="192" height="60" rx="8" class="dg-box"/>
+  <text x="750" y="58" class="dg-t">④ robot --dryrun</text>
+  <text x="750" y="78" class="dg-s">ตรวจ import + ไวยากรณ์</text>
+
+  <line x1="224" y1="64" x2="250" y2="64" class="dg-line" marker-end="url(#pa1)"/>
+  <line x1="464" y1="64" x2="490" y2="64" class="dg-line" marker-end="url(#pa1)"/>
+  <line x1="704" y1="64" x2="730" y2="64" class="dg-line" marker-end="url(#pa1)"/>
+
+  <text x="14" y="124" class="dg-s">① – ④ ใช้เวลารวมไม่ถึง 1 นาที · ไม่ต้องต่อ VPN · ไม่ต้องเปิดเบราว์เซอร์ — วนซ้ำตรงนี้ให้มากที่สุด</text>
+
+  <line x1="830" y1="98" x2="830" y2="176" class="dg-line" marker-end="url(#pa1)"/>
+
+  <rect x="734" y="180" width="192" height="60" rx="8" class="dg-acc"/>
+  <text x="750" y="204" class="dg-t">⑤ รันจริง 1 เคส</text>
+  <text x="750" y="224" class="dg-s">--test "ชื่อเคส"</text>
+
+  <rect x="494" y="180" width="206" height="60" rx="8" class="dg-box"/>
+  <text x="510" y="204" class="dg-t">⑥ อ่าน log.html</text>
+  <text x="510" y="224" class="dg-s">กางบรรทัดแดงลงไปชั้นล่างสุด</text>
+
+  <rect x="254" y="180" width="206" height="60" rx="8" class="dg-box"/>
+  <text x="270" y="204" class="dg-t">⑦ แก้ตรงต้นเหตุ</text>
+  <text x="270" y="224" class="dg-s">locator? การรอ? หรือ scope ผิดหน้า</text>
+
+  <line x1="730" y1="210" x2="704" y2="210" class="dg-line" marker-end="url(#pa1)"/>
+  <line x1="490" y1="210" x2="464" y2="210" class="dg-line" marker-end="url(#pa1)"/>
+  <polyline points="250,210 120,210 120,102" class="dg-line-acc dg-dash" marker-end="url(#pa2)"/>
+  <text x="128" y="160" class="dg-lbl">วนกลับไปข้อ ①</text>
+
+  <text x="494" y="270" class="dg-s" style="fill:var(--signal)">⑤ แพงที่สุด: ต่อ VPN + login SSO + ไล่คลิกเมนู = หลายนาทีต่อรอบ</text>
+  <rect x="14" y="282" width="912" height="30" rx="7" class="dg-fill"/>
+  <text x="30" y="302" class="dg-t">กฎ: ทุกอย่างที่ตรวจได้ก่อนถึงข้อ ⑤ ต้องถูกตรวจให้หมดก่อน — นี่คือเหตุผลเดียวกับที่ Suite Setup เรียง 4 ขั้นแบบนั้น</text>
+</svg>
+<figcaption><b>แผ่นที่ 2</b> · มือใหม่มักกระโดดไปข้อ ⑤ ทันที แล้วเสียเวลารอบละหลายนาทีเพื่อรู้ว่าพิมพ์ชื่อ keyword ผิด — คนที่ทำงานเร็วคือคนที่วนอยู่ใน ① – ④ ให้นานที่สุดก่อนจะแตะข้อ ⑤</figcaption>
+</figure>
+
+<h3>5.2 · 10 ขั้นตอนตั้งแต่ศูนย์</h3>
+<ol class="sflow">
+
+<li><h4>เปิดเว็บแล้วทำงานด้วยมือ 1 รอบ จดทุกขั้นตอน</h4>
+<p>อย่าเพิ่งแตะโค้ด นั่งทำงานที่จะ automate ด้วยมือจริง ๆ แล้วจดว่า: คลิกอะไรบ้างตามลำดับ · กรอกช่องไหน · ต้องรออะไรบ้าง · หน้าจอบอกว่าเสร็จแล้วยังไง · ถ้าไม่มีข้อมูลมันขึ้นอะไร</p>
+<p><strong>ข้อที่คนข้ามบ่อยที่สุดคือข้อสุดท้าย</strong> — เคสที่ไม่มีข้อมูลคือเคสที่ทำให้สคริปต์พังมากที่สุด</p></li>
+
+<li><h4>ตัดสินใจว่า "1 test case = อะไร"</h4>
+<p>นี่คือการตัดสินใจที่ย้อนกลับมาแก้ยากที่สุด เลือกจาก 2 แบบ:</p>
+<div class="tw narrow"><table><tbody>
+<tr><td><strong>1 เคส = 1 หน้าจอ</strong></td><td>เปิดเมนูครั้งเดียว วนทุกข้อมูล — เร็วกว่ามากเมื่อการนำทางแพง <em>(โปรเจกต์นี้เลือกแบบนี้)</em></td></tr>
+<tr><td><strong>1 เคส = 1 ชุดข้อมูล</strong></td><td>รายงานอ่านง่ายกว่า แต่ละแถวพังแยกกัน — เหมาะเมื่อการนำทางถูก</td></tr>
+</tbody></table></div>
+<p>ถามตัวเองว่า <em>"การเปิดหน้าจอใหม่ใช้เวลากี่วินาที"</em> ถ้าเกิน 5 วินาที ให้เลือกแบบแรก</p></li>
+
+<li><h4>สำรวจ DOM แล้วหา XPath ให้ได้ 1 ตัวต่อ element</h4>
+<p>ใช้วิธีในหัวข้อ 02 — เปิด DevTools, ทดสอบด้วย <code>$x()</code>, ทดสอบซ้ำในสภาพหน้าจอที่ต่างกัน</p>
+<p>ตอนนี้ยังไม่ต้องเขียนโค้ด แค่ได้ XPath ที่มั่นใจ 3–5 ตัว: <span class="chips" style="display:inline-flex;margin:0"><span class="chip">ช่องค้นหา</span><span class="chip">ปุ่มค้นหา</span><span class="chip">สัญญาณว่าโหลดเสร็จ</span><span class="chip">แท็บ (ถ้ามี)</span></span></p></li>
+
+<li><h4>สร้างโครงไฟล์ 3 ไฟล์</h4>
+<div class="cli">resources/locators/&lt;หน้า&gt;_locators.resource<br>resources/keywords/&lt;หน้า&gt;_keywords.resource<br>tests/&lt;กลุ่ม&gt;_tests.robot</div>
+<p>ถ้ายังไม่มีชั้น <code>core/</code> ให้เริ่มจาก 3 ไฟล์นี้ก่อน — <strong>อย่าพยายามสร้าง 6 ชั้นตั้งแต่วันแรก</strong> ชั้นที่เหลือจะโผล่มาเองตอนน้องเขียนหน้าที่ 2 แล้วเห็นว่าอะไรซ้ำ</p></li>
+
+<li><h4>เขียนเคสแรกให้ "เปิดหน้าได้" เท่านั้น</h4>
+<p>ยังไม่ต้องกรอกอะไร ยังไม่ต้องตรวจอะไร แค่เปิดเบราว์เซอร์ ไปหน้านั้น แล้วแคปภาพ 1 ใบ</p>
+<div class="code"><pre>*** Test Cases ***
+เปิดหน้าได้ไหม
+    Open Browser    ${BASE_URL}    ${BROWSER}
+    Capture Page Screenshot
+    Close All Browsers</pre></div>
+<p>เป้าหมายของขั้นนี้คือ<strong>พิสูจน์ว่าสภาพแวดล้อมพร้อม</strong> — chromedriver ตรงเวอร์ชันไหม เข้าเว็บได้ไหม ต้อง login ก่อนไหม ถ้าติดตรงนี้ ติดเรื่องสภาพแวดล้อม ไม่ใช่เรื่องโค้ด</p></li>
+
+<li><h4>เติมทีละขั้น รันทุกครั้งที่เติม</h4>
+<p>กรอก 1 ช่อง → รัน → กดปุ่ม → รัน → แคป → รัน &nbsp;<strong>อย่าเขียนรวดเดียว 50 บรรทัดแล้วค่อยรัน</strong> เพราะพอพังจะไม่รู้ว่าพังเพราะบรรทัดไหน</p>
+<p>ตอนนี้ยังเขียนทุกอย่างในไฟล์เดียวได้ ยังไม่ต้องแยกชั้น</p></li>
+
+<li><h4>ใส่การรอที่ถูกต้อง แทนที่จะใส่ Sleep</h4>
+<p>ตอนนี้เทสต์น่าจะผ่านบ้างไม่ผ่านบ้าง — <strong>อย่าแก้ด้วยการเพิ่ม <code>Sleep</code></strong> ให้หาว่า "หน้าจอบอกว่าพร้อมแล้วด้วยอะไร" แล้วรอสิ่งนั้น</p>
+<div class="tw narrow"><table><tbody>
+<tr><td>มี loading mask</td><td>รอจน mask หายไปจากจอจริง</td></tr>
+<tr><td>ไม่มี mask แต่มีฟิลด์ที่ backend เติมค่าให้</td><td>รอจนฟิลด์นั้นมีค่า <em>(หน้า [900004] ใช้วิธีนี้)</em></td></tr>
+<tr><td>ตารางทยอยเรนเดอร์</td><td>รอจนจำนวนแถวนิ่งติดกัน N ครั้ง</td></tr>
+<tr><td>ไม่มีสัญญาณอะไรเลยจริง ๆ</td><td><code>Sleep</code> ได้ — <strong>แต่ต้องเขียนคอมเมนต์ว่ารออะไรอยู่</strong></td></tr>
+</tbody></table></div></li>
+
+<li><h4>แยกไฟล์เมื่อเขียนหน้าที่ 2</h4>
+<p>ตอนเขียนหน้าที่ 2 น้องจะเห็นเองว่าอะไรซ้ำ — <strong>ตอนนั้นค่อยแยก ไม่ใช่ก่อนหน้านั้น</strong> ลำดับที่คุ้มที่สุด:</p>
+<div class="chips"><span class="chip ok">1. แยก locator ออกก่อน</span><span class="chip ok">2. แยก core (รอ/คลิก/แคป)</span><span class="chip ok">3. แยก flow ตอนเขียนหน้าที่ 3</span><span class="chip mid">4. ย้ายข้อมูลไป CSV ตอนมีคนอื่นต้องเพิ่มเคส</span></div></li>
+
+<li><h4>ใส่ข้อความ Fail ที่บอกวิธีแก้</h4>
+<p>สูตร 3 ส่วน: <strong>อะไรพัง</strong> + <strong>หลักฐานประกอบ</strong> + <strong>ไปเช็คอะไรต่อ</strong></p>
+<div class="dd">
+<div class="no"><h5>✗ ไร้ประโยชน์</h5><div class="code"><pre>Fail    Element not found</pre></div></div>
+<div class="yes"><h5>✓ แก้เองได้ตอนตี 2</h5><div class="code"><pre>Fail    ไม่เจอ "${element_name}" ที่มองเห็นได้จริง
+...    ภายใน ${timeout} (เจอใน DOM ${count} ตัว
+...    แต่ถูกซ่อนทั้งหมด) — เช็คว่าคลิกเมนูแม่
+...    เพื่อกาง submenu แล้วหรือยัง</pre></div></div>
+</div>
+<p><code>เจอใน DOM ${count} ตัว</code> คือหัวใจ — ตัวเลข <code>0</code> กับ <code>3</code> บอกคนละเรื่องกันคนละขั้ว (locator ผิด vs อยู่ผิดหน้า)</p></li>
+
+<li><h4>เขียนชุดตรวจที่รันได้โดยไม่ต้องเปิดเบราว์เซอร์</h4>
+<p>ขั้นสุดท้ายและเป็นขั้นที่แยกมืออาชีพออกจากมือสมัครเล่น</p>
+<div class="cli"><span class="p">robot</span> --dryrun tests/              <span class="c"># import + ไวยากรณ์</span><br><span class="p">robot</span> tests/unit/*.robot           <span class="c"># ตรรกะที่ไม่ต้องใช้ browser</span><br><span class="p">python</span> -m unittest discover -s tests/unit  <span class="c"># library Python</span></div>
+<p><strong>อย่าลืมช่องโหว่:</strong> <code>--dryrun</code> ไม่ตรวจอะไรที่อยู่ในบล็อก <code>TRY</code> และ <code>EXCEPT</code> เลย — ถ้าโปรเจกต์ห่อทุกเคสด้วย <code>TRY</code> ต้องเขียนเทสต์ที่ไล่ตรวจชื่อ keyword ทั้งโปรเจกต์มาปิดช่องนี้</p></li>
+</ol>
+
+<div class="box warn"><span class="lbl">3 อย่างที่มือใหม่ทำแล้วเสียเวลาที่สุด</span>
+<ol style="margin-bottom:0">
+<li><strong>ออกแบบ 6 ชั้นตั้งแต่ก่อนเขียนเคสแรก</strong> → ได้ชั้นที่ไม่มีใครใช้ และชั้นที่ต้องการจริงกลับไม่มี</li>
+<li><strong>เขียน 50 บรรทัดแล้วค่อยรัน</strong> → พังแล้วไม่รู้ว่าบรรทัดไหน เสียเวลาไล่ทีละบรรทัดอยู่ดี</li>
+<li><strong>เจอ flaky แล้วเพิ่ม Sleep</strong> → เทสต์ช้าลงเรื่อย ๆ และยังพังอยู่ เพราะไม่ได้แก้ต้นเหตุ</li>
+</ol></div>
+</div></section>
+
+<section id="s6"><div class="wrap">
+  <div class="shead"><div class="snum">06</div><div>
+    <h2>เพิ่มหน้าจอใหม่ — แตะ 4 ที่ กรอกอะไรบ้าง</h2>
+    <p class="sub">งานที่น้องจะได้รับมอบหมายบ่อยที่สุด — ทำตามนี้ใช้เวลาไม่เกินครึ่งวัน</p>
+  </div></div>
+
+<figure>
+<svg viewBox="0 0 940 412" role="img" aria-label="ชื่อหน้าจอตัวเดียวผูก 4 ไฟล์เข้าด้วยกัน ได้แก่ menu map, report screens csv, ไฟล์ keywords กับ locators และไฟล์ test">
+  <defs><marker id="pb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="dg-head"/></marker></defs>
+
+  <rect x="14" y="34" width="304" height="72" rx="8" class="dg-box"/>
+  <text x="30" y="58" class="dg-m">navigation/menu_map.resource</text>
+  <text x="30" y="78" class="dg-t">เส้นทางเมนูที่ต้องคลิกไล่ลงไป</text>
+  <text x="30" y="96" class="dg-s">key = ชื่อหน้าจอ</text>
+
+  <rect x="622" y="34" width="304" height="72" rx="8" class="dg-box"/>
+  <text x="638" y="58" class="dg-m">test_data/report_screens.csv</text>
+  <text x="638" y="78" class="dg-t">report ไหนต้องแคปหน้านี้บ้าง</text>
+  <text x="638" y="96" class="dg-s">คอลัมน์ Screen = ชื่อหน้าจอ</text>
+
+  <rect x="14" y="306" width="304" height="72" rx="8" class="dg-box"/>
+  <text x="30" y="330" class="dg-m">keywords/ + locators/</text>
+  <text x="30" y="350" class="dg-t">ไฟล์คู่ใหม่ของหน้านี้</text>
+  <text x="30" y="368" class="dg-s">ตั้งชื่อไฟล์ตามชื่อหน้าจอ</text>
+
+  <rect x="622" y="306" width="304" height="72" rx="8" class="dg-box"/>
+  <text x="638" y="330" class="dg-m">tests/*.robot</text>
+  <text x="638" y="350" class="dg-t">บล็อก test case 3–5 บรรทัด</text>
+  <text x="638" y="368" class="dg-s">tag screen:ชื่อหน้าจอ</text>
+
+  <rect x="336" y="172" width="268" height="72" rx="9" class="dg-acc"/>
+  <text x="470" y="198" class="dg-t" text-anchor="middle">ชื่อหน้าจอ 1 ชื่อ</text>
+  <text x="470" y="222" class="dg-m" text-anchor="middle">account_balance_list</text>
+
+  <line x1="336" y1="186" x2="238" y2="112" class="dg-line" marker-end="url(#pb1)"/>
+  <line x1="604" y1="186" x2="702" y2="112" class="dg-line" marker-end="url(#pb1)"/>
+  <line x1="336" y1="230" x2="238" y2="300" class="dg-line" marker-end="url(#pb1)"/>
+  <line x1="604" y1="230" x2="702" y2="300" class="dg-line" marker-end="url(#pb1)"/>
+
+  <text x="14" y="140" class="dg-s">ชื่อเดียวกันเป๊ะทั้ง 4 ที่ — สะกดต่างแม้แต่ตัวเดียวคือหาไม่เจอ</text>
+  <text x="14" y="400" class="dg-s" style="fill:var(--accent-2)">ในฐานข้อมูลที่ออกแบบไว้ ความสอดคล้องนี้จะกลายเป็น screen_key ที่มี UNIQUE + FK บังคับให้แทนการสะกดตรงกันด้วยมือ 4 ครั้ง</text>
+</svg>
+<figcaption><b>แผ่นที่ 3</b> · ชื่อหน้าจอไม่ได้เป็นแค่ชื่อ — มันคือ <em class="t">คีย์</em> ที่ผูก 4 ไฟล์เข้าด้วยกัน เดิมหน้าเดียวเคยมี 3 ชื่อ (key ใน CSV / ชื่อ keyword / ชื่อตัวแปร locator) ทำให้ต้องท่องจำการแปลงชื่อไปมา</figcaption>
+</figure>
+
+<h3>6.1 · แบบฟอร์ม — กรอกให้ครบก่อนเริ่มเขียนโค้ด</h3>
+<p>พี่ให้น้องกรอกตารางนี้ก่อนทุกครั้ง ถ้ากรอกไม่ได้แปลว่ายังสำรวจหน้าจอไม่พอ และถ้าเขียนไปเลยจะต้องมารื้อทีหลัง</p>
+
+<div class="form">
+<div class="fh">ข้อมูลที่ต้องมีก่อนเขียนหน้าใหม่</div>
+<div class="fr"><b>ชื่อหน้าจอ (key)</b><span>ตัวพิมพ์เล็ก คั่นด้วย <code>_</code> เช่น <code>account_balance_list</code> — จะใช้ซ้ำ 4 ที่</span></div>
+<div class="fr"><b>รหัส + ชื่อจริงบนจอ</b><span>เช่น <code>[900001]Account Balance Overview</code> — ต้องสะกดตรงเป๊ะรวมวงเล็บเหลี่ยม ไม่มีเว้นวรรคหลัง <code>]</code></span></div>
+<div class="fr"><b>เส้นทางเมนู</b><span>ลำดับ label ที่ต้องคลิกไล่ลงไป ตัวสุดท้ายคือรายการที่คลิกแล้วเปิดหน้าจริง</span></div>
+<div class="fr"><b>ช่องที่ใช้ค้นหา</b><span>ชื่อ label บนจอ + ชื่อคอลัมน์ใน <code>test_targets.csv</code> ที่จะเอาค่ามาใส่</span></div>
+<div class="fr"><b>วิธีส่งคำค้น</b><span>กดปุ่ม <code>Search</code> หรือกด <code>Enter</code> — ต่างกันตรงที่แบบกด Enter มักไม่มี loading mask ให้รอ</span></div>
+<div class="fr"><b>สัญญาณว่าโหลดเสร็จ</b><span>loading mask? ฟิลด์ที่ backend เติมค่าให้? จำนวนแถวในตาราง? — <strong>ข้อนี้สำคัญที่สุด</strong></span></div>
+<div class="fr"><b>แท็บที่ต้องแคป</b><span>ชื่อแท็บตามที่แสดงบนจอ + ลำดับ + แต่ละแท็บแคปกี่ภาพ</span></div>
+<div class="fr"><b>ฟิลด์ที่ต้องไฮไลต์</b><span>ชื่อ label ตรงเป๊ะ + อยู่แท็บไหน — และเช็คว่ามีชื่อฟิลด์อื่นที่ขึ้นต้นเหมือนกันไหม</span></div>
+<div class="fr"><b>เคสไม่มีข้อมูล</b><span>ระบบขึ้นอะไร? รหัส error อะไร? — ถ้ายังไม่เคยเห็น ให้ลองค้นด้วยเลขมั่ว ๆ ดู</span></div>
+<div class="fr"><b>element ที่ชนกับหน้าอื่น</b><span>ช่อง/ปุ่มที่ชื่อเหมือนกับหน้าที่เปิดค้างไว้ — ถ้ามี ต้อง scope locator ใต้หน้าของตัวเอง</span></div>
+<div class="fr"><b>report ที่ใช้หน้านี้</b><span>รายชื่อคั่นด้วย <code>;</code> หรือ <code>*</code> ถ้าทุก report ใช้</span></div>
+</div>
+
+<h3>6.2 · ลงมือ — 4 ที่ตามลำดับ</h3>
+<ol class="sflow">
+<li><h4>เพิ่มเส้นทางเมนู</h4>
+<div class="code"><div class="cap"><span>resources/navigation/menu_map.resource</span></div><pre>@{PATH_ACCOUNT_BALANCE_LIST}
+...    Account Services
+...    Account Search
+...    [900001]Account Balance Overview
+
+&{MENU_PATHS}
+...    account_balance_list=${PATH_ACCOUNT_BALANCE_LIST}</pre></div>
+<p><strong>ไม่ต้องเขียน keyword และไม่ต้องเพิ่ม locator ของเมนูเลย</strong> — <code>Open Screen</code> จะไล่คลิกให้เองตามลำดับนี้ โดยประกอบ locator จาก label ให้</p>
+<p>label ต้องสะกดตรงกับที่แสดงบนจอเป๊ะ ๆ รวมเลขในวงเล็บเหลี่ยม เพราะทั้งการหา element และการตรวจว่าเมนูกางแล้วใช้การเทียบข้อความแบบตรงตัว</p></li>
+
+<li><h4>สร้างไฟล์ locators</h4>
+<div class="code"><div class="cap"><span>resources/locators/account_balance_locators.resource</span></div><pre>*** Settings ***
+Documentation    Locators ของหน้า [900001]Account Balance Overview
+...              **หน้านี้มีช่อง Payee Account Number ชื่อเดียวกับหน้า [900003]/[900004]**
+...              ทุก locator จึง scope อยู่ใต้ container ของหน้านี้เท่านั้น
+
+*** Variables ***
+# container ของหน้านี้ — ใช้เป็นฐานของทุก locator ในไฟล์
+${ACCOUNT_BALANCE_PAGE}    xpath://div[contains(@class,'...')][...]
+
+${ACCOUNT_BALANCE_PAYEE_ACCOUNT_NUMBER_INPUT}
+...    ${ACCOUNT_BALANCE_PAGE}\[.//div[contains(@class,'el-form-item')]
+...    [.//span[starts-with(normalize-space(text()),'Payee Account Number')]]//input]</pre></div>
+<div class="box warn"><span class="lbl">ต้อง escape <code>[</code> ตัวแรกหลังชื่อตัวแปร</span>
+<p>เขียน <code>\[</code> ไม่งั้น Robot จะอ่าน <code>${VAR}[...]</code> เป็นการเข้าถึงสมาชิกของตัวแปร (item access) แล้วพังด้วยข้อความที่ไม่เกี่ยวกับ XPath เลย</p></div></li>
+
+<li><h4>สร้างไฟล์ keywords</h4>
+<div class="code"><div class="cap"><span>resources/keywords/account_balance_keywords.resource</span></div><pre>*** Settings ***
+Library          SeleniumLibrary
+Resource         ../locators/account_balance_locators.resource
+Resource         ../global_variables.resource
+Resource         ../core/core.resource
+
+*** Variables ***
+${ACCOUNT_BALANCE_BASIC_TAB}      Basic Summary
+${ACCOUNT_BALANCE_DETAILS_TAB}    Details History
+
+*** Keywords ***
+Capture Account Balance For Target
+    [Documentation]    จุดเข้าที่ flow เรียก — ต้องรับ argument เดียวคือ ${target}
+    [Arguments]    ${target}
+    Input Account Balance Search Fields    ${target}[payee_account_number]    ${target}[Linked_Account_Number]
+    Click Account Balance Search Button
+    Capture Account Balance Basic Summary    account_balance_basic.png
+    Capture Account Balance Details History       account_balance_details</pre></div>
+<p><strong>ชื่อ <code>Capture &lt;หน้า&gt; For Target</code> ห้ามตั้งเป็นอย่างอื่น</strong> เพราะ flow เรียกด้วยชื่อที่ส่งมาเป็นตัวแปร และ <code>test_flow_wiring.py</code> ตรวจชื่อนี้อยู่</p></li>
+
+<li><h4>ลงทะเบียนหน้าจอใน CSV</h4>
+<div class="code"><div class="cap"><span>test_data/report_screens.csv</span></div><pre>Screen,Reports,Page,Description
+account_balance_list,report_0101;report_0102;report_0103;report_0104,[900001]Account Balance Overview,ค้นด้วย payee_account_number แล้วแคปแท็บ Basic + Details History</pre></div></li>
+
+<li><h4>เพิ่มบล็อก test case</h4>
+<div class="code"><div class="cap"><span>tests/loan_services_tests.robot</span></div><pre>*** Settings ***
+Resource    ../resources/keywords/account_balance_keywords.resource   # อย่าลืมบรรทัดนี้
+
+*** Test Cases ***
+[900001] Account Balance Overview
+    [Documentation]    ค้นด้วย Payee Account Number แล้วแคปแท็บ Basic Summary
+    ...    และแท็บ Details History (ส่วนแรก/ส่วนหลัง เพราะตารางกว้างเกินจอ)
+    [Tags]    screen:account_balance_list
+    Capture Evidence For Screen    account_balance_list    Capture Account Balance For Target
+    ...    required_field=payee_account_number</pre></div>
+<p>ที่คนลืมบ่อยที่สุดคือ<strong>บรรทัด <code>Resource</code> ใน Settings</strong> — ลืมแล้วจะพังด้วย "No keyword with name ... found" ซึ่งอ่านแล้วไม่ได้ชี้ว่าลืม import</p></li>
+
+<li><h4>ตรวจก่อนรันจริง</h4>
+<div class="cli"><span class="p">robot</span> --dryrun --outputdir results/dryrun tests/loan_services_tests.robot<br><span class="p">python</span> -m unittest discover -s tests/unit<br><br><span class="c"># แล้วค่อยรันจริงเฉพาะหน้าใหม่</span><br><span class="p">python</span> tools/run_tests.py --report report_0101 --screen account_balance_list</div>
+<p><code>--screen</code> จะเติม <code>--variable KEEP_SCREENSHOTS:TRUE</code> ให้เองเสมอ ไม่งั้น Suite Setup จะไปล้างหลักฐานของหน้าอื่นที่ไม่ได้รันรอบนี้ทิ้งหมด</p></li>
+</ol>
+
+<div class="box"><span class="lbl">เช็กลิสต์ก่อนบอกว่าเสร็จ</span>
+<ul style="margin-bottom:0">
+<li>ชื่อหน้าจอสะกดเหมือนกันครบ 4 ที่</li>
+<li>เพิ่มบรรทัด <code>Resource</code> ในไฟล์ <code>.robot</code> แล้ว</li>
+<li><code>--dryrun</code> ผ่าน และ unit test ผ่าน</li>
+<li>รันจริงแล้วได้ภาพครบตามที่ระบุไว้ในแบบฟอร์ม</li>
+<li>ลองรันเคสที่<strong>ไม่มีข้อมูล</strong>แล้วได้ภาพกล่อง error ไม่ใช่โฟลเดอร์ว่าง</li>
+<li>locator ทุกตัวมีคอมเมนต์บอกว่าทำไมเลือกแบบนั้น</li>
+</ul></div>
+</div></section>
+
+<section id="s7"><div class="wrap">
+  <div class="shead"><div class="snum">07</div><div>
+    <h2>ย้ายโครงนี้ไปใช้กับเว็บอื่น</h2>
+    <p class="sub">คำถามคือ "ก๊อปอะไรได้บ้าง" — คำตอบคือมากกว่าที่น้องคิด แต่ไม่ใช่ทั้งหมด</p>
+  </div></div>
+
+<figure>
+<svg viewBox="0 0 940 462" role="img" aria-label="ตารางแสดงว่าแต่ละชั้นของโปรเจกต์ ก๊อปไปใช้กับเว็บอื่นได้เลย ต้องปรับ หรือต้องเขียนใหม่">
+  <text x="14" y="24" class="dg-cap">ชั้นของโค้ด</text>
+  <text x="330" y="24" class="dg-cap">ย้ายได้แค่ไหน</text>
+  <text x="530" y="24" class="dg-cap">ต้องทำอะไร</text>
+
+  <rect x="14" y="36" width="912" height="46" rx="7" class="dg-acc"/>
+  <text x="30" y="65" class="dg-m">libraries/*.py</text>
+  <text x="330" y="65" class="dg-t">ก๊อปได้ 100%</text>
+  <text x="530" y="65" class="dg-s">ไม่แตะ Selenium อยู่แล้ว — กฎเทียบค่า, การวาดกรอบ ใช้ต่อได้ทันที</text>
+
+  <rect x="14" y="90" width="912" height="46" rx="7" class="dg-acc"/>
+  <text x="30" y="119" class="dg-m">flows/</text>
+  <text x="330" y="119" class="dg-t">ก๊อปได้เกือบหมด</text>
+  <text x="530" y="119" class="dg-s">โครง FOR + TRY ต่อเป้าหมาย ไม่ผูกกับเว็บไหนเลย</text>
+
+  <rect x="14" y="144" width="912" height="46" rx="7" class="dg-acc"/>
+  <text x="30" y="173" class="dg-m">tests/*.robot</text>
+  <text x="330" y="173" class="dg-t">ก๊อปโครงได้</text>
+  <text x="530" y="173" class="dg-s">เปลี่ยนแค่ชื่อหน้าจอและชื่อ keyword ของหน้า</text>
+
+  <rect x="14" y="198" width="912" height="46" rx="7" class="dg-fill"/>
+  <text x="30" y="227" class="dg-m">core/waits · elements · screenshots</text>
+  <text x="330" y="227" class="dg-t">ปรับ class name</text>
+  <text x="530" y="227" class="dg-s">ตรรกะเหมือนเดิมทั้งหมด — เปลี่ยนแค่ <tspan class="dg-m">.el-loading-mask</tspan> เป็นของ UI library ใหม่</text>
+
+  <rect x="14" y="252" width="912" height="46" rx="7" class="dg-fill"/>
+  <text x="30" y="281" class="dg-m">core/browser · global_variables</text>
+  <text x="330" y="281" class="dg-t">ปรับค่า</text>
+  <text x="530" y="281" class="dg-s">URL · วิธีเข้าระบบ · timeout ที่เหมาะกับระบบใหม่</text>
+
+  <rect x="14" y="306" width="912" height="46" rx="7" class="dg-warn"/>
+  <text x="30" y="335" class="dg-m">navigation/</text>
+  <text x="330" y="335" class="dg-t">เขียนใหม่ แต่ใช้แพตเทิร์นเดิม</text>
+  <text x="530" y="335" class="dg-s">โครงสร้างเมนูต่างกัน — แต่แนวคิด "map (ข้อมูล) + actions (กลไก)" ใช้ได้ทุกที่</text>
+
+  <rect x="14" y="360" width="912" height="46" rx="7" class="dg-warn"/>
+  <text x="30" y="389" class="dg-m">keywords/ + locators/</text>
+  <text x="330" y="389" class="dg-t">เขียนใหม่ทั้งหมด</text>
+  <text x="530" y="389" class="dg-s">ผูกกับหน้าจอโดยตรง — แต่นี่คือส่วนที่ "ต้องเขียนใหม่อยู่แล้ว" ไม่ว่าจะใช้เครื่องมืออะไร</text>
+
+  <rect x="14" y="420" width="912" height="32" rx="7" class="dg-fill"/>
+  <text x="30" y="441" class="dg-t">สิ่งที่ย้ายไปด้วยมากที่สุดไม่ใช่โค้ด แต่เป็น "วิธีคิด" — ลำดับชั้น, กฎเลือก locator, วิธีรอ, วิธีเขียนข้อความ error</text>
+</svg>
+<figcaption><b>แผ่นที่ 4</b> · ประมาณ <em class="t">60% ของโค้ดย้ายได้โดยแทบไม่ต้องแก้</em> ส่วนที่เขียนใหม่คือส่วนที่ผูกกับหน้าจอ ซึ่งต้องเขียนใหม่อยู่ดีไม่ว่าใช้เครื่องมืออะไร</figcaption>
+</figure>
+
+<h3>7.1 · ลำดับการย้าย — 6 ขั้น</h3>
+<ol class="sflow">
+<li><h4>ก๊อปทั้งโปรเจกต์ แล้วลบ keywords/ กับ locators/ ทิ้ง</h4>
+<p>เหลือโครงชั้นไว้ทั้งหมด นี่คือของที่มีค่าที่สุด ไม่ใช่โค้ดของหน้าจอ</p></li>
+<li><h4>แก้ <code>global_variables.resource</code> ก่อนอย่างอื่น</h4>
+<p>URL, environment ที่รู้จัก, timeout, โฟลเดอร์ภาพ — ให้ <code>Validate Environment</code> ผ่านก่อน แล้วค่อยไปต่อ</p></li>
+<li><h4>ทำให้ <code>Open Browser</code> เข้าเว็บใหม่ได้</h4>
+<p>ถ้าระบบใหม่<strong>ไม่ได้อยู่หลัง SSO</strong> ให้ใช้ <code>Open CoreApp Browser Fresh</code> แบบเปิดใหม่ตรง ๆ แล้วเขียน keyword login เพิ่ม (อ่านรหัสผ่านจาก environment variable <code>%{...}</code> <strong>ห้ามฮาร์ดโค้ด</strong>)</p></li>
+<li><h4>หา "class ของ loading" ของ UI library ใหม่</h4>
+<p>นี่คือการแก้ที่คุ้มที่สุดในทั้งการย้าย เปิดหน้าเว็บ กดค้นหา แล้วดูใน DevTools ว่าระหว่างโหลดมี element อะไรโผล่มา</p>
+<div class="tw narrow"><table><tbody>
+<tr><td>Element UI / Element Plus</td><td><code>.el-loading-mask</code></td></tr>
+<tr><td>Ant Design</td><td><code>.ant-spin</code> · <code>.ant-spin-spinning</code></td></tr>
+<tr><td>Material UI</td><td><code>.MuiCircularProgress-root</code> · <code>.MuiBackdrop-root</code></td></tr>
+<tr><td>PrimeNG / PrimeVue</td><td><code>.p-progress-spinner</code> · <code>.p-component-overlay</code></td></tr>
+<tr><td>Bootstrap</td><td><code>.spinner-border</code> · มักไม่มี overlay กลาง ต้องหาเอง</td></tr>
+<tr><td>ไม่มีเลย</td><td>หาสัญญาณอื่นแทน — ปุ่มถูก disable? ตารางเปลี่ยนจำนวนแถว? ฟิลด์ถูกเติมค่า?</td></tr>
+</tbody></table></div>
+<p>แก้แค่ selector ตัวเดียวใน <code>Is Any Loading Mask Visible</code> — ตรรกะที่เหลือ (นับเฉพาะตัวที่ซ้อนทับ viewport, เช็คซ้ำหลังหน่วง) ใช้ได้เหมือนเดิมทุกบรรทัด</p></li>
+<li><h4>ตรวจว่าเว็บใหม่มีปัญหา "หลายแท็บใน DOM" ไหม</h4>
+<p>เปิดหลายหน้าค้างไว้ แล้วลอง <code>$x("//input")</code> ใน Console ถ้าเจอจำนวนมากกว่าที่เห็นบนจอ = มีปัญหานี้ → เก็บ <code>core/elements.resource</code> ไว้ทั้งดุ้น</p>
+<p>ถ้า<strong>ไม่มี</strong>ปัญหานี้ (SPA ที่ unmount หน้าเก่าทิ้งจริง ๆ) น้องลดความซับซ้อนได้เยอะ — ใช้ <code>Wait Until Element Is Visible</code> ของ SeleniumLibrary ตรง ๆ ได้เลย</p></li>
+<li><h4>เขียนหน้าแรกตามขั้นตอนในหัวข้อ 05 แล้วค่อยขยาย</h4></li>
+</ol>
+
+<div class="box"><span class="lbl">สิ่งที่ย้ายไปแล้วมีค่าที่สุด — ไม่ใช่โค้ด</span>
+<ul style="margin-bottom:0">
+<li><strong>กฎเลือก locator</strong> — อิงสิ่งที่ผู้ใช้เห็น ไม่อิงสิ่งที่เครื่องสร้าง · เล็งพ่อก่อนลงลูก</li>
+<li><strong>กฎการรอ</strong> — รอสัญญาณจริง ไม่ใช่รอเวลา · timeout สั้นตามความสำคัญ · เช็คซ้ำหลังหน่วง</li>
+<li><strong>กฎลำดับชั้น</strong> — เรียกทางเดียว · locator แยกจาก keyword แยกจาก test</li>
+<li><strong>กฎข้อความ error</strong> — อะไรพัง + หลักฐาน + ไปเช็คอะไรต่อ</li>
+<li><strong>กฎ Suite Setup</strong> — เรียงจากตัวที่ตรวจได้ถูกที่สุดไปหาตัวที่แพงที่สุด</li>
+<li><strong>กฎ allowlist</strong> — ระบุสิ่งที่ยอมรับได้ อย่าระบุสิ่งที่ห้าม</li>
+</ul></div>
+</div></section>
+
+<section id="s8"><div class="wrap">
+  <div class="shead"><div class="snum">08</div><div>
+    <h2>Robot + Selenium · Playwright · Cypress</h2>
+    <p class="sub">เมื่อไหร่ควรใช้อะไร — และทำไมโปรเจกต์นี้ถึงเลือกแบบที่เลือก</p>
+  </div></div>
+
+<h3>8.1 · เข้าใจให้ถูกก่อน: คนละชั้นกัน</h3>
+<p>ความสับสนที่เจอบ่อยที่สุดคือการเอา Robot Framework ไปเทียบกับ Playwright ตรง ๆ ซึ่ง<strong>เทียบผิดชั้น</strong></p>
+<div class="lanes">
+  <div class="lane"><b>ชั้นเรียบเรียง</b><span><strong>Robot Framework</strong> — ตัวรันเทสต์ จัดการ suite/setup/teardown/tag/รายงาน <em>ไม่รู้จักเว็บเลย</em></span></div>
+  <div class="arr">↓ ใช้</div>
+  <div class="lane"><b>ชั้นคุมเบราว์เซอร์</b><span><strong>Selenium</strong> (ผ่าน SeleniumLibrary) หรือ <strong>Playwright</strong> (ผ่าน Browser library)</span></div>
+</div>
+<div class="box"><span class="lbl">ข้อเท็จจริงที่น้องควรรู้ไว้ตอบคำถาม</span>
+<p>Robot Framework มี library ชื่อ <code>Browser</code> (<code>robotframework-browser</code>) ที่<strong>ใช้ Playwright เป็นเครื่องยนต์ข้างใน</strong> — แปลว่าการเลือก Robot ไม่ได้ผูกน้องไว้กับ Selenium ตลอดไป ถ้าอยากได้ auto-wait ของ Playwright แต่ยังอยากเขียน keyword ภาษาคน ทางนั้นมีอยู่</p></div>
+
+<h3>8.2 · ตารางเทียบ</h3>
+<div class="tw"><table>
+<thead><tr><th>ประเด็น</th><th>Robot + Selenium</th><th>Playwright</th><th>Cypress</th></tr></thead>
+<tbody>
+<tr><td><strong>ภาษาที่เขียน</strong></td><td>ไวยากรณ์ Robot + Python</td><td>JS/TS, Python, Java, C#</td><td>JS/TS เท่านั้น</td></tr>
+<tr><td><strong>สถาปัตยกรรม</strong></td><td>คุยกับ browser ผ่าน WebDriver (HTTP)</td><td>รันนอกเบราว์เซอร์ คุยผ่าน protocol โดยตรง</td><td><strong>รันอยู่ในเบราว์เซอร์</strong> วงเดียวกับแอป</td></tr>
+<tr><td><strong>เบราว์เซอร์</strong></td><td>ทุกตัวที่มี WebDriver + real device ผ่าน Grid</td><td>Chromium, Firefox, WebKit (Safari)</td><td>Chrome-family, Firefox, Electron (WebKit ยังทดลอง)</td></tr>
+<tr><td><strong>รอเป็นหรือไม่</strong></td><td><strong>ต้องเขียนเอง</strong> — ซึ่งเป็นที่มาของโค้ดชั้น <code>waits</code> ทั้งไฟล์</td><td>auto-wait ทุก action (เช็คว่า element พร้อมรับคำสั่งจริงก่อน)</td><td>auto-retry ทุก command และ assertion</td></tr>
+<tr><td><strong>หลายแท็บ / หลาย origin</strong></td><td>ทำได้ (switch window)</td><td>ทำได้เต็มที่ (context/page หลายตัว)</td><td><strong>ข้อจำกัดชัด</strong> — แท็บใหม่ทำไม่ได้, cross-origin ต้องใช้ <code>cy.origin()</code></td></tr>
+<tr><td><strong>รันขนาน</strong></td><td>ผ่าน Pabot (แยกติดตั้ง)</td><td>worker ในตัว ฟรี</td><td>แบ่ง spec เองได้ แต่ <code>--parallel</code> ที่ orchestrate ให้ต้องผ่าน Cypress Cloud (มีแพ็กเกจฟรี/เสียเงิน)</td></tr>
+<tr><td><strong>เครื่องมือ debug</strong></td><td><code>log.html</code> ที่กางดูได้ทุกบรรทัด</td><td>Trace Viewer (ย้อนดูทีละ action พร้อม DOM snapshot) · Inspector · Codegen</td><td>Test Runner แบบ time-travel — <strong>ดีที่สุดสำหรับเรียนรู้</strong></td></tr>
+<tr><td><strong>จำลองมือถือ</strong></td><td>ผ่าน Grid / cloud service</td><td>ในตัว (device descriptors)</td><td>ไม่มี</td></tr>
+<tr><td><strong>คนไม่เขียนโค้ดอ่านออกไหม</strong></td><td><strong>ออก</strong> — จุดขายหลัก</td><td>ไม่ค่อย</td><td>ไม่ค่อย</td></tr>
+<tr><td><strong>ทดสอบ component</strong></td><td>ไม่ใช่งานของมัน</td><td>รองรับ</td><td><strong>ทำได้ดีมาก</strong></td></tr>
+</tbody></table></div>
+
+<h3>8.3 · เลือกยังไง — ถามแค่ 4 คำถาม</h3>
+<div class="tw"><table>
+<thead><tr><th>ถาม</th><th>ถ้าตอบว่า…</th><th>เลือก</th></tr></thead>
+<tbody>
+<tr><td>ใครต้องอ่าน/แก้เทสต์บ้าง</td><td>มี tester ที่ไม่ได้เขียนโค้ด หรือต้องส่งหลักฐานให้ผู้ตรวจสอบ</td><td><strong>Robot Framework</strong></td></tr>
+<tr><td>ทีมถนัดภาษาอะไร</td><td>JS/TS ทั้งทีม และแอปเป็น SPA สมัยใหม่</td><td><strong>Playwright</strong></td></tr>
+<tr><td>ต้องรองรับเบราว์เซอร์/อุปกรณ์แค่ไหน</td><td>ต้องมี Safari หรือมือถือด้วย</td><td><strong>Playwright</strong> (Cypress ทำไม่ได้)</td></tr>
+<tr><td>งานหลักคืออะไร</td><td>ทดสอบ component ของ React/Vue + อยาก debug แบบเห็นภาพ</td><td><strong>Cypress</strong></td></tr>
+</tbody></table></div>
+
+<div class="box"><span class="lbl">ทำไมโปรเจกต์นี้ถึงเลือก Robot + Selenium — คำตอบที่ใช้ได้ในห้องสัมภาษณ์</span>
+<p>"ข้อกำหนดหลักของงานนี้ไม่ใช่ความเร็วในการรัน แต่คือ <strong>ผลผลิตต้องเป็นเอกสารหลักฐานที่คนนอกทีมเปิดอ่านรู้เรื่อง</strong> — Robot ให้ <code>log.html</code> กับโครงสร้าง tag/suite ที่พอดีกับเรื่องนี้ และไวยากรณ์แบบ keyword ทำให้ tester ที่ไม่ได้เขียนโค้ดอ่านออก"</p>
+<p style="margin-top:8px">"ส่วน Selenium เลือกเพราะสิ่งที่ผมต้องการคือ <code>ChromeOptions.debuggerAddress</code> เพื่อเกาะ Chrome ที่ผู้ใช้ล็อกอิน SSO ไว้เอง Playwright ต่อกับ browser ที่เปิดอยู่แล้วได้เหมือนกันผ่าน CDP แต่ตอนนั้นทั้งทีมถนัด Python + Selenium อยู่แล้ว การเลือกสิ่งที่ทีมดูแลต่อได้สำคัญกว่าการเลือกสิ่งที่ใหม่กว่า"</p>
+<p style="margin-top:8px"><strong>อย่าตอบว่า "เพราะบริษัทใช้อันนี้"</strong> — ตอบด้วยข้อกำหนดของงาน แล้วค่อยบอกว่าถ้าข้อกำหนดเปลี่ยน จะพิจารณาอะไรใหม่</p></div>
+
+<h3>8.4 · ถ้าน้องจะไปเรียน Playwright ต่อ</h3>
+<p>ข่าวดีคือ <strong>90% ของสิ่งที่เรียนจากคู่มือนี้ย้ายไปได้เลย</strong> เปลี่ยนแค่ชื่อคำสั่ง</p>
+<div class="tw"><table>
+<thead><tr><th>แนวคิด</th><th>Robot + Selenium</th><th>Playwright</th></tr></thead>
+<tbody>
+<tr><td>หา element ด้วยข้อความ</td><td><code>xpath://button[.//span[normalize-space(text())='Search']]</code></td><td><code>page.getByRole('button', {name: 'Search'})</code></td></tr>
+<tr><td>เล็งพ่อก่อนลงลูก</td><td>predicate ซ้อนใน XPath</td><td><code>page.locator('.el-form-item').filter({hasText:'Payee'}).locator('input')</code></td></tr>
+<tr><td>รอจนพร้อม</td><td>เขียน <code>Wait Until ...</code> เอง</td><td>auto-wait ให้อยู่แล้ว (แต่ยังต้องรอ<strong>สถานะทางธุรกิจ</strong>เอง เช่น "ข้อมูลโหลดครบ")</td></tr>
+<tr><td>แยก locator ออกจาก test</td><td>ไฟล์ <code>locators/</code></td><td>Page Object Model — แนวคิดเดียวกันเป๊ะ</td></tr>
+<tr><td>เก็บหลักฐานตอนพัง</td><td>Test Teardown + <code>Capture Page Screenshot</code></td><td><code>trace: 'retain-on-failure'</code> + screenshot/video อัตโนมัติ</td></tr>
+</tbody></table></div>
+<div class="box warn"><span class="lbl">เข้าใจผิดที่ต้องระวัง</span>
+<p>"Playwright auto-wait แล้วจะไม่มี flaky test อีก" — <strong>ไม่จริง</strong> auto-wait ของ Playwright รอว่า <em>element พร้อมรับคำสั่ง</em> (มองเห็น, ไม่ถูกบัง, นิ่ง, enabled) แต่มัน<strong>ไม่รู้</strong>ว่าข้อมูลในตารางโหลดครบหรือยัง หรือ backend ตอบกลับมาแล้วหรือยัง — การรอ "สถานะทางธุรกิจ" ยังต้องเขียนเองเหมือนเดิมทุกเครื่องมือ</p>
+<p style="margin-top:8px">สิ่งที่ Playwright ช่วยได้จริงคือ<strong>ตัดงานรอระดับล่างออกไป</strong> ทำให้น้องเหลือเวลาไปคิดเรื่องการรอระดับบนที่สำคัญกว่า</p></div>
+</div></section>
+
+<section id="s9"><div class="wrap">
+  <div class="shead"><div class="snum">09</div><div>
+    <h2>12 เทคนิคจากหน้างาน — ทุกข้อมาจากการพังจริง</h2>
+    <p class="sub">แต่ละข้อพี่เสียเวลาไปกับมันจริง ๆ อ่านไว้จะได้ไม่ต้องเสียซ้ำ</p>
+  </div></div>
+
+<h3>1 · เช็คก่อนทำ ถ้าการทำซ้ำมีผลข้างเคียง</h3>
+<p><strong>อาการ:</strong> retry 3 ครั้งแล้ว FAIL ทั้งที่เมนูใช้งานได้ปกติ</p>
+<p><strong>สาเหตุ:</strong> การคลิกเมนูที่<u>กางอยู่แล้ว</u> คือการ "พับกลับ" — ถ้าเมนูค้างกางไว้จากเคสก่อนหน้า retry 3 ครั้งจะกลายเป็น กาง → พับ → กาง แล้วจบด้วย FAIL</p>
+<div class="code"><pre># เช็คก่อนคลิกครั้งแรกว่ากางอยู่แล้วหรือยัง
+${already_open}=    Is Menu Item Rendered    ${child_label}    timeout=0s
+IF    ${already_open}
+    Scroll Sidebar Menu Into View    ${child_label}
+    RETURN
+END</pre></div>
+<p><strong>บทเรียนทั่วไป:</strong> ก่อนเขียน retry ให้ถามว่า <em>"การทำซ้ำเป็น idempotent ไหม"</em> ถ้าไม่ ต้องเช็คสถานะก่อนทุกครั้ง</p>
+
+<h3>2 · retry ที่ถูกต้องคือ "เปลี่ยนวิธี" ไม่ใช่ "ทำซ้ำ"</h3>
+<p><strong>อาการ:</strong> คลิกเมนูแล้วไม่มี error แต่หน้าจอไม่เปลี่ยนอะไรเลย เจอบ่อยช่วงหลังโหลดหน้าใหม่</p>
+<p><strong>ทดสอบแล้วพบว่า</strong> วิธีที่ <u>ไม่ได้ผล</u> ในจังหวะนั้น: <code>Click Element</code> ปกติ · คลิกที่ <code>&lt;span&gt;</code> ลูก · ActionChains move+click · <code>arguments[0].click()</code> (ยิงแค่ event <code>click</code> เดี่ยว ๆ)</p>
+<p><strong>วิธีที่ได้ผล:</strong> ยิง event ครบลำดับเอง เพราะแอปดักที่ pointer/mouse event ไม่ได้ดักแค่ click</p>
+<div class="code"><pre>for (const type of ['pointerover', 'mouseover', 'mouseenter',
+                    'pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click']) {
+    const Ev = type.indexOf('pointer') === 0 ? PointerEvent : MouseEvent;
+    el.dispatchEvent(new Ev(type, opts));
+}</pre></div>
+<p><strong>บทเรียนทั่วไป:</strong> ลองวิธีเดิมซ้ำ ๆ ได้แค่ความช้า 3 เท่าและ log ที่อ่านไม่รู้เรื่อง — ครั้งแรกใช้วิธีปกติ ครั้งถัดไปใช้วิธีอื่นที่รู้ว่าได้ผลในสถานการณ์นั้น และ <code>Log</code> ไว้ทุกครั้งว่าครั้งแรกพลาดเพราะอะไร</p>
+
+<h3>3 · ฟอร์มที่ไม่รีเฟรชเอง ต้องล้างทุกช่องเสมอ</h3>
+<p><strong>อาการ:</strong> บัญชีที่มีข้อมูลจริง กลับได้ผลว่า "ไม่มีข้อมูล"</p>
+<p><strong>สาเหตุ:</strong> หน้าไม่รีเฟรชฟอร์มระหว่างเคส โค้ดกรอกแค่ช่องที่ CSV กรอกไว้ ทำให้อีกช่องค้างค่าของเป้าหมายก่อนหน้า → ระบบกรองด้วยคู่ค่าที่ไม่สัมพันธ์กันจริง</p>
+<p><strong>ทางแก้:</strong> กรอก<strong>ทุกช่องเสมอ</strong> แม้แถวนั้นจะเว้นว่างไว้ — เพราะ <code>Input Text Into Field</code> ล้างช่องก่อนพิมพ์อยู่แล้ว ค่าว่างจึงเท่ากับ "ล้างช่องนี้ให้ว่าง"</p>
+
+<h3>4 · เช็คซ้ำอีกรอบหลังหน่วงเสร็จ</h3>
+<p><strong>อาการ:</strong> ภาพหลักฐานติดวงกลมหมุนและฟอร์มเปล่า ทั้งที่ผ่าน <code>Wait Until Page Ready</code> มาแล้ว</p>
+<p><strong>สาเหตุ (race condition ที่เจอในทุกแอป Vue/React):</strong></p>
+<div class="lanes">
+  <div class="lane"><b>1</b><span>คลิกปุ่มที่ยิง XHR ต่อ</span></div>
+  <div class="lane"><b>2</b><span>เรียก "รอให้หน้าพร้อม" ทันที — แต่ loading mask <strong>ยังไม่โผล่</strong> เพราะ framework ต้องรอ tick ถัดไปถึงจะ mount</span></div>
+  <div class="lane"><b>3</b><span>ตัวเช็คไม่เห็น mask → สรุปว่าพร้อม → ผ่านฉลุย</span></div>
+  <div class="lane"><b>4</b><span>หน่วง 2 วินาที (mask โผล่ตอนนี้ ข้อมูลกำลังโหลด)</span></div>
+  <div class="lane" style="border-color:var(--signal);background:var(--signal-soft)"><b style="background:transparent;color:var(--signal)">5</b><span>แคปภาพ → ได้ภาพที่ยังโหลดไม่เสร็จ</span></div>
+</div>
+<p><strong>ทางแก้:</strong> ใส่ลูปรอบนอก — หน่วงเสร็จแล้วเช็ค mask ซ้ำ ถ้าโผล่ขึ้นมาระหว่างหน่วงให้วนกลับไปรอใหม่ (มีเพดานเวลารวมกันวนไม่รู้จบ)</p>
+
+<h3>5 · รอ "จนกว่าจะนิ่ง" ไม่ใช่ "จนกว่าจะมี"</h3>
+<p><strong>อาการ:</strong> ภาพหนึ่งใบได้กรอบไฮไลต์คลุมแค่ 1 แถวจาก 6 แถว ส่วนภาพถัดมาของบัญชีเดียวกันได้ครบ 6 แถว</p>
+<p><strong>สาเหตุ:</strong> ตารางเรนเดอร์แถวเป็นชุด ๆ ภาพแรกวัดตอนเพิ่งขึ้นแถวแรก ส่วนภาพถัดมาแถวถูกเรนเดอร์ค้างไว้ตั้งแต่รอบก่อนแล้ว</p>
+<p><strong>ทางแก้:</strong> รอจนจำนวนแถวอ่านได้เท่าเดิม<strong>ติดต่อกัน 4 ครั้ง</strong> (ห่างกันครั้งละ 0.3s = นิ่งจริงราว 1.2 วินาที)</p>
+<p><strong>ใช้ได้กว้างกว่าที่คิด:</strong> ความสูงของหน้า · จำนวนไฟล์ในโฟลเดอร์ที่ระบบกำลังเขียน · ทุกอย่างที่ทยอยเปลี่ยนและไม่มี event ให้รอ</p>
+
+<h3>6 · allowlist ไม่ใช่ blocklist</h3>
+<div class="box warn"><span class="lbl">สถานการณ์ที่ต้องกลัวที่สุดในงานทำหลักฐาน</span>
+<p>ถ้าเหมาว่า error ทุกชนิด = "ไม่มีข้อมูล ข้ามได้" แล้ว session หมดอายุกลางลูป → ทุกเป้าหมายที่เหลือถูกบันทึกว่า "บัญชีนี้ไม่มีข้อมูล" <strong>พร้อมภาพประกอบ</strong> → suite ขึ้น PASS → <strong>เอกสารหลักฐานเท็จถูกส่งออกไปโดยไม่มีใครรู้</strong></p></div>
+<p><strong>ทางแก้:</strong> ทำ allowlist ของรหัสที่ยอมรับได้ รหัสที่ไม่อยู่ในลิสต์ = ระบบมีปัญหา → <code>Fail</code> ทันที</p>
+<p><strong>บทเรียนทั่วไป:</strong> ระบุสิ่งที่<u>ยอมรับได้</u> อย่าระบุสิ่งที่<u>ห้าม</u> เพราะสิ่งที่เราคาดไม่ถึงควรทำให้เทสต์หยุด ไม่ใช่ผ่านไปเงียบ ๆ</p>
+
+<h3>7 · แคปภาพก่อนปิดกล่อง error เสมอ</h3>
+<p>หลังกด OK กล่องจะหายไป ภาพที่ได้จะเหลือแค่ตารางเปล่าซึ่งไม่บอกสาเหตุอะไรเลย — และต้องปิดกล่องให้ได้เสมอ<strong>ไม่ว่าจะข้ามเคสนั้นหรือไม่</strong> เพราะ overlay ของกล่องคลุมทั้งหน้าจอและจะข้ามไปบังเคสถัดไปจนพังต่อเป็นโดมิโน</p>
+<p><strong>เคสจริง:</strong> <code>[900004]</code> พังโดยมีกล่อง <code>AppError</code> ค้าง แล้ว <code>[900002]</code> พังตามด้วย <code>ElementNotInteractableException</code> ทั้งที่ตัวมันเองไม่มีปัญหา</p>
+<p>และต้องรอให้ overlay หายจริง ๆ ด้วย ไม่ใช่แค่ตัวกล่อง เพราะ overlay จะ fade out ช้ากว่า</p>
+
+<h3>8 · ตัวที่ "ตรวจ" ต้องไม่เข้มกว่าตัวที่ "ทำ"</h3>
+<p><strong>อาการ:</strong> FAIL ว่า "เมนูยังไม่กาง" ทั้งที่กางแล้วจริง ๆ</p>
+<p><strong>สาเหตุ:</strong> keyword ที่ <u>เช็คว่ากางแล้วหรือยัง</u> ตัด element ที่อยู่ใต้ขอบล่างจอทิ้ง ส่วน keyword ที่ <u>คลิกจริง</u> ไม่ตัด (เพราะ Selenium เลื่อนจอไปหาให้เองตอนคลิก) — พอ sidebar เลื่อนลง รายการลูกที่กางออกมาโผล่ใต้ขอบจอ ตัวเช็คจึงบอกว่ายังไม่กาง แล้ววนคลิกซ้ำ ซึ่ง<strong>ยิ่งแย่</strong> เพราะคลิกซ้ำ = พับกลับ</p>
+<p><strong>บทเรียนทั่วไป:</strong> ทุกครั้งที่มีคู่ "ตัวตรวจ + ตัวทำ" ต้องใช้เกณฑ์เดียวกันเป๊ะ — ถ้าตัวตรวจเข้มกว่า จะได้ FAIL ทั้งที่ขั้นตอนถัดไปทำงานได้</p>
+
+<h3>9 · state ค้างข้ามเคส — ตัวที่มองไม่เห็นที่สุด</h3>
+<p>ทั้ง suite ใช้ browser session เดียวกัน สิ่งที่ค้างข้ามเคสได้และไม่มีใครนึกถึง:</p>
+<div class="chips"><span class="chip no">ตำแหน่ง scroll</span><span class="chip no">แท็บที่เปิดอยู่</span><span class="chip no">เมนูที่กางค้าง</span><span class="chip no">dialog ที่ยังไม่ปิด</span><span class="chip no">ข้อมูลในฟอร์ม</span><span class="chip no">หน้าที่เปิดค้างไว้ใน DOM</span></div>
+<p><strong>เคสจริง:</strong> เคสก่อนหน้าเลื่อนหน้าลงไปดูฟิลด์ <code>Staff ID</code> ตำแหน่ง scroll ค้างข้ามไปเคสถัดไป ทำให้ "Contact Details" ในแถบ sidebar เลื่อนพ้นขอบบนจอไปแล้วตอนเริ่มเคสใหม่</p>
+<p><strong>ทางแก้ 2 ชั้น:</strong> Test Setup ที่เรียกซ้ำได้โดยไม่มีผลข้างเคียง + keyword ที่เลื่อน sidebar ให้เห็นเมนูก่อนคลิกทุกครั้ง</p>
+<p><strong>วิธีจับ:</strong> <code>robot --randomize tests</code> — ถ้าผ่านตอนเรียงลำดับแต่พังตอนสลับ แปลว่ามีเคสที่แอบพึ่งพา state ของเคสก่อนหน้า</p>
+
+<h3>10 · กับดักของไวยากรณ์ Robot เอง</h3>
+<div class="tw"><table>
+<thead><tr><th>กับดัก</th><th>อาการ</th><th>ทางแก้</th></tr></thead>
+<tbody>
+<tr><td>คอมเมนต์ <code>//</code> ในบล็อก JS</td><td>JS ทั้งก้อนพังเงียบ ๆ รวมถึง <code>return</code></td><td>Robot ต่อบรรทัด <code>...</code> เข้าด้วยกัน<strong>โดยไม่มีขึ้นบรรทัดใหม่</strong> — คอมเมนต์จะกินโค้ดที่เหลือทั้งหมด ให้เขียนคำอธิบายไว้ใน <code>[Documentation]</code> แทน</td></tr>
+<tr><td><code>$var</code> ใน list comprehension</td><td><em>"variable is used in a scope where it cannot be seen"</em></td><td>Robot แทนค่าให้เฉพาะ scope ชั้นนอกของ expression — เปลี่ยนไปใช้ <code>FOR</code> loop ธรรมดาแทน · <strong>เกิดเฉพาะ Python &lt; 3.12</strong> (ตั้งแต่ 3.12 ผ่าน) จึงอาจผ่านบนเครื่องหนึ่งแต่พังบนอีกเครื่อง — ทดลองยืนยันแล้ว พ.ย. 2026</td></tr>
+<tr><td><code>${VAR}[...]</code> ต่อ XPath</td><td>Robot อ่านเป็น item access แล้วพังด้วยข้อความที่ไม่เกี่ยวกับ XPath</td><td>escape เป็น <code>${VAR}\[...</code></td></tr>
+<tr><td><code>${element}</code> ใน <code>IF</code></td><td>Robot แปลง WebElement เป็นข้อความ แล้ว Python eval ไม่ได้</td><td>ใช้ <code>$element</code> (ไม่มีปีกกา) เพื่อส่ง object ตัวจริง</td></tr>
+<tr><td>ชื่อ argument ชนตัวแปร suite</td><td>argument บังตัวแปร suite ไปเลย</td><td>Robot ไม่สนตัวพิมพ์/ช่องว่าง/underscore — ตั้งชื่อให้ต่างจริง ๆ</td></tr>
+<tr><td><code>and</code> ตัวเล็กใน <code>Run Keywords</code></td><td>กลายเป็น argument ของ keyword ตัวแรก</td><td>ต้องเป็น <code>AND</code> ตัวใหญ่และอยู่ในช่องของตัวเอง</td></tr>
+</tbody></table></div>
+
+<h3>11 · แยกภาพ debug ออกจากภาพหลักฐาน</h3>
+<p>ภาพที่แคปตอน element หาไม่เจอ ควรไปที่ <code>${OUTPUT DIR}</code> ไม่ใช่ในโฟลเดอร์หลักฐานที่จะส่งให้ทีมงาน — โปรเจกต์นี้จึงใช้ <code>Capture Page Screenshot</code> ของ SeleniumLibrary ตรง ๆ ในจุดนั้นโดยตั้งใจ ไม่ใช้ <code>Capture Screenshot</code> ของโปรเจกต์ที่เขียนลง <code>${SCREENSHOT_DIR}</code></p>
+<p><strong>บทเรียนทั่วไป:</strong> output ที่มี "ผู้อ่าน" ต่างกัน ต้องแยกที่เก็บกันตั้งแต่แรก ไม่ใช่มาคัดทีหลัง</p>
+
+<h3>12 · ดักข้อมูลผิดตั้งแต่ตอนอ่าน ไม่ใช่ตอนใช้</h3>
+<p><strong>อาการ:</strong> <code>WinError 267 (The directory name is invalid)</code> กลางการรัน อ่านแล้วไม่มีทางเดาได้ว่าต้นเหตุคืออะไร</p>
+<p><strong>สาเหตุ:</strong> มีคนกรอกชื่อไฟล์ Feed File ทั้งชื่อ (มี <code>:</code> ติดมา) ลงในคอลัมน์ Test Case ID ซึ่งถูกใช้ตั้งชื่อโฟลเดอร์</p>
+<p><strong>ทางแก้:</strong> ตรวจตั้งแต่ตอนอ่าน CSV พร้อมข้อความที่บอกตรง ๆ ว่าอักขระตัวไหนผิด บรรทัดไหน และควรกรอกอะไรแทน</p>
+<div class="box"><span class="lbl">รายการตรวจที่ทำตั้งแต่ Suite Setup</span>
+<div class="chips" style="margin:6px 0 0"><span class="chip ok">ไฟล์มีอยู่จริง</span><span class="chip ok">คอลัมน์ครบ</span><span class="chip ok">คอลัมน์บังคับกรอกครบทุกแถว</span><span class="chip ok">ID ไม่ซ้ำ</span><span class="chip ok">ID ใช้เป็นชื่อโฟลเดอร์ได้</span><span class="chip ok">ชื่อ report ที่ส่งมามีจริง</span></div>
+<p style="margin-top:10px">ทุกข้อ <code>Fail</code> พร้อม<strong>เลขบรรทัดใน CSV</strong> — คนกรอกแก้เองได้ใน 10 วินาทีโดยไม่ต้องมาถาม</p></div>
+
+<div class="box"><span class="lbl">อีกอย่างที่กินเวลาคนเยอะมาก</span>
+<p>Excel บน Windows บันทึก CSV พร้อม BOM ถ้าอ่านด้วย <code>utf-8</code> เฉย ๆ ชื่อคอลัมน์แรกจะกลายเป็น <code>"﻿Test Case ID"</code> แล้ว <code>${target}[Test Case ID]</code> จะหาไม่เจอ พร้อมข้อความที่มองยังไงก็เหมือนชื่อถูกต้องแล้ว — ใช้ <code>encoding=utf-8-sig</code> ตัด BOM ให้เอง</p></div>
+</div></section>
+
+<section id="s10"><div class="wrap">
+  <div class="shead"><div class="snum">10</div><div>
+    <h2>เส้นทาง 90 วันของน้อง</h2>
+    <p class="sub">พี่แบ่งเป็น 3 ช่วง แต่ละช่วงมีเกณฑ์วัดว่า "ผ่านแล้ว" ที่ชัดเจน</p>
+  </div></div>
+
+<div class="tw"><table>
+<thead><tr><th>ช่วง</th><th>ฝึกอะไร</th><th>รู้ได้ยังไงว่าผ่าน</th></tr></thead>
+<tbody>
+<tr><td><strong>วันที่ 1–30</strong><br>อ่านออก แก้เป็น</td><td>
+  • อ่าน <code>log.html</code> จนกางถึงชั้นล่างสุดเป็นนิสัย<br>
+  • แก้ locator ที่พังได้เอง<br>
+  • เพิ่มฟิลด์ที่ต้องไฮไลต์ในหน้าที่มีอยู่แล้ว<br>
+  • รันชุดตรวจ 3 คำสั่งก่อน commit ทุกครั้ง
+</td><td>มีเทสต์พัง แล้วน้อง<strong>หาต้นเหตุเจอเองโดยไม่ต้องถามพี่</strong> 3 ครั้งติด</td></tr>
+<tr><td><strong>วันที่ 31–60</strong><br>เพิ่มของใหม่ได้</td><td>
+  • เพิ่มหน้าจอใหม่ครบ 4 ที่ตามหัวข้อ 06<br>
+  • เขียน XPath เองโดยไม่ก๊อปของเดิมมาแก้<br>
+  • เขียน Python library + unit test คู่กัน<br>
+  • เขียนข้อความ <code>Fail</code> ครบ 3 ส่วน
+</td><td>เพิ่มหน้าจอใหม่ได้<strong>ภายในครึ่งวัน</strong> และรันผ่านตั้งแต่รอบที่ 2</td></tr>
+<tr><td><strong>วันที่ 61–90</strong><br>ตัดสินใจแทนได้</td><td>
+  • วินิจฉัย flaky ได้ว่าเป็นเรื่องการรอ / locator / หรือ state ค้าง<br>
+  • ตัดสินใจได้ว่าโค้ดควรอยู่ชั้นไหน<br>
+  • review โค้ดของคนอื่นได้<br>
+  • อธิบายให้คนนอกทีมเข้าใจได้
+</td><td>มีคนใหม่เข้าทีม แล้ว<strong>น้องเป็นคนสอนเขา</strong></td></tr>
+</tbody></table></div>
+
+<h3>ของที่ควรอ่านต่อ ตามลำดับ</h3>
+<ol>
+<li><strong>Robot Framework User Guide</strong> — อ่านเฉพาะบท Creating Test Libraries และ Control Structures ก่อน ไม่ต้องอ่านทั้งเล่ม</li>
+<li><strong>SeleniumLibrary keyword documentation</strong> — เปิดค้างไว้ตอนเขียน จะเห็นว่ามี keyword ที่ไม่รู้ว่ามีอยู่อีกเยอะ</li>
+<li><strong>XPath spec ของ MDN</strong> — เฉพาะหัวข้อ axes และ functions</li>
+<li><strong>เอกสาร Playwright</strong> — อ่านหัวข้อ Locators และ Auto-waiting เพื่อเห็นว่า "ปัญหาเดียวกันเขาแก้ยังไง" แม้จะยังไม่ได้ใช้</li>
+</ol>
+
+<div class="box"><span class="lbl">คำแนะนำสุดท้ายจากพี่</span>
+<p>เครื่องมือเปลี่ยนทุก 2–3 ปี แต่<strong>ปัญหาไม่เคยเปลี่ยน</strong> — จะระบุ element ที่ถูกตัวยังไง จะรู้ได้ยังไงว่าหน้าพร้อมแล้ว จะเก็บหลักฐานยังไงให้คนอื่นเชื่อถือ จะเขียนยังไงให้คนถัดไปแก้ต่อได้</p>
+<p style="margin-top:8px">คนที่เข้าใจ<strong>ปัญหา</strong> ย้ายเครื่องมือได้ในสองสัปดาห์ คนที่ท่องแต่<strong>คำสั่ง</strong> ต้องเริ่มใหม่ทุกครั้ง — คู่มือเล่มนี้พยายามสอนอย่างแรก ตัวอย่างที่ใช้เป็น Robot Framework ก็เพราะมันคือสิ่งที่เรามีอยู่ในมือ</p></div>
+
+<hr class="soft">
+<p style="color:var(--muted);font-size:14.5px">ทุกตัวอย่างในคู่มือนี้มาจากไฟล์จริงใน <code>app-ui-tests</code> — ถ้าอยากดูบริบทเต็ม ชื่อไฟล์กำกับอยู่ที่หัวของทุกกล่องโค้ดแล้ว ส่วนพื้นฐานไวยากรณ์ Robot อยู่ใน <code>docs/robot-framework-handbook.html</code></p>
+</div></section>
+
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<script>
+(function(){
+  var groups = [
+    {label:"เริ่มที่นี่", ids:["s0","s1"]},
+    {label:"เทคนิคพื้นฐาน", ids:["s2","s3","s4"]},
+    {label:"ลงมือทำ", ids:["s5","s6"]},
+    {label:"ขยายผล", ids:["s7","s8"]},
+    {label:"จากหน้างาน", ids:["s9","s10"]}
+  ];
+  var toc = document.getElementById('toc'), links = [];
+  groups.forEach(function(g){
+    var h = document.createElement('div');
+    h.className = 'part'; h.textContent = g.label; toc.appendChild(h);
+    g.ids.forEach(function(id){
+      var sec = document.getElementById(id); if(!sec) return;
+      var head = sec.querySelector('.shead');
+      var a = document.createElement('a');
+      a.href = '#' + id;
+      a.innerHTML = '<em></em><span></span>';
+      a.querySelector('em').textContent = head.querySelector('.snum').textContent.trim();
+      a.querySelector('span').textContent = head.querySelector('h2').textContent.trim();
+      toc.appendChild(a);
+      links.push({a:a, sec:sec});
+    });
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      links.forEach(function(l){ l.a.classList.toggle('on', l.sec === e.target); });
+    });
+  }, {rootMargin:'-12% 0px -72% 0px', threshold:0});
+  links.forEach(function(l){ io.observe(l.sec); });
+
+  var rail = document.getElementById('rail'), menu = document.getElementById('menu');
+  if(menu){
+    menu.addEventListener('click', function(){ rail.classList.toggle('open'); });
+    rail.addEventListener('click', function(e){ if(e.target.closest('a')) rail.classList.remove('open'); });
+  }
+
+  var CTL = /^(IF|ELSE IF|ELSE|END|FOR|WHILE|TRY|EXCEPT|FINALLY|BREAK|CONTINUE|RETURN|IN|IN RANGE|IN ENUMERATE|AS|AND)$/;
+  var SET = /^\[(Documentation|Arguments|Tags|Setup|Teardown|Template|Timeout)\]$/;
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function hiCell(cell, isFirst){
+    var t = cell.trim();
+    if(/^\*\*\*.*\*\*\*$/.test(t)) return '<span class="t-sec">'+esc(cell)+'</span>';
+    if(SET.test(t)) return '<span class="t-set">'+esc(cell)+'</span>';
+    if(CTL.test(t)) return '<span class="t-ctl">'+esc(cell)+'</span>';
+    var out = esc(cell).replace(/((?:\$|@|%|&amp;amp;)\{[^}]*\})/g, '<span class="t-var">$1</span>');
+    if(isFirst && /\S/.test(cell)) out = '<span class="t-kw">'+out+'</span>';
+    return out;
+  }
+  function highlight(pre){
+    var html = pre.textContent.split('\n').map(function(line){
+      if(/^\s*#/.test(line)) return '<span class="t-com">'+esc(line)+'</span>';
+      var m = line.match(/^(\s*)([\s\S]*)$/), indent = m[1], rest = m[2];
+      if(rest === '') return esc(line);
+      var comment = '', ci = rest.indexOf('  #');
+      if(ci > -1){ comment = rest.slice(ci); rest = rest.slice(0, ci); }
+      var firstSeen = false;
+      var body = rest.split(/( {2,}|\t+)/).map(function(p){
+        if(/^( {2,}|\t+)$/.test(p)) return '<span class="sep">'+p+'</span>';
+        if(p === '') return '';
+        var isFirst = !firstSeen && indent.length === 0 && !/^\.\.\./.test(p);
+        if(/\S/.test(p)) firstSeen = true;
+        if(/^\.\.\.$/.test(p)) return '<span class="t-ctl">...</span>';
+        return hiCell(p, isFirst);
+      }).join('');
+      return indent + body + (comment ? '<span class="t-com">'+esc(comment)+'</span>' : '');
+    }).join('\n');
+    pre.innerHTML = html;
+  }
+  document.querySelectorAll('.code pre').forEach(highlight);
+})();
+</script>
+<style>
+.t-sec{color:var(--code-sec);font-weight:600}
+.t-set{color:var(--code-kw)}
+.t-var{color:var(--code-var)}
+.t-com{color:var(--code-dim);font-style:italic}
+.t-ctl{color:var(--code-ctl);font-weight:600}
+.t-kw{color:var(--code-ink)}
+.sep{color:#3D5148}
+</style>
+</body>
+</html>
