@@ -138,6 +138,27 @@
 - **Elements Lab:** `/lab` — รวม UI ที่ automate ยาก 17 แบบ (16 = locator lab สำหรับ XPath · 17 = กับดักจากหน้างาน)
 - **API docs:** `/api-docs` และ `/api/openapi.json`
 
+**แผนผังภาพรวมของระบบที่ใช้ตลอดคอร์ส** (system under test + ชุด test + CI — รายละเอียดแต่ละชั้นอยู่ใน M01b §12, M13, M14, M15, M18)
+
+```
+  ชุด test ที่เราเขียน (ในรีโป)                          ระบบที่ถูกทดสอบ  practice-app/
+ ┌────────────────────────────────┐                  ┌──────────────────────────────────────┐
+ │ tests/playwright   TypeScript  │── browser ─────▶ │ หน้าเว็บ  public/  (ShopLab, LoanLab,  │
+ │ tests/robot        Robot + Py  │                  │          /lab, /api-docs)             │
+ │ tests/postman      Newman      │── HTTP ────────▶ │ /api/*   Express  (src/server.js)     │
+ │ tests/performance  k6          │                  │   ├ routes + กฎธุรกิจ                  │
+ └───────────────┬────────────────┘                  │   └ /api/test/*  reset · config ·     │
+                 │                                   │       users  (ไม่เปิดใน production)    │
+                 │ SQL ตรวจฐานข้อมูล (M14)            │                  │                    │
+                 └──────────────────────────────────▶ │          SQLite  data/shoplab.db      │
+                                                     └──────────────────────────────────────┘
+                 ▲ รันโดย
+ ┌───────────────┴────────────────┐
+ │ เครื่องผู้เรียน  หรือ  GitHub    │  .github/workflows/test.yml
+ │ Actions (PR · merge · nightly) │  → report / trace / JUnit XML (M18)
+ └────────────────────────────────┘
+```
+
 ## 10. การจับคู่กับใบรับรอง (Certification Mapping)
 
 | ใบรับรอง | โมดูลที่ครอบคลุม |

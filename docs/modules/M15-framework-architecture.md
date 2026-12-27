@@ -45,6 +45,23 @@
         ▼ dependency ไหลลงเท่านั้น (ชั้นล่างห้าม import ชั้นบน)
 ```
 
+**แผนผัง: test หนึ่งตัวไหลผ่านชั้นไหนบ้างตอนรันจริง** (ตัวอย่าง "ลูกค้าซื้อสินค้าจ่ายด้วยบัตร" ฝั่ง Playwright — ชื่อ page/method มาจาก `src/pages/*`)
+
+```
+ ก่อนทั้ง run   global.setup.ts ─────────────────────────────────────────▶ POST /api/test/reset  (seed ใหม่ครั้งเดียว)
+
+ ต่อ test       spec                 fixture (test.ts)          page / API object            ShopLab
+                ────                 ─────────────────          ─────────────────            ───────
+                test(...)  ───────▶  loginOrFail ผ่าน API ──▶ ShopLabApi ───────────────▶  POST /api/auth/login
+                   │                 ฝัง cookie → page พร้อมใช้
+                   │
+                   ├─▶ catalogPage.addToCart(sku) ─────────────────▶ CatalogPage ─────────────▶  หน้าเว็บ (browser)
+                   ├─▶ checkoutPage.payByCard(card) ───────────────▶ CheckoutPage ────────────▶  หน้าเว็บ → POST /api/orders
+                   └─▶ expect(...)   ← assertion อยู่ที่ชั้น spec เท่านั้น (กฎข้อ 2)
+
+ ทุกชั้น        อ่านค่า config จาก src/config/env.ts ที่เดียว (กฎข้อ 3)  ·  ฝั่ง Robot ใช้ resources/variables.py
+```
+
 **กฎเหล็ก**
 1. Tests ไม่มี selector, URL ภายใน, หรือ HTTP โดยตรง
 2. Page/API objects ไม่มี assertion ทางธุรกิจ และไม่รู้จัก test

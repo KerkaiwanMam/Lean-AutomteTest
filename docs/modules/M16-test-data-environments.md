@@ -51,6 +51,24 @@ ShopLab มี `/api/test/reset`, `/api/test/config`, `/api/test/users` → moun
 | Staging / UAT | ใกล้ production ที่สุด | masked copy ของ prod |
 | Production | smoke อ่านอย่างเดียว / synthetic monitoring | ข้อมูลจริง — ห้ามสร้างขยะ |
 
+**แผนผัง: environment ของ ShopLab ในคอร์สนี้** (จาก `.github/workflows/test.yml` และ `playwright.config.ts`)
+
+```
+ เครื่องของเรา (local)                      GitHub Actions — ทุก job สร้าง env ของตัวเอง
+ ┌───────────────────────────┐            ┌─────────────────────────────────────────────┐
+ │ instance 1  :3000         │            │ job: playwright (shard 1/2)  ShopLab :3000  │
+ │ instance 2  :3001         │            │ job: playwright (shard 2/2)  ShopLab :3000  │
+ │   BUG_MODE=1              │            │ job: robot (pabot 4 process) ShopLab :3000  │
+ │ 2 instance ต้องแยกที่เก็บ  │            │ job: api-newman              ShopLab :3000  │
+ │ DB: Docker คนละ container │            └─────────────────────────────────────────────┘
+ │ หรือ SHOPLAB_DATA_DIR     │               แต่ละ job = เครื่องใหม่ + seed ใหม่ + DB ของตัวเอง
+ └───────────────────────────┘               → ไม่ชนกันข้าม job · ภายใน job เดียว test ต้อง isolated เอง
+
+ ตัวแปรที่ทำให้ test เดียวกันรันได้ทุกที่:  BASE_URL · BUG_MODE · NODE_ENV (ปิด /api/test/* ใน production)
+```
+
+> **ข้อควรระวังจากแผนผัง:** shard 2 ตัวใน CI ไม่ชนกัน เพราะอยู่คนละเครื่อง — แต่ worker หลายตัวในเครื่องเดียว (Playwright `workers`, `pabot --processes`) **ใช้ ShopLab และไฟล์ DB ตัวเดียวกัน** จึงต้องมี isolation ระดับข้อมูล (หัวข้อ 2)
+
 **Environment parity:** เวอร์ชัน OS/browser/DB/config ใกล้ prod · ใช้ Docker/IaC · ระวัง "works on staging"
 **Ephemeral environments** (preview env ต่อ PR) = isolation สูงสุด
 
@@ -68,6 +86,20 @@ Payment gateway, SMS, email, ระบบ core banking ฯลฯ มักไม
 - **Mock server:** WireMock, MockServer, Prism (จาก OpenAPI), json-server
 - **Email/SMS capture:** MailHog, Mailpit
 - **Contract tests** ยืนยันว่า mock ตรงกับของจริง (M13)
+
+**แผนผัง: สลับ dependency จริงเป็น stub** — ShopLab ไม่มี payment gateway จริง (ตรวจบัตรเป็นกฎในโค้ด `routes/orders.js`; ดู M01b §12.1) แผนผังนี้จึงเป็น **รูปแบบที่พบในงานจริง** ไม่ใช่โครงของ ShopLab
+
+```
+  ระบบจริงใน production                         สภาพแวดล้อมทดสอบ
+ ┌─────────┐   ┌───────────────┐              ┌─────────┐   ┌───────────────┐
+ │ แอป     │──▶│ Payment API   │              │ แอป     │──▶│ Stub / Mock   │  ← ตอบตามที่ test สั่ง
+ └─────────┘   │ (บริษัทอื่น)   │              └─────────┘   │ WireMock · Prism│    (สำเร็จ · ปฏิเสธ · timeout · 500)
+               └───────────────┘                    ▲        └───────┬───────┘
+                                                    │                │ ตรวจว่าแอปส่ง request ถูกรูปแบบ
+                              เปลี่ยนแค่ config URL ─┘                ▼
+                                                              Contract test เทียบ stub กับ spec จริง
+                                                              (ไม่งั้น stub ค่อย ๆ เพี้ยนจากของจริง)
+```
 
 ---
 
