@@ -51,8 +51,13 @@ GENERAL_FORBIDDEN = [
     r"https?://[\w.${}-]*(?:\.co\.th|\.local|\.internal|\.corp)\b",
 ]
 
+# The bar scrolls away with the page: both handbooks pin their own contents button (phone) and sidebar
+# (desktop) to the top of the window, and a pinned bar would cover them.
+# The style lets long inline code wrap on a phone; code inside tables keeps its own scrolling.
 NOTICE = (
-    '<div style="position:sticky;top:0;z-index:9999;background:#10223a;color:#fff;'
+    '<style>@media (max-width:920px){:not(pre):not(td):not(th)>code{'
+    'white-space:pre-wrap;overflow-wrap:anywhere}}</style>'
+    '<div style="background:#10223a;color:#fff;'
     'font:14px/1.45 system-ui,sans-serif;padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center">'
     '<a href="../index.html#home" style="color:#fff;font-weight:700;text-decoration:underline">'
     '&larr; กลับ QA Automation Academy</a>'
