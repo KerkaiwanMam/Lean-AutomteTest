@@ -1,7 +1,7 @@
 # Working rules for this project (QA Automation Academy)
 
 ## Never
-- Never use content from `sunline-eps-tests`. **Only exceptions** (granted by the user, who states they own the content): `sunline-eps-tests/exercises/` (2026-12-02) and `sunline-eps-tests/docs/` (2026-12-13). Nothing else in that project is covered. Remove bank/project identifiers (system name, column and menu codes, real project paths) before anything enters the course.
+- Never use content from the **source project** (a work project outside this repo). Its real folder name is in `4. script folder/local/source-project.md`, which Git ignores; if that file is missing, ask the user. Never write the real name in a tracked file. **Only exceptions** (granted by the user, who states they own the content): the source project's `exercises/` folder (2026-12-02) and its `docs/` folder (2026-12-13). Nothing else in that project is covered. Remove bank/project identifiers (system name, column and menu codes, real project paths) before anything enters the course.
 
 ## Folder roles
 | Folder | Contents |

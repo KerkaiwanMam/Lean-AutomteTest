@@ -2,7 +2,7 @@
 
 **Goal:** a complete, CCNA/NetAcad-style Thai course "Test Automation Engineer: Zero to Expert" (testing principles → Playwright & Robot Framework → framework design → CI/CD → non-functional → leadership), with a self-built practice website (ShopLab) usable for every module and for real-company practice.
 
-**Hard rule:** no content from `sunline-eps-tests`.
+**Hard rule:** no content from the source project, except the parts allowed in `CLAUDE.md`.
 
 ## What exists (v1.0, 2026-11-10)
 | Area | Location | Notes |

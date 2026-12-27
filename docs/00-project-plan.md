@@ -11,7 +11,7 @@
 > 3. ทักษะ **การออกแบบโครงสร้าง (Framework Design / Test Architecture)** เพื่อให้นำไปใช้ในบริษัทหรือโปรเจกต์จริงได้
 > 4. ทักษะระดับผู้เชี่ยวชาญ: กลยุทธ์คุณภาพ, การวัดผล, การแก้ flaky test, การเป็น QA Lead
 >
-> **ข้อจำกัด:** ไม่ใช้เนื้อหาใดๆ จาก `sunline-eps-tests`
+> **ข้อจำกัด:** ไม่ใช้เนื้อหาจากโปรเจกต์ต้นทาง ยกเว้นส่วนที่ผู้ใช้อนุญาตใน `CLAUDE.md`
 >
 > **ต้องมีเว็บไซต์ตัวอย่างสำหรับฝึก** (สร้างขึ้นเอง) ที่รองรับการฝึกได้ครบทุกโมดูล ทั้ง UI, API, Database, กรณีทดสอบยากๆ (iframe, shadow DOM, dynamic element, upload/download ฯลฯ) และใช้กับเครื่องมือ automation ได้ทุกตัว
 >
@@ -113,4 +113,4 @@
 - [x] Reference test suite ของ Playwright และ Robot Framework รันผ่านกับ ShopLab (Bug Mode ปิด)
 - [x] เมื่อเปิด Bug Mode test บางตัวต้อง fail (พิสูจน์ว่า test มีคุณค่า)
 - [x] ทุกโมดูลมี: Learning Objectives → ทฤษฎี → ตัวอย่าง → Lab (บน ShopLab) → Quiz → Checklist
-- [x] ไม่มีเนื้อหาจาก `sunline-eps-tests`
+- [x] ไม่มีเนื้อหาจากโปรเจกต์ต้นทาง นอกจากส่วนที่ผู้ใช้อนุญาตใน `CLAUDE.md`
