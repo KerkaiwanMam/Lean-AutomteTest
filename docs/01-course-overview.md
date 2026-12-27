@@ -27,7 +27,7 @@
 7. **ทดสอบ non-functional** เบื้องต้น: performance (k6), accessibility (axe), visual, security (OWASP)
 8. **วางกลยุทธ์คุณภาพ** วัดผลด้วย metrics และสื่อสารกับทีม/ผู้บริหารได้ในฐานะ QA Lead
 
-## 3. โครงสร้างหลักสูตร (5 Levels · 22 Modules + ภาคเสริม M01b · ~140 ชั่วโมง ไม่รวมภาคเสริม)
+## 3. โครงสร้างหลักสูตร (5 Levels · 22 Modules + ภาคเสริม M01b · 158 ชั่วโมง ไม่รวมภาคเสริม · 170 ชั่วโมงเมื่อรวม Skills Assessment)
 
 | Level | Module | ชื่อ | ชม.* | ความสำคัญ |
 |---|---|---|---|---|
@@ -46,11 +46,13 @@
 | | [M10](modules/M10-playwright-advanced.md) | Playwright Advanced | 10 | P0 |
 | | [M11](modules/M11-robot-framework-fundamentals.md) | Robot Framework Fundamentals | 8 | P0 |
 | | [M12](modules/M12-robot-framework-advanced.md) | Robot Framework Advanced | 8 | P0 |
+| | [Robot ทีละขั้น](robot-step-by-step/README.md) | ภาคเสริม: Robot Framework ทีละขั้น — จากไฟล์เดียวสู่โปรเจกต์ที่แบ่งไฟล์และโฟลเดอร์ (9 บท, เฉลยรันได้ทุกบท) | 10 | P1 |
 | | [Workbook](exercises/robot/workbook.md) | ภาคเสริม: Robot Framework Workbook 0 → โปร (49 แบบฝึก) + [Assignments](exercises/robot/assignments.md) A1–A5, Capstone | 70 | P1 |
 | | [M13](modules/M13-api-testing.md) | API & Contract Testing | 8 | P1 |
 | | [M14](modules/M14-database-data-testing.md) | Database & Data Testing | 4 | P1 |
 | | | 🏁 [**Skills Assessment 3**](assessments/SA3-automate-checkout.md) — automate ShopLab checkout ด้วย 2 เครื่องมือ | 4 | |
 | **4 Engineering** | [M15](modules/M15-framework-architecture.md) | Test Framework Architecture & Design Patterns | 10 | P0 |
+| | [Very Hard Way](very-hard-way/README.md) | ภาคเสริม: Test Automation the (Very) Hard Way — สร้างเฟรมเวิร์กทดสอบเองตั้งแต่ศูนย์ด้วย Python standard library (12 บท, check อัตโนมัติ 43 ข้อ, จับ ShopLab Bug Mode 4 ตัว) | 14 | P2 |
 | | [M16](modules/M16-test-data-environments.md) | Test Data & Environment Management | 5 | P0 |
 | | [M17](modules/M17-flaky-tests-debugging.md) | Reliability: Flaky Tests & Debugging | 5 | P1 |
 | | [M18](modules/M18-ci-cd-reporting.md) | CI/CD, Docker, Parallelism & Reporting | 8 | P1 |
@@ -97,35 +99,43 @@
 | Non-functional | รู้จัก | รัน axe/k6 ตามตัวอย่าง | ออกแบบ performance scenario | รับผิดชอบ NFR ของผลิตภัณฑ์ |
 | Communication | เขียน bug report ชัด | รายงานผลทดสอบ | นำ 3-amigos, risk workshop | สื่อสารกับผู้บริหาร, mentor |
 
-## 7. แผนการเรียน 12 สัปดาห์ (part-time ~12 ชม./สัปดาห์)
+## 7. แผนการเรียน 14 สัปดาห์ (part-time ~12 ชม./สัปดาห์ · รวม 170 ชม.)
 
-| สัปดาห์ | โมดูล | ผลงานที่ต้องส่ง |
-|---|---|---|
-| 1 | M01, M02 (ครึ่งแรก) | Lab 02.1–02.2 |
-| 2 | M02 (ต่อ), M03, M04 | Test plan + test cases ของ ShopLab · **SA1** |
-| 3 | M05, M06 | Automation candidate list, repo แรกบน Git |
-| 4 | M07, M08 | Locator challenge · **SA2** |
-| 5 | M09 | Playwright: login + catalog tests |
-| 6 | M10 | Playwright: POM, fixtures, API setup, mocking |
-| 7 | M11, M12 | Robot: keyword-driven + data-driven + custom library |
-| 8 | M13, M14 | API + DB suite · **SA3** |
-| 9 | M15, M16 | Refactor framework ตาม architecture review |
-| 10 | M17, M18 | Pipeline + report · **SA4** |
-| 11 | M19, M20, M21 | a11y/perf report, test strategy document |
-| 12 | M22 | Capstone + presentation |
+| สัปดาห์ | โมดูล | ชม. | ผลงานที่ต้องส่ง |
+|---|---|---|---|
+| 1 | M01, M02 | 12 | Lab 02.1–02.4 (EP + BVA, decision table, state transition, exploratory) |
+| 2 | M03, M04, SA1 | 12 | Test plan + test cases ของ ShopLab · **SA1** |
+| 3 | M05, M06, M07 (ส่วนแรก 4 ชม.) | 13 | Automation candidate list, repo แรกบน Git |
+| 4 | M07 (ต่อ 4 ชม.), M08 | 14 | Lab ของ M07 ครบ (locator challenge, HTTP ด้วยมือ) · pricing oracle + script แรกที่คุย API (Lab 08.1–08.2) |
+| 5 | SA2, M09 | 10 | **SA2** · Playwright: login + catalog tests |
+| 6 | M10 | 10 | Playwright: POM, fixtures, API setup, mocking |
+| 7 | M11, M12 (ส่วนแรก 4 ชม.) | 12 | Robot: suite แรก, resource file, control flow (Lab 11.1–11.4) · custom library (Lab 12.1) |
+| 8 | M12 (ต่อ 4 ชม.), M13 | 12 | Robot: data-driven, BDD, parallel (Lab 12.2–12.4) · API suite ใน Playwright และ Robot (Lab 13.2–13.3) |
+| 9 | M14, SA3, M15 (ส่วนแรก 5 ชม.) | 13 | DB verification suite (Lab 14.2) · **SA3** · framework review (Lab 15.1) |
+| 10 | M15 (ต่อ 5 ชม.), M16 | 10 | Refactor framework ตาม architecture review (Lab 15.2, 15.4) · data factory (Lab 16.2) |
+| 11 | M17, M18 | 13 | แก้ flaky test (Lab 17.2) · pipeline + report (Lab 18.1) |
+| 12 | M19, SA4 | 13 | a11y/perf report (Lab 19.1–19.2) · **SA4** |
+| 13 | M20, M21, M22 (เริ่ม Capstone 3 ชม.) | 13 | Test strategy document (Lab 20.1) · อ่าน Capstone brief และ rubric (M22 §1–2) |
+| 14 | M22 (ต่อ 13 ชม.) | 13 | Capstone + presentation · Final Exam |
+
+- **ชม.** มาจากตาราง §3 (ทฤษฎี + แล็บ ไม่รวมการบ้าน) · โมดูลที่แบ่งเรียน 2 สัปดาห์ บอกชั่วโมงของแต่ละส่วนไว้ในวงเล็บ
+- **ภาคเสริม** ไม่อยู่ในแผนนี้ เรียนเพิ่มตามเวลาที่มี: M01b (8 ชม.) หลังสัปดาห์ 2 · Robot ทีละขั้น (10 ชม.) ก่อนหรือคู่กับสัปดาห์ 7 · Robot Workbook (70 ชม.) คู่กับสัปดาห์ 7–8 และหลังจบหลักสูตร · Very Hard Way (14 ชม.) หลังสัปดาห์ 10
+- ถ้าเรียนได้ ~8 ชม./สัปดาห์ ใช้ลำดับเดียวกับตารางนี้ แต่ยืดเป็น ~21 สัปดาห์ (170 ÷ 8)
 
 ## 8. เตรียมเครื่องสำหรับแล็บ (Lab Environment)
 
 | เครื่องมือ | เวอร์ชันขั้นต่ำ | ใช้ใน |
 |---|---|---|
 | Node.js | 22.13+ (แนะนำ 24 LTS) | ShopLab, Playwright |
-| Python | 3.10+ (แนะนำ 3.12+) | Robot Framework |
+| Python | 3.11+ (แนะนำ 3.12+) | Robot Framework |
 | Git | 2.40+ | ทุกโมดูล |
 | VS Code + extensions: Playwright Test, Robot Code, ESLint | ล่าสุด | ทุกโมดูล |
 | Google Chrome | ล่าสุด | UI tests |
 | Postman / Newman | ล่าสุด | M13 |
 | k6 | ล่าสุด | M19 |
 | Docker Desktop (optional) | ล่าสุด | M18 |
+
+> Python 3.11 เป็นขั้นต่ำของ Browser library (REF-109) · ถ้าใช้แค่ Robot Framework และไม่อยากติดตั้ง Node.js เอง ใช้ `pip install robotframework-browser[bb]` แล้ว `rfbrowser install` ได้ (บาง OS อาจไม่มีให้) — แต่ ShopLab และ Playwright ยังต้องใช้ Node.js
 
 ขั้นตอนติดตั้งดูที่ [README.md](../README.md#quick-start)
 
@@ -137,6 +147,27 @@
 - **Chaos:** `{"latencyMs": 800}` ทำให้ API ช้า · `{"failureRate": 0.3}` ทำให้ list สินค้า fail 30% — ใช้ฝึก waits/retry/flaky
 - **Elements Lab:** `/lab` — รวม UI ที่ automate ยาก 17 แบบ (16 = locator lab สำหรับ XPath · 17 = กับดักจากหน้างาน)
 - **API docs:** `/api-docs` และ `/api/openapi.json`
+
+**แผนผังภาพรวมของระบบที่ใช้ตลอดคอร์ส** (system under test + ชุด test + CI — รายละเอียดแต่ละชั้นอยู่ใน M01b §12, M13, M14, M15, M18)
+
+```
+  ชุด test ที่เราเขียน (ในรีโป)                          ระบบที่ถูกทดสอบ  practice-app/
+ ┌────────────────────────────────┐                  ┌──────────────────────────────────────┐
+ │ tests/playwright   TypeScript  │── browser ─────▶ │ หน้าเว็บ  public/  (ShopLab, LoanLab,  │
+ │ tests/robot        Robot + Py  │                  │          /lab, /api-docs)             │
+ │ tests/postman      Newman      │── HTTP ────────▶ │ /api/*   Express  (src/server.js)     │
+ │ tests/performance  k6          │                  │   ├ routes + กฎธุรกิจ                  │
+ └───────────────┬────────────────┘                  │   └ /api/test/*  reset · config ·     │
+                 │                                   │       users  (ไม่เปิดใน production)    │
+                 │ SQL ตรวจฐานข้อมูล (M14)            │                  │                    │
+                 └──────────────────────────────────▶ │          SQLite  data/shoplab.db      │
+                                                     └──────────────────────────────────────┘
+                 ▲ รันโดย
+ ┌───────────────┴────────────────┐
+ │ เครื่องผู้เรียน  หรือ  GitHub    │  .github/workflows/test.yml
+ │ Actions (PR · merge · nightly) │  → report / trace / JUnit XML (M18)
+ └────────────────────────────────┘
+```
 
 ## 10. การจับคู่กับใบรับรอง (Certification Mapping)
 

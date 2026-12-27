@@ -25,6 +25,30 @@ orders(id, order_no, user_id → users, status, payment_method, subtotal, discou
 order_items(id, order_id → orders, product_id → products, sku, name, price, qty)
 reviews(id, product_id, user_id, rating, comment, created_at)
 ```
+
+**แผนผังความสัมพันธ์ (ER) — อ่านจาก `REFERENCES` ใน `db.js` และ `loanlab/schema.js`** · `───<` = หนึ่งต่อหลาย (ฝั่ง `<` คือตารางลูกที่ถือ foreign key)
+
+```
+ ShopLab
+ users ───< orders ───< order_items >─── products
+   │                                        │
+   ├───< cart_items >───────────────────────┤      cart_items: UNIQUE (user_id, product_id)
+   │                                        │
+   └───< reviews >──────────────────────────┘
+
+ ลบแล้วลูกหายตาม (ON DELETE CASCADE):  cart_items (ทั้งสองทาง) · order_items.order_id · reviews.product_id
+ ไม่มี FK:  coupons
+
+ LoanLab (ll_*)
+ users ───< ll_accounts ───< ll_loans ───< ll_transactions >─── users   (created_by)
+                                               │  ▲
+                                               └──┘  original_txn_id → รายการเดิม (ใช้กับ REVERSAL)
+
+ ไม่มี FK:  ll_system (key/value) · ll_eod_runs (ผลรัน EOD ต่อวัน)
+```
+
+ใช้แผนผังนี้วางแผน test data: สร้างจาก **ตัวแม่ไปตัวลูก** (users → accounts → loans → transactions) และลบสวนทาง · แถวที่ถือ FK ถึงผู้ใช้ (เช่น `orders`, `reviews`, `ll_accounts`) ไม่มี CASCADE ดังนั้นถ้ายังมีแถวเหล่านี้อยู่ จะลบผู้ใช้ตรง ๆ ไม่ได้ (`db.js` เปิด `PRAGMA foreign_keys = ON`)
+
 เปิดดูได้ด้วย [DB Browser for SQLite](https://sqlitebrowser.org/) หรือ VS Code extension "SQLite Viewer"
 
 ## 📖 3. SQL สำหรับ tester

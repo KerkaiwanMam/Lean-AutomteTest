@@ -63,17 +63,19 @@ await expect.poll(() => cartPage.summary()).toEqual(expectedQuote(1000, 100));
 | วิธี | ข้อดี | ข้อเสีย |
 |---|---|---|
 | Login ผ่าน UI ทุก test | สมจริง | ช้ามาก, login พัง = ทุก test พัง |
-| **storageState** (login ครั้งเดียวใน setup project แล้วบันทึกไฟล์) | เร็ว, เป็นทางการของ Playwright | user ร่วมกันทุก test → ข้อมูลชนกันเมื่อรัน parallel |
+| **storageState — บัญชีเดียวร่วมกัน** (login ครั้งเดียวใน setup project แล้วบันทึกไฟล์) | เร็ว, เอกสาร Playwright แนะนำเมื่อ test **ไม่แก้** state ฝั่ง server | ถ้า test แก้ข้อมูล → ชนกันเมื่อรัน parallel |
+| **storageState — หนึ่งบัญชีต่อ worker** (worker fixture + `testInfo.parallelIndex`) | เอกสาร Playwright แนะนำเมื่อ test **แก้** state ฝั่ง server, login ครั้งเดียวต่อ worker | ต้องมีบัญชีเท่าจำนวน worker · test ใน worker เดียวกันยังใช้บัญชีร่วมกัน |
 | **API login + inject cookie ต่อ test** (โปรเจกต์นี้) | เร็ว + user แยกต่อ test | ต้องมี API/test hook สร้าง user |
 
 ```ts
 // storageState pattern (สำหรับอ้างอิง)
 setup('authenticate', async ({ page }) => {
   await page.goto('/login'); /* … login … */
-  await page.context().storageState({ path: '.auth/admin.json' });
+  await page.context().storageState({ path: 'playwright/.auth/admin.json' });
 });
-// project: { name: 'admin-tests', use: { storageState: '.auth/admin.json' }, dependencies: ['setup'] }
+// project: { name: 'admin-tests', use: { storageState: 'playwright/.auth/admin.json' }, dependencies: ['setup'] }
 ```
+> ⚠️ เก็บไฟล์ไว้ใน `playwright/.auth` และใส่โฟลเดอร์นี้ใน `.gitignore` เสมอ — ไฟล์มี cookie ที่ใช้สวมสิทธิ์ผู้ใช้ได้ (REF-103)
 
 ## 📖 5. Network interception & mocking
 ```ts

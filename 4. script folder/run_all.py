@@ -12,8 +12,13 @@ HERE = Path(__file__).resolve().parent
 STEPS = [
     ("Structure audit (modules)", ["audit_structure.py"], False),
     ("Structure audit (master curriculum)", ["audit_structure.py", "--curriculum"], False),
+    ("Structure audit (Very Hard Way lessons vs checker)", ["audit_structure.py", "--vhw"], False),
+    ("Structure audit (Robot step-by-step lessons vs snapshots)", ["audit_structure.py", "--rsb"], False),
+    ("Weekly plan vs module hours (overview section 7 vs 3)", ["audit_structure.py", "--plan"], False),
     ("TOC (master curriculum)", ["md_toc.py", "docs/02-master-curriculum.md", "--check"], False),
     ("Links", ["check_links.py"], True),
+    ("Handbook copies (no source identifiers left)", ["sanitize_handbooks.py", "--check-only"], False),
+    ("Course website (build + link check)", ["build_course_site.py"], False),
     ("Text lint", ["text_lint.py"], True),
     ("Fact-check queue", ["extract_claims.py"], True),
     ("Final exam bank", ["exam_bank.py", "check"], False),

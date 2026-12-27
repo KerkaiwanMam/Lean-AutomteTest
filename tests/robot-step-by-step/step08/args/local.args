@@ -1,0 +1,3 @@
+# รันบนเครื่องตัวเอง: robot --argumentfile args/local.args tests
+--outputdir results
+--variable HEADLESS:False

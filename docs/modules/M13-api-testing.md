@@ -17,6 +17,27 @@
 - ทดสอบสิ่งที่ UI "ซ่อน" ได้ — เช่น UI จำกัดจำนวน ≤ 10 แต่ API ยอมรับ 11 ไหม? (**BUG-10**) · UI ไม่มีปุ่มดู order คนอื่น แต่ API ให้ดูไหม? (**BUG-08**)
 - **Server is the source of truth** — validation ฝั่ง client ข้ามได้เสมอ
 
+**แผนผัง: API test เข้าระบบทางไหน** (เทียบกับ UI test — ลำดับ middleware อ่านจาก `practice-app/src/server.js`)
+
+```
+ UI test ──▶ browser ──▶ หน้าเว็บ (JS) ──┐
+                                          ├──▶ HTTP  /api/...
+ API test ───────────────────────────────┘     (ข้ามหน้าเว็บ — ไม่มี validation ฝั่ง client มาขวาง)
+                                               │
+        ┌──────────────────────────────────────▼───────────────────────────────┐
+        │ chaos         หน่วง (latencyMs) / สุ่ม 503 ตาม /api/test/config         │
+        │ authenticate  อ่าน cookie sl_token หรือ Bearer → ใส่ req.user (ไม่ปฏิเสธ) │
+        │ test hooks    /api/test/*  — mount เมื่อไม่ใช่ production เท่านั้น       │
+        │ routes        auth · users · products · cart · orders · admin · lab …   │
+        │               requireAuth → 401 · requireAdmin → 403 · ตรวจ input → 400  │
+        │ 404 JSON      ไม่มี route ตรง → { error: { code: NOT_FOUND } }           │
+        └──────────────────────────────────────┬───────────────────────────────┘
+                                               ▼
+                                    SQLite (data/shoplab.db)
+```
+
+อ่านแผนผังแล้วได้ checklist ในหัวข้อ 2 ตรง ๆ: **AuthN = ชั้น authenticate + requireAuth** (401) · **AuthZ = requireAdmin / ตรวจเจ้าของ** (403/404) · **Validation = ต้นทาง route** (400) · **Robustness = body parser ก่อนถึง router + error handler ท้าย `server.js`** (JSON เสีย → 400 `INVALID_JSON`)
+
 ## 📖 2. Checklist การทดสอบ endpoint
 | หมวด | ตรวจอะไร | ShopLab ตัวอย่าง |
 |---|---|---|

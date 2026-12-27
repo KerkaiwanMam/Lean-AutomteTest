@@ -104,7 +104,9 @@
 | DELIVERED | ❌ | ❌ | ❌ | – | ❌ |
 | CANCELLED | ❌ | ❌ | ❌ | ❌ | – |
 
-ระดับความครอบคลุม: **0-switch** (ทุก transition ที่ valid 1 ครั้ง) → **all invalid transitions** → **1-switch** (ทุกคู่ transition ต่อกัน)
+ระดับความครอบคลุม 3 เกณฑ์ตาม CTFL v4.0.1 §4.2.4 จากอ่อนไปเข้ม (REF-097): **all states** (ผ่านทุกสถานะ) → **valid transitions** หรือ **0-switch** (ทุก transition ที่ valid) → **all transitions** (ทุก valid + ลองทุก invalid โดยลอง invalid ทีละตัวต่อ test case)
+
+**1-switch** (ทุกคู่ transition ต่อกัน) เป็นเนื้อหาที่เกินระดับ Foundation
 ดู automation: `order state machine rejects invalid transitions` ใน `tests/playwright/tests/api/cart-orders.api.spec.ts`
 
 **สถานะบัญชีผู้ใช้ (REQ-AUTH-05):** active → (ผิด 5 ครั้ง) → locked → (admin unlock) → active

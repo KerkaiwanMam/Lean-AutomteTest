@@ -20,7 +20,7 @@
 
 ## Quick Start
 
-**ต้องมี:** Node.js ≥ 22.13 (แนะนำ 24), Python ≥ 3.10, Git, Google Chrome
+**ต้องมี:** Node.js ≥ 22.13 (แนะนำ 24), Python ≥ 3.11, Git, Google Chrome
 
 ### 1) เว็บฝึก ShopLab
 ```bash
@@ -136,4 +136,4 @@ k6 run tests/performance/k6-smoke-load.js
 | Robot Framework (Browser, Requests, Database, Selenium) | 45/45 ✅ · pabot ×4: 44/44 ใน 32 วินาที (จาก 93) | guard tests fail ตามคาด ✅ |
 | Newman | 29/29 assertions ✅ | – |
 
-> ไม่มีเนื้อหาจาก `sunline-eps-tests` ในหลักสูตรนี้ · ShopLab เป็นแอปฝึกที่สร้างขึ้นใหม่ทั้งหมด ไม่ใช่ร้านค้าจริง
+> ไม่มีชื่อหรือข้อมูลจริงจากโปรเจกต์ต้นทางในหลักสูตรนี้ · ShopLab เป็นแอปฝึกที่สร้างขึ้นใหม่ทั้งหมด ไม่ใช่ร้านค้าจริง

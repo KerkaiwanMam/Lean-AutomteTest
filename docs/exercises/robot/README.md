@@ -2,7 +2,8 @@
 
 | ไฟล์ | คืออะไร |
 |---|---|
-| [workbook.md](workbook.md) | 9 ระดับ 49 แบบฝึก จากติดตั้งจนถึงระดับโปร (ระดับ 3: รอแบบ Selenium เทียบ Browser, Page Object 3 แบบ, XPath แกะเอง และเพิ่มหน้าจอใหม่ด้วยใบรับ · ระดับ 5: กับดักไวยากรณ์และกับดักจากหน้างาน · ระดับ 6: ย้ายตรรกะเป็น Python พร้อม parity · ระดับ 8: รันขนาน วัด flaky ด่านกันพลาด ตัดสินว่าจะ automate อะไร และรายงานหน้าเดียวถึงคนตัดสินใจ) — ใช้คู่กับคู่มือ Robot Framework 22 บท (`robot-framework-handbook.html`) และ M11–M12 |
+| [Robot Framework ทีละขั้น](../../robot-step-by-step/README.md) | 9 บทสำหรับคนเพิ่งเริ่ม: test แรก → ShopLab → แบ่งไฟล์ → แบ่งโฟลเดอร์ → ค่าตั้งตามสภาพแวดล้อม → Python library + data-driven · เฉลยรันได้ทุกบทที่ `tests/robot-step-by-step/stepNN/` — ทำก่อน workbook |
+| [workbook.md](workbook.md) | 9 ระดับ 49 แบบฝึก จากติดตั้งจนถึงระดับโปร (ระดับ 3: รอแบบ Selenium เทียบ Browser, Page Object 3 แบบ, XPath แกะเอง และเพิ่มหน้าจอใหม่ด้วยใบรับ · ระดับ 5: กับดักไวยากรณ์และกับดักจากหน้างาน · ระดับ 6: ย้ายตรรกะเป็น Python พร้อม parity · ระดับ 8: รันขนาน วัด flaky ด่านกันพลาด ตัดสินว่าจะ automate อะไร และรายงานหน้าเดียวถึงคนตัดสินใจ) — ใช้คู่กับ [คู่มือช่าง Robot Framework](../../site/handbook/robot-framework-handbook.html) (22 บท), [Field Manual](../../site/handbook/robot-framework-field-manual.html) (11 หัวข้อ) และ M11–M12 |
 | [assignments.md](assignments.md) | A1–A5 และ Capstone — โจทย์แบบงานจริง พร้อม rubric 100 คะแนนและคำสั่ง grader |
 
 **โค้ดที่เกี่ยวข้อง** (อยู่นอกโฟลเดอร์นี้โดยตั้งใจ ดูเหตุผลใน [../README.md](../README.md)):

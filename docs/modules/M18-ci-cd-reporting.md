@@ -17,6 +17,23 @@
  merge main ─▶ full regression (sharded, 10–20 นาที) ──▶ deploy staging ──▶ smoke on staging
  nightly   ──▶ cross-browser + visual + a11y + performance ──▶ report + Slack/Teams
 ```
+**แผนผัง: job graph ของ `.github/workflows/test.yml` (อ่านจากไฟล์จริง)** — `needs:` ทำให้ `unit` ต้องผ่านก่อน จึงเริ่มสาม job ที่เหลือพร้อมกัน
+
+```
+ trigger:  push main · pull_request · workflow_dispatch(bug_mode) · schedule (จ–ศ 01:00 UTC = 08:00 เวลาไทย)
+    │
+    ▼
+ ┌──────┐   ผ่าน   ┌───────────────────────────────────────────────────────────┐
+ │ unit │─────────▶│ playwright   matrix shard [1/2, 2/2]  → 2 job ขนานกัน      │
+ │ npm  │   ผ่าน   │ robot        ShopLab + pabot --processes 4                │
+ │ test │─────────▶│ api-newman   ShopLab + newman → newman.xml (JUnit)         │
+ └──┬───┘   ผ่าน   └──────────────────────────┬────────────────────────────────┘
+    │ แดง = สามงานที่เหลือถูกข้าม               │ upload artifact เมื่อ !cancelled() (แม้ test fail):
+    ▼ ไม่เสียเวลารัน UI                        │   playwright-report-N (+ test-results) · robot-results
+                                               ▼ api-newman ออกผลเป็น newman.xml ไม่ได้ upload ใน workflow นี้
+ ShopLab ใน job: Playwright เริ่มเองผ่าน webServer (เมื่อ START_SERVER ไม่เป็น 0) · Robot/Newman เริ่มด้วย npm start + รอ /api/health
+```
+
 หลักการ: **fail fast** (test เร็ว/ถูกรันก่อน) · **ทุก job สร้าง env ของตัวเอง** · **artifact ทุกครั้งที่ fail** · **ห้ามมี "sometimes red" pipeline**
 
 ## 📖 2. GitHub Actions — อ่าน reference workflow
@@ -53,7 +70,9 @@ jobs:
 npx playwright test --shard=1/4 --reporter=blob     # ทุก shard
 npx playwright merge-reports --reporter html ./all-blob-reports
 ```
-⚠️ Parallel ได้เฉพาะเมื่อ test **isolated** (M16) · จำนวน worker ใน CI ควร ≈ จำนวน CPU core
+⚠️ Parallel ได้เฉพาะเมื่อ test **isolated** (M16)
+
+**จำนวน worker ใน CI (Playwright):** เริ่มที่ **1 worker ต่อ job** แล้วขยายด้วย sharding (REF-098) · เพิ่ม worker เมื่อวัดแล้วว่าเครื่อง CI รับไหวและ flaky rate ไม่เพิ่ม เช่น เครื่อง self-hosted กำลังสูง · reference config ใช้ 2 (`workers: process.env.CI ? 2 : undefined`) ซึ่งสูงกว่าค่าที่เอกสารแนะนำ ถ้าทีมเลือกแบบนี้ควรบันทึกเหตุผลเป็น ADR
 
 ## 📖 4. Reporting
 | ผู้อ่าน | ต้องการ | เครื่องมือ |
@@ -71,7 +90,7 @@ npx playwright merge-reports --reporter html ./all-blob-reports
 - Build image ของแอปครั้งเดียว ใช้ทุก job (ลดเวลาและ "build ต่างกัน")
 - รัน test ใน **image ของ Playwright** (`mcr.microsoft.com/playwright:v<version>-noble` — tag มีตัว `v` นำหน้าเลขเวอร์ชัน และควรตรึงให้ตรงกับเวอร์ชัน Playwright ของโปรเจกต์) → browser/font ตรงกันทุกเครื่อง (สำคัญมากกับ visual test)
 - `services:` ใน GitHub Actions/GitLab เพื่อรัน DB/mock คู่กับ job
-- Cache: `actions/setup-node` cache npm, `actions/setup-python` cache pip, cache `~/.cache/ms-playwright`
+- Cache: `actions/setup-node` cache npm, `actions/setup-python` cache pip · **ไม่ต้อง cache browser ของ Playwright** — เวลา restore ใกล้เคียงกับดาวน์โหลดใหม่ และ dependency ระดับ OS cache ไม่ได้ ถ้าจำเป็นให้ผูก key กับเวอร์ชัน Playwright (REF-098)
 
 ## 📖 6. Quality gates
 - PR: unit + API + UI smoke ต้องผ่าน · ไม่มี test ใหม่ที่ flaky · (optional) coverage ไม่ลด

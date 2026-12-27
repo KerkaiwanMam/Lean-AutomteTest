@@ -77,7 +77,7 @@ Submit Credentials
 | Python expression | – | `${{ 1 + 2 }}`, `${{ [1,2,3] }}` |
 | Built-in | – | `${EMPTY}`, `${NONE}`, `${TRUE}`, `${CURDIR}`, `${TEMPDIR}` |
 
-ลำดับความสำคัญ: command line (`--variable`) > variable file/section > ค่าใน resource
+ลำดับความสำคัญ (REF-106): command line (`--variable`) > Variable section ในไฟล์ test > resource และ variable files ที่ import (สองอย่างนี้เท่ากัน ตัวที่ import ก่อนชนะ) · ตัวแปรที่ตั้งระหว่างรันจะทับค่าเดิมใน scope ที่ตั้ง
 ไฟล์ตัวแปร Python: `resources/variables.py` อ่าน env var ได้ (`BASE_URL`, `HEADLESS`, `BROWSER_CHANNEL`)
 
 **RF 7 syntax:** `VAR    ${total}    ${0}` · `VAR    ${x}    value    scope=SUITE` (แทน `Set Suite Variable`)
@@ -172,6 +172,8 @@ robot --rerunfailed results/output.xml --output rerun.xml tests     # รัน�
 4. แบบแรก **retry** จนตรงหรือ timeout (assertion engine) · แบบหลังอ่านครั้งเดียว อาจ flaky
 5. command line ชนะ
 </details>
+
+> 🪜 เพิ่งเริ่ม Robot Framework? ทำ [Robot Framework ทีละขั้น](../robot-step-by-step/README.md) ก่อนหรือคู่กับโมดูลนี้ — 9 บทที่สอนพิมพ์ รัน อ่านผล และแบ่งไฟล์/โฟลเดอร์ทีละขั้น จากไฟล์เดียวจนเป็นโปรเจกต์ `tests/` + `resources/pages/` + `libraries/`
 
 > 🏋️ แบบฝึกเพิ่มเติมตั้งแต่ระดับเริ่มต้นถึงระดับโปร (49 แบบฝึก ใช้คู่กับคู่มือ Robot Framework 22 บท และ SeleniumLibrary · 3.7 XPath แกะเอง · 3.5 เทียบการรอของ SeleniumLibrary กับ Browser library ที่โมดูลนี้ใช้ · ระดับ 8 = pabot, วัด flaky, ด่านกันพลาด, ตัดสินว่าจะ automate อะไร) อยู่ที่ [Robot Framework Workbook](../exercises/robot/workbook.md) · งานที่ให้คะแนน: [Robot Framework Assignments](../exercises/robot/assignments.md)
 
