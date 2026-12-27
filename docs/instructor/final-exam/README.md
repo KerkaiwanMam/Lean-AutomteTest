@@ -23,7 +23,7 @@
 
 ## ขอบเขตที่ยกเว้น (ชั่วคราว)
 
-ไม่มีข้อสอบในหัวข้อที่รอการแก้ **AC-01..AC-14** ใน [audit report §3](../../audit/2026-11-10-content-audit-report.md) (test levels/types, STLC, coverage ของ state transition, ลำดับตัวแปร RF, การแปลง type ของ argument, listener `longname`, cache browser ใน CI, จำนวน worker ใน CI, เวอร์ชัน Python, นิยาม flaky rate, storageState, ชั่วโมงเรียน) และไม่มีข้อจาก **Ch 19 Testing AI-based Applications** ที่ยังไม่มีแล็บ — เพื่อไม่ให้ข้อสอบขัดกับเนื้อหาโมดูลที่ผู้เรียนอ่าน · `exam_bank.py check` เตือนถ้าข้อใดแตะหัวข้อเหล่านี้ · เมื่อแก้ AC แล้วค่อยเพิ่มข้อในหัวข้อนั้น
+ไม่มีข้อจาก **Ch 19 Testing AI-based Applications** เพราะยังไม่มีแล็บ · `exam_bank.py check` เตือนถ้าข้อใดแตะหัวข้อนี้ · หัวข้อ **AC-01..AC-14** ใน [audit report §3](../../audit/2026-11-10-content-audit-report.md) แก้ในโมดูลครบแล้ว (CL-037, CL-038, CL-043) จึงออกข้อสอบได้ แต่ **คลังนี้ยังไม่มีข้อในหัวข้อเหล่านั้น**
 
 ## LoanLab
 

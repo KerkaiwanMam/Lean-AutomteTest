@@ -77,7 +77,7 @@ Submit Credentials
 | Python expression | – | `${{ 1 + 2 }}`, `${{ [1,2,3] }}` |
 | Built-in | – | `${EMPTY}`, `${NONE}`, `${TRUE}`, `${CURDIR}`, `${TEMPDIR}` |
 
-ลำดับความสำคัญ: command line (`--variable`) > variable file/section > ค่าใน resource
+ลำดับความสำคัญ (REF-106): command line (`--variable`) > Variable section ในไฟล์ test > resource และ variable files ที่ import (สองอย่างนี้เท่ากัน ตัวที่ import ก่อนชนะ) · ตัวแปรที่ตั้งระหว่างรันจะทับค่าเดิมใน scope ที่ตั้ง
 ไฟล์ตัวแปร Python: `resources/variables.py` อ่าน env var ได้ (`BASE_URL`, `HEADLESS`, `BROWSER_CHANNEL`)
 
 **RF 7 syntax:** `VAR    ${total}    ${0}` · `VAR    ${x}    value    scope=SUITE` (แทน `Set Suite Variable`)

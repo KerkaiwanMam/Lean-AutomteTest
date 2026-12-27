@@ -20,7 +20,7 @@
 
 ## Quick Start
 
-**ต้องมี:** Node.js ≥ 22.13 (แนะนำ 24), Python ≥ 3.10, Git, Google Chrome
+**ต้องมี:** Node.js ≥ 22.13 (แนะนำ 24), Python ≥ 3.11, Git, Google Chrome
 
 ### 1) เว็บฝึก ShopLab
 ```bash

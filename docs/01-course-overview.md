@@ -127,13 +127,15 @@
 | เครื่องมือ | เวอร์ชันขั้นต่ำ | ใช้ใน |
 |---|---|---|
 | Node.js | 22.13+ (แนะนำ 24 LTS) | ShopLab, Playwright |
-| Python | 3.10+ (แนะนำ 3.12+) | Robot Framework |
+| Python | 3.11+ (แนะนำ 3.12+) | Robot Framework |
 | Git | 2.40+ | ทุกโมดูล |
 | VS Code + extensions: Playwright Test, Robot Code, ESLint | ล่าสุด | ทุกโมดูล |
 | Google Chrome | ล่าสุด | UI tests |
 | Postman / Newman | ล่าสุด | M13 |
 | k6 | ล่าสุด | M19 |
 | Docker Desktop (optional) | ล่าสุด | M18 |
+
+> Python 3.11 เป็นขั้นต่ำของ Browser library (REF-109) · ถ้าใช้แค่ Robot Framework และไม่อยากติดตั้ง Node.js เอง ใช้ `pip install robotframework-browser[bb]` แล้ว `rfbrowser install` ได้ (บาง OS อาจไม่มีให้) — แต่ ShopLab และ Playwright ยังต้องใช้ Node.js
 
 ขั้นตอนติดตั้งดูที่ [README.md](../README.md#quick-start)
 

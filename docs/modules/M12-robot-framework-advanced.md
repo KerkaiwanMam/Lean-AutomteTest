@@ -80,7 +80,7 @@ class ShopLabLibrary:
 ```
 - `scope`: `GLOBAL` (instance เดียวทั้ง run) / `SUITE` / `TEST`
 - `auto_keywords=False` → เฉพาะ method ที่มี `@keyword` เป็น keyword (ปลอดภัยกว่า)
-- argument จาก Robot เป็น **string** เสมอ (ถ้าไม่มี type hint) → แปลง type เองหรือใช้ type hints (`def f(self, n: int)`)
+- ชนิดของ argument (REF-107): ค่าที่พิมพ์ตรง ๆ ใน test data เป็น **string** · ค่าที่ส่งเป็นตัวแปรคงชนิดจริง (`${5}` = int) · Robot แปลงชนิดให้ตาม **type hint** (`def f(self, n: int)`) หรือตามชนิดของ **default value** — ในตัวอย่างข้างบน `discount=100` จึงเป็น int และ `free_ship_coupon=True` เป็น bool แต่ `subtotal` ที่ไม่มีทั้งสองอย่างยังเป็น string
 - เมื่อไรควรเขียน Python: คำนวณ, parse, วันเวลา, สุ่มข้อมูล, เรียก SDK/โปรโตคอลพิเศษ, logic ที่มี if/loop เยอะ
 
 ## 📖 3. Data-driven testing
@@ -135,9 +135,11 @@ class SlackOnFailure:
     ROBOT_LISTENER_API_VERSION = 3
     def end_test(self, data, result):
         if result.failed:
-            post_to_slack(f"❌ {result.longname}: {result.message}")
+            post_to_slack(f"❌ {result.full_name}: {result.message}")
 ```
 `robot --listener listeners/SlackOnFailure.py tests`
+
+> โค้ดเก่ามักใช้ `result.longname` — ตั้งแต่ RF 7.0 ให้ใช้ `full_name` แทน (REF-074)
 
 ## 📖 7. Tag strategy
 | Tag | ใช้ |
@@ -185,7 +187,7 @@ robot --skiponfailure flaky tests
 <details><summary>เฉลย</summary>
 
 1. UI เปลี่ยน → ต้องแก้ทุก test; test อ่านยาก; ผิดหลักแยกชั้น
-2. `str` (Robot 4+ แปลงตาม type hint ให้ถ้ามี)
+2. `str` ถ้าพิมพ์ค่าตรง ๆ และไม่มี default value (ถ้าส่งเป็นตัวแปร จะคงชนิดจริง) · Robot Framework 3.1+ แปลงให้ตาม type hint หรือชนิดของ default value
 3. pabot รัน suite setup ของ `__init__` ในทุก process → reset ข้อมูลกลางคันขณะ process อื่นกำลังทดสอบ
 4. ส่งผลเข้า test management, แจ้ง Slack/Teams, เก็บเวลา keyword, แนบ artifact, เปลี่ยนสถานะ test ตามเงื่อนไข
 5. เมื่อข้อมูลเยอะ/ถูกดูแลโดยคนนอกทีม automation (BA) หรือข้อมูลมาจาก Excel/CSV ที่เปลี่ยนบ่อย

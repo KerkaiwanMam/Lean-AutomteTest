@@ -51,20 +51,27 @@
 
 ## 📖 4. Test Levels และ Test Types
 
-**Test levels** (ทดสอบ "อะไร" ในระดับไหน)
+**Test levels** (ทดสอบ "อะไร" ในระดับไหน) — CTFL v4.0.1 §2.2.1 แบ่งเป็น **5 ระดับ** (REF-097)
 
 | Level | ทดสอบอะไร | ใครทำ | ShopLab |
 |---|---|---|---|
-| Unit / Component | ฟังก์ชัน/คลาสเดียว | Developer | `practice-app/test/pricing.test.js` |
-| Integration | การเชื่อมต่อระหว่างส่วน | Dev/Tester | API + database (`tests/robot/tests/db`) |
+| Component (unit) | ฟังก์ชัน/คลาสเดียว แบบแยกส่วน | Developer | `practice-app/test/pricing.test.js` |
+| Component integration | interface และการทำงานร่วมกันระหว่างส่วนภายในระบบ | Dev/Tester | API + database (`tests/robot/tests/db`) |
 | System | ระบบทั้งระบบ end-to-end | Tester | `tests/playwright/tests/ui/checkout.spec.ts` |
-| Acceptance (UAT) | ตรงความต้องการธุรกิจ | Business/User | BDD scenario `04_checkout_bdd.robot` |
+| System integration | interface กับระบบอื่นและบริการภายนอก | Tester/ทีมของทั้งสองระบบ | ไม่มีของจริง — ShopLab ไม่เรียกระบบภายนอก (งานจริง เช่น payment gateway) |
+| Acceptance | ตรงความต้องการธุรกิจ พร้อมใช้งานจริง | Business/User | BDD scenario `04_checkout_bdd.robot` |
 
-**Test types** (ทดสอบ "คุณลักษณะ" ใด)
-- **Functional** — ทำงานถูกต้องตาม requirement
+> Acceptance testing มีหลายรูปแบบ: user acceptance (UAT), operational, contractual, regulatory, alpha และ beta
+
+**Test types** (ทดสอบ "คุณลักษณะ" ใด) — CTFL v4.0.1 §2.2.2 กล่าวถึง **4 ประเภท** ซึ่งใช้ได้กับทุก test level (REF-097)
+- **Functional** — ระบบทำ "อะไร" ได้ถูกต้องครบถ้วนตาม requirement
 - **Non-functional** — performance, security, usability, accessibility, compatibility
-- **Structural (white-box)** — ครอบคลุมโค้ด (coverage)
-- **Change-related** — **confirmation testing** (retest บั๊กที่แก้) และ **regression testing** (ส่วนอื่นยังไม่พัง) ← automation มีค่ามากที่สุดตรงนี้
+- **Black-box** — ออกแบบ test จาก specification ไม่ดูโครงสร้างภายใน
+- **White-box** — ออกแบบ test จากโครงสร้างภายใน เช่น โค้ด สถาปัตยกรรม (วัดด้วย coverage)
+
+**การทดสอบที่เกิดจากการเปลี่ยนแปลง** (§2.2.3 — หัวข้อแยก ไม่นับเป็น test type)
+- **Confirmation testing** — retest ว่าบั๊กที่แก้หายจริง
+- **Regression testing** — ยืนยันว่าการเปลี่ยนแปลงไม่ทำให้ส่วนอื่นพัง ← automation มีค่ามากที่สุดตรงนี้
 
 > 📘 ประเภทการทดสอบที่ใช้เรียกในงานจริง 10 แบบ (Functional, UI, API, Database, Batch Process, File Interface, Integration, End-to-End, Regression, Automation) พร้อมตัวอย่างและวิธีประยุกต์ใช้ อยู่ในภาคเสริม [M01b — Test Types in Practice](M01b-test-types-in-practice.md)
 
@@ -74,12 +81,16 @@
 
 ## 📖 5. Software Testing Life Cycle (STLC)
 
+STLC 6 ขั้นนี้เป็น **แบบจำลองที่ใช้กันในอุตสาหกรรม** ไม่ใช่คำของ ISTQB
+
 ```
 Requirement   →  Test       →  Test Case   →  Environment  →  Test        →  Test
 Analysis         Planning       Design          Setup           Execution       Closure
 (อ่าน REQ,      (scope,        (เทคนิค M02,    (ShopLab,       (manual +       (report,
  ถามคำถาม)       ความเสี่ยง)     traceability)   test data)      automation)     lessons learned)
 ```
+
+**เทียบกับ ISTQB:** CTFL v4.0.1 §1.4.1 อธิบาย test process เป็น **7 กลุ่มกิจกรรม** — test planning · test monitoring and control · test analysis · test design · test implementation · test execution · test completion กิจกรรมเหล่านี้ดูเหมือนเรียงลำดับ แต่มักทำแบบ **วนซ้ำหรือขนานกัน** (REF-097)
 
 Tester ที่ดี **เริ่มทำงานตั้งแต่ requirement** ไม่ใช่รอจนโค้ดเสร็จ (shift-left)
 

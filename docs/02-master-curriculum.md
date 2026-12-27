@@ -126,8 +126,8 @@
 
 | Part | Ch | Chapter | ชม.* | Roadmap เดิม | Module เดิม | ความพร้อม |
 |---|---:|---|---:|---|---|---|
-| **I Foundations** | 1 | Software Testing Principles & Quality Engineering | 10 | Ch 1 | M01, M04, M20 §1–2 | ✏️ |
-| | 2 | Test Analysis & Test Design Techniques | 12 | Ch 2 | M02, M03 | ✏️ |
+| **I Foundations** | 1 | Software Testing Principles & Quality Engineering | 10 | Ch 1 | M01, M04, M20 §1–2 | 🆕 บางส่วน |
+| | 2 | Test Analysis & Test Design Techniques | 12 | Ch 2 | M02, M03 | 🆕 บางส่วน |
 | | 3 | Programming & Technical Foundations | 20 | Ch 3 | M06, M08, M07 §4–5, M14 §3 | 📝 บางส่วน |
 | | 4 | Test Automation Strategy & Testability | 5 | *ใหม่* | M05 | ✅ |
 | **II Playwright** | 5 | Playwright Architecture | 8 | Ch 4 | M09 | 🆕 บางส่วน |
@@ -135,12 +135,12 @@
 | | 7 | Test Architecture & Design Patterns | 12 | Ch 6 | M10, M15 | 🆕 บางส่วน |
 | | 8 | API Testing with Playwright | 8 | Ch 7 | M13, M10 §3 | ✅ |
 | | 9 | Debugging, Reporting & Test Maintenance | 6 | Ch 8 | M09 §8, M17 §4, M18 §4 | 🆕 บางส่วน |
-| **III Robot Framework** | 10 | Robot Framework Fundamentals | 8 | Ch 9 | M11 | ✏️ |
-| | 11 | Advanced Robot Framework Design | 8 | Ch 10 | M12 | ✏️ |
+| **III Robot Framework** | 10 | Robot Framework Fundamentals | 8 | Ch 9 | M11 | 📝 บางส่วน |
+| | 11 | Advanced Robot Framework Design | 8 | Ch 10 | M12 | 📝 บางส่วน |
 | | 12 | Browser Automation with Robot Framework | 6 | Ch 11 | M11 §5–6 | 🆕 บางส่วน |
 | | 13 | API Automation & Parallel Execution | 6 | Ch 12 | M13 §5, M12 §5 | 📝 บางส่วน |
 | **IV Test Engineering & Operations** | 14 | Test Data, Database & Environment Engineering | 9 | *ใหม่* | M14, M16 | ✅ |
-| | 15 | CI/CD & Test Automation Operations | 10 | Ch 13 | M18, M06 §2 | ✏️ |
+| | 15 | CI/CD & Test Automation Operations | 10 | Ch 13 | M18, M06 §2 | 📝 บางส่วน |
 | | 16 | Reliability Engineering & Test Optimization | 8 | Ch 14 | M17, M20 §3 | 🆕 บางส่วน |
 | | 17 | Non-functional Testing | 10 | *ใหม่* | M19 | ✅ |
 | **V AI Quality Engineering** | 18 | AI-Assisted Quality Engineering | 5 | Ch 15 (A, C) | M21 | ✅ |
@@ -238,9 +238,9 @@ LoanLab อยู่ในแอปเดียวกับ ShopLab และใ
 | 1.B | Seven testing principles | M01 §2 | ✅ Ready |
 | 1.C | QA, QC, Testing · Verification กับ Validation · Quality Engineering | M01 §3 + บทนี้ | 🆕 Drafted |
 | 1.D | SDLC models และผลต่อการทดสอบ | บทนี้ | 🆕 Drafted |
-| 1.E | Test levels และ test types | M01 §4, M01b (10 ประเภทในงานจริง) + บทนี้ | ✏️ Fix (AC-01, AC-02) |
+| 1.E | Test levels และ test types | M01 §4, M01b (10 ประเภทในงานจริง) + บทนี้ | ✅ Ready (แก้ AC-01, AC-02 แล้ว CL-043) |
 | 1.F | Static testing และ review | บทนี้ | 🆕 Drafted |
-| 1.G | Test process | M01 §5 + บทนี้ | ✏️ Fix (AC-03) |
+| 1.G | Test process | M01 §5 + บทนี้ | ✅ Ready (แก้ AC-03 แล้ว CL-043) |
 | 1.H | Agile testing, 3 Amigos, BDD | M04 §1–2 | ✅ Ready |
 | 1.I | Test Pyramid, Testing Quadrants | M04 §3–4 | ✅ Ready |
 | 1.J | Shift left, shift right, DevOps, DORA | M04 §5 | ✅ Ready |
@@ -361,7 +361,7 @@ ISTQB CTFL Syllabus v4.0.1 บทที่ 1, 2, 3, 5 (REF-097) · Crispin แ�
 | 2.B | Test condition, test case, test procedure | บทนี้ | 🆕 Drafted |
 | 2.C | Equivalence Partitioning, Boundary Value Analysis | M02 §2–3 | ✅ Ready |
 | 2.D | Decision Table Testing | M02 §4 | ✅ Ready |
-| 2.E | State Transition Testing | M02 §5 | ✏️ Fix (AC-04) |
+| 2.E | State Transition Testing | M02 §5 | ✅ Ready (แก้ AC-04 แล้ว CL-043) |
 | 2.F | Pairwise Testing | M02 §6 | ✅ Ready |
 | 2.G | Use Case Testing | บทนี้ | 🆕 Drafted |
 | 2.H | Error guessing, exploratory, checklist-based | M02 §7 | ✅ Ready |
@@ -465,7 +465,7 @@ ISTQB CTFL Syllabus v4.0.1 บทที่ 4 และ BVA white paper (REF-097,
 
 | # | Subchapter | แหล่งเนื้อหา | สถานะ |
 |---|---|---|---|
-| 3.A | Toolchain: CLI, VS Code, Node.js, Python venv | M06 §1, §3–4 | ✏️ Fix (AC-11) |
+| 3.A | Toolchain: CLI, VS Code, Node.js, Python venv | M06 §1, §3–4 | ✅ Ready (แก้ AC-11 แล้ว CL-043) |
 | 3.B | Git และ GitHub workflow | M06 §2 | ✅ Ready |
 | 3.C | TypeScript core: types, functions, collections, control flow | M08 §1–2 | ✅ Ready |
 | 3.D | TypeScript: `interface` กับ `type`, strict mode | บทนี้ | 🆕 Drafted |
@@ -509,7 +509,7 @@ def load_config(path: str) -> dict:
 
 ข้อควรระวัง: ค่าที่อ่านจาก CSV เป็น string ทั้งหมด ต้องแปลงชนิดก่อนเทียบกับตัวเลข และเมื่อเทียบจำนวนเงินให้ระวัง floating point (M08 quiz ข้อ 2) ส่วนฝั่ง TypeScript ใช้ `JSON.parse` กับ `node:fs` (ยังไม่ตรวจกับเอกสารในรอบนี้)
 
-**3.A ข้อกำหนดเวอร์ชันที่แก้** — Browser library ปัจจุบันรองรับ Python 3.11 ขึ้นไป และ Node.js 22, 24, 26 LTS (REF-109) ตารางเตรียมเครื่องใน overview จึงต้องแก้ขั้นต่ำของ Python จาก 3.10 เป็น 3.11
+**3.A ข้อกำหนดเวอร์ชันที่แก้** — Browser library ปัจจุบันรองรับ Python 3.11 ขึ้นไป และ Node.js 22, 24, 26 LTS (REF-109) ตารางเตรียมเครื่องใน overview ใช้ขั้นต่ำ 3.11 ตรงกันแล้ว (CL-043)
 
 **3.L ขอบเขตที่ต้องเขียน** (ยังไม่มีเนื้อหา ระบุไว้เพื่อไม่ให้ตกหล่น): HTTPS และบทบาทของ TLS ต่อการทดสอบ (certificate ใน test environment) · หลัก REST ที่ tester ใช้ตรวจ (resource, method semantics, statelessness) · XML เทียบ JSON สำหรับระบบเดิมและไฟล์แลกเปลี่ยน · โครงสร้างของ JWT และสิ่งที่ต้องทดสอบ (หมดอายุ, ลายเซ็น, สิทธิ์ใน claim) · OAuth 2.0 ระดับที่ใช้ขอ token สำหรับ API test — ทุกหัวข้อต้องเขียนโดยอ้างเอกสารมาตรฐานที่เปิดอ่านจริง
 
@@ -813,7 +813,7 @@ Playwright docs: Locators, Best Practices, Actionability (REF-071, REF-099, REF-
 | 7.G | **Strategy** และ Adapter | M15 §4.6 + บทนี้ | 🆕 Drafted |
 | 7.H | Screenplay (ทางเลือก) | M15 §4.5 | ✅ Ready |
 | 7.I | **SOLID ครบ 5 ข้อ**, DRY, DAMP, KISS | M15 §5 + บทนี้ | 🆕 Drafted |
-| 7.J | Authentication strategies | M10 §4 + บทนี้ | ✏️ Fix (AC-13) |
+| 7.J | Authentication strategies | M10 §4 + บทนี้ | ✅ Ready (แก้ AC-13 แล้ว CL-043) |
 | 7.K | Configuration และ secrets | M15 §6 | ✅ Ready |
 | 7.L | Anti-patterns | M15 §7 | ✅ Ready |
 | 7.M | Scaling และ ADR | M15 §8–9 | ✅ Ready |
@@ -1081,9 +1081,9 @@ Robot Framework ใช้แนวคิด keyword-driven และขยาย
 | # | Subchapter | แหล่งเนื้อหา | สถานะ |
 |---|---|---|---|
 | 10.A | สถาปัตยกรรมและแนวคิด keyword-driven | M11 §1 | ✅ Ready |
-| 10.B | ติดตั้งและรัน | M11 §2 + Ch 12 | ✏️ Fix (AC-11) |
+| 10.B | ติดตั้งและรัน | M11 §2 + Ch 12 | ✅ Ready (แก้ AC-11 แล้ว CL-043) |
 | 10.C | โครงสร้างไฟล์และ syntax | M11 §3 | ✅ Ready |
-| 10.D | Variables และ priority | M11 §4 + บทนี้ | ✏️ Fix (AC-05) |
+| 10.D | Variables และ priority | M11 §4 + บทนี้ | ✅ Ready (แก้ AC-05 แล้ว CL-043) |
 | 10.E | Standard libraries และ assertions | บทนี้ | 📝 To write (ระบุขอบเขตแล้ว) |
 | 10.F | Setup, teardown, tags | M11 §6, M12 §7 | ✅ Ready |
 | 10.G | Control structures: IF, FOR, WHILE, TRY | M11 §7 | ✅ Ready |
@@ -1093,7 +1093,7 @@ Robot Framework ใช้แนวคิด keyword-driven และขยาย
 
 ### 10.3 Concepts & Technical Deep Dive
 
-**10.D Variable priorities** (REF-106 — แทนประโยคใน M11 §4) เรียงจากสูงไปต่ำสำหรับตัวแปรที่ตั้งก่อนเริ่มรัน
+**10.D Variable priorities** (REF-106 — ตรงกับ M11 §4) เรียงจากสูงไปต่ำสำหรับตัวแปรที่ตั้งก่อนเริ่มรัน
 
 1. ตัวแปรจาก command line (`--variable`) — สูงสุดในบรรดาตัวแปรที่ตั้งก่อนรัน
 2. Variable section ในไฟล์ test — ทับตัวแปรชื่อเดียวกันจาก resource และ variable files ที่ import
@@ -1157,18 +1157,18 @@ Robot Framework User Guide (REF-021, REF-106) · RFCP syllabus (REF-079) · Robo
 |---|---|---|---|
 | 11.A | Keyword layers และโครงสร้าง project | M12 §1 | ✅ Ready |
 | 11.B | หน้าที่ของไฟล์แต่ละชนิด | ตารางของ Roadmap Ch 10 | ✅ Ready |
-| 11.C | Custom Python library | M12 §2 + บทนี้ | ✏️ Fix (AC-06, AC-07) |
+| 11.C | Custom Python library | M12 §2 + บทนี้ | ✅ Ready (แก้ AC-06, AC-07 แล้ว CL-043) |
 | 11.D | Data-driven: Test Template, DataDriver | M12 §3 | ✅ Ready (REF-087) |
 | 11.E | BDD และ embedded arguments | M12 §4 | ✅ Ready |
 | 11.F | Environment configuration | M11 §4, `variables.py` | ✅ Ready |
 | 11.G | Error handling | M11 §7 + บทนี้ | 📝 To write (ส่วน teardown) |
-| 11.H | Listener API | M12 §6 + บทนี้ | ✏️ Fix (AC-08) |
+| 11.H | Listener API | M12 §6 + บทนี้ | ✅ Ready (แก้ AC-08 แล้ว CL-043) |
 | 11.I | Tag strategy | M12 §7 | ✅ Ready |
 | 11.J | Custom reporting | M11 §8, M18 §4 | 📝 To write |
 
 ### 11.3 Concepts & Technical Deep Dive
 
-**11.C การแปลงชนิดของ argument** (REF-107 — แทนประโยคใน M12 §2 และ quiz ข้อ 2)
+**11.C การแปลงชนิดของ argument** (REF-107 — ตรงกับ M12 §2 และ quiz ข้อ 2)
 
 - ค่าที่พิมพ์ตรงๆ ใน test data ถูกส่งเป็น string เมื่อไม่มีข้อมูลชนิด
 - ค่าที่ส่งเป็น **ตัวแปร** ถูกส่งตามชนิดจริงของ object ไม่ถูกแปลง
@@ -1475,15 +1475,15 @@ Playwright Clock (REF-093) · Playwright Best Practices หัวข้อ testi
 | 15.C | GitHub Actions | M18 §2 | ✅ Ready |
 | 15.D | GitLab CI | M18 §2 (ตารางเทียบ) + บทนี้ | 📝 To write (pipeline ตัวอย่าง) |
 | 15.E | Secrets management | M15 §6, M06 + บทนี้ | 🆕 Drafted |
-| 15.F | Parallelism และ sharding | M18 §3 + บทนี้ | ✏️ Fix (AC-10) |
-| 15.G | Caching | M18 §5 + บทนี้ | ✏️ Fix (AC-09) |
+| 15.F | Parallelism และ sharding | M18 §3 + บทนี้ | ✅ Ready (แก้ AC-10 แล้ว CL-043) |
+| 15.G | Caching | M18 §5 + บทนี้ | ✅ Ready (แก้ AC-09 แล้ว CL-043) |
 | 15.H | Artifacts และ automated reporting | M18 §2, §4 | ✅ Ready |
 | 15.I | Docker fundamentals | M16 §6, M18 §5 | 📝 To write · ยังไม่เคยรันจริง |
 | 15.J | Quality gates | M18 §6 | ✅ Ready |
 
 ### 15.3 Concepts & Technical Deep Dive
 
-**15.F จำนวน worker ใน CI** (REF-098 — แทนประโยคใน M18 §3) เอกสาร Playwright แนะนำให้ตั้ง `workers` เป็น 1 ใน CI เพื่อให้ความสำคัญกับความเสถียรและการทำซ้ำได้ เพราะการรันตามลำดับทำให้แต่ละ test ได้ทรัพยากรเต็มที่ · ถ้าต้องการขนานมากขึ้นให้ใช้ **sharding** กระจายไปหลาย job · ทีมที่มีเครื่อง self-hosted กำลังสูงเปิดการรันขนานได้
+**15.F จำนวน worker ใน CI** (REF-098 — ตรงกับ M18 §3) เอกสาร Playwright แนะนำให้ตั้ง `workers` เป็น 1 ใน CI เพื่อให้ความสำคัญกับความเสถียรและการทำซ้ำได้ เพราะการรันตามลำดับทำให้แต่ละ test ได้ทรัพยากรเต็มที่ · ถ้าต้องการขนานมากขึ้นให้ใช้ **sharding** กระจายไปหลาย job · ทีมที่มีเครื่อง self-hosted กำลังสูงเปิดการรันขนานได้
 
 แนวปฏิบัติของหลักสูตร: เริ่มที่ 1 worker ต่อ job ขยายด้วย shard แล้วจึงเพิ่ม worker เมื่อวัดได้ว่า first-run pass rate ไม่ลด · reference config ปัจจุบันใช้ 2 workers ใน CI ซึ่งต่างจากคำแนะนำ ควรบันทึกเหตุผลเป็น ADR หรือปรับตาม
 
@@ -2122,7 +2122,7 @@ Forsgren, Humble และ Kim, *Accelerate* (REF-046) · Crispin และ Greg
 | 1 | LoanLab v1 สร้างแล้ว (2026-11-14) แต่ยังไม่ได้ทดลองกับผู้เรียน · ไม่มีหน้า Transfer โดยตั้งใจ (Lab 6.4 ใช้หน้า Back Office แทน — เพิ่มได้ภายหลังถ้าขยาย LoanLab ไปมีบัญชีเงินฝาก) · reference tests ของ LoanLab อยู่ใน CI แล้ว (2026-11-17) · Appendix A คงเป็นฉบับร่างโดยตั้งใจ จึงมีบางข้อต่างจาก requirement ฉบับยืนยัน | Lab 6.4, Lab 2.6 |
 | 2 | ไม่มีระบบที่มี LLM และยังไม่ได้ตรวจเครื่องมือ evaluation | Lab 19.3, 19.4 |
 | 3 | หัวข้อ 📝 To write: 3.G, 3.H, 3.L, 3.M, 9.D, 10.E, 11.G, 11.J, 12.F, 13.C, 13.D, 15.D, 15.I, 19.E, 19.J, 20.D | ต้องเขียนโดยอ้างเอกสารที่เปิดอ่านจริง |
-| 4 | รายการ ✏️ Fix 14 ข้อยังไม่ได้แก้ในไฟล์ module | เนื้อหาใน module ขัดกับบทนี้จนกว่าจะแก้ |
+| 4 | ~~รายการ ✏️ Fix 14 ข้อยังไม่ได้แก้ในไฟล์ module~~ แก้ครบแล้ว (AC-14: CL-037, CL-038 · AC-01..AC-13: CL-043) | — |
 | 5 | Docker และ k6 ยังไม่เคยรันจริง | Ch 15 ส่วน Docker, Ch 17 ส่วน performance |
 | 6 | ชั่วโมงเรียนเป็นการประมาณ | ต้องทดลองสอน |
 | 7 | หนังสือทุกเล่มตรวจเฉพาะบรรณานุกรม | คำแนะนำการอ่านอิงจากชื่อเสียงและขอบเขตที่ผู้พิมพ์ระบุ |

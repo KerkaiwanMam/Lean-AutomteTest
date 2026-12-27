@@ -38,21 +38,10 @@ MULTI_MAX_SHARE = 0.10
 LETTERS = "ABCD"
 META_KEYS = ["area", "module", "chapter", "level", "type", "answer"]
 
-# Topics that wait for audit corrections AC-01..AC-14 (docs/audit/2026-11-10-content-audit-report.md §3)
-# plus Ch 19. A question that matches one of these may contradict the module text until it is corrected.
+# Topics the bank must not cover yet. A question that matches one of these is reported by `check`.
+# Audit corrections AC-01..AC-14 used to be listed here; all are applied to the modules
+# (AC-14 in CL-037/CL-038, AC-01..AC-13 in CL-043), so only Ch 19 (no lab yet) is left.
 EXCLUDED_TOPICS = {
-    "AC-01/02 test levels & types": r"test level|ระดับการทดสอบ|test type",
-    "AC-03 STLC steps": r"\bSTLC\b",
-    "AC-04 state-transition coverage": r"\b[01]-switch\b",
-    "AC-05 RF variable priority": r"priority ของตัวแปร|variable priority",
-    "AC-06/07 RF argument conversion": r"type hint|แปลง type",
-    "AC-08 listener longname": r"\blongname\b|full_name",
-    "AC-09 CI browser cache": r"ms-playwright|cache browser",
-    "AC-10 CI worker count": r"workers:\s*\d|จำนวน worker",
-    "AC-11 Python version": r"Python 3\.1\d",
-    "AC-12 flaky-rate definition": r"flaky rate",
-    "AC-13 storageState trade-off": r"storageState",
-    "AC-14 course hours": r"ชั่วโมง",
     "Ch 19 testing AI-based apps": r"\bchapter: 19\b",
 }
 
