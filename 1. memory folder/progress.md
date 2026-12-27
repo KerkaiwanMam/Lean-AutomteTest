@@ -1,6 +1,6 @@
 # Progress & Backlog
 
-_Last updated: 2026-12-13 (CL-030)_
+_Last updated: 2026-12-28 (CL-044)_
 
 ## Status
 | Item | Status |
@@ -12,10 +12,13 @@ _Last updated: 2026-12-13 (CL-030)_
 | Content workflow & scripts | ✅ set up (CL-002) |
 | Fact-check rounds 1-2 | done (CL-003, CL-010): queue 105 claims, todo 0 (22 verified, 12 corrected, 10 internal, 61 skip) · references: 60 total — 46 verified, 4 partially verified, 2 superseded, 8 candidate (6 books not opened, Google flaky blog, Marick origin) |
 | Content audit vs 16-chapter roadmap | ✅ done (CL-012): `docs/audit/2026-11-10-content-audit-report.md` — 149 rows: Complete 71, Partial 47, Missing 19, Needs Correction 5, Outdated 3, Misplaced 2, Duplicate 2 |
-| Master Curriculum v2.0 | 🟡 draft for approval (CL-012): `docs/02-master-curriculum.md` — 20 chapters; content-map rows ✅ 124 · ✏️ 11 · 🆕 38 · 📝 16 · ⛔ 0 (after CL-013; was 🆕 37 · ⛔ 1) · modules M01–M22 not yet edited or renumbered |
+| Master Curriculum v2.0 | 🟡 draft for approval (CL-012): `docs/02-master-curriculum.md` — 20 chapters; content-map rows ✅ 135 · ✏️ 0 · 🆕 38 · 📝 16 · ⛔ 0 (after CL-043; was ✅ 124 · ✏️ 11) · audit corrections AC-01..AC-14 applied to the modules · modules not renumbered |
 | LoanLab practice module | ✅ merged to `main` via PR #1 (CL-013, CL-014) · back office page + Postman folder + CI reporter on branch `feat/loanlab-officer` (CL-015) · local: unit 69, Playwright 165, Robot 51, newman 47 assertions all green · CI on `main`: 4 of 6 runs green, `playwright (2/2)` failed twice — cause not confirmed (logs need sign-in); likely the ShopLab registration avatar race fixed in CL-015 · not piloted with learners · UX/UI polish of the 6 LoanLab pages + axe a11y spec (CL-019, not committed) |
 | Research report: test automation at leading companies | ✅ `reports/Test automation บริษัทชั้นนำ SDET.md` + notes in `research_notes/` · sources not yet added to `references.md` |
 | Freelance Pre-launch QA Kit | ✅ draft (CL-020): `freelance-qa-kit/` — 8 templates + Playwright smoke kit (18 pass / 2 skip on ShopLab) + `tcm-generator/` (CL-022: Test Coverage Matrix + step matrix → test cases, coverage, import CSV, Playwright skeletons) · mobile-safari not run · not tried on a real AI-built site · not committed |
+| Test Automation the (Very) Hard Way (supplement, P2) | ✅ written (CL-032): `docs/very-hard-way/` 12 lessons modelled on iximiuz "Kubernetes the (Very) Hard Way" (REF-142) · learners build `hardway` framework in Python stdlib only · checker `tools/vhw_check.py` 43 checks · solution `tests/very-hard-way/solution/` 14 tests, all checks OK · workspace built only from lesson text passes 10/10 · Bug Mode caught 5 failures (BUG-03/10/12/13) · web page `docs/very-hard-way/site/index.html` built by `build_vhw_site.py` (CL-033, CL-034) + private claude.ai artifact · lessons 02–10 end with a "same thing in Playwright and Robot" section using this repo's real test code (CL-035) · keys `docs/instructor/very-hard-way-keys.md` · Windows only (Linux/macOS not tried) · GitLab CI example not run · not piloted · not committed |
+| Robot Framework ทีละขั้น (supplement, P1) | ✅ written (CL-041): `docs/robot-step-by-step/` README + 9 lessons (first test → ShopLab → resource files → folders + `__init__.robot` → variable/argument files → Python library + Test Template → where-does-this-file-go guide) · runnable snapshots `tests/robot-step-by-step/step01–08/` all green (step08 9/9), exercise answers run · `audit_structure.py --rsb` checks lesson code = snapshot files · linked from overview §3/§7, M11, M12 §1, exercise pages and the learner website (artifact updated) · lesson 05 teaches `--dryrun` and every lesson ends with a "read more in the handbook" box, anchors checked by `--rsb` and the site check (CL-042) · Windows/PowerShell only · not piloted · not committed |
+| Learner website (whole course) | ✅ built (CL-036): `docs/site/index.html` by `build_course_site.py` — route map of 5 levels, learner-group path highlight, 58 pages (modules, exercises, SA1–SA4, cheat sheets, templates, Very Hard Way), exams page; instructor keys left out · private claude.ai artifact · overview §3 hours set to 158 h (170 with SA) in CL-037; §7 plan reworked to 14 weeks × ~12 h = 170 h in CL-038 · Robot handbook + Field Manual linked from home, M11/M12 and Workbook as copies with identifiers replaced (`docs/site/handbook/`, `sanitize_handbooks.py`, CL-040; remaining screen, menu, field and column names replaced and the real-name table moved to a Git-ignored local file in CL-044 — the claude.ai artifact still has the earlier copies) · not tried on a phone · not committed |
 
 ## Open decisions for the user (from CL-013)
 - ~~Merge `feat/loanlab-officer`~~ merged as PR #2 (2026-11-27), CI green on the PR and on main · if `playwright (2/2)` fails again, the `github` reporter annotations name the test
@@ -26,12 +29,12 @@ _Last updated: 2026-12-13 (CL-030)_
 
 ## Open decisions for the user (from CL-012)
 - Approve the 20-chapter structure (4 chapters added to the roadmap's 16)?
-- Apply corrections AC-01..AC-14 to the module files? (texts are ready in the audit report, section 3)
+- ~~Apply corrections AC-01..AC-14 to the module files?~~ done: AC-14 (CL-037, CL-038), AC-01..AC-13 (CL-043) · exam_bank exclusion lifted for all of them (CL-039, CL-043)
 - ~~Build the banking practice system "LoanLab" (master curriculum Appendix A)?~~ built in CL-013
 - Bibliographic data for *Designing Data & AI Sovereignty* and *Software-Architekturmuster, Antimuster und Fallstricke* (not found by title)
 
 ## Backlog from the audit (priority order)
-- **P0** apply AC-01..AC-14 · ~~build LoanLab~~ done (CL-013) · confirm structure
+- **P0** ~~apply AC-01..AC-14~~ done (CL-043) · ~~build LoanLab~~ done (CL-013) · confirm structure
 - **LoanLab follow-ups** ~~CI~~ (CL-014) · ~~Postman~~ · ~~officer UI~~ (CL-015) · ~~Transfer~~ not built (CL-017) · CI shard imbalance known and accepted (CL-017) · run in Docker · pilot Lab 6.4, 12.4 and the banking capstone with learners
 - **P1** write Ch 19 (Testing AI-based Applications) labs — needs an LLM-backed practice app and a vetted evaluation tool · fill Ch 3 gaps (Python file I/O, modules, exceptions, tuple/set; TS interface; JWT, OAuth, HTTPS, XML, Linux) · the 16 "📝 To write" subchapters listed in the master curriculum's Open Items
 - **P2** Docker fundamentals with a real run · GitLab CI example pipeline · JSON validation and data-driven API tests in the Robot suite · rename module files to the new chapter numbers
@@ -46,7 +49,7 @@ _Last updated: 2026-12-13 (CL-030)_
 4. ~~Fact-check round 2~~ done (CL-010). Left over: open the 6 books (REF-040..044, 047) to check bibliographic data and the Myers quote wording; get the Kuhn 2004 PDF to check the >70% figure before re-adding it; read the TMMi Model document; have a native-Thai QA reviewer read the course
 5. ~~Files that labs say the instructor provides~~ ✅ done (CL-005): `flaky.spec.ts` (+ solution), `bad-checkout.spec.ts`, `pricing.csv` (+ solution), `docs/instructor/exercise-keys.md`
 6. ~~Skills Assessments 1–4~~ done (CL-011): docs/assessments/ + tools/grade_suite.py + GRADING_BUGS mode + SA2 auto-checked challenge + instructor key. Left: try the grader on a Robot suite; pilot the rubrics on real learner work
-7. ~~Final exam question bank~~ done (CL-018): `docs/instructor/final-exam/` 90 questions (form = 60, pass 45) + `4. script folder/exam_bank.py` (check / stats / build --seed). Left: pilot with learners (difficulty, discrimination); add questions on AC-01..14 topics and Ch 19 after those are written/corrected
+7. ~~Final exam question bank~~ done (CL-018): `docs/instructor/final-exam/` 90 questions (form = 60, pass 45) + `4. script folder/exam_bank.py` (check / stats / build --seed). Left: pilot with learners (difficulty, discrimination); add questions on the AC-01..14 topics (modules corrected in CL-043) and on Ch 19 after it is written
 8. Lab solution guides for instructors
 9. Native Thai QA reviewer pass (language + practice fit)
 
@@ -62,6 +65,7 @@ _Last updated: 2026-12-13 (CL-030)_
 - ✅ ผู้ใช้ยกเว้นกฎให้ทั้ง `docs/` (2026-12-13) · อ่านครบทั้ง handbook (INP-002) และ field manual (INP-003) · ผลประเมินอยู่ที่ `docs/audit/2026-12-13-robot-docs-import-assessment.md` (CL-029)
 - ✅ ชุด A ครบ (CL-030): 3.7 XPath · 3.8 หน้าจอใหม่ + ใบรับหน้าจอ (`docs/templates/new-screen-intake.md`) · 5.5 กับดักไวยากรณ์ · 5.6 กับดักหน้างาน (`/lab` การ์ด 16–17) · 8.8 รายงานหน้าเดียว (`tools/manager_report.py`)
 - ✅ ชุด B ครบ (CL-030): M07 XPath · M12 ตารางวางไฟล์ + Real-world Notes (เลือกเครื่องมือ, Robot → Playwright) · สัญญาของชื่อ keyword (1.4 + cheat sheet) · cheat sheet RF 7.x + เช็กลิสต์อัปเกรด · M18 Real-world Notes (Jenkins CSP, rerun) · เส้นทาง 90 วัน
+- ✅ แผนผัง system design 6 รูป (CL-031): ภาพรวมคอร์ส · M13 เส้นทาง request · M14 ER · M15 runtime · M16 environment + stub · M18 job graph — ASCII, ตรวจกับโค้ดจริง, ยังไม่ commit
 - Workbook = 49 แบบฝึก ~70 ชม. · nightly 139/139 สองรอบ (2026-12-13) · **ยังไม่ commit** (รวม CL-028, CL-029, CL-030)
 - เหลือ: ลองบน Linux/macOS · pilot กับผู้เรียน · เพิ่ม test ให้ LL-EOD-04/06 (8.8 รายงานว่ายังไม่ครอบคลุม)
 

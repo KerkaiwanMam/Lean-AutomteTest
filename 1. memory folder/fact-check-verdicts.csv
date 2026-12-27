@@ -196,3 +196,88 @@ M18-ci-cd-reporting.md,ทางที่อันตราย,verified,REF-139,
 M18-ci-cd-reporting.md,"รันซ้ำเพื่อ ""วิเคราะห์""",internal,,"Probe 2026-12-13 on RF 7.5.1: merged.xml shows the flaky test PASS with ""Test has been re-executed and results merged."""
 M18-ci-cd-reporting.md,exit code 252,internal,,Probe 2026-12-13: --rerunfailed on an all-pass output.xml exits 252
 new-screen-intake.md,*,skip,,"Template (fill-in form), not factual claims"
+M16-test-data-environments.md,ShopLab ไม่มี payment gateway จริง,internal,,อ้างอิงโค้ดและ M01b §12.1 (ตรวจจาก practice-app/src วันที่ 2026-12-20)
+# --- Test Automation the (Very) Hard Way (CL-032, 2026-12-20) ---
+very-hard-way-keys.md,*,internal,,"Instructor notes; run results of tools/vhw_check.py in this session (10/10 lessons, 43/43 checks, reference solution and lesson-by-lesson staged workspace)"
+very-hard-way/README.md,*,skip,,"Course description and table of contents; each fact is checked in the lesson it points to"
+01-tips.md,ใช้ standard library เท่านั้น,skip,,Course rule
+01-tips.md,major version เดียวกับ Chrome,verified,REF-154,"Selenium Manager resolves the driver version from the installed browser version; observed 2026-12-20: cached driver 158 vs Chrome 159, manager fetched 159.0.8154.112"
+01-tips.md,หาไฟล์,verified,REF-154,
+05-http-client.md,client เดียว login สองครั้ง,verified,REF-148,"One CookieJar per HttpClient; a second login replaces the sl_token cookie (cookie of the same name)"
+06-database.md,เขียนข้อมูลผ่านทางที่ผู้ใช้จริงใช้,skip,,Course rule (test design guidance)
+06-database.md,ค่าตั้งต้น,internal,,"Reproduced 2026-12-20: SHOPLAB_DB unset outside the repo root -> sqlite3.OperationalError: unable to open database file"
+06-database.md,ต้องเท่าเดิมทุกครั้ง,internal,,"Reproduced 2026-12-20: stock of product 1 stayed 50 over 3 runs of test_db_*"
+07-webdriver.md,คุยกับ Chrome ผ่าน W3C WebDriver,skip,,Lesson subtitle
+07-webdriver.md,Robot SeleniumLibrary ดูเหมือนคนละเครื่องมือ,verified,REF-143;REF-080,"WebDriver is HTTP + JSON (REF-143 §6); derived from Selenium WebDriver (REF-080 §2.1)"
+07-webdriver.md,ทั้งคู่พูด protocol เดียวกัน,verified,REF-143,
+07-webdriver.md,แปลว่า Chrome **คลิกเสร็จ** เท่านั้น,internal,,"Reproduced 2026-12-20: without waiting, test_ui_login failed 3/3 runs (URL still /login, error text '')"
+08-waiting.md,ยังไม่มีใน DOM จนผ่านไป 2.5 วินาที,internal,,practice-app/public/js/lab.js setTimeout 2500 for #appeared
+08-waiting.md,~2.5 วินาที,internal,,practice-app/public/js/lab.js calls /lab/delay?ms=2500
+08-waiting.md,เดาเวลา; ถามซ้ำ,skip,,Explanation of a design choice
+08-waiting.md,บรรทัดเดียวบอกครบ,internal,,TimeoutError text captured from a real run 2026-12-20
+09-page-objects.md,selector อยู่ใน,skip,,Course rule
+10-reporting.md,บอก CI ได้แค่,skip,,Lesson motivation
+10-reporting.md,ยังไม่ได้รันบน GitLab จริง,internal,,States a limitation of this course
+11-conclusion.md,หลายภาษา หลาย browser,skip,,"Examples of extra features, labelled as examples"
+11-conclusion.md,รูปแบบเดียวกันใน M15,skip,,Cross-reference inside the course
+11-conclusion.md,(ตัวอย่าง) Playwright คลิกแล้ว timeout,verified,REF-070,Playwright waits for actionability (enabled) before click
+07-webdriver.md,Robot Workbook 3.,skip,,Cross-reference inside the course
+08-waiting.md,Robot Workbook 3.,skip,,Cross-reference inside the course
+09-page-objects.md,Robot Workbook 3.,skip,,Cross-reference inside the course
+02-assertions.md,Playwright 1.65.0 มี test ล้ม 2 ตัว,verified,REF-021;REF-168,CL-035 measured in this repo: Playwright 1.65.0 BUG_MODE run with 2 failed tests exit 1; RF 7.5.1 2 failed tests rc=2; UG return codes table
+03-runner.md,Playwright 1.65.0 คืน 1 (เท่ากับกรณี test ล้ม),verified,REF-021;REF-168,CL-035 measured: Playwright 1.65.0 "No tests found" exit 1; RF 7.5.1 --test with no match rc=252; UG 252 = invalid data or command line option
+07-webdriver.md,คุยกับ chromedriver ผ่าน W3C WebDriver,verified,REF-022;REF-143,CL-035 playwright.config.ts has no driver URL (read); Browser lib docstring "uses Playwright Node module" (installed v21.0.0)
+07-webdriver.md,เครื่องยนต์ตัวเดียวกัน,verified,REF-022;REF-143,CL-035 Browser library uses Playwright (installed source v21.0.0); our webdriver.py uses W3C WebDriver via chromedriver
+08-waiting.md,auto-wait ของเราเช็กแค่ 2 อย่าง,verified,REF-070,CL-035 actionability list for click: visible stable receives events enabled not inert
+09-page-objects.md,Playwright มีหน้าเอกสารเรื่อง page object model,verified,REF-167;REF-021,CL-035 playwright.dev/docs/pom; UG resource files
+assessments/README.md,สอบเมื่อจบแต่ละ Level (ดูตารางใน,internal,,CL-037 internal pointer to the overview §3 table; hours are the sum of that table (audit AC-14)
+01-first-test.md,มันอ่านไฟล์เป็น **ตาราง**,verified,REF-021,CL-041 UG 2.1.3 space separated format: cells split by 2+ spaces
+01-first-test.md,กับ ไม่เท่ากัน** เมื่อเทียบเป็นข้อความ,verified,,CL-041 measured RF 7.5.1: Should Be Equal 2 2.0 -> '2 != 2.0'
+01-first-test.md,return code | ความหมาย (User Guide §3.1.3),verified,REF-021,CL-041 UG 3.1.3 return codes table; rc=2 measured for 2 failures
+01-first-test.md,ข้อความ error บอกตรง ๆ ว่า,verified,REF-021,"CL-041 UG 2.1.3 (2+ spaces or 1+ tabs), 2.1.6 (4 spaces recommended); error text measured"
+02-variables-and-keywords.md,ตั้งแต่ Robot Framework 7.0 สร้างตัวแปรระหว่างรันได้ด้วย,verified,REF-021,CL-041 UG 2.6.3 VAR syntax new in RF 7.0
+02-variables-and-keywords.md,ส่วนลด 50% ของ 200 คือ 100,verified,,CL-041 measured: --variable DISCOUNT:50 -> '100.0 != 180.0'
+02-variables-and-keywords.md,ลำดับความสำคัญตาม User Guide §2.6.5,verified,REF-021,CL-041 UG 2.6.5 variable priorities
+02-variables-and-keywords.md,คืนราคารวมภาษี 7%,skip,,"Exercise with a made-up rate, labelled as such"
+02-variables-and-keywords.md,อัตรา 7% เป็นตัวเลขตัวอย่าง,skip,,Exercise note
+03-first-shoplab-test.md,จะมีไฟล์เพิ่มจากบท 01 อีกไฟล์คือ,verified,REF-022,CL-041 observed: Browser 21.0.0 writes playwright-log.txt in the output dir
+03-first-shoplab-test.md,ของ Robot Framework 7.4+ ตามเอกสารของ keyword นี้,verified,REF-022,CL-041 Fill Secret docstring in installed Browser 21.0.0 source; ValueError for ${var} measured
+04-more-tests-keywords-tags.md,User Guide §2.2.6 บอกว่า,verified,REF-021,"CL-041 UG 2.2.6 Force Tags = Test Tags, Force/Default Tags deprecated"
+05-split-into-resource-files.md,ตาม User Guide §2.8.1 resource f,verified,REF-021,CL-041 UG 2.8.1 .resource recommended; measured 'Resource file with Test Cases section is invalid.'
+05-split-into-resource-files.md,path นับจากไฟล์ที่เขียนบรรทัด,verified,REF-021,CL-041 UG 2.8.1 relative to importing file then module search path; measured with ../common.resource
+05-split-into-resource-files.md,ไฟล์ที่ import จะได้ทุกอย่างที่,verified,,CL-041 measured: login.robot calls Close Browser via the import chain
+06-folders-and-init-file.md,ซึ่งยังเปิด browser,skip,,Motivation for init file (design)
+06-folders-and-init-file.md,Suite initialization files,verified,REF-021,"CL-041 UG 2.4.2 init files: allowed settings, no tests/Test Template, vars/keywords not visible (measured)"
+06-folders-and-init-file.md,**ขีดล่าง 2 ตัว**,verified,REF-021,CL-041 UG 2.4.3 prefix + two underscores removed; measured 01__login -> Login
+06-folders-and-init-file.md,เรียงตามตัวอักษร (ไม่สนตัวพิมพ์เล็กใหญ่),verified,REF-021,CL-041 UG 3.2.1 case-insensitive alphabetical; measured 00__ rename
+06-folders-and-init-file.md,ของโฟลเดอร์ที่อยู่สูงกว่า,verified,REF-021,CL-041 UG 2.4.2 higher-level init files ignored when run directly; measured
+06-folders-and-init-file.md,ไฟล์และโฟลเดอร์ที่ชื่อขึ้นต้นด้วย,verified,REF-021,CL-041 UG 2.4.2 names starting with . or _ ignored; measured _draft.robot and _wip/
+06-folders-and-init-file.md,ติด tag ให้ทุก test ในโฟลเดอร์และโฟลเดอร์ย่อย,verified,REF-021,CL-041 UG 2.4.2 Test Tags in init applies recursively; measured 6 tests
+07-config-and-environments.md,กลายเป็นตัวแปรของ Robot (User Guide §2.8.2),verified,REF-021,CL-041 UG 2.8.2 module attributes not starting with underscore
+07-config-and-environments.md,**ถ้าใช้ทั้งสองทางพร้อมกัน,verified,REF-021,CL-041 UG 2.6.5; measured env BASE_URL wrong + --variable correct -> pass
+07-config-and-environments.md,พอตัวเลือกเริ่มยาว ให้เก็บใน argument file,verified,REF-021,CL-041 UG 3.1.4 argument file syntax; measured args/ci.args
+07-config-and-environments.md,ค่าเริ่มต้นในไฟล์มีได้เฉพาะบัญชีฝึกเท่านั้น,skip,,Course rule
+08-python-library-and-data-driven.md,**path ของ library นับจากไฟล์ที่ import**,verified,REF-021,"CL-041 UG 2.5.2 path relative to current data file, extension required; measured error text"
+08-python-library-and-data-driven.md,ให้ทำ keyword 1 ตัวแล้วประกาศเป็น **template**,verified,REF-021,CL-041 UG 2.2.8 Test Template / [Template]
+08-python-library-and-data-driven.md,**เมื่อไรควรใช้ template:**,skip,,Teaching guidance
+09-project-structure-guide.md,และค่าตั้งของ library,skip,,Course structure decision
+09-project-structure-guide.md,โครง 5 ชั้น,internal,,Points to tests/robot/solutions/workbook/L3_layers and workbook 3.4/3.8 (checked exist)
+robot-step-by-step/README.md,**ประเภท:** ภาคเสริมของ Level 3,verified,,"CL-041 versions read from installed packages (.venv): RF 7.5.1, Browser 21.0.0"
+robot-step-by-step/README.md,ติดตั้งส่วนที่ Browser library ใช้คุยกับ Playwright,verified,REF-022,CL-041 matches M11 install step; Chrome channel used throughout
+robot-step-by-step/README.md,อ้างอิงหลักของคอร์สนี้คือ,verified,REF-021,CL-041 UG page shows Version 7.5.1
+05-split-into-resource-files.md,"""เดิน"" ผ่านทุก test โดยตรวจว่า keyword",verified,REF-021,"CL-042 measured RF 7.5.1 dryrun on step05: typo keyword, extra argument, wrong Resource path all reported; wrong locator passes; 1.7 s vs 3.5 s; UG 3.5.6 heading confirmed (body via summary only)"
+05-split-into-resource-files.md,**dry run ผ่าน ไม่ได้แปลว่า test ผ่าน**,verified,,CL-042 measured: locator id=usernameX passes --dryrun
+05-split-into-resource-files.md,ตัวเลือกนี้อธิบายไว้ใน User Guide §3.5.6,verified,REF-021,CL-042 UG 7.5.1 table of contents: 3.5.6 Dry run
+01-course-overview.md,3.11+ (แนะนำ 3.12+),verified,REF-109,CL-043 README: Python 3.11 or newer; installed 21.0.0 metadata Requires-Python >=3.11
+01-course-overview.md,Python 3.11 เป็นขั้นต่ำของ Browser library,verified,REF-109,CL-043 README: [bb] + rfbrowser install needs no NodeJS; may not exist for every OS/architecture
+M01-testing-fundamentals.md,§2.2.1 แบ่งเป็น,verified,REF-097,CL-043 five test levels
+M01-testing-fundamentals.md,§2.2.2 กล่าวถึง,verified,REF-097,"CL-043 four test types, applicable to all test levels"
+M01-testing-fundamentals.md,หัวข้อแยก ไม่นับเป็น test type,verified,REF-097,CL-043 §2.2.3 is separate from §2.2.2
+M01-testing-fundamentals.md,STLC 6 ขั้นนี้เป็น,verified,REF-097,CL-043 text search of CTFL v4.0.1: 0 matches for STLC / testing life cycle
+M01-testing-fundamentals.md,§1.4.1 อธิบาย test process,verified,REF-097,"CL-043 seven activity groups, often iterative or in parallel"
+M02-test-design-techniques.md,§4.2.4 จากอ่อนไปเข้ม,verified,REF-097,CL-043 three criteria; one invalid transition per test case
+M10-playwright-advanced.md,หนึ่งบัญชีต่อ worker,verified,REF-103,CL-043 recommended for tests that modify server-side state
+M11-robot-framework-fundamentals.md,ลำดับความสำคัญ (REF-106),verified,REF-106,CL-043 also measured on RF 7.5.1: CLI > Variable section > first imported resource/variable file
+M12-robot-framework-advanced.md,โค้ดเก่ามักใช้,verified,REF-074,CL-043 full_name works on RF 7.5.1
+M12-robot-framework-advanced.md,Robot Framework 3.1+ แปลงให้,verified,REF-107,CL-043 also measured on RF 7.5.1: str / int / bool
+M17-flaky-tests-debugging.md,นิยามและเป้าหมายของหลักสูตร,internal,,"CL-043 course definition and target, labelled as such"
