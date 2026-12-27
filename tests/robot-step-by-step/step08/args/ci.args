@@ -1,0 +1,5 @@
+# รันบน CI: robot --argumentfile args/ci.args tests
+--outputdir results
+--variable HEADLESS:True
+--exclude wip
+--xunit xunit.xml

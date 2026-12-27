@@ -34,6 +34,8 @@ tests/robot/
 └── tests/{ui,api,db,legacy}/*.robot
 ```
 
+> 🪜 ทีละขั้นว่าโครงนี้เกิดขึ้นได้อย่างไร (แยก resource → แยกโฟลเดอร์ → `__init__.robot` → variable file → Python library): [Robot Framework ทีละขั้น บท 05–09](../robot-step-by-step/README.md)
+
 ### โค้ดนี้ควรไปอยู่ไฟล์ไหน — และห้ามใส่อะไร
 คำถามที่ทีมถามกันบ่อยที่สุดคือ "โค้ดนี้วางที่ไหน" ตารางนี้ใช้ชื่อชั้นตามเฉลย workbook ระดับ 3 (`tests/robot/solutions/workbook/L3_layers/`) ซึ่งเป็นโครง 5 ชั้น `locators/ → core/ → pages/ → flows/ → tests/`
 
@@ -169,7 +171,7 @@ robot --skiponfailure flaky tests
 เขียน `registration_bdd.robot` 4 scenarios แบบ Given/When/Then ด้วย embedded arguments
 
 ## 🧪 Lab 12.4 — Parallel (30 นาที)
-รัน suite ทั้งหมดแบบปกติและแบบ pabot 2/4/8 processes บันทึกเวลา · ลองลบ `RESET_DATA:False` แล้วอธิบายผลที่เกิดขึ้น · ฝึกต่อเรื่อง lock, value set, setup ครั้งเดียว และลำดับ suite ที่ [Workbook ระดับ 8](../exercises/robot/workbook.md#ระดับ-8--รันขนาน-วัดความเสถียร-และตัดสินใจระดับทีม--8-ชม) (8.1–8.4)
+รัน suite ทั้งหมดแบบปกติและแบบ pabot 2/4/8 processes บันทึกเวลา · ลองลบ `RESET_DATA:False` แล้วอธิบายผลที่เกิดขึ้น · ฝึกต่อเรื่อง lock, value set, setup ครั้งเดียว และลำดับ suite ที่ [Workbook ระดับ 8](../exercises/robot/workbook.md#ระดับ-8--รันขนาน-วัดความเสถียร-และตัดสินใจระดับทีม--95-ชม) (8.1–8.4)
 
 ---
 

@@ -14,6 +14,7 @@
 
 | ส่วน | อยู่ที่ | สถานะ |
 |---|---|---|
+| เริ่มจากศูนย์ทีละขั้น | [Robot Framework ทีละขั้น](../robot-step-by-step/README.md) — 9 บท พร้อมเฉลยที่รันได้ `tests/robot-step-by-step/stepNN/` | ✅ |
 | คำอธิบายและโจทย์ | [robot/workbook.md](robot/workbook.md) — 9 ระดับ 49 แบบฝึก ตามบทของ handbook (ระดับ 8 อิง M05, M12, M16, M17) | ✅ |
 | งานที่ให้คะแนน | [robot/assignments.md](robot/assignments.md) — A1–A5 + Capstone | ✅ |
 | ไฟล์เริ่มต้น (starter) | [`tests/robot/exercises/`](../../tests/robot/exercises/README.md) | ✅ 5 ไฟล์ + โฟลเดอร์ระดับ 8 (`L8_parallel/`, `L8_automate/`) |
