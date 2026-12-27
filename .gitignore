@@ -22,3 +22,16 @@ exam-forms/
 tests/robot/playwright-log.txt
 # written by pabot into the working directory of every run (Workbook level 8)
 .pabotsuitenames
+
+# Test Automation the (Very) Hard Way — learner workspace and run output (docs/very-hard-way/)
+vhw-workspace/
+tests/very-hard-way/solution/artifacts/
+tests/very-hard-way/solution/*.xml
+
+# Robot Framework ทีละขั้น (docs/robot-step-by-step/) — learner workspace and run output
+tests/robot-step-by-step/workspace/
+tests/robot-step-by-step/**/results/
+tests/robot-step-by-step/**/playwright-log.txt
+
+# real names of the source project, used by sanitize_handbooks.py — never commit
+4. script folder/local/
