@@ -1,5 +1,5 @@
 # โครงคอร์สทั้งหมด: 7 สายทักษะ และงานสอบ (ดู docs/03-site-redesign-plan.md §2–3)
-# pages = true คือสายที่เปิดให้อ่านบนเว็บแล้ว (ระยะที่ 3 จะเปิดครบทุกสาย) · extras คือหน้าเสริมของสาย ใช้รหัสหน้าเดียวกับเว็บเดิม
+# extras คือหน้าเสริมของสาย ใช้รหัสหน้าบนเว็บ (ดู page_id ใน 4. script folder/site_pages.py)
 # ชื่อบท ชั่วโมง ระดับ และจำนวน lab อ่านจาก docs/modules/*.md ไม่ต้องใส่ซ้ำที่นี่
 
 [[track]]
@@ -22,7 +22,6 @@ name = "Playwright"
 goal = "เขียน UI test ที่เร็ว อ่านง่าย และไม่ล้มแบบสุ่ม"
 modules = ["M09", "M10"]
 extras = ["pw-ex", "cs-playwright", "sa3"]
-pages = true
 
 [[track]]
 id = "robot"

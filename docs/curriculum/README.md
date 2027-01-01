@@ -25,5 +25,5 @@
 ## ตรวจข้อมูล
 
 ```bash
-python "4. script folder/build_map_site.py" --check
+python "4. script folder/build_course_site.py" --check
 ```
