@@ -5,6 +5,37 @@
 
 ---
 
+## 2027-01-01 — CL-057 · ระยะที่ 5 ตอนที่ 3: 10 หัวข้อสุดท้าย
+
+**ที่มา:** ผู้ใช้ — "เริ่ม 10 หัวข้อที่เหลือ" (9.D, 10.E, 11.G, 11.J, 12.F, 13.C, 13.D, 15.D, 15.I, 20.D)
+
+| # | จุดที่แก้ | เดิม | ใหม่ | เหตุผล | อ้างอิง |
+|---|---|---|---|---|---|
+| 1 | M17 §4, Lab 17.4 | toolkit 3 ย่อหน้า | หัวข้อย่อย "หลักฐานจาก console และ network" · quiz ข้อ 5 · case study ใหม่ 1 แถว | 9.D | REF-217, REF-213 |
+| 2 | M11 §10, Lab 11.5 | ไม่มี | Standard library 7 ตัวและจุดที่พลาดบ่อย 5 ข้อ · quiz ข้อ 6–7 | 10.E | REF-211 |
+| 3 | M12 §8, Lab 12.5 | ไม่มี | Error handling และ teardown · quiz ข้อ 6–7 | 11.G | REF-211, REF-212 |
+| 4 | M12 §9, Lab 12.6 | มีโค้ด ไม่มีคำอธิบาย | Session management · quiz ข้อ 8 | 12.F | REF-213, REF-214 |
+| 5 | M12 §10, Lab 12.7 | ไม่มี | Custom reporting · quiz ข้อ 9 | 11.J | REF-215 |
+| 6 | M13 §8–9, Lab 13.5 | ไม่มี | JSON/contract validation และ data-driven API · quiz ข้อ 6–7 | 13.C, 13.D | REF-216, REF-007 |
+| 7 | M18 §7–8, Lab 18.5–18.6, M16 §6 | ตารางเทียบ และคำสั่ง 3 บรรทัด | GitLab CI และ Docker พื้นฐาน · quiz ข้อ 6–8 | 15.D, 15.I | REF-091, REF-117, REF-218–224 |
+| 8 | `docs/instructor/final-exam/` | 90 ข้อ | 96 ข้อ (C-16, C-17, D-13, D-14, E-16, E-17) · Ch 19 ยังยกเว้น แต่เปลี่ยนเหตุผลจาก "ไม่มีแล็บ" เป็น "เป็นภาคเสริม" | 20.D | – |
+| 9 | `tests/playwright/` | – | `src/fixtures/evidence.ts`, `tests/ui/page-evidence.spec.ts` (5 test) | ตัวอย่างของข้อ 1 | – |
+| 10 | `tests/robot/` | 2 ไฟล์ใน `tests/api` | เพิ่ม `contract_api`, `quote_api`, `standard_libraries_api`, `ui/06_session`, `ContractLibrary.py`, `contract.resource`, `reporting/` 2 ไฟล์, โจทย์ `M12_error_handling/`, เฉลย 07–09 · `Open Page As User` คืน context id · `Set Bug Mode` รับ 1/0 | ตัวอย่างและเฉลย | – |
+| 11 | `.gitlab-ci.yml`, `compose.yaml`, `practice-app/Dockerfile`, `requirements.txt`, `.gitignore` | ไม่มีสองไฟล์แรก | pipeline ของ GitLab, compose พร้อมตัวรัน test สองชุด, healthcheck เพิ่ม `--start-interval`, `jsonschema` | ตัวอย่างของข้อ 7 | – |
+| 12 | `docs/02-master-curriculum.md` | ✅ 151 · 🆕 28 · 📝 10 | ✅ 161 · 🆕 28 · 📝 0 · ปรับตารางภาพรวมให้ตรงกับสถานะรายหัวข้อ (Ch 3, 4, 10, 11, 13, 15) · เพิ่ม lab 8 แถว · Open Items ข้อ 3 และ 5 | สถานะ | – |
+| 13 | `docs/curriculum/*.toml`, glossary, `docs/instructor/exercise-keys.md`, README ของ test | – | การ์ด 8 lab, คำศัพท์ 8 คำ, เฉลย lab ใหม่ทุกข้อ | ตัวสร้างเว็บและผู้สอน | – |
+| 14 | `templates/course_site.html` | โค้ดในบรรทัดข้อความยุบช่องว่าง | เก็บช่องว่างไว้ตามต้นฉบับ | โค้ด Robot ที่คัดลอกไปรันไม่ได้ | – |
+| 15 | artifact ของคอร์ส | `1798836752-9c6f` | `1798839439-1568` (อัปเดต `index.html`, ส่วนตัว) | ให้ตรงกับ repo | – |
+
+**จุดที่แก้ระหว่างทาง**
+- นโยบาย "console error ทุกบรรทัดทำให้แดง" ล้ม 29 จาก 51 test โดยไม่มีบั๊ก จึงเปลี่ยนนโยบายและใช้ตัวเลขนี้สอน
+- `--shard` แบ่งได้ 26 กับ 154 test เพราะ project dependency จึงแบ่งตาม project แทน
+- test ใหม่สั่งซื้อ BOOK-002 พร้อมกับ test ที่นับสต็อก ทำให้ล้มเมื่อรันขนาน จึงเปลี่ยนสินค้า
+- `compose run` ไม่เห็น `BUG_MODE` ที่ตั้งเฉพาะคำสั่งก่อนหน้า ได้ผลเขียวปลอม และรันซ้ำแล้วสต็อกหมด แก้คำสั่งและเขียนเป็นกับดักในบทเรียน
+
+**ตรวจ:** Playwright 179/179 · Robot 74/74 (pabot 3 รอบ และรันต่อเนื่อง 1 รอบ) · unit 82 · Bug Mode: Robot API ล้ม 11 จาก 30 · เฉลย 07, 08, 09 ผ่าน · `.gitlab-ci.yml` ผ่าน schema ของ GitLab และรันด้วย gitlab-ci-local ทั้งเขียวและแดง · compose รันทั้งสองชุด · `run_all.py` 12 ขั้น · 6 หน้าที่แก้ไม่ล้นจอที่ 360 และ 1024 px
+**ยังไม่ได้ทำ:** ไม่ได้รันบน GitLab จริง และ `build-image` ยังไม่เคยรัน · ยังไม่ได้ลอง Docker บน Windows/macOS · GitHub Actions ยังไม่ได้รันกับ test ชุดใหม่ · ชั่วโมงเรียนไม่ได้ปรับ (lab ใหม่ 8 ข้อเป็นส่วนเสริม รวมราว 6.6 ชม.) · ยังไม่ได้ลองกับผู้เรียน
+
 ## 2027-01-01 — CL-056 · ระยะที่ 5 ตอนที่ 2: Ch 19 ทดสอบระบบที่มี AI (M21b)
 
 **ที่มา:** ผู้ใช้ — "ใช้โมเดลจำลอง" (ตอบคำถามว่าจะใช้โมเดลจำลองหรือต่อ API จริง)

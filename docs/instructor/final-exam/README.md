@@ -8,22 +8,22 @@
 |---|---|---|---|---|
 | [bank-A-foundations.md](bank-A-foundations.md) | A — Testing foundations | M01–M04 (Ch 1–2, 4) | 21 | 14 |
 | [bank-B-automation-foundations.md](bank-B-automation-foundations.md) | B — Automation foundations | M05–M08 (Ch 3–4, 6) | 15 | 10 |
-| [bank-C-playwright-architecture.md](bank-C-playwright-architecture.md) | C — Playwright & architecture | M09, M10, M13, M15 (Ch 5–9) | 15 | 10 |
-| [bank-D-robot-framework.md](bank-D-robot-framework.md) | D — Robot Framework | M11, M12, M17 (Ch 10–12) | 12 | 8 |
-| [bank-E-engineering-ops.md](bank-E-engineering-ops.md) | E — Test engineering & ops | M14, M16–M19 (Ch 13–17) | 15 | 10 |
+| [bank-C-playwright-architecture.md](bank-C-playwright-architecture.md) | C — Playwright & architecture | M09, M10, M13, M15 (Ch 5–9) | 17 | 10 |
+| [bank-D-robot-framework.md](bank-D-robot-framework.md) | D — Robot Framework | M11, M12, M17 (Ch 10–12) | 14 | 8 |
+| [bank-E-engineering-ops.md](bank-E-engineering-ops.md) | E — Test engineering & ops | M14, M16–M19 (Ch 13–17) | 17 | 10 |
 | [bank-F-leadership-ai-banking.md](bank-F-leadership-ai-banking.md) | F — Leadership, AI & banking capstone | M20–M22 + LoanLab (Ch 18, 20) | 12 | 8 |
-| **รวม** | | | **90** | **60** |
+| **รวม** | | | **96** | **60** |
 
 ## Blueprint
 
-- **คลัง = 1.5 เท่าของชุดสอบในทุก area** เพื่อให้สุ่มได้หลายชุด (สอบซ่อมใช้ seed อื่น)
-- **ระดับความรู้แบบ ISTQB K-level** (เป้าหมายของคลัง): K1 จำ 5–15% · K2 เข้าใจ 30–45% · K3 ประยุกต์ 35–50% · K4 วิเคราะห์ 8–15% — เน้น K3 เพราะเป็นหลักสูตรสายปฏิบัติ · ปัจจุบัน K1 6 · K2 38 · K3 37 · K4 9
+- **คลังมีอย่างน้อย 1.5 เท่าของชุดสอบในทุก area** เพื่อให้สุ่มได้หลายชุด (สอบซ่อมใช้ seed อื่น)
+- **ระดับความรู้แบบ ISTQB K-level** (เป้าหมายของคลัง): K1 จำ 5–15% · K2 เข้าใจ 30–45% · K3 ประยุกต์ 35–50% · K4 วิเคราะห์ 8–15% — เน้น K3 เพราะเป็นหลักสูตรสายปฏิบัติ · ปัจจุบัน K1 6 · K2 40 · K3 40 · K4 10
 - **ชนิดข้อ:** `single` (คำตอบเดียว) และ `multi` (**เลือก 2 ข้อ** ได้คะแนนเมื่อตอบถูกครบทั้งสองเท่านั้น) ไม่เกิน 10% ของคลัง
 - **ข้อแบบ scenario ของ M22** (สาเหตุที่ test ล้มเฉพาะใน CI, ออกแบบ BVA, review โค้ดหา smell) ถูกแปลงเป็นข้อเลือกตอบ เช่น D-12, F-07, C-12 · ถ้าต้องการส่วนเขียนตอบ ให้ใช้โจทย์ใน Skills Assessment แทน
 
-## ขอบเขตที่ยกเว้น (ชั่วคราว)
+## ขอบเขตที่ยกเว้น
 
-ไม่มีข้อจาก **Ch 19 Testing AI-based Applications** เพราะยังไม่มีแล็บ · `exam_bank.py check` เตือนถ้าข้อใดแตะหัวข้อนี้ · หัวข้อ **AC-01..AC-14** ใน [audit report §3](../../audit/2026-11-10-content-audit-report.md) แก้ในโมดูลครบแล้ว (CL-037, CL-038, CL-043) จึงออกข้อสอบได้ แต่ **คลังนี้ยังไม่มีข้อในหัวข้อเหล่านั้น**
+ไม่มีข้อจาก **Ch 19 Testing AI-based Applications** เพราะบทเรียน M21b เป็น **ภาคเสริม** ที่ไม่นับในชั่วโมงของหลักสูตร ผู้ที่ไม่ได้เรียนต้องไม่เสียเปรียบในข้อสอบกลาง · ถ้ารุ่นของคุณเรียน M21b ทุกคน ให้เพิ่มข้อเองแล้วเอาบรรทัดนี้ออกจาก `EXCLUDED_TOPICS` · `exam_bank.py check` เตือนถ้าข้อใดแตะหัวข้อนี้ · หัวข้อ **AC-01..AC-14** ใน [audit report §3](../../audit/2026-11-10-content-audit-report.md) แก้ในโมดูลครบแล้ว (CL-037, CL-038, CL-043) จึงออกข้อสอบได้ แต่ **คลังนี้ยังไม่มีข้อในหัวข้อเหล่านั้น**
 
 ## LoanLab
 
@@ -61,6 +61,7 @@ python "4. script folder/exam_bank.py" build --seed 2027   # → exam-forms/form
 
 ## การตรวจคำตอบที่ทำแล้ว (2026-11-28)
 
+- เพิ่ม 2027-01-01: C-16, C-17, D-13, D-14, E-16, E-17 จากหัวข้อใหม่ของ M12, M13, M18 · คำตอบมาจากผลที่รันจริงตอนเขียนบทเรียน ยกเว้น E-17 ที่มาจากเอกสารของ GitLab
 - ข้อที่มีตัวเลขของ ShopLab (A-12 ยอด VAT/ส่ง, A-15 pairwise) คำนวณจาก `practice-app/src/pricing.js` และตารางในโมดูล
 - ข้อ LoanLab F-06..F-10 และ F-12 รันจริงกับ API ของ LoanLab บนเครื่อง (test hooks) — ผลตรงกับเฉลยทุกข้อ: `BELOW_MINIMUM`, `OVERPAYMENT`, `EXCEEDS_REVERSIBLE_AMOUNT` + `PARTIALLY_REVERSED`, `ACCOUNT_NOT_ACTIVE` เมื่อผิดหลายเงื่อนไข, settlement ศุกร์ → จันทร์ และรายการที่ reverse ครบได้ `settlementDate` = null, `DUPLICATE_REVERSAL` / `ALREADY_REVERSED`
 - C-04: หน้า `/lab` มีปุ่ม "Start" และ "Start progress" จริง

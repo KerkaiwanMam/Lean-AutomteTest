@@ -181,3 +181,27 @@ endpoint ภายนอกที่ test ต้องเรียกตอบ 5
 - D) OWASP API Security Top 10 2023 — API1 Broken Object Level Authorization (BOLA)
 
 > **เหตุผล:** IDOR คือการเข้าถึง object ของคนอื่นโดยไม่ตรวจสิทธิ์ระดับ object · ไม่ใช่ injection หรือการใช้ทรัพยากรเกิน · **อ้างอิง:** M19 §4, M13 §7, REF-076, REF-006
+
+### E-16
+`area: E` · `module: M18` · `chapter: 15` · `level: K3` · `type: single` · `answer: C`
+
+แอปเปิดด้วย compose ใน service ชื่อ `shoplab` (`ports: 3001:3000`) container ของ test ใน compose ไฟล์เดียวกันควรใช้ `BASE_URL` ใด
+
+- A) `http://localhost:3000`
+- B) `http://localhost:3001`
+- C) `http://shoplab:3000`
+- D) `http://shoplab:3001`
+
+> **เหตุผล:** localhost ใน container คือตัวมันเอง container คุยกันด้วยชื่อ service และ port ใน container ส่วน 3001 ใช้จากเครื่อง host เท่านั้น · **อ้างอิง:** M18 §8, REF-223
+
+### E-17
+`area: E` · `module: M18` · `chapter: 15` · `level: K2` · `type: single` · `answer: B`
+
+job ของ GitLab CI ที่ test ล้มไม่มี `log.html` ให้ดาวน์โหลด ทั้งที่ job ที่ผ่านมีครบ สาเหตุที่เป็นไปได้มากที่สุดคือข้อใด
+
+- A) ไม่ได้เปิด cache
+- B) `artifacts:when` ใช้ค่าเริ่มต้น `on_success`
+- C) Robot ไม่สร้าง log เมื่อ test ล้ม
+- D) ไม่ได้ตั้ง `parallel`
+
+> **เหตุผล:** GitLab เก็บ artifact เฉพาะ job ที่ผ่านถ้าไม่ตั้ง `when: always` หลักฐานจึงหายในเวลาที่ต้องใช้ · **อ้างอิง:** M18 §7, REF-218

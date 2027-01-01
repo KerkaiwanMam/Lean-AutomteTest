@@ -1,0 +1,100 @@
+# GitLab CI version of .github/workflows/test.yml (Module 18 §7) — same idea, GitLab vocabulary.
+# GitHub ignores this file. Push the repository to a GitLab project and the pipeline starts by itself.
+#
+#   unit ──▶ build-image ──▶ api-newman · robot-api · playwright: [shoplab] · playwright: [loanlab]
+#                            (every job gets its OWN ShopLab)
+#
+# Try it without a GitLab server (Docker required):
+#   docker build -t shoplab:local ./practice-app
+#   npx gitlab-ci-local --variable SHOPLAB_IMAGE=shoplab:local unit api-newman robot-api playwright
+# `build-image` needs a GitLab registry, so it is the one job that only a real GitLab project can prove.
+
+stages: [unit, build, test]
+
+variables:
+  # One image per commit: every test job runs exactly the build that was tested, never "latest".
+  SHOPLAB_IMAGE: "$CI_REGISTRY_IMAGE/shoplab:$CI_COMMIT_SHORT_SHA"
+  # Set BUG_MODE=1 in "Run pipeline" to prove that this pipeline CAN go red.
+  BUG_MODE: "0"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+unit:
+  stage: unit
+  image: node:24-alpine
+  cache:
+    key: { files: [practice-app/package-lock.json] }
+    paths: [.npm/]
+  script:
+    - cd practice-app
+    - npm ci --cache "$CI_PROJECT_DIR/.npm" --prefer-offline
+    - npm test
+
+build-image:
+  stage: build
+  image: docker:29
+  services: [docker:29-dind]
+  script:
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+    - docker build -t "$SHOPLAB_IMAGE" practice-app
+    - docker push "$SHOPLAB_IMAGE"
+
+# Hidden job (name starts with a dot): a template the test jobs extend.
+.with-shoplab:
+  stage: test
+  services:
+    - name: $SHOPLAB_IMAGE
+      alias: shoplab            # the job reaches the app at http://shoplab:3000 — NOT localhost
+  variables:
+    BASE_URL: http://shoplab:3000
+    START_SERVER: "0"
+  artifacts:
+    when: always                # evidence matters most when the job is red
+    expire_in: 14 days
+
+api-newman:
+  extends: .with-shoplab
+  image: node:24-alpine
+  script:
+    - npx --yes newman@6 run tests/postman/ShopLab.postman_collection.json --env-var "baseUrl=$BASE_URL" --reporters cli,junit --reporter-junit-export newman.xml
+  artifacts:
+    reports: { junit: newman.xml }
+
+robot-api:
+  extends: .with-shoplab
+  image: python:3.13-slim
+  cache:
+    key: { files: [requirements.txt] }
+    paths: [.pip/]
+  script:
+    - pip install --quiet --cache-dir .pip -r requirements.txt
+    - cd tests/robot
+    - robot --outputdir results --xunit xunit.xml tests/api
+  artifacts:
+    paths: [tests/robot/results/]
+    reports: { junit: tests/robot/results/xunit.xml }
+
+playwright:
+  extends: .with-shoplab
+  # Keep this tag equal to the @playwright/test version in tests/playwright/package-lock.json.
+  image: mcr.microsoft.com/playwright:v1.65.0-noble
+  # Two jobs in parallel, split by PROJECT, not with --shard: Playwright runs the projects another project
+  # depends on (ui ← ui-admin, loanlab ← loanlab-eod) in full, so --shard=1/2 got 25 tests and 2/2 got 153.
+  parallel:
+    matrix:
+      - AREA: shoplab
+        PROJECTS: --project=api --project=ui --project=ui-admin
+      - AREA: loanlab
+        PROJECTS: --project=loanlab --project=loanlab-eod
+  script:
+    - cd tests/playwright
+    - npm ci
+    - npx playwright test $PROJECTS
+  artifacts:
+    paths: [tests/playwright/playwright-report/, tests/playwright/test-results/]
+    reports: { junit: tests/playwright/test-results/junit.xml }

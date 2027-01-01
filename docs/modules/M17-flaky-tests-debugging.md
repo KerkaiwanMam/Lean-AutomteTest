@@ -8,6 +8,7 @@
 3. ใช้ **wait strategy** ที่ถูกต้อง และเลิกใช้ fixed sleep
 4. ใช้เครื่องมือ debug: trace viewer, video, HAR, logs, `--repeat-each`, Robot log
 5. ออกแบบ **quarantine process** และนโยบาย retry ที่ไม่ซ่อนปัญหา
+6. เก็บ **console log และ network error** เป็นหลักฐานอัตโนมัติ และตัดสินได้ว่าอะไรควรทำให้ test แดง
 
 ---
 
@@ -56,6 +57,44 @@ Test ที่ผลไม่คงที่โดยที่โค้ด/ข�
 
 **ทั่วไป**: HAR, server log (เช่น ShopLab console), timestamp ของ request เทียบกับ action
 
+### หลักฐานจาก console และ network
+test ดูเฉพาะจุดที่เราสั่งให้ดู แต่ browser เห็นมากกว่านั้น หน้าอาจแสดงผลถูกทุกช่องทั้งที่มี JavaScript error อยู่ข้างหลัง Playwright ส่งสัญญาณมาให้ 4 ทาง (REF-217)
+
+| Event บน `context` | เกิดเมื่อ | เข้าใจผิดบ่อย |
+|---|---|---|
+| `console` | หน้าเขียน log กรองด้วย `type() === 'error'` | Chromium เขียน error เองทุกครั้งที่ได้ 4xx แม้เป็นผลที่ออกแบบไว้ |
+| `weberror` | JavaScript มี exception ที่ไม่มีใครจับ | ไม่ใช่ `console.error` คนละ event กัน |
+| `requestfailed` | request **ไม่ได้คำตอบเลย** เช่น ต่อไม่ติดหรือ timeout | 404 และ 503 **ไม่เข้า** event นี้ เพราะนับว่าได้คำตอบแล้ว |
+| `response` | ได้คำตอบ | ต้องเช็ค `status() >= 500` เอง |
+
+ฟังที่ `context` ไม่ใช่ที่ `page` เพื่อให้ครอบคลุม popup และแท็บใหม่ด้วย
+
+**ตัวอย่างจริง:** fixture [`src/fixtures/evidence.ts`](../../tests/playwright/src/fixtures/evidence.ts) เก็บทั้ง 4 ทาง แนบเป็น `page-problems.json` ในรายงาน และทำให้ test ล้มตอนท้ายถ้าพบสิ่งที่ไม่ควรมี
+```ts
+import { test, expect } from '../../src/fixtures/evidence';   // เปลี่ยนแค่บรรทัด import
+
+test('catalog', async ({ catalogPage }) => { /* ไม่ต้องเพิ่ม assertion */ });
+
+test('แสดงข้อความเมื่อ server ล่ม', async ({ page, allowProblem }) => {
+  allowProblem(/^http-5xx GET 503/);        // ประกาศล่วงหน้าว่าตั้งใจให้เกิด
+  await page.route('**/api/products?*', (route) => route.fulfill({ status: 503 }));
+});
+```
+
+**อะไรควรทำให้ test แดง** เราลองกับ UI test 51 ตัวของ ShopLab ซึ่งทุกตัวผ่านอยู่แล้ว
+| นโยบาย | ล้ม | ที่ล้มคืออะไร |
+|---|---|---|
+| console error ทุกบรรทัดทำให้แดง | 29 จาก 51 | 4xx ที่ออกแบบไว้ทั้งหมด เช่น ผู้ที่ยังไม่ login ได้ 401 ไม่มีบั๊กจริงเลย |
+| เก็บบรรทัด `Failed to load resource` เป็นหลักฐานเท่านั้น ที่เหลือทำให้แดง | 1 จาก 51 | test ที่จงใจจำลอง 503 ซึ่งควรประกาศด้วย `allowProblem` |
+
+นโยบายแรกดูเข้มกว่า แต่ทีมจะปิดมันทิ้งภายในไม่กี่วัน **สัญญาณที่แดงโดยไม่มีบั๊กสอนให้คนเลิกอ่าน** ให้วัดแบบนี้กับระบบของคุณก่อนเปิดใช้
+
+**ตัวตรวจต้องพิสูจน์ว่าแดงเป็น:** [`page-evidence.spec.ts`](../../tests/playwright/tests/ui/page-evidence.spec.ts) มี test ที่จงใจสร้าง 503, การเชื่อมต่อหลุด และ exception แล้วตรวจว่าเก็บได้ครบ ถ้าลบบรรทัด `allowProblem` ทั้งสามตัวจะแดง
+
+- ไม่อยากสร้าง fixture: `page.consoleMessages()` และ `page.pageErrors()` (Playwright 1.56+) คืนรายการล่าสุดไม่เกิน 200 รายการ (REF-217)
+- Robot: `Get Console Log` และ `Get Page Errors` ของ Browser library · assertion ของสองตัวนี้ตัดสินทันที **ไม่ retry** จึงต้องรอให้หน้าทำงานเสร็จก่อน (REF-213)
+- ไฟล์หลักฐานอาจมี token หรือข้อมูลลูกค้าใน URL ให้ตรวจก่อนแนบไปกับ ticket
+
 ## 📖 5. กระบวนการจัดการ flaky (Quarantine)
 ```
 พบ flaky ─▶ สร้าง ticket (owner, หลักฐาน trace) ─▶ tag @flaky / [Tags] flaky
@@ -75,6 +114,7 @@ Test ที่ผลไม่คงที่โดยที่โค้ด/ข�
 | Newman 401 test ได้ 200 | cookie jar ส่ง cookie จาก login | `disableCookies` |
 | pabot fail 44/44 | ไม่ได้ activate venv | activate ก่อนรัน |
 | Robot job บน GitHub Actions แดงรอบแรก เขียวรอบสอง (โค้ดเหมือนกัน) — `Valid Customer Can Log In And Out` ล้มด้วย `waitForNavigation timeout` | `Click` แล้วค่อย `Wait For Navigation` — บนเครื่องช้า/โหลดสูง หน้าเปลี่ยนเสร็จก่อนเริ่มรอ จึงรอการเปลี่ยนหน้าที่ผ่านไปแล้ว (race: **เริ่มรอหลัง action**) | ใช้ assertion ที่ retry: `Get Url    ==    ${BASE_URL}/login` · พิสูจน์ซ้ำได้ด้วย `pabot --processes 8`: ก่อนแก้ล้ม 2/2 รอบ, หลังแก้ผ่าน 44/44 สามรอบ |
+| `Cancelling An Order Restores Stock` ได้ `7 != 8` เฉพาะเมื่อรันด้วย pabot | test ที่เพิ่มใหม่สั่งซื้อ BOOK-002 พร้อมกับ test ที่กำลังนับสต็อกของ BOOK-002 | test ใหม่เปลี่ยนไปใช้สินค้าที่ไม่มีใครนับสต็อก · **test ใหม่ที่ผ่านเมื่อรันเดี่ยวอาจทำให้ test เก่า flaky** จึงต้องรันทั้งชุดแบบขนานก่อน merge |
 
 ---
 
@@ -95,6 +135,14 @@ Test 1–2 ถูกทำให้ช้าแบบ **ทำซ้ำได้
 ## 🧪 Lab 17.3 — Quarantine policy (30 นาที)
 เขียนนโยบาย flaky test 1 หน้าสำหรับทีม: นิยาม, การตรวจจับ, SLA, owner, metrics · ส่วน "การตรวจจับ" วัดเป็นอัตราพร้อมช่วงความเชื่อมั่นได้ตาม [Robot Workbook 8.5](../exercises/robot/workbook.md#85-วัด-flaky-เป็นตัวเลข-ไม่ใช่ความรู้สึก)
 
+## 🧪 Lab 17.4 — เก็บหลักฐานจาก console และ network (ส่วนเสริม ~45 นาที)
+1. รัน `npx playwright test page-evidence --project=ui` แล้วเปิด `page-problems.json` ในรายงาน
+2. ลบบรรทัด `allowProblem` ทีละตัว ดูข้อความ error แล้วเขียนว่าแต่ละตัวบอกอะไร
+3. เปลี่ยนนโยบายใน `isDefectSignal` ให้ทุก console error ทำให้แดง แล้วให้ spec ของคุณเองอย่างน้อย 10 test ใช้ fixture นี้ นับว่าล้มกี่ตัว และกี่ตัวเป็นบั๊กจริง
+4. เขียนนโยบายของทีม 5 บรรทัด: อะไรทำให้แดง อะไรเก็บเป็นหลักฐาน ใครเพิ่มข้อยกเว้นได้
+
+**ส่งมอบ:** ตารางจากข้อ 3 และนโยบายจากข้อ 4
+
 ---
 
 ## ✅ Check Your Understanding
@@ -102,6 +150,7 @@ Test 1–2 ถูกทำให้ช้าแบบ **ทำซ้ำได้
 2. ทำไม retry อย่างเดียวไม่ใช่การแก้ flaky?
 3. ทางเลือกของ `waitForTimeout(3000)` หลังกด Apply coupon คืออะไร?
 4. เมื่อไร flaky test เป็นสัญญาณของบั๊กในระบบ?
+5. ดัก `requestfailed` ไว้แล้ว แต่ตอน API ตอบ 503 ไม่มีอะไรถูกเก็บ เพราะอะไร?
 
 <details><summary>เฉลย</summary>
 
@@ -109,6 +158,7 @@ Test 1–2 ถูกทำให้ช้าแบบ **ทำซ้ำได้
 2. ซ่อนปัญหา ทำให้ suite ช้าลง และอาจซ่อนบั๊กจริงที่เกิดเป็นครั้งคราว (race condition)
 3. `waitForResponse('**/api/cart/quote')` พร้อมคลิก หรือ `expect(total).toHaveText(...)`
 4. เมื่อ fail ตอน concurrency/timing ที่ผู้ใช้ทำได้จริง เช่น กดซ้ำเร็ว, สองแท็บ, ระบบช้า — ผู้ใช้จริงก็จะเจอ
+5. 503 เป็นคำตอบ HTTP ที่ได้รับครบ จึงเป็น `response` ไม่ใช่ `requestfailed` ต้องดัก `response` แล้วเช็ค status
 </details>
 
 ## 📋 Skills Checklist
@@ -116,3 +166,4 @@ Test 1–2 ถูกทำให้ช้าแบบ **ทำซ้ำได้
 - [ ] จำแนกสาเหตุ flaky ได้ 6 หมวด
 - [ ] ไม่มี fixed sleep ในโค้ดตัวเอง
 - [ ] ใช้ trace viewer/log.html หา root cause ได้
+- [ ] เก็บ console/network error อัตโนมัติ พร้อมนโยบายว่าอะไรทำให้แดง

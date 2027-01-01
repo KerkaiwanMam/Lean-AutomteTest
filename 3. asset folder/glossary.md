@@ -61,3 +61,11 @@
 | Business date | | วันทำการปัจจุบันของระบบ (ไม่ใช่นาฬิกาเครื่อง) — ใน LoanLab เปลี่ยนเมื่อรัน EOD หรือผ่าน test hook | Ch 14, 20 |
 | EOD (End-of-day) | | การประมวลผลสิ้นวันทำการ — ใน LoanLab คือ settlement แบบ T+1, reconciliation และเลื่อน business date | Ch 14, 20 |
 | Reversal | | รายการย้อนกลับที่อ้างอิงรายการเดิมและคืนยอด — ใน LoanLab ทำได้ทั้งจำนวนหรือบางส่วน | Ch 2, 20 |
+| Teardown | | ขั้นเก็บกวาดหลัง test ทำงานเสมอแม้ test ล้ม และทำครบทุก keyword แม้ตัวก่อนหน้าล้ม | M12 |
+| Browser context | | หน้าต่าง browser ที่แยก cookie และ storage ของตัวเอง เปิดใหม่ต่อ test ได้เร็ว | M12 |
+| Storage state | | ไฟล์ที่เก็บ cookie และ local storage ใช้เปิดหน้าแบบ login แล้ว ต้องเก็บเป็นความลับเหมือนรหัสผ่าน | M12 |
+| Schema validation | | ตรวจรูปร่างและชนิดของ JSON เทียบกับสัญญา ไม่ได้ตรวจว่าค่าถูกตามกฎธุรกิจ | M13 |
+| Uncaught exception | | error ใน JavaScript ที่ไม่มีโค้ดส่วนไหนจัดการ หน้าอาจยังดูปกติ | M17 |
+| Docker image / container | | แม่แบบที่อ่านอย่างเดียว / โปรแกรมที่รันจากแม่แบบนั้นและมีไฟล์ของตัวเอง | M18 |
+| Volume | | ที่เก็บข้อมูลของ Docker ที่อยู่ต่อแม้ลบ container | M18 |
+| Health check | | คำสั่งที่ Docker เรียกซ้ำเพื่อดูว่าแอปพร้อมรับงานจริง ไม่ใช่แค่เปิดขึ้นมาแล้ว | M18 |

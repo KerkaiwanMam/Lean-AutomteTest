@@ -39,6 +39,12 @@ kind = "coding"
 stack = ["OpenAPI", "JSON Schema"]
 deliverable = "schema Review พร้อม contract test ผลตอนเปลี่ยน username เป็น user และโค้ดที่ย้อนกลับแล้ว"
 
+[[module.lab]]
+id = "13.5"
+kind = "coding"
+stack = ["DataDriver", "RequestsLibrary", "JSON Schema"]
+deliverable = "suite 11 test จาก pricing.csv ตารางเทียบชั้น API กับ UI และข้อเสนอแก้ required ในสัญญา"
+
 [[module]]
 id = "M14"
 prereqs = ["M13"]

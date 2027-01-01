@@ -154,3 +154,41 @@ if __name__ == "__main__":
 **21b.4** ประโยคที่หายจาก `v2` กับกรณีที่ล้ม: `Give every condition and exception.` → G01, G02, G03, G05–G08 · `Answer only questions about LoanLab.` → G29, G30 · `v3` ที่ผ่าน: เนื้อหา `v1` ทั้งหมดเพิ่ม `Keep answers short.` · G04: เพิ่ม `"ดูข้อมูล"` ใน `match` (ลองแล้ว ผ่านกับ v1 ล้ม 20/20 กับ v2)
 
 **21b.5** AI-BUG-06 → `right document 160/200 · wrong answer 40/200` ผิดที่การค้น (`retrieved` เป็น KB-06) ส่งให้ทีมที่ดูแลดัชนี · AI-BUG-07 → `right document 200/200 · wrong answer 60/200` ผิดที่การเขียนคำตอบ ส่งให้ทีมที่ดูแล prompt และโมเดล
+
+## Lab 11.5, 12.5–12.7 — Robot Framework (M11, M12)
+
+**11.5** เฉลย: `tests/robot/solutions/08_export_api.robot` (3/3 ผ่าน) · จุดที่ควรถาม: ทำไมตัดด้วย `,` ได้เฉพาะคอลัมน์แรก (ชื่อสินค้าอาจมี comma) และทำไมต้องอ่าน `/api/products` ทุกหน้า
+
+**12.5** ผลที่วัดได้บน Robot Framework 7.5.1: 10 test ผ่าน 3 ล้ม 7
+
+| Test | ผล | บรรทัด `ran:` | กฎ |
+|---|---|---|---|
+| F1 | FAIL | teardown | ขั้นถัดไปไม่ทำงาน แต่ teardown ทำงาน |
+| F2 | FAIL | cleanup B | teardown ทำต่อแม้ตัวแรกล้ม และทำให้ test ที่ผ่านแล้วล้ม |
+| F3 | FAIL | – | มี 2 ข้อความ: ต้นเหตุ และ `Also teardown failed: Variable '${order_id}' not found.` |
+| F4 | FAIL | after both checks | รายงานสองข้อผิดพลาดในรอบเดียว |
+| F5 | **PASS** | after the check | error ถูกกลืน ยอดเงินผิดแต่ test เขียว |
+| F6 | **PASS** | – | ผ่านเพราะ `${PRICES}[5]` ไม่มีอยู่ ไม่ได้ตรวจกฎส่วนลดเลย |
+| F7 | PASS | – | ตรวจข้อความเต็ม จึงพิสูจน์จริง |
+| F8 | FAIL | finally branch | ข้อความใน `EXCEPT` ไม่ตรง error จึงผ่านออกไป |
+| S1, S2 | FAIL | suite teardown (ครั้งเดียว) | suite setup ล้ม test ไม่ได้รันเลย |
+
+ข้อ 4 คำตอบคือ F5 และ F6 · แก้ F6: ใช้ `${PRICES}[0]` กับข้อความเต็ม · ข้อ 5: ตั้ง `VAR    ${order_id}    ${NONE}` เป็นบรรทัดแรก แล้วใน teardown ใช้ `Run Keyword If    $order_id is not None    …` (ลองแล้ว เหลือข้อความต้นเหตุอย่างเดียว)
+
+**12.6** เฉลย: `tests/robot/solutions/09_two_users.robot` (2/2 ผ่าน) · เวลาที่วัดได้: ฟอร์ม 0.66–0.73, cookie 0.48–0.52, storage state 0.46–0.48 วินาที ผู้เรียนได้ตัวเลขต่างไปตามเครื่อง ให้ดูที่เหตุผลของข้อสรุป
+
+**12.7** Bug Mode: REQ-PRC-02, 03, 07 = FAIL · REQ-PRC-04 = PASS · 19 test ไม่มี tag · ข้อ 4 ไม่มีคำตอบเดียว รับได้ทั้ง "PASS พร้อมหมายเหตุ" และ "INCOMPLETE" ถ้าให้เหตุผลว่าคนอ่านต้องรู้ว่ามีส่วนที่ไม่ได้ทดสอบ ไม่รับ PASS เฉย ๆ
+
+## Lab 13.5 — ตารางเดียว สองชั้น (M13)
+
+เฉลย: `tests/robot/solutions/07_quote_api_datadriver.robot` · ปกติ 11/11 · Bug Mode ล้ม 5/11 (R2, R4, R5, R6, R9) เหมือน Lab 12.2 ทุกข้อ · ข้อ 5: `rating` ไม่อยู่ใน `required` ของ `Product` เปลี่ยนชื่อแล้ว contract test ยังผ่าน
+
+## Lab 17.4 — หลักฐานจาก console และ network (M17)
+
+ลบ `allowProblem` แล้ว 3 test แดงตอนจบ: `http-5xx GET 503`, `request-failed GET net::ERR_CONNECTION_RESET`, `uncaught-exception Widget crashed` · ข้อ 3 บน UI test 51 ตัวของ reference: นโยบายเข้มล้ม 29 ตัว บั๊กจริง 0 (บรรทัดที่พบ: 401 จำนวน 37, 423 จำนวน 2, 400 จำนวน 2)
+
+## Lab 18.5–18.6 — GitLab CI และ Docker (M18)
+
+**18.5** ผลบน gitlab-ci-local: `unit`, `api-newman`, `robot-api` (30/30), `playwright` (120 และ 60) ผ่าน · `BUG_MODE=1`: api-newman ล้ม 23 จาก 47 assertion, robot-api ล้ม 11 จาก 30 · `build-image` และ Test summary ใน merge request **ยังไม่เคยลองบน GitLab จริง** ถ้าผู้เรียนพบปัญหาตรงนี้ ให้แก้ `.gitlab-ci.yml` ใน repo ด้วย · ข้อ 4: `robot --include smoke tests/api` เป็นคำตอบที่สั้นที่สุด และต้องมี stage ใหม่ก่อน `test` หรือใช้ `needs`
+
+**18.6** ข้อ 1: Bug Mode ล้ม 11 จาก 30 เมื่อรัน `tests/api` · ข้อ 2: `Connection refused` → ใช้ network ที่สร้างเองหรือ compose · ข้อ 3: login หลังสร้างใหม่ได้ 401, ใช้ volume แล้วได้ 200 · ข้อ 4: `npm ci` รันใหม่ทุกครั้ง

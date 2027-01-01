@@ -15,7 +15,7 @@
 | **แบบฝึกและ Assignment** (Robot Workbook 0 → โปร, Playwright, ไฟล์เริ่มต้น, เฉลย) | [docs/exercises/](docs/exercises/README.md) |
 | Skills Assessments 1–4 + grader (วัดว่า test จับบั๊กได้กี่ตัว) | [docs/assessments/](docs/assessments/README.md) · [tools/grade_suite.py](tools/grade_suite.py) |
 | เฉลยบั๊กสำหรับผู้สอน | [docs/instructor/bug-catalogue.md](docs/instructor/bug-catalogue.md) |
-| คลังข้อสอบ Final Exam (90 ข้อ) + เครื่องมือสุ่มชุดสอบ — ผู้สอน, spoiler | [docs/instructor/final-exam/](docs/instructor/final-exam/README.md) · [exam_bank.py](<4. script folder/exam_bank.py>) |
+| คลังข้อสอบ Final Exam (96 ข้อ) + เครื่องมือสุ่มชุดสอบ — ผู้สอน, spoiler | [docs/instructor/final-exam/](docs/instructor/final-exam/README.md) · [exam_bank.py](<4. script folder/exam_bank.py>) |
 
 ---
 

@@ -18,8 +18,10 @@ Reset ShopLab
     Should Be True    ${resp.json()}[ok]
 
 Set Bug Mode
+    [Documentation]    Accepts True/False and the 1/0 that the application itself uses in ``BUG_MODE``.
     [Arguments]    ${enabled}
-    ${resp}=    POST On Session    admin_tasks    /api/test/config    json=${{ {"bugMode": ${enabled}} }}    expected_status=200
+    ${on}=    Evaluate    str($enabled).lower() in ("1", "true")
+    ${resp}=    POST On Session    admin_tasks    /api/test/config    json=${{ {"bugMode": $on} }}    expected_status=200
     RETURN    ${resp.json()}
 
 Create Test User

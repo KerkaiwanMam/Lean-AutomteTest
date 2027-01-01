@@ -7,6 +7,7 @@ suite ชุดนี้เขียนให้ **ผ่านและเป�
 | `api/` | `api` | ShopLab API: products, cart/orders, security |
 | `ui/` | `ui`, `ui-admin` | ShopLab UI: auth, catalog, cart/pricing, checkout, registration, admin · `file-interface.admin.spec.ts` = ตัวอย่างอ้างอิงของ Lab 01b.3 (CSV import/export) |
 | `lab/`, `a11y/` | `ui` | Elements Lab และ accessibility ของ ShopLab |
+| `ui/page-evidence.spec.ts` | `ui` | เก็บ console และ network error เป็นหลักฐาน (M17 §4) |
 | `loanlab/` | `loanlab` | LoanLab: ชำระ, reverse, สิทธิ์, UI, accessibility |
 | `loanlab-eod/` | `loanlab-eod` | LoanLab EOD — รันหลัง `loanlab` และแบบอนุกรม เพราะแก้ business date ของทั้งระบบ |
 | `visual/` | (เปิดด้วย `VISUAL=1`) | visual regression |

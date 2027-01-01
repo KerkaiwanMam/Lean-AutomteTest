@@ -10,6 +10,7 @@ resources = [
   { ref = "REF-021", level = "start", note = "คู่มือทางการ: โครงไฟล์ ตัวแปร setup/teardown และไฟล์ผลลัพธ์ เราอ่านบางส่วนตามที่บทใช้" },
   { ref = "REF-022", level = "core", note = "Browser library ใช้ Playwright ข้างใน และ assertion ลองซ้ำได้ตามเวลาที่ตั้ง ใช้กับ Lab 11.1–11.3" },
   { ref = "REF-106", level = "core", note = "ตัวแปรจากที่ไหนชนะเมื่อชื่อซ้ำกัน และไวยากรณ์ VAR" },
+  { ref = "REF-211", level = "core", note = "รายการ keyword ของ library ที่ติดมากับ Robot เปิดดูด้วยคำสั่ง libdoc ใช้กับ Lab 11.5" },
   { ref = "REF-079", level = "deep", note = "syllabus ของใบรับรอง RFCP ใช้เช็กว่าเรียนครบหัวข้อหรือยัง" },
 ]
 gaps = []
@@ -39,6 +40,12 @@ id = "11.4"
 kind = "analysis"
 stack = ["log.html", "Bug Mode"]
 deliverable = "คำตอบว่า R4 ล้มเพราะค่าใดต่างกัน พร้อมตำแหน่งใน log.html ที่ใช้ยืนยัน"
+
+[[module.lab]]
+id = "11.5"
+kind = "coding"
+stack = ["Collections", "String", "OperatingSystem"]
+deliverable = "export_api.robot ที่เทียบ SKU ในไฟล์ CSV กับ API ครบทุกหน้า และข้อความ error ที่บอกว่า SKU ไหนหาย"
 
 [[module]]
 id = "M12"
@@ -77,3 +84,21 @@ id = "12.4"
 kind = "infra"
 stack = ["pabot"]
 deliverable = "ตารางเวลารันแบบปกติเทียบกับ 2, 4 และ 8 process และคำอธิบายผลเมื่อลบ RESET_DATA:False"
+
+[[module.lab]]
+id = "12.5"
+kind = "analysis"
+stack = ["TRY/EXCEPT", "Teardown"]
+deliverable = "ตารางคำทำนายเทียบผลจริงของ 10 test และไฟล์ที่แก้ test ซึ่งผ่านโดยไม่ได้พิสูจน์อะไร"
+
+[[module.lab]]
+id = "12.6"
+kind = "coding"
+stack = ["Browser library", "Context"]
+deliverable = "test ที่มีผู้ใช้สองคน ตารางเวลา login 3 แบบ และข้อสรุปว่าทีมควรใช้แบบไหน"
+
+[[module.lab]]
+id = "12.7"
+kind = "coding"
+stack = ["robot.api", "JSON"]
+deliverable = "ไฟล์ JSON ผลต่อ requirement ที่มีเจ้าของ และเหตุผลของกฎตัดสินเมื่อมี test ถูก skip"

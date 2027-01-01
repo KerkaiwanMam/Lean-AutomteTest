@@ -78,7 +78,9 @@ docker build -t shoplab ./practice-app
 docker run --rm -p 3000:3000 shoplab                 # normal
 docker run --rm -p 3001:3000 -e BUG_MODE=1 shoplab   # bug mode อีก instance พร้อมกัน!
 ```
-**docker compose** (แอป + DB + mock + test runner) ทำให้ทุกคนได้ env เดียวกัน · Playwright มี image ทางการ `mcr.microsoft.com/playwright:v1.xx.x-noble` สำหรับรัน test ใน container (ฟอนต์/OS ตรงกัน → visual test เสถียร)
+พื้นฐานที่ต้องรู้ (image กับ container, port, volume, network) พร้อมผลที่วัดจริงอยู่ใน [M18 §8](M18-ci-cd-reporting.md#-8-docker-พื้นฐานสำหรับ-tester)
+
+**docker compose** (แอป + DB + mock + test runner) ทำให้ทุกคนได้ env เดียวกัน ตัวอย่างอยู่ที่ [`compose.yaml`](../../compose.yaml) · Playwright มี image ทางการ `mcr.microsoft.com/playwright:v1.xx.x-noble` สำหรับรัน test ใน container (ฟอนต์/OS ตรงกัน → visual test เสถียร)
 
 ## 📖 7. Dependencies ภายนอก — Mock / Stub / Service virtualization
 Payment gateway, SMS, email, ระบบ core banking ฯลฯ มักไม่มี test env ที่เสถียร
