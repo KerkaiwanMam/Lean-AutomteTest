@@ -1,4 +1,4 @@
-# ⚠️ Spoiler — Instructor Exercise Keys (Labs 12.2, 15.4, 17.2)
+# ⚠️ Spoiler — Instructor Exercise Keys (Labs 07.5, 08.4, 12.2, 15.4, 17.2)
 
 > **repo นี้เป็น public — ไฟล์นี้อ่านได้ทั่วไป** บอกผู้เรียนให้ลองทำเองก่อนเปิดไฟล์นี้ (หรือแจก repo ฉบับที่ตัด `docs/instructor/` และไฟล์ `*.solution*` ออกเมื่อสอนจริง) · ผลที่วัดได้: Windows 11, Chrome, 20 รอบ, 8 workers, 2026-11-10 (ตัวเลขอาจต่างบนเครื่องอื่น แต่ลำดับควรใกล้เคียง)
 
@@ -42,3 +42,88 @@
 - ปกติ: 11/11 ผ่าน (มี R3 และ R10 เพิ่มจากชุด template เดิม 9 แถว)
 - Bug Mode: fail 5/11 — R2 (BUG-01), R4 (BUG-02), R5, R6 (ผลกระทบจากการคิด VAT ผิด), R9 (BUG-07)
 - ข้อผิดพลาดที่ผู้เรียนมักเจอ: คอลัมน์แรกไม่ใช่ `*** Test Cases ***`, ชื่อคอลัมน์ไม่ตรง argument (`${sku}` ต้องมี `${}`), encoding ของไฟล์ (ค่าเริ่มต้นของ DataDriver คือ cp1252 และ dialect ค่าเริ่มต้นใช้ `;` — จึงต้องระบุ `dialect=excel encoding=utf-8`), keyword template อยู่ใน suite อื่นที่ import ไม่ถึง
+
+## Lab 08.4 — Data-driven script (M08)
+
+ทดลองเมื่อ 2027-01-01 กับ ShopLab บนเครื่องที่รัน Linux (Python 3.13, `requests`): ปิด Bug Mode ได้ PASS 5 แถว, `Q05` เป็น ERROR, exit code `1` · เปิด Bug Mode ได้ FAIL ที่ `Q03` (คาด 1441.61 ได้ 1452.09)
+
+`shop/client.py`
+```python
+import requests
+
+
+class ApiError(Exception):
+    """The API answered with a status we did not expect."""
+
+    def __init__(self, status: int, body: str):
+        super().__init__(f"API {status}: {body}")
+        self.status = status
+
+
+class ShopClient:
+    def __init__(self, base_url: str):
+        self.base_url = base_url
+        self.session = requests.Session()
+
+    def _call(self, method: str, path: str, **kwargs) -> requests.Response:
+        response = self.session.request(method, self.base_url + path, timeout=10, **kwargs)
+        if not response.ok:
+            raise ApiError(response.status_code, response.text)
+        return response
+
+    def login(self, username: str, password: str) -> None:
+        body = self._call("POST", "/api/auth/login",
+                          json={"username": username, "password": password}).json()
+        self.session.headers["Authorization"] = f"Bearer {body['token']}"
+
+    def quote(self, product_id: int, qty: int, coupon: str, shipping: str) -> dict:
+        self._call("DELETE", "/api/cart")
+        self._call("POST", "/api/cart/items", json={"productId": product_id, "qty": qty})
+        return self._call("POST", "/api/cart/quote",
+                          json={"couponCode": coupon, "shippingMethod": shipping}).json()
+```
+
+`run_cases.py` (วาง `shop/__init__.py` เป็นไฟล์ว่าง)
+```python
+import csv
+import sys
+
+import requests
+
+from shop.client import ApiError, ShopClient
+
+
+def run(path: str, client: ShopClient) -> int:
+    failed = 0
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            try:
+                actual = client.quote(int(row["product_id"]), int(row["qty"]),
+                                      row["coupon"], row["shipping"])["total"]
+                expected = float(row["expected_total"])
+            except (ValueError, KeyError) as exc:          # แถวในไฟล์เสีย
+                failed += 1
+                print(f"ERROR {row.get('case_id')} bad row: {exc!r}")
+            except (ApiError, requests.RequestException) as exc:  # API ตอบผิดหรือไม่ตอบ
+                failed += 1
+                print(f"ERROR {row['case_id']} {exc}")
+            else:
+                ok = abs(actual - expected) < 0.005
+                failed += not ok
+                print(f"{'PASS' if ok else 'FAIL'}  {row['case_id']} expected {expected:.2f} got {actual:.2f}")
+    return failed
+
+
+if __name__ == "__main__":
+    shop = ShopClient("http://localhost:3000")
+    shop.login("customer", "Passw0rd!")
+    failed = run(sys.argv[1], shop)
+    print(f"{failed} case(s) failed")
+    sys.exit(1 if failed else 0)
+```
+
+## Lab 07.5 — ทดสอบ token (M07)
+
+ผลที่ควรได้ (ทดลอง 2027-01-01): token ปกติ `200` · แก้ `role` เป็น `admin` แล้วใช้ signature เดิม `401` · logout `204` · token เดิมหลัง logout `401`
+เหตุผลอยู่ใน `practice-app/src/security.js`: signature เป็น HMAC-SHA256 ของ payload และ logout เก็บ token ไว้ในรายการที่ยกเลิก (อยู่ในหน่วยความจำ restart แล้วรายการหาย ใช้ถามผู้เรียนต่อได้ว่าเป็นความเสี่ยงอะไร)
+

@@ -1,6 +1,6 @@
 # Progress & Backlog
 
-_Last updated: 2027-01-01 (CL-054)_
+_Last updated: 2027-01-01 (CL-055)_
 
 ## Status
 | Item | Status |
@@ -12,7 +12,7 @@ _Last updated: 2027-01-01 (CL-054)_
 | Content workflow & scripts | ✅ set up (CL-002) |
 | Fact-check rounds 1-2 | done (CL-003, CL-010): queue 105 claims, todo 0 (22 verified, 12 corrected, 10 internal, 61 skip) · references: 60 total — 46 verified, 4 partially verified, 2 superseded, 8 candidate (6 books not opened, Google flaky blog, Marick origin) |
 | Content audit vs 16-chapter roadmap | ✅ done (CL-012): `docs/audit/2026-11-10-content-audit-report.md` — 149 rows: Complete 71, Partial 47, Missing 19, Needs Correction 5, Outdated 3, Misplaced 2, Duplicate 2 |
-| Master Curriculum v2.0 | 🟡 draft for approval (CL-012): `docs/02-master-curriculum.md` — 20 chapters; content-map rows ✅ 135 · ✏️ 0 · 🆕 38 · 📝 16 · ⛔ 0 (after CL-043; was ✅ 124 · ✏️ 11) · audit corrections AC-01..AC-14 applied to the modules · modules not renumbered |
+| Master Curriculum v2.0 | 🟡 draft for approval (CL-012): `docs/02-master-curriculum.md` — 20 chapters; content-map rows ✅ 141 · ✏️ 0 · 🆕 36 · 📝 12 · ⛔ 0 (after CL-055; after CL-043 was ✅ 135 · 🆕 38 · 📝 16) · audit corrections AC-01..AC-14 applied to the modules · modules not renumbered |
 | LoanLab practice module | ✅ merged to `main` via PR #1 (CL-013, CL-014) · back office page + Postman folder + CI reporter on branch `feat/loanlab-officer` (CL-015) · local: unit 69, Playwright 165, Robot 51, newman 47 assertions all green · CI on `main`: 4 of 6 runs green, `playwright (2/2)` failed twice — cause not confirmed (logs need sign-in); likely the ShopLab registration avatar race fixed in CL-015 · not piloted with learners · UX/UI polish of the 6 LoanLab pages + axe a11y spec (CL-019, committed) |
 | Research report: test automation at leading companies | ✅ `reports/Test automation บริษัทชั้นนำ SDET.md` + notes in `research_notes/` · sources not yet added to `references.md` |
 | Freelance Pre-launch QA Kit | ✅ draft (CL-020): `freelance-qa-kit/` — 8 templates + Playwright smoke kit (18 pass / 2 skip on ShopLab) + `tcm-generator/` (CL-022: Test Coverage Matrix + step matrix → test cases, coverage, import CSV, Playwright skeletons) · mobile-safari not run · not tried on a real AI-built site · committed |
@@ -20,7 +20,7 @@ _Last updated: 2027-01-01 (CL-054)_
 | Robot Framework ทีละขั้น (supplement, P1) | ✅ written (CL-041): `docs/robot-step-by-step/` README + 9 lessons (first test → ShopLab → resource files → folders + `__init__.robot` → variable/argument files → Python library + Test Template → where-does-this-file-go guide) · runnable snapshots `tests/robot-step-by-step/step01–08/` all green (step08 9/9), exercise answers run · `audit_structure.py --rsb` checks lesson code = snapshot files · linked from overview §3/§7, M11, M12 §1, exercise pages and the learner website (artifact updated) · lesson 05 teaches `--dryrun` and every lesson ends with a "read more in the handbook" box, anchors checked by `--rsb` and the site check (CL-042) · Windows/PowerShell only · not piloted · committed |
 | Learner website (whole course) | ✅ built (CL-036), replaced by the knowledge-map site in CL-051 (see the redesign row) · first version: route map of 5 levels, learner-group path highlight, 58 pages (modules, exercises, SA1–SA4, cheat sheets, templates, Very Hard Way), exams page; instructor keys left out · private claude.ai artifact · overview §3 hours set to 158 h (170 with SA) in CL-037; §7 plan reworked to 14 weeks × ~12 h = 170 h in CL-038 · Robot handbook + Field Manual linked from home, M11/M12 and Workbook as copies with identifiers replaced (`docs/site/handbook/`, `sanitize_handbooks.py`, CL-040; remaining screen, menu, field and column names replaced and the real-name table moved to a Git-ignored local file in CL-044 — claude.ai artifact updated in CL-047; its older versions in history still hold the earlier copies; phone layout of the handbooks fixed in CL-046) · not tried on a phone · committed |
 | Robot handbooks inside the site | ✅ both books are pages of the course site (CL-053): 22 chapters + UG2, UG map, appendix, and 11 Field Manual sections; linked with M11–M12 and the Workbook · closed 2027-01-01: the user confirmed these two books are all there is (CL-054) |
-| Course site redesign ("knowledge map") | 🟡 phases 1–4 done: `docs/site/index.html` is now the new site for the whole course (CL-051): 7 tracks, 68 pages, search, flashcards, practice and exams page; the prototype folder and the first builder are gone · card data in `docs/curriculum/` (CL-050) · phase 4 (CL-052): 23 new sources, 156 flashcards, stated gaps left in M03, M14, M20, M21, M22 · phase 5 (new lessons) not started, needs approval · plan: `docs/03-site-redesign-plan.md` |
+| Course site redesign ("knowledge map") | 🟡 phases 1–4 done: `docs/site/index.html` is now the new site for the whole course (CL-051): 7 tracks, 68 pages, search, flashcards, practice and exams page; the prototype folder and the first builder are gone · card data in `docs/curriculum/` (CL-050) · phase 4 (CL-052): 23 new sources, 156 flashcards, stated gaps left in M03, M14, M20, M21, M22 · phase 5 approved 2027-01-01: Chapter 3 gaps written (CL-055: M06 Linux commands, M07 REST/HTTPS/JWT/OAuth/XML + Lab 07.5, M08 §7–11 + Lab 08.4; module hours unchanged) · next: Ch 19, then the other 12 'To write' subchapters · plan: `docs/03-site-redesign-plan.md` |
 
 ## Open decisions for the user (from CL-013)
 - ~~Merge `feat/loanlab-officer`~~ merged as PR #2 (2026-11-27), CI green on the PR and on main · if `playwright (2/2)` fails again, the `github` reporter annotations name the test
@@ -38,7 +38,7 @@ _Last updated: 2027-01-01 (CL-054)_
 ## Backlog from the audit (priority order)
 - **P0** ~~apply AC-01..AC-14~~ done (CL-043) · ~~build LoanLab~~ done (CL-013) · confirm structure
 - **LoanLab follow-ups** ~~CI~~ (CL-014) · ~~Postman~~ · ~~officer UI~~ (CL-015) · ~~Transfer~~ not built (CL-017) · CI shard imbalance known and accepted (CL-017) · run in Docker · pilot Lab 6.4, 12.4 and the banking capstone with learners
-- **P1** write Ch 19 (Testing AI-based Applications) labs — needs an LLM-backed practice app and a vetted evaluation tool · fill Ch 3 gaps (Python file I/O, modules, exceptions, tuple/set; TS interface; JWT, OAuth, HTTPS, XML, Linux) · the 16 "📝 To write" subchapters listed in the master curriculum's Open Items
+- **P1** write Ch 19 (Testing AI-based Applications) labs — needs an LLM-backed practice app and a vetted evaluation tool · ~~fill Ch 3 gaps~~ done (CL-055) · the 12 "📝 To write" subchapters listed in the master curriculum's Open Items
 - **P2** Docker fundamentals with a real run · GitLab CI example pipeline · JSON validation and data-driven API tests in the Robot suite · rename module files to the new chapter numbers
 
 ## Backlog (priority order)

@@ -70,6 +70,12 @@ kind = "coding"
 stack = ["XPath", "DevTools"]
 deliverable = "XPath 5 ตัวที่นับได้ 1 ตัวพอดี พร้อมบันทึกว่าตัวไหนเปลี่ยนหลัง re-render และเพราะอะไร"
 
+[[module.lab]]
+id = "07.5"
+kind = "coding"
+stack = ["curl", "Python หรือ base64", "ShopLab API"]
+deliverable = "คำสั่งที่รันซ้ำได้ ซึ่งแสดง 200 กับ token ปกติ และ 401 กับ token ที่ถูกแก้และ token หลัง logout"
+
 [[module]]
 id = "M08"
 prereqs = ["M06"]
@@ -79,6 +85,7 @@ resources = [
   { ref = "REF-158", level = "core", note = "การเขียน assert ใน pytest และข้อความที่ได้เมื่อล้ม ใช้กับ Lab 08.1 ฝั่ง Python" },
   { ref = "REF-152", level = "core", note = "ชื่อไฟล์และชื่อ function ที่ pytest มองเห็น ใช้กับ Lab 08.1 ฝั่ง Python" },
   { ref = "REF-181", level = "core", note = "promise, await และ Promise.all ใช้ตามหา await ที่หายใน Lab 08.3" },
+  { ref = "REF-196", level = "core", note = "บทเรียน Python ทางการ: tuple, set, class, exception และ module ใช้กับ Lab 08.4" },
 ]
 gaps = []
 
@@ -99,3 +106,9 @@ id = "08.3"
 kind = "analysis"
 stack = ["Playwright", "TypeScript"]
 deliverable = "คำอธิบายว่า error ที่เห็นเกิดจาก await ที่หายไปอย่างไร และไฟล์ที่คืนค่าเดิมแล้ว"
+
+[[module.lab]]
+id = "08.4"
+kind = "coding"
+stack = ["Python หรือ TypeScript", "CSV", "ShopLab API"]
+deliverable = "สคริปต์ที่อ่านกรณีจาก CSV รายงานผลต่อแถว ทำต่อเมื่อเจอแถวเสีย และคืน exit code 0 หรือ 1"

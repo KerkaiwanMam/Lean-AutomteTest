@@ -468,16 +468,16 @@ ISTQB CTFL Syllabus v4.0.1 บทที่ 4 และ BVA white paper (REF-097,
 | 3.A | Toolchain: CLI, VS Code, Node.js, Python venv | M06 §1, §3–4 | ✅ Ready (แก้ AC-11 แล้ว CL-043) |
 | 3.B | Git และ GitHub workflow | M06 §2 | ✅ Ready |
 | 3.C | TypeScript core: types, functions, collections, control flow | M08 §1–2 | ✅ Ready |
-| 3.D | TypeScript: `interface` กับ `type`, strict mode | บทนี้ | 🆕 Drafted |
+| 3.D | TypeScript: `interface` กับ `type`, strict mode | M08 §7 | ✅ Ready (CL-055) |
 | 3.E | Async/await และ Promise | M08 §3 | ✅ Ready |
-| 3.F | Classes, modules, error handling | M08 §4 | ✅ Ready (error handling ควรขยาย) |
-| 3.G | Python core และ collections รวม tuple, set | M08 §1 | 📝 To write (tuple, set) |
-| 3.H | Python: classes, exceptions, modules และ packages | — | 📝 To write |
-| 3.I | อ่านเขียน JSON และ CSV | บทนี้ | 🆕 Drafted |
+| 3.F | Classes, modules, error handling | M08 §4, §9 | ✅ Ready (CL-055) |
+| 3.G | Python core และ collections รวม tuple, set | M08 §1, §8 | ✅ Ready (CL-055) |
+| 3.H | Python: classes, exceptions, modules และ packages | M08 §9–10 | ✅ Ready (CL-055) |
+| 3.I | อ่านเขียน JSON และ CSV | M08 §11 | ✅ Ready (CL-055) |
 | 3.J | Clean code สำหรับ test | M08 §6 | ✅ Ready |
 | 3.K | HTTP, status codes, cookie กับ token, DevTools | M07 §4–5 | ✅ Ready |
-| 3.L | HTTPS, REST principles, XML, JWT, OAuth | — | 📝 To write |
-| 3.M | Linux command line พื้นฐาน | M06 §1 | 📝 To write (ขยายจากตารางเดิม) |
+| 3.L | HTTPS, REST principles, XML, JWT, OAuth | M07 §4 | ✅ Ready (CL-055) |
+| 3.M | Linux command line พื้นฐาน | M06 §1 | ✅ Ready (CL-055) |
 | 3.N | SQL สำหรับ tester | M14 §2–3 | ✅ Ready (ย้ายมา) |
 
 ### 3.3 Concepts & Technical Deep Dive
@@ -511,7 +511,7 @@ def load_config(path: str) -> dict:
 
 **3.A ข้อกำหนดเวอร์ชันที่แก้** — Browser library ปัจจุบันรองรับ Python 3.11 ขึ้นไป และ Node.js 22, 24, 26 LTS (REF-109) ตารางเตรียมเครื่องใน overview ใช้ขั้นต่ำ 3.11 ตรงกันแล้ว (CL-043)
 
-**3.L ขอบเขตที่ต้องเขียน** (ยังไม่มีเนื้อหา ระบุไว้เพื่อไม่ให้ตกหล่น): HTTPS และบทบาทของ TLS ต่อการทดสอบ (certificate ใน test environment) · หลัก REST ที่ tester ใช้ตรวจ (resource, method semantics, statelessness) · XML เทียบ JSON สำหรับระบบเดิมและไฟล์แลกเปลี่ยน · โครงสร้างของ JWT และสิ่งที่ต้องทดสอบ (หมดอายุ, ลายเซ็น, สิทธิ์ใน claim) · OAuth 2.0 ระดับที่ใช้ขอ token สำหรับ API test — ทุกหัวข้อต้องเขียนโดยอ้างเอกสารมาตรฐานที่เปิดอ่านจริง
+**3.L** เขียนแล้วใน [M07 §4](modules/M07-web-fundamentals-locators.md) พร้อม Lab 07.5 (CL-055)
 
 ### 3.4 Design: Patterns, Anti-patterns & Best Practices
 
@@ -533,7 +533,7 @@ def load_config(path: str) -> dict:
 | 3.3 | Pricing oracle พร้อม unit test ทั้งสองภาษา | M08 Lab 08.1 |
 | 3.4 | HTTP ด้วยมือ และ DevTools investigation | M07 Lab 07.2–07.3 |
 | 3.5 | SQL warm-up | M14 Lab 14.1 |
-| 3.6 | **Data-driven script ตาม Roadmap** — อ่าน test data จาก CSV หรือ JSON → เรียก `POST /api/cart/quote` → เทียบกับ oracle จาก Lab 3.3 → จัดการ error และพิมพ์สรุป pass/fail ต่อแถว | ขยายจาก M08 Lab 08.2 |
+| 3.6 | **Data-driven script ตาม Roadmap** — อ่าน test data จาก CSV หรือ JSON → เรียก `POST /api/cart/quote` → เทียบกับ oracle จาก Lab 3.3 → จัดการ error และพิมพ์สรุป pass/fail ต่อแถว | M08 Lab 08.4 |
 
 ### 3.7 Engineering Assignment & Deliverables
 
@@ -543,7 +543,7 @@ def load_config(path: str) -> dict:
 
 ### 3.8 Recommended Reading
 
-TypeScript Handbook (REF-114) · Python documentation: `csv` (REF-115) · npm `ci` (REF-089) · เอกสารมาตรฐานของ HTTP, JWT และ OAuth 2.0 ต้องเพิ่มเมื่อเขียนหัวข้อ 3.L
+TypeScript Handbook (REF-114) · Python documentation: `csv` (REF-115) · npm `ci` (REF-089) · RFC 9110 (REF-197) · RFC 7519 (REF-200) · RFC 6749 (REF-201)
 
 ---
 
@@ -2121,7 +2121,7 @@ Forsgren, Humble และ Kim, *Accelerate* (REF-046) · Crispin และ Greg
 |---|---|---|
 | 1 | LoanLab v1 สร้างแล้ว (2026-11-14) แต่ยังไม่ได้ทดลองกับผู้เรียน · ไม่มีหน้า Transfer โดยตั้งใจ (Lab 6.4 ใช้หน้า Back Office แทน — เพิ่มได้ภายหลังถ้าขยาย LoanLab ไปมีบัญชีเงินฝาก) · reference tests ของ LoanLab อยู่ใน CI แล้ว (2026-11-17) · Appendix A คงเป็นฉบับร่างโดยตั้งใจ จึงมีบางข้อต่างจาก requirement ฉบับยืนยัน | Lab 6.4, Lab 2.6 |
 | 2 | ไม่มีระบบที่มี LLM และยังไม่ได้ตรวจเครื่องมือ evaluation | Lab 19.3, 19.4 |
-| 3 | หัวข้อ 📝 To write: 3.G, 3.H, 3.L, 3.M, 9.D, 10.E, 11.G, 11.J, 12.F, 13.C, 13.D, 15.D, 15.I, 19.E, 19.J, 20.D | ต้องเขียนโดยอ้างเอกสารที่เปิดอ่านจริง |
+| 3 | หัวข้อ 📝 To write: 9.D, 10.E, 11.G, 11.J, 12.F, 13.C, 13.D, 15.D, 15.I, 19.E, 19.J, 20.D | ต้องเขียนโดยอ้างเอกสารที่เปิดอ่านจริง |
 | 4 | ~~รายการ ✏️ Fix 14 ข้อยังไม่ได้แก้ในไฟล์ module~~ แก้ครบแล้ว (AC-14: CL-037, CL-038 · AC-01..AC-13: CL-043) | — |
 | 5 | Docker และ k6 ยังไม่เคยรันจริง | Ch 15 ส่วน Docker, Ch 17 ส่วน performance |
 | 6 | ชั่วโมงเรียนเป็นการประมาณ | ต้องทดลองสอน |
