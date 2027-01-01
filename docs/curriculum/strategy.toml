@@ -1,0 +1,165 @@
+# สาย Strategy & Specialty · รูปแบบข้อมูลอธิบายไว้ใน README.md ของโฟลเดอร์นี้
+track = "strategy"
+intro = "ถอยออกมาดูทั้งระบบ: ควรทดสอบอะไร ที่ชั้นไหน ใช้เครื่องมือใด แล้วอธิบายให้คนตัดสินใจเข้าใจ สายนี้กระจายอยู่ทุก Level และจบด้วยโปรเจกต์ใหญ่"
+
+[[module]]
+id = "M04"
+prereqs = ["M01", "M02", "M03"]
+why = "ทีมที่ส่งงานทุกสองสัปดาห์รอทดสอบตอนท้ายไม่ได้ บทนี้ให้คุณเข้าไปคุยตั้งแต่ตอนเขียน requirement และวาง test ไว้ในชั้นที่เร็วและคุ้มที่สุด"
+resources = [
+  { ref = "REF-063", level = "start", note = "test pyramid ฉบับ Martin Fowler ไม่ได้กำหนดเปอร์เซ็นต์ตายตัว" },
+  { ref = "REF-064", level = "core", note = "testing trophy มองต่างจาก pyramid โดยเน้นชั้น integration" },
+  { ref = "REF-068", level = "deep", note = "ตัวชี้วัด 5 ตัวของ DORA ใช้คุยเรื่องความเร็วกับความเสถียรของการส่งงาน" },
+]
+gaps = ["เรื่อง BDD กับ Gherkin ยังไม่มีแหล่ง และบทความเรื่อง testing quadrants (REF-085) ยังอ่านจากสรุปเท่านั้น"]
+
+[[module.lab]]
+id = "04.1"
+kind = "design"
+stack = ["Gherkin"]
+deliverable = "คำถามอย่างน้อย 8 ข้อ และ acceptance criteria อย่างน้อย 4 scenario ของการเก็บเงินปลายทาง"
+
+[[module.lab]]
+id = "04.2"
+kind = "analysis"
+stack = ["Test pyramid"]
+deliverable = "ตารางที่วาง 7 รายการลงชั้น unit, API หรือ UI พร้อมเหตุผลทุกข้อ"
+
+[[module.lab]]
+id = "04.3"
+kind = "analysis"
+stack = ["Reference framework"]
+deliverable = "จำนวน test ของแต่ละชั้นใน repo คำตอบว่าเป็น pyramid หรือไม่ และข้อเสนอปรับ 3 ข้อ"
+
+[[module]]
+id = "M05"
+prereqs = ["M01", "M01b", "M02", "M03", "M04"]
+why = "automate ทุกอย่างทำให้ทีมเสียเวลาดูแล test ที่ไม่คุ้ม บทนี้ให้เกณฑ์เลือกว่าอะไรควรทำก่อน และวิธีเลือกเครื่องมือจากข้อจำกัดของทีมแทนกระแส"
+resources = [
+  { ref = "REF-002", level = "start", note = "syllabus CTAL-TAE ที่มาของ gTAA ในหัวข้อ 5" },
+  { ref = "REF-138", level = "core", note = "ภาษา browser และอุปกรณ์ที่ Playwright รองรับ ใช้ใน Lab 05.2" },
+  { ref = "REF-088", level = "core", note = "ข้อจำกัดที่ทีม Cypress บอกเอง เช่น คุมได้ทีละ browser ใช้ใน Lab 05.2" },
+  { ref = "REF-080", level = "deep", note = "มาตรฐาน WebDriver ที่มาจาก Selenium" },
+]
+gaps = []
+
+[[module.lab]]
+id = "05.1"
+kind = "analysis"
+stack = ["Scoring table"]
+deliverable = "ตารางคะแนนของ test case อย่างน้อย 15 ตัว และ 10 อันดับแรกที่จะ automate พร้อมชั้นของแต่ละตัว"
+
+[[module.lab]]
+id = "05.2"
+kind = "design"
+stack = ["ADR"]
+deliverable = "ADR 1 หน้าที่มีตัวเลือก การตัดสินใจ และผลที่ตามมา ตรงกับข้อจำกัดของบริษัท X"
+
+[[module]]
+id = "M19"
+prereqs = ["M13", "M18"]
+why = "ระบบที่ทำงานถูกแต่ช้า ใช้ด้วยคีย์บอร์ดไม่ได้ หรือข้อมูลรั่ว ก็ยังใช้จริงไม่ได้ บทนี้ให้พื้นฐานพอที่จะตรวจเรื่องเหล่านี้ใน pipeline และรู้ว่าเมื่อไรต้องเรียกผู้เชี่ยวชาญ"
+resources = [
+  { ref = "REF-024", level = "core", note = "ตั้งเกณฑ์ผ่านของ k6 เช่น p(95) และอัตราผิดพลาด ใช้กับ Lab 19.1" },
+  { ref = "REF-004", level = "core", note = "หลัก 4 ข้อของ WCAG และทางไปเกณฑ์แต่ละข้อ ใช้อ้างใน bug report ของ Lab 19.2" },
+  { ref = "REF-092", level = "core", note = "ตัวเลือกของ toHaveScreenshot เช่น mask และค่าต่างที่ยอมรับได้ ใช้กับ Lab 19.3" },
+  { ref = "REF-076", level = "core", note = "OWASP Top 10 ฉบับ 2025 ใช้จัดหมวดสิ่งที่พบใน Lab 19.4" },
+  { ref = "REF-075", level = "core", note = "ZAP baseline ตรวจแบบ passive ไม่ได้โจมตีระบบ ใช้กับ Lab 19.4" },
+]
+gaps = ["เรื่อง mobile testing และ Appium (หัวข้อ 5) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+
+[[module.lab]]
+id = "19.1"
+kind = "analysis"
+stack = ["k6"]
+deliverable = "รายงาน 1 หน้าที่มี p95 อัตราผิดพลาด จุดคอขวด และข้อเสนอ เทียบก่อนกับหลังเพิ่ม latency 300 ms"
+
+[[module.lab]]
+id = "19.2"
+kind = "analysis"
+stack = ["axe-core", "Keyboard"]
+deliverable = "สรุปผล axe ทุกหน้า ผล checkout ด้วยคีย์บอร์ดล้วน และ bug report 3 ฉบับที่อ้างเกณฑ์ WCAG"
+
+[[module.lab]]
+id = "19.3"
+kind = "coding"
+stack = ["Playwright", "Screenshot"]
+deliverable = "baseline 3 หน้าที่มี mask ส่วนที่เปลี่ยนตลอด และภาพ diff ที่เห็นเมื่อเปิด Bug Mode"
+
+[[module.lab]]
+id = "19.4"
+kind = "coding"
+stack = ["Playwright API", "OWASP ZAP"]
+deliverable = "test ด้านความปลอดภัยที่ล้มเมื่อเปิด Bug Mode และสรุปสิ่งที่ ZAP พบ 5 ข้อ"
+
+[[module]]
+id = "M20"
+prereqs = ["M15", "M16", "M17", "M18", "M19"]
+why = "ผู้บริหารไม่ได้ถามว่ามี test กี่ตัว แต่ถามว่าปล่อยได้ไหม บทนี้ให้คุณใช้ความเสี่ยงกำหนดว่าจะทดสอบอะไร เลือกตัวเลขที่มีความหมาย และพูดให้คนนอกทีมเข้าใจ"
+resources = [
+  { ref = "REF-097", level = "start", note = "ความเสี่ยงแบบ likelihood × impact และความต่างของ project risk กับ product risk (§5.2)" },
+  { ref = "REF-068", level = "core", note = "ตัวชี้วัด 5 ตัวของ DORA ใช้เลือก metrics ใน Lab 20.1" },
+  { ref = "REF-082", level = "deep", note = "โมเดล TMMi แบ่งวุฒิภาวะของงานทดสอบเป็น 5 ระดับ หน้าที่เราอ่านไม่ได้บอกชื่อระดับ" },
+]
+gaps = ["หนังสือ Accelerate (REF-046) และ TPI NEXT (REF-083) ตรวจเฉพาะข้อมูลหนังสือ ยังไม่ได้เปิดอ่านเล่มจริง"]
+
+[[module.lab]]
+id = "20.1"
+kind = "design"
+stack = ["Strategy template"]
+deliverable = "test strategy ไม่เกิน 5 หน้าที่มี risk matrix, pyramid พร้อมตัวเลข, quality gate และ metrics 5 ตัวพร้อมเป้าหมาย"
+
+[[module.lab]]
+id = "20.2"
+kind = "analysis"
+stack = ["Bug Mode", "Lab 15.2"]
+deliverable = "อัตราจับบั๊กแยกตาม BUG-ID, test ที่เพิ่มสำหรับบั๊กที่หลุด และสไลด์สรุป 1 หน้า"
+
+[[module.lab]]
+id = "20.3"
+kind = "analysis"
+stack = ["Pull request", "Review checklist"]
+deliverable = "comment อย่างน้อย 5 ข้อบน PR ของเพื่อน ที่บอกปัญหาและทางแก้"
+
+[[module.lab]]
+id = "20.4"
+kind = "design"
+stack = ["Email"]
+deliverable = "อีเมล 150 คำถึง CTO ที่ตอบว่าควรปล่อยหรือไม่ พร้อมเหตุผลจากผลทดสอบ"
+
+[[module]]
+id = "M21"
+prereqs = ["M15", "M16", "M17", "M18", "M19"]
+why = "AI เขียน test ได้เร็ว แต่ก็แก้ test ที่จับบั๊กจริงให้กลายเป็นเขียวได้เร็วเท่ากัน บทนี้ให้คุณใช้ AI ช่วยงานโดยยังเป็นคนตัดสินว่า test ถูกหรือไม่"
+resources = [
+  { ref = "REF-072", level = "start", note = "agent ของ Playwright 3 ตัว และคำเตือนว่า healer อาจข้าม test ที่คิดว่าพัง ตรงกับ Lab 21.2" },
+  { ref = "REF-113", level = "core", note = "ใบรับรอง CT-GenAI ของ ISTQB: หัวข้อ prompt และความเสี่ยง เช่น hallucination และความเป็นส่วนตัว" },
+  { ref = "REF-110", level = "core", note = "ความเสี่ยง 10 ข้อของระบบที่มี LLM ใช้กับหัวข้อ 5" },
+  { ref = "REF-112", level = "deep", note = "ใบรับรอง CT-AI v2.0 สำหรับคนที่จะทดสอบระบบ AI จริงจัง" },
+]
+gaps = ["ยังไม่พบผลทดสอบอิสระของ AI visual testing มีเพียงข้อมูลจากผู้ขาย (REF-084)"]
+
+[[module.lab]]
+id = "21.1"
+kind = "coding"
+stack = ["AI assistant", "Playwright"]
+deliverable = "test ของการ import CSV ที่รันผ่าน และรายการสิ่งที่ต้องแก้จากโค้ดของ AI แยกเป็น locator, isolation และ assertion"
+
+[[module.lab]]
+id = "21.2"
+kind = "analysis"
+stack = ["AI assistant", "Bug Mode"]
+deliverable = "คำตัดสินว่าคำแนะนำของ AI สำหรับ R4 ถูกหรือผิดเพราะอะไร และแนวปฏิบัติ 3 ข้อ"
+
+[[module.lab]]
+id = "21.3"
+kind = "analysis"
+stack = ["AI assistant", "Requirement"]
+deliverable = "รายการช่องโหว่ของ requirement ที่คัดแล้วว่าสมเหตุสมผล เทียบกับคำถามของคุณเองจาก Lab 04.1"
+
+[[module]]
+id = "M22"
+prereqs = ["M01", "M01b", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21"]
+why = "ที่ผ่านมาคุณทำทีละชิ้น โปรเจกต์นี้ให้รวมทุกชิ้นเป็น framework ของคุณเอง วัดด้วยจำนวนบั๊กที่จับได้จริง และใช้เป็นผลงานตอนสัมภาษณ์ได้"
+resources = []
+gaps = ["บทนี้เป็นโปรเจกต์จบและใช้แหล่งของบทก่อนหน้า ส่วนเรื่องอาชีพและการสัมภาษณ์ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]

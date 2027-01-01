@@ -161,7 +161,7 @@ table{font-size:.86rem}.stack thead{display:none}.stack tr{display:grid;padding-
 
 <section id="skills" hidden><div class="band sec"><h1>ทักษะของฉัน</h1><p class="why" id="xpline" style="margin:12px 0 26px"></p>
 <div class="two"><svg class="radar" id="radar" viewBox="0 0 560 440" role="img" aria-label="กราฟความคืบหน้า 7 สายทักษะ"></svg><ul class="bars" id="bars"></ul></div></div>
-<div class="band sec" style="padding-top:0"><h2>งานสอบปฏิบัติ</h2><ul class="ms" id="ms" style="margin-top:14px"></ul></div>
+<div class="band sec" style="padding-top:0"><h2>งานสอบและโปรเจกต์ใหญ่</h2><ul class="ms" id="ms" style="margin-top:14px"></ul></div>
 <div class="band sec" style="padding-top:0"><h2>บทที่เรียนได้ตอนนี้</h2><p>บทสีจางยังรอบทก่อนหน้า แต่เปิดอ่านได้เสมอ</p><div class="tree" id="tree"></div></div>
 <div class="band sec" style="padding-top:0"><h2>ย้ายความคืบหน้าไปเครื่องอื่น</h2><p>ความคืบหน้าเก็บในเบราว์เซอร์นี้เท่านั้น คัดลอกรหัสไปวางในอีกเครื่องเพื่อเรียนต่อ</p>
 <textarea id="code" rows="4" aria-label="รหัสความคืบหน้า" spellcheck="false"></textarea><div class="acts" style="margin-top:10px"><button type="button" class="btn" id="exp">คัดลอกรหัสของฉัน</button><button type="button" class="btn ghost" id="imp">ใช้รหัสที่วาง</button><span id="iomsg" role="status"></span></div></div></section>
@@ -175,13 +175,15 @@ table{font-size:.86rem}.stack thead{display:none}.stack tr{display:grid;padding-
 <div class="pick" id="decks" role="group" aria-label="ชุดคำถาม"></div><div class="flash" id="flash" aria-live="polite"></div></div></section>
 
 <section id="sources" hidden><div class="band sec"><h1>สถานะแหล่งอ้างอิง</h1><p class="why" style="margin:12px 0 24px">เราแสดงเฉพาะแหล่งที่เปิดอ่านแล้ว และบอกตรง ๆ ว่าบทไหนยังขาด</p>
-<div class="nums"><span><b>{{NVER}}</b>ตรวจแล้ว</span><span><b>{{NPART}}</b>ตรวจบางส่วน</span><span><b>{{NCAND}}</b>รอเปิดอ่าน</span><span><b>{{NZERO}}</b>บทที่ยังไม่มีแหล่ง</span></div></div>
+<div class="nums"><span><b>{{NREF}}</b>เปิดอ่านแล้ว</span><span><b>{{NUNREAD}}</b>ตรวจข้อมูลแล้ว แต่ยังไม่ได้เปิดต้นฉบับ</span><span><b>{{NCAND}}</b>รอเปิดอ่าน</span><span><b>{{NZERO}}</b>บทที่ยังไม่มีแหล่ง</span></div></div>
 <div class="band sec" style="padding-top:0"><h2>จำนวนแหล่งต่อบท</h2><ul class="cover">{{COVER}}</ul></div>
-<div class="band sec" style="padding-top:0"><h2>รอเปิดอ่าน ยังไม่แนะนำในบทเรียน</h2><ul class="plain" style="margin-top:14px">{{TODO}}</ul></div></section>
+<div class="band sec" style="padding-top:0"><h2>เรื่องที่ยังขาดแหล่ง</h2><ul class="plain" style="margin-top:14px">{{GAPS}}</ul></div>
+<div class="band sec" style="padding-top:0"><h2>ยังไม่ได้เปิดต้นฉบับ</h2><p>รู้ว่ามีอยู่จริงจากสรุปผลค้นหาหรือข้อมูลหนังสือ จึงยังไม่แนะนำในบทเรียน</p><ul class="plain">{{UNREAD}}</ul></div>
+<div class="band sec" style="padding-top:0"><h2>รอตรวจ</h2><ul class="plain" style="margin-top:14px">{{TODO}}</ul></div></section>
 
 {{PAGES}}
 </main>
-<footer><div class="band">ต้นแบบระยะที่ 1: เปิดอ่านได้เฉพาะสาย Playwright (M09 และ M10) บทอื่นอยู่บนแผนที่แต่ยังไม่ได้ย้ายเนื้อหาเข้ามา</div></footer>
+<footer><div class="band">ต้นแบบ: เปิดอ่านได้เฉพาะสาย Playwright (M09 และ M10) บทอื่นกดดูเหตุผลที่ต้องเรียนได้จากแผนที่ แต่ยังไม่ได้ย้ายเนื้อหาเข้ามา</div></footer>
 <script>
 {
 const D = {{DATA}};
@@ -231,7 +233,7 @@ const inspect = (box, c) => {
   const out = box.id === 'map' ? $('inspect-map') : $('inspect-' + box.dataset.track); if (!c) { out.innerHTML = ''; return; }
   const m = M[c], t = D.tracks.find(t => t.modules.includes(c));
   if (innerWidth <= 900) box.querySelector(`[data-node="${c}"]`).closest('.col').after(out); else box.after(out);
-  out.innerHTML = `<div class="l"><h3><span class="code">${c}</span> ${esc(m.name)}</h3><p>สาย ${esc(t.name)} · Level ${m.level} · ${m.hours ? m.hours + ' ชั่วโมง · ' : ''}${m.labs.length} lab</p><label class="tickbox"><input type="checkbox" id="i-${box.id}-${m.id}" data-done="${m.id}"> เรียนบทนี้จบแล้ว</label>${m.live ? `<div><a class="btn" href="#${m.id}">อ่านบทเรียน</a></div>` : '<small>เนื้อหาบทนี้ยังไม่อยู่ในต้นแบบ</small>'}</div><div class="l"><div><h4>ต้องผ่านก่อน</h4>${m.pre.map(mchip).join('') || 'เริ่มได้เลย'}</div><div><h4>เปิดทางไป</h4>${next[c].map(mchip).join('') || 'บทสุดท้ายของเส้นทาง'}</div></div>`;
+  out.innerHTML = `<div class="l"><h3><span class="code">${c}</span> ${esc(m.name)}</h3><p>สาย ${esc(t.name)} · Level ${m.level} · ${m.hours ? m.hours + ' ชั่วโมง · ' : ''}${m.labs.length} lab</p><p class="why">${esc(m.why)}</p><label class="tickbox"><input type="checkbox" id="i-${box.id}-${m.id}" data-done="${m.id}"> เรียนบทนี้จบแล้ว</label>${m.live ? `<div><a class="btn" href="#${m.id}">อ่านบทเรียน</a></div>` : '<small>เนื้อหาบทนี้ยังไม่อยู่ในต้นแบบ</small>'}</div><div class="l"><div><h4>ต้องผ่านก่อน</h4>${m.pre.map(mchip).join('') || 'เริ่มได้เลย'}</div><div><h4>เปิดทางไป</h4>${next[c].map(mchip).join('') || 'บทสุดท้ายของเส้นทาง'}</div></div>`;
 };
 const choose = (box, c) => {
   sel[box.id] = c; const up = c ? walk(c, x => M[x].pre) : new Set(), down = c ? walk(c, x => next[x]) : new Set();
@@ -269,7 +271,7 @@ function paint() {
   const v = D.tracks.map(t => part(t.modules)), P = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 7; return [280 + Math.cos(a) * r, 222 + Math.sin(a) * r]; }, ring = r => D.tracks.map((_, i) => P(i, r).join()).join(' ');
   $('radar').innerHTML = [40, 80, 120, 160].map(r => `<polygon points="${ring(r)}" fill="none" stroke="var(--line)"/>`).join('') + D.tracks.map((t, i) => { const [x, y] = P(i, 160), [a, b] = P(i, 180), w = t.name.split(/ & |, /); return `<path d="M280 222L${x} ${y}" stroke="var(--line)"/><text x="${a}" y="${b + 5 - (w.length - 1) * 9}" font-size="15" fill="var(--ink)" text-anchor="${Math.abs(a - 280) < 20 ? 'middle' : a > 280 ? 'start' : 'end'}">${w.map((s, k) => `<tspan x="${a}" dy="${k ? 18 : 0}">${esc(s)}</tspan>`).join('')}</text>`; }).join('') + `<polygon points="${v.map((k, i) => P(i, 6 + k * 154).join()).join(' ')}" fill="var(--hot)" fill-opacity=".35" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>`;
   $('bars').innerHTML = D.tracks.map((t, i) => `<li><span>${esc(t.name)}</span><em>${Math.round(v[i] * 100)}%</em><div class="meter"><i style="width:${v[i] * 100}%"></i></div></li>`).join('');
-  $('ms').innerHTML = D.milestones.map(s => { const left = s.prereqs.filter(c => !isDone(c)); return `<li><span class="code">${s.id}</span><div><b>${esc(s.name)}</b><br><small>${left.length ? 'เหลือ ' + left.join(', ') : 'ผ่านบทที่ต้องใช้ครบแล้ว'}</small></div><span class="${left.length ? '' : 'ok'}">${left.length ? `${s.prereqs.length - left.length} จาก ${s.prereqs.length}` : 'พร้อมสอบ'}</span></li>`; }).join('');
+  $('ms').innerHTML = D.milestones.map(s => { const left = s.prereqs.filter(c => !isDone(c)); return `<li><span class="code">${s.id}</span><div><b>${esc(s.name)}</b><br><small>${left.length ? 'เหลือ ' + (left.length > 8 ? left.length + ' บท' : left.join(', ')) : 'จบบทที่ต้องใช้ครบแล้ว'}</small></div><span class="${left.length ? '' : 'ok'}">${left.length ? `${s.prereqs.length - left.length} จาก ${s.prereqs.length}` : (s.kind === 'capstone' ? 'พร้อมเริ่ม' : 'พร้อมสอบ')}</span></li>`; }).join('');
   $('tree').innerHTML = D.tracks.map(t => `<div><h3>${esc(t.name)}</h3><ul>${t.modules.map(c => `<li class="${isDone(c) ? 'done' : ready(c) ? '' : 'lock'}"><span class="code">${c}</span>${M[c].live ? `<a href="#${M[c].id}">${esc(M[c].name)}</a>` : `<span>${esc(M[c].name)}</span>`}<small>${isDone(c) ? 'จบแล้ว' : ready(c) ? 'เรียนได้' : 'รอก่อน'}</small></li>`).join('')}</ul></div>`).join('');
 }
 

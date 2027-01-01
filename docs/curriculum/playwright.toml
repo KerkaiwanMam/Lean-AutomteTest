@@ -1,6 +1,4 @@
-# สาย Playwright · ตัวบทเรียนอยู่ที่ docs/modules/ · รายละเอียดแหล่งอ้างอิงอยู่ที่ references.md
-# lab.kind: coding | design | analysis | infra
-# resource.level: start (อ่านก่อน) | core (ใช้ทำ lab) | deep (อ่านเมื่อเจอปัญหา)
+# สาย Playwright · รูปแบบข้อมูลอธิบายไว้ใน README.md ของโฟลเดอร์นี้
 track = "playwright"
 intro = "เริ่มจาก test แรกที่รอหน้าเว็บเป็น แล้วจัดโครงให้ดูแลได้เมื่อมี test หลายสิบตัว จบสายนี้คุณจะมีชุดทดสอบ ShopLab ของตัวเองที่รันขนานได้"
 
@@ -51,7 +49,7 @@ resources = [
   { ref = "REF-104", level = "core", note = "ใช้ API เตรียมข้อมูลและตรวจผลหลังบ้าน" },
   { ref = "REF-101", level = "deep", note = "worker, fullyParallel และเหตุผลที่ไม่แนะนำ serial mode" },
 ]
-gaps = ["เรื่อง network mocking (หัวข้อ 5) ยังไม่มีแหล่งที่เปิดอ่านและลงทะเบียนใน references.md"]
+gaps = ["เรื่อง network mocking (หัวข้อ 5) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
 
 [[module.lab]]
 id = "10.1"

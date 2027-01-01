@@ -1,0 +1,135 @@
+# สาย Test Design · รูปแบบข้อมูลอธิบายไว้ใน README.md ของโฟลเดอร์นี้
+track = "design"
+intro = "เริ่มจากรู้ว่าทดสอบไปทำไม แล้วฝึกเปลี่ยน requirement เป็น test case ที่เลือกมาอย่างมีเหตุผล จบสายนี้คุณจะออกแบบ รายงานบั๊ก และสรุปผลได้โดยยังไม่ต้องเขียนโค้ด"
+
+[[module]]
+id = "M01"
+prereqs = []
+why = "ก่อนเลือกเครื่องมือ คุณต้องบอกได้ว่ากำลังหาอะไรและทดสอบไปเพื่ออะไร บทนี้ให้คำศัพท์กลางที่ทั้งทีมใช้ตรงกัน และฝึกสำรวจระบบจริงตั้งแต่วันแรก"
+resources = [
+  { ref = "REF-097", level = "start", note = "syllabus CTFL v4.0.1: หลักการ 7 ข้อ (§1.3) กิจกรรมการทดสอบ (§1.4.1) และระดับกับประเภทการทดสอบ (§2.2)" },
+  { ref = "REF-066", level = "deep", note = "หนังสือที่ตรวจสอบความเชื่อในวงการ เช่น กราฟต้นทุนการแก้บั๊ก เราเปิดเฉพาะหน้าแนะนำหนังสือ" },
+]
+gaps = []
+
+[[module.lab]]
+id = "01.1"
+kind = "analysis"
+stack = ["ShopLab"]
+deliverable = "ตารางจากการสำรวจ 3 แบบ มีฟีเจอร์อย่างน้อย 15 อย่าง และคำถามต่อ requirement อย่างน้อย 5 ข้อ"
+
+[[module.lab]]
+id = "01.2"
+kind = "analysis"
+stack = ["ShopLab", "Bug Mode"]
+deliverable = "รายการ failure อย่างน้อย 3 อย่าง แต่ละอย่างบอกว่าผิด requirement ข้อไหน"
+
+[[module]]
+id = "M01b"
+prereqs = ["M01"]
+why = "งานจริงไม่ได้มีแค่หน้าจอ ระบบธนาคารและองค์กรมี batch ไฟล์ และฐานข้อมูลที่บั๊กซ่อนอยู่ บทนี้ให้คุณเลือกได้ว่ากฎแต่ละข้อควรทดสอบที่ชั้นไหน"
+resources = [
+  { ref = "REF-097", level = "start", note = "ชื่อและขอบเขตของระดับการทดสอบ ประเภทการทดสอบ และ regression ตาม ISTQB (§2.2)" },
+  { ref = "REF-126", level = "core", note = "กติกากลางของไฟล์ CSV เช่น การใส่เครื่องหมายคำพูดเมื่อ field มี comma ใช้กับ Lab 01b.3" },
+  { ref = "REF-127", level = "core", note = "batch คืออะไรและรันเมื่อไร ใช้ก่อน Lab 01b.2 หน้านี้ไม่ได้พูดถึงการ restart หรือ rerun" },
+]
+gaps = []
+
+[[module.lab]]
+id = "01b.1"
+kind = "analysis"
+stack = ["Requirement"]
+deliverable = "กฎทั้ง 6 ข้อมีชั้นทดสอบหลักพร้อมเหตุผล และ LL-PAY-03 มี API test"
+
+[[module.lab]]
+id = "01b.2"
+kind = "coding"
+stack = ["Playwright API", "LoanLab"]
+deliverable = "แบบ test ของงานสิ้นวันอย่างน้อย 6 ตัว และ test ใหม่ 2 ตัวที่ผ่านเมื่อไม่มีบั๊กและไม่ขึ้นกับลำดับการรัน"
+
+[[module.lab]]
+id = "01b.3"
+kind = "analysis"
+stack = ["Postman", "curl", "CSV"]
+deliverable = "ไฟล์ทดสอบ 6 ไฟล์พร้อมตารางผลคาดกับผลจริง และ bug report ที่ทำซ้ำได้ถ้าเลขบรรทัดไม่ตรง"
+
+[[module.lab]]
+id = "01b.4"
+kind = "coding"
+stack = ["SQL", "SQLite"]
+deliverable = "query ตัวที่สามที่ตรวจ payment แบบ reverse บางส่วนได้ถูก และคำอธิบายว่าทำไม query ที่ 1 จับยอดต่างได้"
+
+[[module.lab]]
+id = "01b.5"
+kind = "analysis"
+stack = ["JavaScript", "ShopLab"]
+deliverable = "แผนภาพและตารางตามรอย checkout อย่างน้อย 6 ขั้นตามโค้ดจริง และช่องว่างของ coverage อย่างน้อย 1 รายการ"
+
+[[module]]
+id = "M02"
+prereqs = ["M01"]
+why = "ลองทุกค่าไม่ได้ และการเดาก็พลาดจุดสำคัญ บทนี้ให้วิธีเลือกค่าทดสอบน้อยตัวแต่มีเหตุผล test อัตโนมัติที่ดีทุกตัวเริ่มจากตรงนี้"
+resources = [
+  { ref = "REF-097", level = "start", note = "เทคนิค black-box 4 แบบใน §4.2: EP, BVA, decision table และ state transition" },
+  { ref = "REF-067", level = "core", note = "ข้อมูลของ NIST ว่าบั๊กส่วนใหญ่เกิดจาก 1–2 ปัจจัย เป็นเหตุผลของ pairwise" },
+  { ref = "REF-060", level = "deep", note = "paper เบื้องหลังแนวคิด combinatorial testing เราอ่านเฉพาะบทคัดย่อ" },
+]
+gaps = ["white paper เรื่อง BVA ของ ISTQB (REF-095) และเครื่องมือ PICT (REF-026) ลงทะเบียนแล้วแต่ยังไม่ได้เปิดอ่านต้นฉบับ"]
+
+[[module.lab]]
+id = "02.1"
+kind = "design"
+stack = ["EP", "BVA"]
+deliverable = "ตาราง test condition อย่างน้อย 30 แถว ครบทุก field และมีค่าขอบของ username, password และอายุ"
+
+[[module.lab]]
+id = "02.2"
+kind = "design"
+stack = ["Decision table", "ShopLab API"]
+deliverable = "decision table ของราคาที่ยุบแล้ว ทุก rule มียอดครบทุกช่องและตรงกับผลของ POST /api/cart/quote"
+
+[[module.lab]]
+id = "02.3"
+kind = "design"
+stack = ["State transition", "Postman", "curl"]
+deliverable = "แผนภาพและตารางสถานะของ order พร้อมผลทดสอบทุก transition ที่ทำได้และที่ต้องถูกปฏิเสธ"
+
+[[module.lab]]
+id = "02.4"
+kind = "analysis"
+stack = ["Exploratory", "Bug Mode"]
+deliverable = "session notes จาก charter 2 ข้อ และบั๊กอย่างน้อย 4 ตัวพร้อม requirement ที่ถูกละเมิด"
+
+[[module]]
+id = "M03"
+prereqs = ["M01", "M02"]
+why = "หาบั๊กเจอแต่คนอื่นทำซ้ำไม่ได้ก็เท่ากับยังไม่เจอ บทนี้ฝึกเขียนแผน ผูก test กับ requirement และรายงานผลให้คนตัดสินใจใช้ต่อได้ทันที"
+resources = [
+  { ref = "REF-001", level = "start", note = "หน้าทางการของ CTFL บทที่ 5 คือเรื่องการจัดการงานทดสอบ" },
+  { ref = "REF-097", level = "core", note = "การจัดลำดับ test (§5.1.5) และความเสี่ยงแบบ likelihood × impact (§5.2) ใช้กับ Lab 03.1" },
+]
+gaps = ["มาตรฐาน ISO/IEC/IEEE 29119 (REF-003) ตรวจได้เฉพาะข้อมูลในแค็ตตาล็อก ยังไม่ได้อ่านตัวมาตรฐาน"]
+
+[[module.lab]]
+id = "03.1"
+kind = "design"
+stack = ["Test plan template"]
+deliverable = "test plan 1 หน้าของ release 1.1 ที่มีความเสี่ยงอย่างน้อย 5 ข้อ ทุกข้อมีวิธีรับมือ"
+
+[[module.lab]]
+id = "03.2"
+kind = "design"
+stack = ["RTM"]
+deliverable = "RTM ของ REQ-AUTH, REQ-CART และ REQ-PRC พร้อมรายชื่อ requirement ที่ยังไม่มี test"
+
+[[module.lab]]
+id = "03.3"
+kind = "analysis"
+stack = ["Bug Mode", "DevTools"]
+deliverable = "bug report อย่างน้อย 5 ฉบับพร้อมหลักฐาน ที่เพื่อนทำซ้ำได้โดยไม่ต้องถาม"
+
+[[module.lab]]
+id = "03.4"
+kind = "analysis"
+stack = ["Playwright", "Summary report"]
+deliverable = "รายงานสรุปที่ตอบว่าพร้อมปล่อยหรือไม่ พร้อมเหตุผลจากผลรันทั้งสองโหมด"

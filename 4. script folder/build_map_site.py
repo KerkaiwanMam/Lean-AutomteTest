@@ -6,8 +6,9 @@ Usage (from the repo root):
 
 Data: docs/curriculum/course.toml (tracks, assessments) and docs/curriculum/<track>.toml (module
 cards). Lessons stay in docs/modules/*.md; titles, hours, levels, labs and quizzes are read from
-there, and references from "2. reference folder/references.md". A track gets its pages as soon as
-its own TOML file exists. Python 3.11+ (tomllib), standard library only.
+there, and references from "2. reference folder/references.md". Every track needs its own TOML file;
+its lessons are put on the site when course.toml says `pages = true`. The fields are explained in
+docs/curriculum/README.md. Python 3.11+ (tomllib), standard library only.
 """
 import argparse
 import html
@@ -34,6 +35,9 @@ LEVELS = {"start": "อ่านก่อน", "core": "ใช้ทำ lab", "d
 REF_KINDS = {"Standards & syllabi": "มาตรฐานและ syllabus", "Official tool documentation": "เอกสารทางการ",
              "Books": "หนังสือ", "Academic / industry research & expert articles": "งานวิจัยและบทความ"}
 EMOJI = re.compile(r"^[^\w<&(\[]+")
+NOT_OPENED = re.compile(r"search summary|not opened|secondary sources|via REF-|URL in course")   # checked, original not read
+MODULE_KEYS = {"id", "prereqs", "why", "resources", "gaps", "lab"}
+LAB_KEYS = {"id", "kind", "stack", "deliverable"}
 
 
 # ---------- sources ----------
@@ -65,8 +69,12 @@ def read_modules(files):
         name = re.search(r"^# \S+ [—-] (.+)$", text, re.M).group(1).replace("`", "")
         head = re.search(r"^> (.*Level.*)$", text, re.M).group(1)
         hours = re.search(r"⏱ (\d+)", head)
-        labs = [{"id": i, "title": t.strip(), "min": int(m) if m else 0} for i, t, m in
-                re.findall(r"^## 🧪 Lab (\S+) — (.+?)(?: \((\d+) นาที[^)]*\))?$", text, re.M)]
+        labs = []
+        for i, title in re.findall(r"^## 🧪 Lab (\S+) — (.+)$", text, re.M):
+            m = re.search(r" \(([^()]*?)(\d+) นาที([^()]*)\)$", title)      # "(Exploratory tour, 45 นาที, กลุ่ม)"
+            extra = " ".join(x.strip(" ,") for x in (m.group(1), m.group(3)) if x.strip(" ,")) if m else ""
+            labs.append({"id": i, "title": title[:m.start()] if m else title, "min": int(m.group(2)) if m else 0,
+                         "extra": extra.replace("optional", "ไม่บังคับ")})
         mods[code] = {"id": pid, "code": code, "name": name, "level": int(re.search(r"Level (\d)", head).group(1)),
                       "hours": int(hours.group(1)) if hours else 0, "labs": labs, "path": path, "text": text}
         pre = re.search(r"Prerequisite: ([^·]+)", head)
@@ -97,7 +105,8 @@ def read_refs():
             for a, b, s in re.findall(r"(?<![\w-])M(\d\d)(?:[–-]M(\d\d))?(b)?", c[4]):
                 used += [f"M{n:02d}{s}" for n in range(int(a), int(b or a) + 1)]
             refs[c[0]] = {"id": c[0], "title": title, "kind": kind, "url": url.group(0) if url else "",
-                          "status": status.group(1) if status else "candidate", "date": date.group(0) if date else "",
+                          "status": status.group(1) if status else "candidate",
+                          "opened": "(direct" in c[5] or not NOT_OPENED.search(c[5]), "date": date.group(0) if date else "",
                           "used": used}
     return refs
 
@@ -129,8 +138,13 @@ def reduce_edges(pre):
             for c, ps in pre.items()}
 
 
-def validate(course, tracks, mods, refs):
-    bad = []
+def validate(course, tracks, mods, refs, pages):
+    """Every rule of docs/curriculum/README.md. Returns a list of problems in plain words."""
+    bad, texts = [], {}
+    bad += [f"{t['id']}.toml does not exist" for t in course["track"] if t["id"] not in tracks]
+    bad += [f"{t['id']}: extra page {p!r} does not exist" for t in course["track"] for p in t.get("extras", []) if p not in pages]
+    known = {t["id"] for t in course["track"]} | {"course"}
+    bad += [f"{f.name} belongs to no track in course.toml" for f in DATA.glob("*.toml") if f.stem not in known]
     placed = [c for t in course["track"] for c in t["modules"]]
     for c in mods:
         if placed.count(c) != 1:
@@ -143,36 +157,55 @@ def validate(course, tracks, mods, refs):
             bad.append(f"{c}: prerequisites form a loop")
     for s in course["milestone"]:
         bad += [f"{s['id']}: unknown module {p}" for p in s["prereqs"] if p not in mods]
+        if s.get("page") not in pages:
+            bad.append(f"{s['id']}: page {s.get('page')!r} does not exist")
+        if s.get("kind") not in ("assessment", "capstone"):
+            bad.append(f"{s['id']}: kind must be assessment or capstone")
     for tid, data in tracks.items():
         want = next(t["modules"] for t in course["track"] if t["id"] == tid)
         have = [m["id"] for m in data["module"]]
         if have != want:
             bad.append(f"{tid}.toml: modules {have}, but course.toml lists {want}")
+        if data.get("track") != tid or not data.get("intro"):
+            bad.append(f"{tid}.toml: needs track = {tid!r} and an intro")
         for m in data["module"]:
             c = m["id"]
             if c not in mods:
                 continue
             if set(m["prereqs"]) != pre[c]:
                 bad.append(f"{c}: prereqs {m['prereqs']} differ from the lesson header {sorted(pre[c])}")
-            if not m.get("why"):
-                bad.append(f"{c}: no 'why'")
+            bad += [f"{c}: unknown field {k!r}" for k in set(m) - MODULE_KEYS]
+            if not 60 <= len(m.get("why", "")) <= 260:
+                bad.append(f"{c}: 'why' has {len(m.get('why', ''))} characters, expected 60-260")
             labs = [l["id"] for l in m.get("lab", [])]
             real = [l["id"] for l in mods[c]["labs"]]
             if labs != real:
                 bad.append(f"{c}: labs {labs}, but the lesson has {real}")
             for l in m.get("lab", []):
-                if not l.get("deliverable") or not l.get("stack"):
+                bad += [f"Lab {l['id']}: unknown field {k!r}" for k in set(l) - LAB_KEYS]
+                d = l.get("deliverable", "")
+                if d and texts.setdefault(d, l["id"]) != l["id"]:
+                    bad.append(f"Lab {l['id']}: same deliverable as Lab {texts[d]}")
+                if not d or not l.get("stack"):
                     bad.append(f"Lab {l['id']}: needs 'deliverable' and 'stack'")
                 if l.get("kind") not in KINDS:
                     bad.append(f"Lab {l['id']}: kind {l.get('kind')!r} is not one of {list(KINDS)}")
-            if not m["resources"] and not m.get("gaps"):
-                bad.append(f"{c}: no resources and no stated gap")
+            if len(m["resources"]) < 2 and not m.get("gaps"):
+                bad.append(f"{c}: fewer than 2 resources and no stated gap")
+            if len(m["resources"]) > 5:
+                bad.append(f"{c}: {len(m['resources'])} resources, at most 5")
+            if len({r["ref"] for r in m["resources"]}) != len(m["resources"]):
+                bad.append(f"{c}: a resource is listed twice")
             for r in m["resources"]:
                 ref = refs.get(r["ref"])
                 if not ref:
                     bad.append(f"{c}: {r['ref']} is not in references.md")
                 elif ref["status"] in ("superseded", "candidate"):
                     bad.append(f"{c}: {r['ref']} is {ref['status']}, only read sources can be recommended")
+                elif not ref["opened"]:
+                    bad.append(f"{c}: {r['ref']} was checked without opening the original, move it to 'gaps'")
+                if not r.get("note"):
+                    bad.append(f"{c}: {r['ref']} has no note")
                 if r.get("level") not in LEVELS:
                     bad.append(f"{c}: {r['ref']} level {r.get('level')!r} is not one of {list(LEVELS)}")
     return bad
@@ -192,7 +225,7 @@ def quiz_cards(code, text, rend):
 
 def lab_card(lab, info):
     stack = "".join(f"<li>{E(s)}</li>" for s in info["stack"])
-    mins = f" · {lab['min']} นาที" if lab["min"] else ""
+    mins = (f" · {lab['min']} นาที" if lab["min"] else "") + (f" · {E(lab['extra'])}" if lab["extra"] else "")
     return (f'<div class="labmeta"><p class="kind">{KINDS[info["kind"]]}{mins}</p><ul class="tags">{stack}</ul>'
             f'<p><strong>สิ่งที่ต้องส่ง</strong> {E(info["deliverable"])}</p>'
             f'<label class="tickbox"><input type="checkbox" id="lab-{lab["id"].replace(".", "-")}" '
@@ -268,7 +301,7 @@ def track_page(t, data, mods, refs, live):
         labs = "".join(
             f'<li><label class="tickbox"><input type="checkbox" id="t-lab-{l["id"].replace(".", "-")}" data-lab="{l["id"]}"> '
             f'<span><b>Lab {l["id"]}</b> {E(l["title"])}</span></label><p>{E(i["deliverable"])}</p></li>'
-            for l, i in zip(m["labs"], info["lab"]))
+            for l, i in zip(m["labs"], info.get("lab", [])))
         pre = "".join(chip(p, mods, live) for p in info["prereqs"])
         cards += (
             f'<details class="mcard" data-state="{m["code"]}" open><summary><span class="code">{m["code"]}</span>'
@@ -296,12 +329,13 @@ def build():
     files = collect()
     mods, refs = read_modules(files), read_refs()
     course, tracks = read_data()
-    bad = validate(course, tracks, mods, refs)
+    bad = validate(course, tracks, mods, refs, files)
     if bad:
         return None, bad, {}
     pre = reduce_edges({c: m["pre_all"] for c, m in mods.items()})
     after = {c: [d for d in pre if c in pre[d]] for c in mods}
-    live = [c for t in course["track"] if t["id"] in tracks for c in t["modules"]]
+    live = [c for t in course["track"] if t.get("pages") for c in t["modules"]]
+    why = {m["id"]: m["why"] for data in tracks.values() for m in data["module"]}
     pages, deck = "", []
     for data in tracks.values():              # a source recommended in a card counts as used there
         for m in data["module"]:
@@ -309,9 +343,9 @@ def build():
                 if m["id"] not in refs[r["ref"]]["used"]:
                     refs[r["ref"]]["used"] = sorted(refs[r["ref"]]["used"] + [m["id"]])
     for t in course["track"]:
-        data = tracks.get(t["id"])
-        if not data:
+        if not t.get("pages"):
             continue
+        data = tracks[t["id"]]
         pages += track_page(t, data, mods, refs, live)
         for info in data["module"]:
             info |= {"track": t["id"], "track_name": t["name"]}
@@ -319,7 +353,8 @@ def build():
             pages += html_page
             deck += cards
 
-    shown = [r for r in refs.values() if r["status"] in ("verified", "partially verified")]
+    checked = [r for r in refs.values() if r["status"] in ("verified", "partially verified")]
+    shown = [r for r in checked if r["opened"]]
     shown.sort(key=lambda r: (list(REF_KINDS.values()).index(r["kind"]), r["title"].lower()))
     rows = ""
     for r in shown:
@@ -332,13 +367,18 @@ def build():
     per_mod = {c: sum(1 for r in shown if c in r["used"]) for c in mods}
     cover = "".join(f'<li data-n="{min(n, 2)}"><b>{c}</b><span><i style="width:{min(n, 11) / 11 * 100:.0f}%"></i></span><em>{n}</em></li>'
                     for c, n in per_mod.items())
-    todo = "".join(f'<li><b>{E(r["title"])}</b><small>{E(r["kind"])}</small></li>' for r in refs.values() if r["status"] == "candidate")
+    def listing(rs):
+        return "".join(f'<li><b>{E(r["title"])}</b><small>{E(r["kind"])}</small></li>' for r in rs)
+
+    unread = [r for r in checked if not r["opened"]]
+    gaps = "".join(sorted(f"<li><b>{m['id']}</b><small>{E(g)}</small></li>" for data in tracks.values()
+                          for m in data["module"] for g in m.get("gaps", [])))
 
     payload = {
-        "tracks": [{"id": t["id"], "name": t["name"], "goal": t["goal"], "modules": t["modules"], "live": t["id"] in tracks}
+        "tracks": [{"id": t["id"], "name": t["name"], "goal": t["goal"], "modules": t["modules"], "live": bool(t.get("pages"))}
                    for t in course["track"]],
         "modules": {c: {"id": m["id"], "name": m["name"], "level": m["level"], "hours": m["hours"], "pre": pre[c],
-                        "labs": [l["id"] for l in m["labs"]], "live": c in live} for c, m in mods.items()},
+                        "labs": [l["id"] for l in m["labs"]], "why": why[c], "live": c in live} for c, m in mods.items()},
         "milestones": course["milestone"], "deck": deck,
     }
     n_labs = sum(len(m["labs"]) for m in mods.values())
@@ -349,7 +389,8 @@ def build():
         "{{LIBRARY}}": rows, "{{KINDS}}": "".join(f'<button type="button" data-kind="{E(k)}" aria-pressed="false">{E(k)}</button>'
                                                    for k in REF_KINDS.values()),
         "{{MODOPTS}}": "".join(f'<option value="{c}">{c} {E(m["name"])}</option>' for c, m in mods.items()),
-        "{{COVER}}": cover, "{{TODO}}": todo, "{{NVER}}": str(counts["verified"]), "{{NPART}}": str(counts["partially verified"]),
+        "{{COVER}}": cover, "{{TODO}}": listing(r for r in refs.values() if r["status"] == "candidate"), "{{UNREAD}}": listing(unread),
+        "{{NUNREAD}}": str(len(unread)), "{{GAPS}}": gaps,
         "{{NCAND}}": str(counts["candidate"]), "{{NZERO}}": str(sum(1 for n in per_mod.values() if not n)),
     }
     for k, v in reps.items():

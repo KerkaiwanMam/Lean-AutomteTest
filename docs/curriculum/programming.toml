@@ -1,0 +1,94 @@
+# สาย Programming & Web · รูปแบบข้อมูลอธิบายไว้ใน README.md ของโฟลเดอร์นี้
+track = "programming"
+intro = "เตรียมเครื่องมือ อ่านหน้าเว็บให้ออก และเขียนโค้ดได้พอใช้งาน จบสายนี้คุณจะหา element ได้แม่น คุยกับ API ได้ และพร้อมเริ่ม Playwright หรือ Robot Framework"
+
+[[module]]
+id = "M06"
+prereqs = []
+why = "ทุกบทต่อจากนี้เริ่มด้วยการรันคำสั่ง ถ้าเครื่องยังไม่พร้อมคุณจะเสียเวลากับการติดตั้งแทนการทดสอบ บทนี้ทำให้ระบบฝึกรันได้ครบ และฝึกส่งงานผ่าน Git แบบทีมจริง"
+resources = [
+  { ref = "REF-089", level = "core", note = "npm ci ติดตั้งตาม lock file เท่านั้น จึงได้ชุดเดียวกันทุกเครื่องและใน CI" },
+]
+gaps = ["เรื่อง Git, command line, Python venv และ VS Code ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+
+[[module.lab]]
+id = "06.1"
+kind = "infra"
+stack = ["Node.js", "Python", "Playwright", "Robot Framework"]
+deliverable = "ShopLab เปิดได้ที่ port 3000 และชุด test ของแอป Playwright และ Robot ผ่านทั้งหมดบนเครื่องคุณ"
+
+[[module.lab]]
+id = "06.2"
+kind = "infra"
+stack = ["Git", "GitHub หรือ GitLab"]
+deliverable = "repo ของตัวเองที่มี PR จาก branch lab/06-git ซึ่งมี commit 3 ครั้ง ผ่าน review และ merge แล้ว"
+
+[[module.lab]]
+id = "06.3"
+kind = "coding"
+stack = ["curl หรือ PowerShell", "ShopLab API"]
+deliverable = "ชุดคำสั่ง reset, login, ดูข้อมูลตัวเอง และเปิดปิด Bug Mode ที่รันต่อกันได้"
+
+[[module]]
+id = "M07"
+prereqs = ["M06"]
+why = "test ที่พังบ่อยมักหา element ผิดตัวหรือไม่รู้ว่าหน้ากำลังโหลด บทนี้ให้คุณอ่านโครงหน้าเว็บและ HTTP ออก แล้วเลือก locator ที่ทนเมื่อหน้าเปลี่ยน"
+resources = [
+  { ref = "REF-071", level = "start", note = "locator ของ Playwright และการทะลุ shadow DOM แบบเปิด ใช้กับ Lab 07.1" },
+  { ref = "REF-136", level = "core", note = "คำสั่ง $x() ใน DevTools สำหรับทดสอบ XPath ใช้กับ Lab 07.4" },
+  { ref = "REF-135", level = "deep", note = "นิยามทางการของ XPath 1.0 เปิดเมื่อสงสัยว่าทำไม //para[1] ได้หลายตัว" },
+]
+gaps = ["เรื่อง HTTP, cookie และ CORS ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+
+[[module.lab]]
+id = "07.1"
+kind = "coding"
+stack = ["Playwright codegen", "CSS", "DevTools"]
+deliverable = "locator ของ element ทั้ง 15 ตัวโดยไม่ใช้ id ที่สุ่ม และเหตุผลว่าทำไมปุ่มใน closed shadow หาไม่ได้"
+
+[[module.lab]]
+id = "07.2"
+kind = "analysis"
+stack = ["DevTools Network", "curl"]
+deliverable = "บันทึก request ของ login และของการคิดราคา คำสั่ง cURL ที่รันซ้ำได้ และผลบนหน้าจอเมื่อระบบช้าหรือล้ม"
+
+[[module.lab]]
+id = "07.3"
+kind = "coding"
+stack = ["curl", "Postman"]
+deliverable = "รายการคำสั่งที่ทำให้ได้ status ครบ 9 แบบ ตั้งแต่ 200 ถึง 423"
+
+[[module.lab]]
+id = "07.4"
+kind = "coding"
+stack = ["XPath", "DevTools"]
+deliverable = "XPath 5 ตัวที่นับได้ 1 ตัวพอดี พร้อมบันทึกว่าตัวไหนเปลี่ยนหลัง re-render และเพราะอะไร"
+
+[[module]]
+id = "M08"
+prereqs = ["M06"]
+why = "เครื่องมือบันทึกหน้าจอพาไปได้แค่จุดเริ่ม test ที่ดูแลได้ต้องมี function, class และการรอแบบ async บทนี้สอนเฉพาะส่วนที่ใช้เขียน test ทั้ง TypeScript และ Python"
+resources = [
+  { ref = "REF-114", level = "start", note = "ชนิดข้อมูลพื้นฐานของ TypeScript และความต่างของ type กับ interface" },
+  { ref = "REF-158", level = "core", note = "การเขียน assert ใน pytest และข้อความที่ได้เมื่อล้ม ใช้กับ Lab 08.1 ฝั่ง Python" },
+  { ref = "REF-152", level = "core", note = "ชื่อไฟล์และชื่อ function ที่ pytest มองเห็น ใช้กับ Lab 08.1 ฝั่ง Python" },
+]
+gaps = ["เรื่อง async/await ของ JavaScript (หัวข้อ 3) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+
+[[module.lab]]
+id = "08.1"
+kind = "coding"
+stack = ["TypeScript", "Python", "node:test หรือ pytest"]
+deliverable = "function expectedQuote ทั้งสองภาษาตาม REQ-PRC และ unit test อย่างน้อย 8 กรณีที่ผ่านทั้งหมด"
+
+[[module.lab]]
+id = "08.2"
+kind = "coding"
+stack = ["fetch หรือ requests", "ShopLab API"]
+deliverable = "สคริปต์ที่สร้าง user ใส่สินค้า 3 ชิ้น พิมพ์ตารางสรุป และตรวจว่ายอดรวมตรงกับ function จาก Lab 08.1"
+
+[[module.lab]]
+id = "08.3"
+kind = "analysis"
+stack = ["Playwright", "TypeScript"]
+deliverable = "คำอธิบายว่า error ที่เห็นเกิดจาก await ที่หายไปอย่างไร และไฟล์ที่คืนค่าเดิมแล้ว"

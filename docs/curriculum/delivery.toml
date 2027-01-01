@@ -1,0 +1,106 @@
+# สาย Framework & Delivery · รูปแบบข้อมูลอธิบายไว้ใน README.md ของโฟลเดอร์นี้
+track = "delivery"
+intro = "เปลี่ยนจาก test ที่รันบนเครื่องคุณเป็นระบบที่ทั้งทีมพึ่งได้ จบสายนี้คุณจะออกแบบ framework หาสาเหตุ test ที่ล้มแบบสุ่ม และให้ผลขึ้นใน CI ทุก PR"
+
+[[module]]
+id = "M15"
+prereqs = ["M10", "M12"]
+why = "test 10 ตัวอยู่ได้โดยไม่มีโครงสร้าง แต่ 300 ตัวอยู่ไม่ได้ บทนี้ให้คุณแบ่งชั้นของ framework เลือก pattern ให้เหมาะ และเขียนเหตุผลไว้ให้คนถัดไปเข้าใจ"
+resources = [
+  { ref = "REF-002", level = "start", note = "syllabus CTAL-TAE บทที่ 3 และชั้นของ gTAA" },
+  { ref = "REF-153", level = "core", note = "แนวคิด page object ของ Martin Fowler และข้อถกเถียงว่าควรใส่ assertion ข้างในไหม" },
+  { ref = "REF-162", level = "core", note = "fixture เป็นวิธีส่งของที่ test ต้องใช้โดยไม่ต้องสร้างเอง" },
+  { ref = "REF-167", level = "deep", note = "page object ตามเอกสาร Playwright ใช้เทียบกับของตัวเองใน Lab 15.2" },
+]
+gaps = ["เรื่อง Screenplay และ ADR ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+
+[[module.lab]]
+id = "15.1"
+kind = "analysis"
+stack = ["Review checklist"]
+deliverable = "คะแนนตาม checklist และข้อเสนอแนะ 5 ข้อเรียงตามผลกระทบ"
+
+[[module.lab]]
+id = "15.2"
+kind = "design"
+stack = ["Playwright หรือ Robot Framework"]
+deliverable = "framework ของตัวเองครบ 6 ชั้น ใช้ได้ 2 environment มี 10 test ที่ผ่าน พร้อม README และ ADR 2 ฉบับ"
+
+[[module.lab]]
+id = "15.3"
+kind = "design"
+stack = ["Screenplay", "TypeScript"]
+deliverable = "flow ซื้อ ส่งของ และเห็นสถานะ SHIPPED แบบ Screenplay ที่ผ่าน และข้อเปรียบเทียบกับ page object"
+
+[[module.lab]]
+id = "15.4"
+kind = "coding"
+stack = ["Playwright", "TypeScript"]
+deliverable = "bad-checkout.spec.ts ที่จัดโครงใหม่แล้วยังผ่าน การตรวจเดิมอยู่ครบ และเพิ่มการตรวจใน test ที่เคยไม่มี"
+
+[[module]]
+id = "M17"
+prereqs = ["M10", "M12", "M16"]
+why = "เมื่อ test ล้มแบบสุ่มบ่อย ทีมจะเลิกเชื่อสีแดง แล้วบั๊กจริงก็หลุดไปด้วย บทนี้ให้คุณวัดอัตราการล้ม หาสาเหตุ และแก้ที่ต้นเหตุแทนการรันซ้ำจนผ่าน"
+resources = [
+  { ref = "REF-102", level = "start", note = "Playwright นับ test ที่ล้มรอบแรกแล้วผ่านตอน retry เป็น flaky แยกจาก passed" },
+  { ref = "REF-094", level = "core", note = "assertion ที่ลองซ้ำเอง ใช้แทนการอ่านค่าครั้งเดียวใน Lab 17.2" },
+  { ref = "REF-086", level = "core", note = "repeatEachIndex ที่โจทย์ Lab 17.2 ใช้ทำให้ช้าแบบทำซ้ำได้" },
+  { ref = "REF-133", level = "deep", note = "วิธี Wilson สำหรับช่วงความเชื่อมั่นของอัตรา flaky เมื่อจำนวนรอบยังน้อย" },
+]
+gaps = ["งานวิจัยสาเหตุของ flaky test (REF-061) ลงทะเบียนแล้วแต่อ่านจากสรุปเท่านั้น ยังไม่ได้เปิด paper"]
+
+[[module.lab]]
+id = "17.1"
+kind = "analysis"
+stack = ["Playwright", "Chaos config"]
+deliverable = "ตารางว่า test ไหนล้มเมื่อระบบช้าและเมื่อระบบล้มบางครั้ง พร้อมข้อสรุปว่าควรแก้ที่ test หรือที่ระบบ"
+
+[[module.lab]]
+id = "17.2"
+kind = "coding"
+stack = ["Playwright", "TypeScript"]
+deliverable = "test ทั้ง 6 ตัวใน flaky.spec.ts ผ่าน 20 จาก 20 รอบ โดยไม่เพิ่ม timeout และไม่ลบ assertion"
+
+[[module.lab]]
+id = "17.3"
+kind = "design"
+stack = ["Policy"]
+deliverable = "นโยบาย 1 หน้าที่มีครบ 5 ส่วน: นิยาม การตรวจจับ กำหนดเวลาแก้ เจ้าของ และตัวชี้วัด"
+
+[[module]]
+id = "M18"
+prereqs = ["M15", "M16", "M17"]
+why = "test ที่ต้องมีคนจำว่าต้องรันจะถูกลืม บทนี้ให้ pipeline รันทุก PR แบ่งงานให้เสร็จเร็วขึ้น และรายงานผลที่ทีมอ่านแล้วรู้ว่าต้องทำอะไรต่อ"
+resources = [
+  { ref = "REF-098", level = "start", note = "คำแนะนำของ Playwright สำหรับ CI รวมเรื่องจำนวน worker และการไม่ cache browser" },
+  { ref = "REF-090", level = "core", note = "แบ่ง shard และรวมรายงานด้วย blob reporter ใช้กับ Lab 18.3" },
+  { ref = "REF-116", level = "core", note = "เก็บ secret ใน GitHub Actions และข้อจำกัดเมื่อ PR มาจาก fork" },
+  { ref = "REF-091", level = "core", note = "รัน test ใน image ของ Playwright ที่ตรึงเวอร์ชัน" },
+  { ref = "REF-139", level = "deep", note = "ทำไม log.html ของ Robot เปิดใน Jenkins แล้วว่าง และทางแก้ที่ปลอดภัย" },
+]
+gaps = ["เรื่อง Allure (Lab 18.4) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+
+[[module.lab]]
+id = "18.1"
+kind = "infra"
+stack = ["GitHub Actions หรือ GitLab CI"]
+deliverable = "pipeline ของ framework จาก Lab 15.2 ที่รัน smoke ก่อน full เก็บ artifact และแสดงสถานะบน PR"
+
+[[module.lab]]
+id = "18.2"
+kind = "analysis"
+stack = ["GitHub Actions", "Bug Mode"]
+deliverable = "ผลรันที่แดงเพราะบั๊กจริง และข้อความสรุปที่ทีมอ่านแล้วทำต่อได้"
+
+[[module.lab]]
+id = "18.3"
+kind = "infra"
+stack = ["Playwright", "Blob reporter"]
+deliverable = "รายงาน HTML เดียวที่รวมจาก 3 shard และตัวเลขเทียบเวลารวมก่อนกับหลังแบ่ง"
+
+[[module.lab]]
+id = "18.4"
+kind = "infra"
+stack = ["Allure", "Playwright", "Robot Framework"]
+deliverable = "รายงาน Allure เดียวที่มีผลจากทั้ง Playwright และ Robot Framework"

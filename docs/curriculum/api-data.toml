@@ -1,0 +1,103 @@
+# สาย API, Data & Environment · รูปแบบข้อมูลอธิบายไว้ใน README.md ของโฟลเดอร์นี้
+track = "api-data"
+intro = "ลงไปทดสอบใต้หน้าจอ ตั้งแต่ API ถึงฐานข้อมูล แล้วคุมข้อมูลและสภาพแวดล้อมให้ test รันซ้ำได้ผลเดิม จบสายนี้คุณจะหาบั๊กที่หน้าจอมองไม่เห็นได้"
+
+[[module]]
+id = "M13"
+prereqs = ["M07", "M08"]
+why = "หน้าจอซ่อนปุ่มไว้ไม่ได้แปลว่า API ปลอดภัย และ test ผ่าน API เร็วกว่าคลิกหน้าจอ บทนี้ให้คุณตรวจกฎธุรกิจ สิทธิ์ และสัญญาระหว่างระบบได้ตรงจุด"
+resources = [
+  { ref = "REF-104", level = "start", note = "3 วิธีใช้ API ใน Playwright: ทดสอบ server เตรียมข้อมูล และตรวจผลหลังบ้าน" },
+  { ref = "REF-006", level = "core", note = "ความเสี่ยงของ API 10 อันดับ ข้อ API1 และ API3 ตรงกับ IDOR และ mass assignment ใน Lab 13.2" },
+  { ref = "REF-169", level = "core", note = "RequestsLibrary ล้มเองเมื่อได้ status ผิดพลาด ต้องตั้ง expected_status สำหรับ Lab 13.3" },
+  { ref = "REF-007", level = "core", note = "OpenAPI 3.0.3 ใช้ nullable แทน null ใช้กับการเพิ่ม schema ใน Lab 13.4" },
+  { ref = "REF-118", level = "deep", note = "contract testing แบบ consumer-driven ต่างจากการตรวจด้วย schema อย่างไร" },
+]
+gaps = []
+
+[[module.lab]]
+id = "13.1"
+kind = "coding"
+stack = ["Postman", "Newman"]
+deliverable = "collection ที่มี folder 06 Admin ตรวจ Content-Disposition ของไฟล์ CSV และผ่านเมื่อรันด้วย Newman"
+
+[[module.lab]]
+id = "13.2"
+kind = "coding"
+stack = ["Playwright API", "TypeScript"]
+deliverable = "test ของการสมัครครบ 5 กลุ่ม: สำเร็จ ทุก field ผิด ชื่อซ้ำ ขอบอายุ และส่ง role admin แล้วต้องไม่ได้สิทธิ์ admin"
+
+[[module.lab]]
+id = "13.3"
+kind = "coding"
+stack = ["Robot Framework", "RequestsLibrary"]
+deliverable = "ไฟล์ reviews_api.robot ที่ตรวจได้ครบทั้ง 201, 400, 401 และ 404"
+
+[[module.lab]]
+id = "13.4"
+kind = "coding"
+stack = ["OpenAPI", "JSON Schema"]
+deliverable = "schema Review พร้อม contract test ผลตอนเปลี่ยน username เป็น user และโค้ดที่ย้อนกลับแล้ว"
+
+[[module]]
+id = "M14"
+prereqs = ["M13"]
+why = "หน้าจอบอกว่าสั่งซื้อสำเร็จ แต่ยอดหรือ stock ในฐานข้อมูลอาจผิด บทนี้ให้คุณใช้ SQL พิสูจน์ผล และรู้ว่าเมื่อไรไม่ควรผูก test กับฐานข้อมูล"
+resources = [
+  { ref = "REF-170", level = "core", note = "DatabaseLibrary ของ Robot มี keyword เชื่อมต่อ query และนับแถว ใช้กับ Lab 14.2" },
+  { ref = "REF-146", level = "core", note = "sqlite3 ของ Python และการเปิดฐานข้อมูลแบบอ่านอย่างเดียว ใช้กับ Lab 14.3" },
+]
+gaps = ["ภาษา SQL และกฎหมาย PDPA (หัวข้อ 6) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+
+[[module.lab]]
+id = "14.1"
+kind = "coding"
+stack = ["SQL", "SQLite"]
+deliverable = "query ครบ 5 เรื่องพร้อมผล รวมการตรวจความถูกต้องของข้อมูล 4 ข้อ"
+
+[[module.lab]]
+id = "14.2"
+kind = "coding"
+stack = ["Robot Framework", "DatabaseLibrary"]
+deliverable = "test ที่พิสูจน์ว่า stock กลับเท่าเดิมหลังยกเลิก order และข้อมูลตรง CSV หลัง import พร้อมชื่อ test ที่จับ BUG-12 ได้"
+
+[[module.lab]]
+id = "14.3"
+kind = "coding"
+stack = ["Python หรือ Node.js", "SQL", "CSV"]
+deliverable = "สคริปต์ที่เทียบไฟล์ export กับตาราง products ทุกแถวทุกคอลัมน์ และบอกจุดที่ต่าง"
+
+[[module]]
+id = "M16"
+prereqs = ["M15"]
+why = "test ที่ใช้ข้อมูลร่วมกันจะผ่านตอนรันเดี่ยวแต่ล้มตอนรันพร้อมกัน บทนี้ให้ test แต่ละตัวสร้างข้อมูลของตัวเอง คุมเวลาได้ และรันกับหลายสภาพแวดล้อมโดยไม่ปนกัน"
+resources = [
+  { ref = "REF-100", level = "start", note = "browser context แยกแต่ละ test ออกจากกันอย่างไร" },
+  { ref = "REF-093", level = "core", note = "page.clock ตั้งและเดินเวลาในหน้าเว็บ ใช้กับ Lab 16.4" },
+  { ref = "REF-091", level = "core", note = "image ของ Playwright และการตรึงเวอร์ชันให้ตรงกับโปรเจกต์" },
+]
+gaps = ["เรื่อง service virtualization และ mock server (หัวข้อ 7) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+
+[[module.lab]]
+id = "16.1"
+kind = "analysis"
+stack = ["Playwright"]
+deliverable = "รายชื่อ test ที่ล้มแบบสุ่ม สาเหตุของแต่ละตัว และชุดที่แก้แล้วผ่านด้วย 8 workers ซ้ำ 3 รอบ"
+
+[[module.lab]]
+id = "16.2"
+kind = "coding"
+stack = ["TypeScript", "ShopLab API"]
+deliverable = "factory ที่สร้าง order ได้ครบ 5 สถานะ และ UI test ที่ยืนยันว่าปุ่ม Cancel แสดงเฉพาะ PENDING กับ PAID"
+
+[[module.lab]]
+id = "16.3"
+kind = "infra"
+stack = ["Docker หรือ npm", "Playwright"]
+deliverable = "ShopLab 2 ชุดที่แยกข้อมูลกัน และผลรัน suite เดียวกันกับทั้งสองชุดโดยเปลี่ยนแค่ BASE_URL"
+
+[[module.lab]]
+id = "16.4"
+kind = "coding"
+stack = ["Playwright", "page.clock"]
+deliverable = "test ที่ยืนยันว่าบัตรหมดอายุเดือนนี้ใช้ได้ถึงสิ้นเดือน และข้อสรุปว่าฝั่ง server ควรคุมเวลาอย่างไร"
