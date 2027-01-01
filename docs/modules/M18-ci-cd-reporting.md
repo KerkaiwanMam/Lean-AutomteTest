@@ -27,7 +27,7 @@
  ┌──────┐   ผ่าน   ┌───────────────────────────────────────────────────────────┐
  │ unit │─────────▶│ playwright   matrix area [shoplab, loanlab] → 2 job ขนาน │
  │ npm  │   ผ่าน   │ robot        ShopLab + pabot --processes 4                │
- │ test │─────────▶│ api-newman   ShopLab + newman → newman.xml (JUnit)         │
+ │ test │─────────▶│ api-newman   ShopLab + newman → newman.xml (JUnit)       │
  └──┬───┘   ผ่าน   └──────────────────────────┬────────────────────────────────┘
     │ แดง = สามงานที่เหลือถูกข้าม               │ upload artifact เมื่อ !cancelled() (แม้ test fail):
     ▼ ไม่เสียเวลารัน UI                        │   playwright-report-<area> (+ test-results) · robot-results
