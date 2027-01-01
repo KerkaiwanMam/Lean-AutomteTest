@@ -10,16 +10,14 @@ import html
 import pathlib
 import re
 
+from handbook_pages import FILES as HANDBOOK_FILES
 from mdsite import split_row
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-# Handbooks published beside index.html (made by sanitize_handbooks.py, identifiers removed).
+# The handbooks (made by sanitize_handbooks.py, identifiers removed) are pages of the site, see handbook_pages.py.
+# A Markdown link to one of these files opens that page; each file also stays beside index.html as one long page.
 HANDBOOK_DIR = (DOCS / "site" / "handbook").resolve()
-HANDBOOKS = [
-    ("robot-framework-handbook.html", "คู่มือช่าง Robot Framework", "22 บท · อ่านก่อนทำ Workbook"),
-    ("robot-framework-field-manual.html", "คู่มือช่าง ภาค 2 · Field Manual", "11 หัวข้อ · XPath, โครงไฟล์, กับดักหน้างาน"),
-]
 
 # Learner groups of 01-course-overview.md §1 -> module codes they take (the page also shows the
 # table's own words next to the buttons). Supplements (M01b, Workbook, Very Hard Way) stay optional.
@@ -96,7 +94,8 @@ def make_resolver(src, ids_by_path, pid):
             if c in ids_by_path:
                 return "page", ids_by_path[c] + (f"|{anchor}" if anchor else "")
         if full.exists() and full.parent == HANDBOOK_DIR:
-            return "local", f"handbook/{full.name}" + (f"#{anchor}" if anchor else "")
+            prefix = HANDBOOK_FILES[full.name]
+            return "page", f"{prefix}-{anchor}" if anchor else prefix
         if full.exists():
             try:
                 return "file", full.relative_to(ROOT).as_posix() + ("/" if full.is_dir() else "")
@@ -173,7 +172,7 @@ def check(page):
         if f"{pid}__{html.unescape(sec)}" not in ids:
             problems.append(f"link to a missing section: #{pid} -> {html.unescape(sec)}")
     text = re.sub(r"<pre>.*?</pre>|<code>.*?</code>", "", page, flags=re.S)
-    for name, pat in (("**", r"\*\*"), ("](", r"\]\("), ("```", r"```")):
+    for name, pat in (("**", r"(?<!\*)\*\*(?!\*)"), ("](", r"\]\("), ("```", r"```")):
         n = len(re.findall(pat, text))
         if n:
             problems.append(f"unconverted Markdown {name!r} x{n}")

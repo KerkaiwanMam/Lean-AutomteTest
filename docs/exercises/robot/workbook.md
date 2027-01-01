@@ -518,7 +518,7 @@ npm start --prefix practice-app
 - **ต่อยอด:** เพิ่มแถวจากงานจริงของคุณ 3 แถวโดยวัดเวลาเอง แล้วดูว่าคะแนนไหนที่คุณเดา
 
 ### 8.8 รายงานหน้าเดียวถึงคนตัดสินใจ: จาก output.json ถึง "ปล่อยได้ไหม" (⏱ 1.5 ชม.)
-- **อ่านก่อน:** handbook บท 30 (รายงานและตัวชี้วัด) · M20 · User Guide หัวข้อ "Output file" และ API `robot.api.ExecutionResult`
+- **อ่านก่อน:** handbook บท 18 (ไฟล์ผลลัพธ์ JSON และ Rebot) · M20 · User Guide หัวข้อ "Output file" และ API `robot.api.ExecutionResult`
 - **ไฟล์เริ่มต้น:** `exercises/L8_report/scope.csv` — รายการ requirement ของ LoanLab 12 ข้อพร้อม priority ที่ "เจ้าของระบบ" ตกลงว่าต้องทดสอบ (**รายการสมมติเพื่อการฝึก**) · ผลรันจริงของคุณจาก `robot -A solutions/workbook/args/nightly.args` (ได้ `results/nightly/output.json`)
 - **โจทย์:** เขียนสคริปต์ Python ที่อ่านไฟล์ผลด้วย `ExecutionResult` (อ่านได้ทั้ง XML และ JSON) แล้วเขียนรายงาน Markdown 1 หน้า 5 หัวข้อ: สถานะ 1 บรรทัด · ตัวเลข · แนวโน้ม · ความเสี่ยง · สิ่งที่ต้องให้ตัดสินใจ — ด้วยตัวชี้วัด 5 ตัว:
   1. **อัตราผ่านของ test ที่รันจริง** = PASS ÷ (PASS + FAIL) โดย SKIP แยกบรรทัด

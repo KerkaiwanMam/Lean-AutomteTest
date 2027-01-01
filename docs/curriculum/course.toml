@@ -28,7 +28,8 @@ id = "robot"
 name = "Robot Framework"
 goal = "เขียน test ที่คนทั้งทีมอ่านได้ และดูแลได้ระยะยาว"
 modules = ["M11", "M12"]
-extras = ["rsb", "workbook", "assignments", "cs-robot"]
+series = ["rsb", "hb", "fm"]
+extras = ["workbook", "assignments", "robot-ex", "cs-robot"]
 
 [[track]]
 id = "api-data"

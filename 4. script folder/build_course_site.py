@@ -6,7 +6,7 @@ Usage (from the repo root):
     python "4. script folder/build_course_site.py" --check     # only validate the curriculum data
 
 Pages: knowledge map, 7 skill tracks, every lesson, exercises, lesson series, assessments, cheat
-sheets, templates, "my skills", source library, flashcards made from the quizzes and the glossary, source status.
+sheets, templates, both Robot handbooks (one page per chapter), "my skills", source library, flashcards made from the quizzes and the glossary, source status.
 Data: docs/curriculum/course.toml (tracks, assessments, big projects) and docs/curriculum/<track>.toml
 (module cards); the fields are explained in docs/curriculum/README.md. Lessons stay in docs/*.md, and
 references in "2. reference folder/references.md". Fails on wrong data, dead links, or a page that lost
@@ -21,8 +21,9 @@ import sys
 import tomllib
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from site_pages import (CORE, EXTRA, GROUP_MODULES, HANDBOOKS, SERIES, check as check_html, collect,  # noqa: E402
+from site_pages import (CORE, EXTRA, GROUP_MODULES, SERIES, check as check_html, collect,  # noqa: E402
                         lost_text, make_resolver, parse_groups, parse_route, parse_weights, strip_footer)
+from handbook_pages import BOOKS, link_workbook, lost as lost_chapter, page_ids, read_book  # noqa: E402
 from mdsite import Renderer, split_row  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -39,7 +40,7 @@ REF_KINDS = {"Standards & syllabi": "มาตรฐานและ syllabus", "
              "Books": "หนังสือ", "Academic / industry research & expert articles": "งานวิจัยและบทความ"}
 EMOJI = re.compile(r"^[^\w<&(\[]+")
 NOT_OPENED = re.compile(r"search summary|not opened|secondary sources|via REF-|URL in course")   # checked, original not read
-MODULE_KEYS = {"id", "prereqs", "why", "resources", "gaps", "lab"}
+MODULE_KEYS = {"id", "prereqs", "why", "resources", "gaps", "lab", "handbook"}
 LAB_KEYS = {"id", "kind", "stack", "deliverable"}
 
 
@@ -148,6 +149,11 @@ def validate(course, tracks, mods, refs, pages):
     bad, texts = [], {}
     bad += [f"{t['id']}.toml does not exist" for t in course["track"] if t["id"] not in tracks]
     bad += [f"{t['id']}: extra page {p!r} does not exist" for t in course["track"] for p in t.get("extras", []) if p not in pages]
+    bad += [f"{t['id']}: unknown series {s!r}" for t in course["track"] for s in t.get("series", []) if s not in pages]
+    chapters = [p for p in pages if p.split("-")[0] in BOOKS and "-" in p]
+    linked = [p for data in tracks.values() for m in data["module"] for p in m.get("handbook", [])]
+    bad += [f"handbook chapter {p} is listed in {linked.count(p)} lessons, expected 1" for p in chapters if linked.count(p) != 1]
+    bad += [f"handbook chapter {p!r} does not exist" for p in linked if p not in chapters]
     known = {t["id"] for t in course["track"]} | {"course"}
     bad += [f"{f.name} belongs to no track in course.toml" for f in DATA.glob("*.toml") if f.stem not in known]
     placed = [c for t in course["track"] for c in t["modules"]]
@@ -334,7 +340,72 @@ def doc_page(pid, path, ids, titles, seq):
     return page, search_index(rend)
 
 
-def lesson(c, info, mods, refs, ids, after, seq, titles, practice, terms):
+class Heads:
+    """Headings of a handbook chapter in the shape that toc() and search_index() read."""
+    def __init__(self, heads):
+        self.headings = heads
+
+    def inline(self, text):
+        return E(text)
+
+
+def chapter_list(prefix, book, names):
+    """The contents of one handbook, by part."""
+    out = ""
+    for label, ids in BOOKS[prefix]["parts"]:
+        rows = "".join(f'<li data-page="{prefix}-{i}"><a href="#{prefix}-{i}">'
+                       f'{f"<b class=code>{E(names[f"{prefix}-{i}"][0])}</b> " if names[f"{prefix}-{i}"][0] else ""}{E(names[f"{prefix}-{i}"][1])}</a></li>'
+                       for i in ids.split())
+        about = book["about"].get(label.split(" · ")[0], "")
+        out += f'<div><h3>{E(label)}</h3>{f"<small>{E(about)}</small>" if about else ""}<ul>{rows}</ul></div>'
+    return f'<div class="tree toclist">{out}</div>'
+
+
+def handbook(prefix, names, titles, uses, exercises, lesson_of, mods):
+    """All pages of one handbook -> html, {page id: search entries}, {page id: search words}, problems."""
+    book, info = read_book(prefix), BOOKS[prefix]
+    seq = [f"{prefix}-{c}" for c in book["chapters"]]
+    front = ('<h2 id="{0}__about">เกี่ยวกับเล่มนี้</h2><p>คู่มือเล่มนี้เขียนจากการทำงานจริง ข้อความเหมือนต้นฉบับทุกบท '
+             'ส่วนชื่อระบบ หน้าจอ เมนู และรหัสเป็นชื่อสมมติ (CoreApp, Payee, 9000xx) เวลาฝึกให้ใช้ ShopLab หรือ LoanLab ของคอร์ส</p>'
+             '<p>ตัวอย่างในเล่มใช้ SeleniumLibrary ส่วนบทเรียน M11 ใช้ Browser library หลักคิดเหมือนกัน แต่ชื่อ keyword ต่างกัน '
+             '<a href="#rsb" data-sec="ใช้คู่กับคู่มือช่าง">ดูตารางเทียบ</a></p>{1}'
+             '<p><a href="handbook/{2}">เปิดทั้งเล่มในหน้าเดียว</a> เหมาะกับการพิมพ์</p>').format(prefix, book["front"], info["file"])
+    pages = (f'<article id="{prefix}" class="page" hidden><header class="band lhead"><p class="crumb"><a href="#track-robot">สาย Robot Framework</a></p>'
+             f'<h1>{E(info["name"])}</h1><p class="motto">{book["motto"]}</p><div class="why"><p>{book["lede"]}</p></div>'
+             f'<div class="meter" data-meter="{prefix}"><i></i></div><p class="mtext" data-mtext="{prefix}"></p></header>'
+             f'<div class="band sec" style="padding-top:0">{chapter_list(prefix, book, names)}</div>'
+             f'<div class="band read solo"><div class="body hb">{front}</div></div></article>')
+    index, keys, bad = {prefix: []}, {}, []
+    miss = lost_chapter(book["front_source"], pages) or lost_chapter(book["lede"], pages) or lost_chapter(book["motto"], pages)
+    if miss:
+        bad.append((prefix, miss))
+    for cid, c in book["chapters"].items():
+        pid = f"{prefix}-{cid}"
+        rend = Heads([(lv, h, x) for lv, h, x in c["heads"]])
+        extra, more = [], ""
+        drills = [(f'#workbook" data-sec="{E(exercises[x][0])}', exercises[x][1]) for x in uses.get(pid, [])]
+        if drills:
+            more = f'<h2 id="{pid}__practice">ฝึกต่อใน Workbook</h2><ul class="plain links">' + "".join(
+                f'<li><a href="{h}">{E(x)}</a></li>' for h, x in drills) + "</ul>"
+            extra = [("practice", "ฝึกต่อใน Workbook")]
+        side = toc(pid, rend, extra)
+        m = mods[lesson_of[pid]]
+        page = (f'<article id="{pid}" class="page" hidden><header class="band lhead"><p class="crumb"><a href="#{prefix}">{E(info["name"])}</a>'
+                f' · ใช้คู่กับ <a href="#{m["id"]}">{m["code"]}</a></p>'
+                f'<h1>{f"<span class=code>{E(c["num"])}</span> " if c["num"] else ""}{c["title"]}</h1><p class="why">{c["sub"]}</p></header>'
+                f'<div class="band read{"" if side else " solo"}">{side}<div class="body hb">{c["body"]}{more}'
+                f'<div class="finish"><label class="tickbox big"><input type="checkbox" id="done-{pid}" data-done="{pid}"> อ่านบทนี้จบแล้ว</label></div>'
+                f'{pager(pid, seq, titles)}</div></div></article>')
+        src = c["source"][c["source"].index("</h2>"):]
+        miss = lost_chapter(src[src.index("</div></div>"):], page) or lost_chapter(c["title"], page) or lost_chapter(c["sub"], page)
+        if miss:
+            bad.append((pid, miss))
+        pages += page
+        index[pid], keys[pid] = search_index(rend), c["keys"]
+    return pages, index, keys, bad
+
+
+def lesson(c, info, mods, refs, ids, after, seq, titles, practice, terms, names):
     m = mods[c]
     pid = m["id"]
     rend = Renderer(make_resolver(m["path"], ids, pid), page_id=pid)
@@ -349,9 +420,15 @@ def lesson(c, info, mods, refs, ids, after, seq, titles, practice, terms):
             raise SystemExit(f"Lab {lab['id']}: heading found {n} times in the lesson")
     body = tidy(body)
     extra = [("sources", "แหล่งเรียนต่อ")]
+    if info.get("handbook"):
+        groups = "".join(f'<h3>{E(b["name"])}</h3><ul class="plain links chap">' + "".join(
+            f'<li data-page="{p}"><a href="#{p}">{f"<b class=code>{E(names[p][0])}</b> " if names[p][0] else ""}{E(names[p][1])}</a></li>'
+            for p in info["handbook"] if p.startswith(k + "-")) + "</ul>" for k, b in BOOKS.items())
+        body += f'<h2 id="{pid}__handbook">อ่านละเอียดในคู่มือช่าง</h2><p>บทที่ตรงกับเรื่องของ {c} อ่านต่อในเว็บนี้ได้เลย</p>{groups}'
+        extra.insert(0, ("handbook", "อ่านละเอียดในคู่มือช่าง"))
     if practice:
         body += f'<h2 id="{pid}__practice">ฝึกต่อจากบทนี้</h2>{link_list(practice)}'
-        extra.insert(0, ("practice", "ฝึกต่อจากบทนี้"))
+        extra.insert(-1, ("practice", "ฝึกต่อจากบทนี้"))
     pre = "".join(chip(p, mods) for p in info["prereqs"]) if len(info["prereqs"]) < 8 else "<span>ทุกบทก่อนหน้า</span>"
     nxt = "".join(chip(p, mods) for p in after[c]) or "<span>บทสุดท้ายของเส้นทาง</span>"
     cards = quiz_cards(c, m["text"], rend) + [t for t in terms if t["m"] == c]
@@ -375,7 +452,7 @@ def link_list(items):
         f'<li><a href="{E(h)}">{E(t)}</a>{f"<small>{E(n)}</small>" if n else ""}</li>' for h, t, n in items) + "</ul>"
 
 
-def track_page(t, data, mods, refs, extras):
+def track_page(t, data, mods, refs, extras, shelf=""):
     cards = ""
     for info in data["module"]:
         m = mods[info["id"]]
@@ -404,6 +481,7 @@ def track_page(t, data, mods, refs, extras):
         f'<div class="band" data-panel="cards">{cards}</div>'
         f'<div class="band" data-panel="path" hidden><p class="hint">กดบทเพื่อดูว่าต้องผ่านอะไรมาก่อน และเปิดทางไปบทไหน</p>'
         f'<div class="graph" id="graph-{t["id"]}" data-track="{t["id"]}"></div><div class="inspect" id="inspect-{t["id"]}" aria-live="polite"></div></div>'
+        + shelf
         + (f'<div class="band sec"><h2>ฝึกและสอบในสายนี้</h2>{link_list(extras)}</div>' if extras else "") + "</section>")
 
 
@@ -421,7 +499,7 @@ def exams_page(files, ids, mods, titles, overview):
                         ("#pw-ex", "แบบฝึก Playwright", "lab และไฟล์เริ่มต้นของฝั่ง Playwright"),
                         ("#exercises", "แบบฝึกทั้งหมดอยู่ที่ไหน", "หน้ารวมของทุกชุด"),
                         ("#robot-ex", "เส้นทาง 90 วันของ Robot Framework", "แผน 3 ช่วงพร้อมเกณฑ์ผ่าน")])
-    helps = link_list([(f"handbook/{fn}", name, note) for fn, name, note in HANDBOOKS]
+    helps = link_list([(f"#{p}", b["name"], b["note"]) for p, b in BOOKS.items()]
                       + [(f"#{p}", titles[p], "") for p in sorted(files) if p.startswith("cs-")])
     forms = link_list([(f"#{p}", titles[p], "") for p in sorted(files) if p.startswith("tpl-")])
     sa = ""
@@ -460,13 +538,16 @@ def exams_page(files, ids, mods, titles, overview):
         f'{sec}ตัวช่วยระหว่างทำ</h2>{helps}</div>{sec}แม่แบบเอกสาร</h2>{forms}</div></section>')
 
 
-def contents_page(course, mods, titles, files):
+def contents_page(course, mods, titles, files, names):
     def rows(items):
-        return "".join(f'<li{f" data-state={s}" if s else ""}><a href="#{p}">{f"<b class=code>{E(c)}</b> " if c else ""}{E(n)}</a></li>' for p, c, n, s in items)
+        return "".join(f'<li{f" data-state={s}" if s else f" data-page={p}"}><a href="#{p}">{f"<b class=code>{E(c)}</b> " if c else ""}{E(n)}</a></li>' for p, c, n, s in items)
 
     groups = [(f"สาย {t['name']}", rows([(mods[c]["id"], c, mods[c]["name"], c) for c in t["modules"]])) for t in course["track"]]
     for prefix, name in SERIES.values():
         groups.append((name, rows([(p, "", titles[p], "") for p in sorted(files) if p == prefix or p.startswith(prefix + "-")])))
+    for prefix, b in BOOKS.items():
+        groups.append((b["name"], rows([(prefix, "", "หน้าแรกของเล่ม", "")] + [
+            (p, names[p][0], names[p][1], "") for p in names if p.startswith(prefix + "-")])))
     groups.append(("ฝึกและสอบ", rows([(p, "", titles[p], "") for p in
                                      ("exercises", "workbook", "assignments", "robot-ex", "pw-ex", "sa", "sa1", "sa2", "sa3", "sa4")])))
     groups.append(("ตัวช่วยและแม่แบบ", rows([(p, "", titles[p], "") for p in sorted(files) if p[:3] in ("cs-", "tpl")])))
@@ -480,10 +561,10 @@ def contents_page(course, mods, titles, files):
 
 # ---------- page ----------
 def build():
-    files = collect()
+    files, names = collect(), page_ids()
     mods, refs = read_modules(files), read_refs()
     course, tracks = read_data()
-    bad = validate(course, tracks, mods, refs, files)
+    bad = validate(course, tracks, mods, refs, list(files) + list(names))
     if bad:
         return None, bad, {}
     pre = reduce_edges({c: m["pre_all"] for c, m in mods.items()})
@@ -496,6 +577,7 @@ def build():
         code, name, _, _ = read_doc(path)
         titles[pid] = (f"{code} " if code else "") + re.sub(r" — <.+>$", "", name.replace("`", ""))
     titles |= {m["id"]: f"{c} {m['name']}" for c, m in mods.items()}
+    titles |= {p: n if p in BOOKS else f"{'คู่มือช่าง' if p[:2] == 'hb' else 'Field Manual'} {c} {n}".replace("  ", " ") for p, (c, n) in names.items()}
     route = [ids[(ROOT / "docs" / r["target"]).resolve()] for r in parse_route(overview)]      # learning order of the course
     route = [p for p in route if re.fullmatch(r"m\d\d[a-z]?|sa\d", p)]
     if [p for p in route if p[0] == "m"] != [m["id"] for m in mods.values()]:
@@ -507,33 +589,54 @@ def build():
             for r in m["resources"]:
                 if m["id"] not in refs[r["ref"]]["used"]:
                     refs[r["ref"]]["used"] = sorted(refs[r["ref"]]["used"] + [m["id"]])
+    shelves = {}
+    for t in course["track"]:
+        for s in t.get("series", []):
+            if s in BOOKS:
+                name, rows = BOOKS[s]["name"], chapter_list(s, read_book(s), names)
+            else:
+                name = next(n for p, n in SERIES.values() if p == s)
+                rows = '<div class="tree toclist"><ul>' + "".join(
+                    f'<li data-page="{p}"><a href="#{p}">{E(titles[p])}</a></li>' for p in sorted(files) if p.startswith(s + "-")) + "</ul></div>"
+            shelves[t["id"]] = shelves.get(t["id"], "") + (
+                f'<div class="band sec shelf"><h2><a href="#{s}">{E(name)}</a></h2><div class="meter" data-meter="{s}"><i></i></div>'
+                f'<p class="mtext" data-mtext="{s}"></p>{rows}</div>')
     sa_of = {c: s for s in course["milestone"] if s["kind"] == "assessment" for c in s["prereqs"]}
     for t in course["track"]:
         data = tracks[t["id"]]
-        pages += track_page(t, data, mods, refs, [(f"#{p}", titles[p], "") for p in t.get("extras", [])])
+        pages += track_page(t, data, mods, refs, [(f"#{p}", titles[p], "") for p in t.get("extras", [])], shelves.get(t["id"], ""))
         for info in data["module"]:
             c, pid = info["id"], mods[info["id"]]["id"]
             info |= {"track": t["id"], "track_name": t["name"]}
             practice = [(f"#{p}", titles[p], "แบบฝึกเพิ่ม") for p in EXTRA.get(pid, [])]
-            if pid in ("m11", "m12"):
-                practice += [(f"handbook/{fn}", name, note) for fn, name, note in HANDBOOKS]
             if c in sa_of:
                 practice.append((f"#{sa_of[c]['page']}", titles[sa_of[c]["page"]], f"สอบปฏิบัติเมื่อจบ Level {mods[c]['level']}"))
-            html_page, cards, index[pid] = lesson(c, info, mods, refs, ids, after, route, titles, practice, terms)
+            html_page, cards, index[pid] = lesson(c, info, mods, refs, ids, after, route, titles, practice, terms, names)
             pages += html_page
             deck += cards
             src = mods[c]["text"].splitlines()
             lost += [(pid, w) for w in lost_text("\n".join(src[:1] + src[next(i for i, l in enumerate(src) if "Prerequisite:" in l) + 1:]), html_page)]
+    uses, keys = {}, {}
     for pid, path in files.items():
         if pid in index:
             continue
         series = next((s[0] for s in SERIES.values() if pid.startswith(s[0] + "-") or pid == s[0]), None)
         seq = sorted(p for p in files if p == series or p.startswith(series + "-")) if series else route
         html_page, index[pid] = doc_page(pid, path, ids, titles, seq)
+        if pid == "workbook":
+            html_page, uses = link_workbook(html_page)
         pages += html_page
         text = path.read_text(encoding="utf-8")
         lost += [(pid, w) for w in lost_text("\n".join(strip_footer(text.splitlines())), html_page)]
-    pages += exams_page(files, ids, mods, titles, overview) + contents_page(course, mods, titles, files)
+    exercises = {m.group(1): (h, x) for h, x in index["workbook"] if (m := re.match(r"(\d\.\d) ", x))}
+    lesson_of = {p: m["id"] for data in tracks.values() for m in data["module"] for p in m.get("handbook", [])}
+    for prefix in BOOKS:
+        html_pages, idx, words, miss = handbook(prefix, names, titles, uses, exercises, lesson_of, mods)
+        pages += html_pages
+        index |= idx
+        keys |= words
+        lost += miss
+    pages += exams_page(files, ids, mods, titles, overview) + contents_page(course, mods, titles, files, names)
 
     checked = [r for r in refs.values() if r["status"] in ("verified", "partially verified")]
     shown = [r for r in checked if r["opened"]]
@@ -561,8 +664,9 @@ def build():
                    for t in course["track"]],
         "modules": {c: {"id": m["id"], "name": m["name"], "level": m["level"], "hours": m["hours"], "pre": pre[c],
                         "labs": [l["id"] for l in m["labs"]], "why": why[c]} for c, m in mods.items()},
-        "milestones": course["milestone"], "deck": deck, "titles": titles, "index": index,
-        "series": {s[0]: sorted(p for p in files if p.startswith(s[0] + "-")) for s in SERIES.values()},
+        "milestones": course["milestone"], "deck": deck, "titles": titles, "index": index, "keys": keys,
+        "series": {s[0]: sorted(p for p in files if p.startswith(s[0] + "-")) for s in SERIES.values()}
+                  | {b: [p for p in names if p.startswith(b + "-")] for b in BOOKS},
         "groups": [{"who": r[0], "start": r[1], "path": r[2], "mods": g[0]} for g, r in zip(GROUP_MODULES, parse_groups(overview))],
     }
     n_labs = sum(len(m["labs"]) for m in mods.values())

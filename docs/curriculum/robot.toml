@@ -13,6 +13,8 @@ resources = [
   { ref = "REF-079", level = "deep", note = "syllabus ของใบรับรอง RFCP ใช้เช็กว่าเรียนครบหัวข้อหรือยัง" },
 ]
 gaps = []
+handbook = ["hb-c1", "hb-c2", "hb-c3", "hb-c4", "hb-c5", "hb-c6", "hb-c7", "hb-c9", "hb-c11", "hb-ap",
+            "fm-s0", "fm-s1", "fm-s2", "fm-s4", "fm-s5"]
 
 [[module.lab]]
 id = "11.1"
@@ -49,6 +51,8 @@ resources = [
   { ref = "REF-128", level = "deep", note = "Robocop ตรวจและจัดรูปแบบไฟล์ .robot เมื่อต้องคุมมาตรฐานทั้งทีม" },
 ]
 gaps = []
+handbook = ["hb-c8", "hb-c10", "hb-c12", "hb-c13", "hb-c14", "hb-c15", "hb-c16", "hb-c17", "hb-c18", "hb-c19", "hb-c20",
+            "hb-ug2", "hb-c21", "hb-c22", "hb-ug", "fm-s3", "fm-s6", "fm-s7", "fm-s8", "fm-s9", "fm-s10"]
 
 [[module.lab]]
 id = "12.1"
