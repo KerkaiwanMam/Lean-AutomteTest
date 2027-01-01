@@ -1,0 +1,76 @@
+# สาย Playwright · รูปแบบข้อมูลอธิบายไว้ใน README.md ของโฟลเดอร์นี้
+track = "playwright"
+intro = "เริ่มจาก test แรกที่รอหน้าเว็บเป็น แล้วจัดโครงให้ดูแลได้เมื่อมี test หลายสิบตัว จบสายนี้คุณจะมีชุดทดสอบ ShopLab ของตัวเองที่รันขนานได้"
+
+[[module]]
+id = "M09"
+prereqs = ["M07", "M08"]
+why = "หน้าเว็บโหลดเร็วช้าไม่เท่ากันทุกครั้ง test ที่อ่านค่าครั้งเดียวหรือใช้ sleep จึงล้มแบบสุ่ม บทนี้ให้ Playwright เป็นคนรอแทน และให้คุณอ่านสาเหตุจาก trace ได้เมื่อ test ล้ม"
+resources = [
+  { ref = "REF-071", level = "start", note = "วิธีหา element และการที่ locator ค้นหาใหม่ทุกครั้งที่ใช้" },
+  { ref = "REF-070", level = "core", note = "ตารางว่าแต่ละ action รออะไรบ้างก่อนทำงาน" },
+  { ref = "REF-094", level = "core", note = "assertion ที่ลองซ้ำเอง รวม expect.poll และ toPass" },
+  { ref = "REF-099", level = "deep", note = "แนวปฏิบัติของทีม Playwright ใช้ตรวจงานตัวเองหลังทำ lab" },
+]
+gaps = []
+
+[[module.lab]]
+id = "09.1"
+kind = "coding"
+stack = ["Playwright", "TypeScript"]
+deliverable = "ไฟล์ my-first.spec.ts ที่มี test ครบ 4 ข้อและผ่านทั้งหมด โดยไม่ใช้ page object"
+
+[[module.lab]]
+id = "09.2"
+kind = "coding"
+stack = ["Playwright", "TypeScript"]
+deliverable = "ชุด login ที่ครอบคลุม REQ-AUTH-01 ถึง 05 และ 07 และผ่านทุกรอบเมื่อรันด้วย --repeat-each=3"
+
+[[module.lab]]
+id = "09.3"
+kind = "coding"
+stack = ["Playwright", "TypeScript"]
+deliverable = "test ของการ์ด 1, 2, 6 และ 9 ผ่านทั้งหมด และค้นคำว่า waitForTimeout ในไฟล์แล้วไม่พบ"
+
+[[module.lab]]
+id = "09.4"
+kind = "analysis"
+stack = ["Trace viewer"]
+deliverable = "trace ของ test ที่ตั้งใจให้ล้ม พร้อมคำอธิบายว่าเห็นอะไรในแต่ละส่วน"
+
+[[module]]
+id = "M10"
+prereqs = ["M09"]
+why = "เมื่อมี test หลายสิบตัว โค้ดที่คัดลอกกันทำให้แก้ยาก และข้อมูลที่ใช้ร่วมกันทำให้ test ชนกันตอนรันขนาน บทนี้จัดโครงด้วย page object และ fixture แล้วเตรียมข้อมูลผ่าน API"
+resources = [
+  { ref = "REF-167", level = "start", note = "page object ตามแบบของเอกสารทางการ" },
+  { ref = "REF-162", level = "core", note = "fixture เตรียมของก่อน test และเก็บกวาดหลัง test" },
+  { ref = "REF-103", level = "core", note = "เลือกวิธี login ให้ตรงกับว่า test แก้ข้อมูลฝั่ง server หรือไม่" },
+  { ref = "REF-104", level = "core", note = "ใช้ API เตรียมข้อมูลและตรวจผลหลังบ้าน" },
+  { ref = "REF-172", level = "core", note = "ปลอมคำตอบของ API แก้คำตอบจริง และเล่นซ้ำจากไฟล์ HAR ใช้กับ Lab 10.3" },
+]
+gaps = []
+
+[[module.lab]]
+id = "10.1"
+kind = "design"
+stack = ["Playwright", "TypeScript"]
+deliverable = "test จาก Lab 09 ยังผ่านครบ โดยเรียกผ่าน page object และ fixture ที่เขียนเอง"
+
+[[module.lab]]
+id = "10.2"
+kind = "coding"
+stack = ["Playwright", "TypeScript", "ShopLab API"]
+deliverable = "ทุกแถวผ่านเมื่อปิด Bug Mode และแถว R2, R4, R9 ล้มเมื่อเปิด Bug Mode"
+
+[[module.lab]]
+id = "10.3"
+kind = "coding"
+stack = ["Playwright", "page.route"]
+deliverable = "test 3 กรณี: กด Retry หลังได้ 503, ปุ่มซื้อปิดเมื่อ stock เป็น 0 และหน้าจอยังถูกต้องเมื่อ quote ช้า 3 วินาที"
+
+[[module.lab]]
+id = "10.4"
+kind = "coding"
+stack = ["Playwright", "TypeScript"]
+deliverable = "test ของการ์ด 4, 5, 7, 8, 11, 12 และ 13 ผ่านทั้งหมด"

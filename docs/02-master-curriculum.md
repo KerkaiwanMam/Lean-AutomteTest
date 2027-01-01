@@ -128,23 +128,23 @@
 |---|---:|---|---:|---|---|---|
 | **I Foundations** | 1 | Software Testing Principles & Quality Engineering | 10 | Ch 1 | M01, M04, M20 §1–2 | 🆕 บางส่วน |
 | | 2 | Test Analysis & Test Design Techniques | 12 | Ch 2 | M02, M03 | 🆕 บางส่วน |
-| | 3 | Programming & Technical Foundations | 20 | Ch 3 | M06, M08, M07 §4–5, M14 §3 | 📝 บางส่วน |
-| | 4 | Test Automation Strategy & Testability | 5 | *ใหม่* | M05 | ✅ |
+| | 3 | Programming & Technical Foundations | 20 | Ch 3 | M06, M08, M07 §4–5, M14 §3 | ✅ |
+| | 4 | Test Automation Strategy & Testability | 5 | *ใหม่* | M05 | 🆕 บางส่วน |
 | **II Playwright** | 5 | Playwright Architecture | 8 | Ch 4 | M09 | 🆕 บางส่วน |
 | | 6 | Locator Strategy & Reliable Test Design | 8 | Ch 5 | M07 §1–3, M09 | ✅ |
 | | 7 | Test Architecture & Design Patterns | 12 | Ch 6 | M10, M15 | 🆕 บางส่วน |
 | | 8 | API Testing with Playwright | 8 | Ch 7 | M13, M10 §3 | ✅ |
 | | 9 | Debugging, Reporting & Test Maintenance | 6 | Ch 8 | M09 §8, M17 §4, M18 §4 | 🆕 บางส่วน |
-| **III Robot Framework** | 10 | Robot Framework Fundamentals | 8 | Ch 9 | M11 | 📝 บางส่วน |
-| | 11 | Advanced Robot Framework Design | 8 | Ch 10 | M12 | 📝 บางส่วน |
-| | 12 | Browser Automation with Robot Framework | 6 | Ch 11 | M11 §5–6 | 🆕 บางส่วน |
-| | 13 | API Automation & Parallel Execution | 6 | Ch 12 | M13 §5, M12 §5 | 📝 บางส่วน |
+| **III Robot Framework** | 10 | Robot Framework Fundamentals | 8 | Ch 9 | M11 | ✅ |
+| | 11 | Advanced Robot Framework Design | 8 | Ch 10 | M12 | ✅ |
+| | 12 | Browser Automation with Robot Framework | 6 | Ch 11 | M11 §5–6, M12 §9 | 🆕 บางส่วน |
+| | 13 | API Automation & Parallel Execution | 6 | Ch 12 | M13 §5, §8–9, M12 §5 | ✅ |
 | **IV Test Engineering & Operations** | 14 | Test Data, Database & Environment Engineering | 9 | *ใหม่* | M14, M16 | ✅ |
-| | 15 | CI/CD & Test Automation Operations | 10 | Ch 13 | M18, M06 §2 | 📝 บางส่วน |
+| | 15 | CI/CD & Test Automation Operations | 10 | Ch 13 | M18, M06 §2 | 🆕 บางส่วน |
 | | 16 | Reliability Engineering & Test Optimization | 8 | Ch 14 | M17, M20 §3 | 🆕 บางส่วน |
 | | 17 | Non-functional Testing | 10 | *ใหม่* | M19 | ✅ |
 | **V AI Quality Engineering** | 18 | AI-Assisted Quality Engineering | 5 | Ch 15 (A, C) | M21 | ✅ |
-| | 19 | Testing AI-based Applications | 8 | Ch 15 (B) | M21 §5 | 🆕 ⛔ |
+| | 19 | Testing AI-based Applications | 8 | Ch 15 (B) | M21b, M21 §5 | ✅ (โมเดลจำลอง) |
 | **VI Capstone** | 20 | Capstone — Banking Automation Framework & Professional Practice | 20 | Ch 16 | M22, M20 §4–6 | 🆕 บางส่วน |
 
 \* ชั่วโมงเป็นการประมาณจากชั่วโมงของ module เดิมบวกเนื้อหาใหม่ ยังไม่ได้ทดลองสอนจริง · รวม 187 ชม. และ Skills Assessment 4 ครั้งอีก 12 ชม. รวมเป็น 199 ชม.
@@ -209,7 +209,7 @@
 |---|---|---|
 | **ShopLab** (`practice-app/`) — e-commerce พร้อม REST API, SQLite, Bug Mode 13 บั๊ก, chaos, Elements Lab | พร้อมใช้ | ทุกบทที่มี automation |
 | **LoanLab** (`practice-app/`, หน้าเว็บ `/loanlab/`, API `/api/loanlab/*`) — Retail Lending & Payment: Account, Loan, Payment, Reversal, EOD, Security, Reporting พร้อม test hooks และ Bug Mode 13 บั๊ก (`LL-BUG-01` ถึง `LL-BUG-13`) · requirement ฉบับยืนยัน: [`practice-app/REQUIREMENTS-LOANLAB.md`](../practice-app/REQUIREMENTS-LOANLAB.md) | พร้อมใช้ (v1 สร้าง 2026-11-14 · ยังไม่ได้ทดลองกับผู้เรียน) | Workshop ภาคออกแบบของ Ch 1, 2, 4 · automation ของ Ch 6, 8, 10, 12 · capstone โดเมน Banking ของ Ch 20 |
-| ระบบที่มี LLM สำหรับ Ch 19 | **ยังไม่มี** | Ch 19 |
+| **ผู้ช่วย LoanLab** (`/loanlab/assistant`, API `/api/loanlab/assistant/*`) — โมเดลจำลองแบบกฎ พร้อม seed, prompt 2 version, การค้นเอกสาร, การยืนยันก่อนชำระ และ 8 บั๊ก (`AI-BUG-01` ถึง `AI-BUG-08`) · requirement: [`practice-app/REQUIREMENTS-ASSISTANT.md`](../practice-app/REQUIREMENTS-ASSISTANT.md) | พร้อมใช้ (สร้าง 2027-01-01 · ไม่ใช่ LLM จริง · ยังไม่ได้ทดลองกับผู้เรียน) | Ch 19 |
 
 LoanLab อยู่ในแอปเดียวกับ ShopLab และใช้บัญชีผู้ใช้ชุดเดียวกัน (admin ทำหน้าที่ officer) เป็นระบบสมมติเพื่อการเรียน ไม่ได้อ้างอิงกฎของธนาคารจริงแห่งใด · ข้อจำกัดของ v1: ไม่มีหน้า Transfer (เป็นโดเมนสินเชื่อ ไม่มีบัญชีเงินฝาก), ไม่มีดอกเบี้ย ค่าธรรมเนียม และปฏิทินวันหยุด · ผู้เรียนที่ฝึกบน ShopLab มาก่อนใช้ตารางเทียบใน [Appendix A](#appendix-a-loanlab-domain-specification-draft) เพื่อย้ายแนวคิดเดิม (กฎทางการเงิน, state machine, การย้อนรายการ, สิทธิ์เข้าถึง) มาสู่โดเมน Banking
 
@@ -468,16 +468,16 @@ ISTQB CTFL Syllabus v4.0.1 บทที่ 4 และ BVA white paper (REF-097,
 | 3.A | Toolchain: CLI, VS Code, Node.js, Python venv | M06 §1, §3–4 | ✅ Ready (แก้ AC-11 แล้ว CL-043) |
 | 3.B | Git และ GitHub workflow | M06 §2 | ✅ Ready |
 | 3.C | TypeScript core: types, functions, collections, control flow | M08 §1–2 | ✅ Ready |
-| 3.D | TypeScript: `interface` กับ `type`, strict mode | บทนี้ | 🆕 Drafted |
+| 3.D | TypeScript: `interface` กับ `type`, strict mode | M08 §7 | ✅ Ready (CL-055) |
 | 3.E | Async/await และ Promise | M08 §3 | ✅ Ready |
-| 3.F | Classes, modules, error handling | M08 §4 | ✅ Ready (error handling ควรขยาย) |
-| 3.G | Python core และ collections รวม tuple, set | M08 §1 | 📝 To write (tuple, set) |
-| 3.H | Python: classes, exceptions, modules และ packages | — | 📝 To write |
-| 3.I | อ่านเขียน JSON และ CSV | บทนี้ | 🆕 Drafted |
+| 3.F | Classes, modules, error handling | M08 §4, §9 | ✅ Ready (CL-055) |
+| 3.G | Python core และ collections รวม tuple, set | M08 §1, §8 | ✅ Ready (CL-055) |
+| 3.H | Python: classes, exceptions, modules และ packages | M08 §9–10 | ✅ Ready (CL-055) |
+| 3.I | อ่านเขียน JSON และ CSV | M08 §11 | ✅ Ready (CL-055) |
 | 3.J | Clean code สำหรับ test | M08 §6 | ✅ Ready |
 | 3.K | HTTP, status codes, cookie กับ token, DevTools | M07 §4–5 | ✅ Ready |
-| 3.L | HTTPS, REST principles, XML, JWT, OAuth | — | 📝 To write |
-| 3.M | Linux command line พื้นฐาน | M06 §1 | 📝 To write (ขยายจากตารางเดิม) |
+| 3.L | HTTPS, REST principles, XML, JWT, OAuth | M07 §4 | ✅ Ready (CL-055) |
+| 3.M | Linux command line พื้นฐาน | M06 §1 | ✅ Ready (CL-055) |
 | 3.N | SQL สำหรับ tester | M14 §2–3 | ✅ Ready (ย้ายมา) |
 
 ### 3.3 Concepts & Technical Deep Dive
@@ -511,7 +511,7 @@ def load_config(path: str) -> dict:
 
 **3.A ข้อกำหนดเวอร์ชันที่แก้** — Browser library ปัจจุบันรองรับ Python 3.11 ขึ้นไป และ Node.js 22, 24, 26 LTS (REF-109) ตารางเตรียมเครื่องใน overview ใช้ขั้นต่ำ 3.11 ตรงกันแล้ว (CL-043)
 
-**3.L ขอบเขตที่ต้องเขียน** (ยังไม่มีเนื้อหา ระบุไว้เพื่อไม่ให้ตกหล่น): HTTPS และบทบาทของ TLS ต่อการทดสอบ (certificate ใน test environment) · หลัก REST ที่ tester ใช้ตรวจ (resource, method semantics, statelessness) · XML เทียบ JSON สำหรับระบบเดิมและไฟล์แลกเปลี่ยน · โครงสร้างของ JWT และสิ่งที่ต้องทดสอบ (หมดอายุ, ลายเซ็น, สิทธิ์ใน claim) · OAuth 2.0 ระดับที่ใช้ขอ token สำหรับ API test — ทุกหัวข้อต้องเขียนโดยอ้างเอกสารมาตรฐานที่เปิดอ่านจริง
+**3.L** เขียนแล้วใน [M07 §4](modules/M07-web-fundamentals-locators.md) พร้อม Lab 07.5 (CL-055)
 
 ### 3.4 Design: Patterns, Anti-patterns & Best Practices
 
@@ -533,7 +533,7 @@ def load_config(path: str) -> dict:
 | 3.3 | Pricing oracle พร้อม unit test ทั้งสองภาษา | M08 Lab 08.1 |
 | 3.4 | HTTP ด้วยมือ และ DevTools investigation | M07 Lab 07.2–07.3 |
 | 3.5 | SQL warm-up | M14 Lab 14.1 |
-| 3.6 | **Data-driven script ตาม Roadmap** — อ่าน test data จาก CSV หรือ JSON → เรียก `POST /api/cart/quote` → เทียบกับ oracle จาก Lab 3.3 → จัดการ error และพิมพ์สรุป pass/fail ต่อแถว | ขยายจาก M08 Lab 08.2 |
+| 3.6 | **Data-driven script ตาม Roadmap** — อ่าน test data จาก CSV หรือ JSON → เรียก `POST /api/cart/quote` → เทียบกับ oracle จาก Lab 3.3 → จัดการ error และพิมพ์สรุป pass/fail ต่อแถว | M08 Lab 08.4 |
 
 ### 3.7 Engineering Assignment & Deliverables
 
@@ -543,7 +543,7 @@ def load_config(path: str) -> dict:
 
 ### 3.8 Recommended Reading
 
-TypeScript Handbook (REF-114) · Python documentation: `csv` (REF-115) · npm `ci` (REF-089) · เอกสารมาตรฐานของ HTTP, JWT และ OAuth 2.0 ต้องเพิ่มเมื่อเขียนหัวข้อ 3.L
+TypeScript Handbook (REF-114) · Python documentation: `csv` (REF-115) · npm `ci` (REF-089) · RFC 9110 (REF-197) · RFC 7519 (REF-200) · RFC 6749 (REF-201)
 
 ---
 
@@ -1001,7 +1001,7 @@ Playwright docs: API testing (REF-104) · OWASP API Security Top 10 2023 (REF-00
 | 9.A | Trace viewer, screenshot, video, HTML report | M09 §7–8 | ✅ Ready |
 | 9.B | Debugging toolkit และรูปแบบอาการ | M17 §4 | ✅ Ready |
 | 9.C | Failure triage: product, test, environment | บทนี้ | 🆕 Drafted |
-| 9.D | Console logs และ network errors เป็นหลักฐาน | บทนี้ | 📝 To write (ระบุขอบเขตแล้ว) |
+| 9.D | Console logs และ network errors เป็นหลักฐาน | M17 §4 | ✅ Ready (เขียนแล้ว CL-057) |
 | 9.E | Retries และสถานะ flaky | บทนี้ + M17 §5 | 🆕 Drafted (AC-12) |
 | 9.F | Tags, annotations, projects, cross-browser | M10 §7–8, M19 §5 | ✅ Ready |
 | 9.G | Reporting ตามผู้อ่าน | M18 §4 | ✅ Ready |
@@ -1022,7 +1022,7 @@ Playwright docs: API testing (REF-104) · OWASP API Security Top 10 2023 (REF-00
 
 **9.E Retries** (REF-102) — เมื่อเปิด retry Playwright จำแนกผลเป็น *passed* (ผ่านตั้งแต่รอบแรก) · *flaky* (ล้มรอบแรก ผ่านเมื่อ retry) · *failed* (ล้มทุกรอบ) สถานะ flaky จึงเป็นข้อมูลที่ต้องรายงาน ไม่ใช่ผ่าน metric ที่ใช้ต่อใน Ch 16 คือ first-run pass rate ซึ่งนับเฉพาะ passed
 
-**9.D ขอบเขตที่ต้องเขียน** — การดัก console error, uncaught exception และ request ที่ล้มเหลวระหว่าง test เพื่อแนบเป็นหลักฐานหรือทำให้ test ล้ม · ต้องเขียนตัวอย่างโดยอ้าง API ของ Playwright ที่เปิดอ่านจริง (ยังไม่ตรวจในรอบนี้)
+**9.D หลักฐานจาก console และ network** (REF-217) — 404 และ 503 นับเป็นคำตอบที่ได้รับแล้ว จึงไม่เข้า event `requestfailed` ต้องตรวจ status จาก `response` เอง · นโยบาย "console error ทุกบรรทัดทำให้แดง" ทำให้ UI test ล้ม 29 จาก 51 โดยไม่มีบั๊กจริง จึงแยก "หลักฐาน" ออกจาก "เหตุให้ล้ม" · รายละเอียดและ fixture ที่รันได้อยู่ใน M17 §4
 
 **9.H Observability and diagnostics** (แนวปฏิบัติของหลักสูตร) — เป้าหมายคือวินิจฉัยได้จากรายงานโดยไม่ต้องรันซ้ำ: เก็บ trace เมื่อล้ม · ใส่ข้อความใน assertion ที่บอกบริบท (M15 §5) · แนบ response body เมื่อ status ไม่ตรง · บันทึกตัวระบุของข้อมูลที่ test สร้าง เพื่อค้นใน log ของ server · บันทึก seed ของข้อมูลสุ่ม (M16 §3)
 
@@ -1046,6 +1046,7 @@ Pipeline ตอนกลางคืนล้ม 14 test พร้อมกั�
 | 9.2 | **Failure triage drill ตาม Roadmap** — สร้าง failure สามแบบ: Bug Mode (product) · แก้ expected ให้ผิด (test) · chaos `failureRate` (environment) แล้วให้เพื่อนจำแนกจากรายงานอย่างเดียว | ใหม่ ใช้ความสามารถเดิมของ ShopLab |
 | 9.3 | Test Summary Report: พร้อมปล่อยหรือไม่ | M03 Lab 03.4 |
 | 9.4 | Review PR ของเพื่อนด้วย checklist | M20 Lab 20.3 |
+| 9.5 | เก็บ console และ network error เป็นหลักฐาน (ส่วนเสริม) | M17 Lab 17.4 |
 
 ### 9.7 Engineering Assignment & Deliverables
 
@@ -1084,7 +1085,7 @@ Robot Framework ใช้แนวคิด keyword-driven และขยาย
 | 10.B | ติดตั้งและรัน | M11 §2 + Ch 12 | ✅ Ready (แก้ AC-11 แล้ว CL-043) |
 | 10.C | โครงสร้างไฟล์และ syntax | M11 §3 | ✅ Ready |
 | 10.D | Variables และ priority | M11 §4 + บทนี้ | ✅ Ready (แก้ AC-05 แล้ว CL-043) |
-| 10.E | Standard libraries และ assertions | บทนี้ | 📝 To write (ระบุขอบเขตแล้ว) |
+| 10.E | Standard libraries และ assertions | M11 §10 | ✅ Ready (เขียนแล้ว CL-057) |
 | 10.F | Setup, teardown, tags | M11 §6, M12 §7 | ✅ Ready |
 | 10.G | Control structures: IF, FOR, WHILE, TRY | M11 §7 | ✅ Ready |
 | 10.H | Test templates เบื้องต้น | M12 §3 | ✅ Ready (ย้ายส่วนแนะนำมา) |
@@ -1103,7 +1104,7 @@ Robot Framework ใช้แนวคิด keyword-driven และขยาย
 
 เวอร์ชัน: syntax `VAR` เริ่มใน Robot Framework 7.0 · ชนิดตัวแปร `Secret` เริ่มใน 7.4 และ User Guide เตือนว่า Secret ไม่ได้ซ่อนหรือเข้ารหัสค่า (REF-106)
 
-**10.E ขอบเขตที่ต้องเขียน** — M11 สอน assertion ของ Browser library แต่ไม่ได้สอน library มาตรฐาน หัวข้อนี้ต้องครอบคลุม BuiltIn (กลุ่ม `Should …`, `Run Keyword And …`, `Log`), Collections, String, DateTime และ OperatingSystem พร้อมตัวอย่างที่รันได้ในชุด API ของ ShopLab (รายชื่อ library ยังไม่ตรวจกับเอกสารในรอบนี้)
+**10.E Standard libraries** (REF-211) — BuiltIn, Collections, String, DateTime และ OperatingSystem พร้อมตัวอย่างที่รันได้กับ API ของ ShopLab และจุดที่พลาดบ่อย 5 ข้อ อยู่ใน M11 §10
 
 ### 10.4 Design: Patterns, Anti-patterns & Best Practices
 
@@ -1125,6 +1126,7 @@ Tester ที่ไม่ถนัดโค้ดเขียน test case "ช�
 | 10.3 | Control flow ร่วมกับ API | M11 Lab 11.3 |
 | 10.4 | อ่าน log หาสาเหตุใน Bug Mode | M11 Lab 11.4 |
 | 10.5 | **Suites ตาม Roadmap: Login, Payment, Transaction Validation** | Login ทำได้ทันที · Payment และ Transaction ทำบน LoanLab (reference: `tests/robot/tests/loanlab/loanlab_acceptance.robot`) หรือใช้ checkout กับ order ของ ShopLab |
+| 10.6 | ตรวจไฟล์ CSV ด้วย standard library (ส่วนเสริม) | M11 Lab 11.5 |
 
 ### 10.7 Engineering Assignment & Deliverables
 
@@ -1161,10 +1163,10 @@ Robot Framework User Guide (REF-021, REF-106) · RFCP syllabus (REF-079) · Robo
 | 11.D | Data-driven: Test Template, DataDriver | M12 §3 | ✅ Ready (REF-087) |
 | 11.E | BDD และ embedded arguments | M12 §4 | ✅ Ready |
 | 11.F | Environment configuration | M11 §4, `variables.py` | ✅ Ready |
-| 11.G | Error handling | M11 §7 + บทนี้ | 📝 To write (ส่วน teardown) |
+| 11.G | Error handling | M11 §7, M12 §8 | ✅ Ready (เขียนแล้ว CL-057) |
 | 11.H | Listener API | M12 §6 + บทนี้ | ✅ Ready (แก้ AC-08 แล้ว CL-043) |
 | 11.I | Tag strategy | M12 §7 | ✅ Ready |
-| 11.J | Custom reporting | M11 §8, M18 §4 | 📝 To write |
+| 11.J | Custom reporting | M12 §10, M18 §4 | ✅ Ready (เขียนแล้ว CL-057) |
 
 ### 11.3 Concepts & Technical Deep Dive
 
@@ -1180,7 +1182,7 @@ def expected_outstanding(self, outstanding: float, payment: float = 0, full: boo
     ...
 ```
 
-เรียกด้วย `Expected Outstanding    10000    500` ได้ `float` ทั้งสองค่า แม้ลบ type hint ของ `payment` ออก ค่า `500` ก็ยังถูกแปลงตาม default value ที่เป็นตัวเลข ดังนั้นประโยค "เป็น string เสมอถ้าไม่มี type hint" ใน M12 จึงไม่ถูกทั้งหมด — เขียน type hint ให้ชัดดีกว่าพึ่งการแปลงโดยนัย
+เรียกด้วย `Expected Outstanding    10000    500` ได้ `float` ทั้งสองค่า แม้ลบ type hint ของ `payment` ออก ค่า `500` ก็ยังถูกแปลงตาม default value ที่เป็นตัวเลข ดังนั้นจะสรุปว่า "เป็น string เสมอถ้าไม่มี type hint" ไม่ได้ — เขียน type hint ให้ชัดดีกว่าพึ่งการแปลงโดยนัย
 
 Library scope (REF-107): `TEST` สร้าง instance ใหม่ทุก test case · `SUITE` ทุก suite · `GLOBAL` instance เดียวตลอดการรันและใช้ร่วมกันทุก test — library ที่เก็บ state จึงต้องเลือก scope ให้ตรงกับการแยกข้อมูลที่ต้องการ · decorator `@library` ปิดการค้นหา keyword อัตโนมัติเป็นค่าเริ่มต้น
 
@@ -1194,7 +1196,7 @@ class NotifyOnFailure:
             notify(f"{result.full_name}: {result.message}")
 ```
 
-**11.G และ 11.J ขอบเขตที่ต้องเขียน** — พฤติกรรมของ teardown เมื่อ test ล้ม, การคาดหวัง error โดยตั้งใจ และการปรับแต่งผลลัพธ์หลังรัน (rebot, การรวมผลหลายรอบ, การส่งผลเข้า test management) · ต้องอ้าง User Guide ส่วนที่ยังไม่ได้เปิดอ่าน
+**11.G Error handling และ 11.J Custom reporting** (REF-212, REF-215) — กฎของ teardown, การคาดหวัง error โดยไม่กลบบั๊ก และ Lab ทายผลก่อนรันอยู่ใน M12 §8 · การเลือกจุดดึงข้อมูล (listener, pre-Rebot modifier, ส่งออกจาก `output.xml`) และเครื่องมือสองตัวที่รันได้อยู่ใน M12 §10
 
 ### 11.4 Design: Patterns, Anti-patterns & Best Practices
 
@@ -1221,6 +1223,8 @@ class NotifyOnFailure:
 | 11.3 | BDD suite | M12 Lab 12.3 |
 | 11.4 | **Refactor ตาม Roadmap** — นำ suite จาก Ch 10 มาแยก scenario, reusable keywords, test data และ configuration | ใหม่ (ต่อจาก Lab 10.5) |
 | 11.5 | **Argument conversion experiment** — เขียน keyword ที่ log ชนิดของ argument แล้วเรียกด้วยค่าตรง ตัวแปร มีและไม่มี type hint บันทึกผลเทียบกับหัวข้อ 11.C | ใหม่ |
+| 11.6 | ทายผลก่อนรัน: error และ teardown (ส่วนเสริม) | M12 Lab 12.5 |
+| 11.7 | ผลต่อ requirement (ส่วนเสริม) | M12 Lab 12.7 |
 
 ### 11.7 Engineering Assignment & Deliverables
 
@@ -1255,7 +1259,7 @@ Robot Framework User Guide: Creating test libraries (REF-107) · DataDriver READ
 | 12.C | Browser, Context, Page | M11 §5–6 | ✅ Ready |
 | 12.D | Selector strategy | M11 §5, M07 §2 | ✅ Ready |
 | 12.E | Keywords และ assertion operators | M11 §5 | ✅ Ready |
-| 12.F | Session management | `tests/robot/resources/common.resource` | 📝 To write (มีโค้ด ยังไม่มีคำอธิบาย) |
+| 12.F | Session management | M12 §9 | ✅ Ready (เขียนแล้ว CL-057) |
 | 12.G | Reusable UI keywords | M12 §1 | ✅ Ready |
 | 12.H | Debugging, screenshots, tracing | M17 §4 | ✅ Ready |
 
@@ -1282,7 +1286,7 @@ Robot Framework → Browser (Python) → gRPC → Node.js + Playwright → brows
 
 รองรับ Python 3.11 ขึ้นไปทั้งสองทาง · ทางแรกยังไม่ได้ทดลองบนเครื่องของหลักสูตร
 
-**12.F ขอบเขตที่ต้องเขียน** — อธิบายสิ่งที่ `common.resource` ทำอยู่แล้ว: login ผ่าน API แล้วเพิ่ม cookie เข้า context, การเปิด context ใหม่ต่อ test และทางเลือกในการเก็บ storage state
+**12.F Session management** (REF-213, REF-214) — ชั้น browser, context, page · login 3 แบบพร้อมเวลาที่วัดได้ · กฎ 4 ข้อของไฟล์ storage state อยู่ใน M12 §9 · ตัวอย่างรันได้ที่ `tests/robot/tests/ui/06_session.robot`
 
 ### 12.4 Design: Patterns, Anti-patterns & Best Practices
 
@@ -1303,6 +1307,7 @@ Job ของ Robot Framework บน CI ล้มรอบแรกและผ�
 | 12.2 | Elements Lab ด้วย Browser library | `05_elements_lab.robot` |
 | 12.3 | **Business keywords** — เขียน flow สั่งซื้อเป็น keyword ที่ผู้ไม่เขียนโค้ดอ่านเข้าใจ โดย test case ไม่มี selector | M12 Lab 12.3 |
 | 12.4 | **Banking Web Application ตาม Roadmap** | พร้อมทำบน LoanLab · reference: `tests/robot/tests/loanlab/loanlab_acceptance.robot` (acceptance test แบบ BDD ผ่าน UI และ test ระดับ API) |
+| 12.5 | สองผู้ใช้ใน test เดียว และเวลา login 3 แบบ (ส่วนเสริม) | M12 Lab 12.6 |
 
 ### 12.7 Engineering Assignment & Deliverables
 
@@ -1334,8 +1339,8 @@ Robot Framework Browser: How Browser works และ README (REF-109) · Browser
 |---|---|---|---|
 | 13.A | RequestsLibrary: session, method, status | M13 §5 | ✅ Ready |
 | 13.B | Authentication และ service keywords | M13 §5, `shoplab_api.resource` | ✅ Ready |
-| 13.C | JSON validation | — | 📝 To write (ยังไม่มีใน reference suite) |
-| 13.D | Data-driven API testing | M12 §3 | 📝 To write (ตัวอย่างเดิมเป็น UI) |
+| 13.C | JSON validation | M13 §8 | ✅ Ready (เขียนแล้ว CL-057) |
+| 13.D | Data-driven API testing | M13 §9, M12 §3 | ✅ Ready (เขียนแล้ว CL-057) |
 | 13.E | Database testing | M14 §4 | ✅ Ready |
 | 13.F | Pabot: processes, ระดับการแบ่ง, PabotLib | M12 §5 | ✅ Ready (REF-023) |
 | 13.G | Test data isolation เมื่อรันขนาน | M12 §5, M16 §2 | ✅ Ready (ลงลึกใน Ch 14) |
@@ -1349,7 +1354,7 @@ Robot Framework Browser: How Browser works และ README (REF-109) · Browser
 
 **ข้อสังเกตเชิงลำดับการเรียน:** บทนี้ให้ผู้เรียน **พบ** ปัญหา shared state ด้วยการทดลอง (ตาม workshop ของ Roadmap) ส่วนวิธีออกแบบข้อมูลอย่างเป็นระบบอยู่ใน Ch 14 — เป็นการเรียนจากปัญหาไปสู่หลักการ สอดคล้องกับหลัก "Isolation Before Parallelization" ที่ว่าต้องแก้ isolation ก่อนเพิ่มจำนวน process ในงานจริง
 
-**13.C และ 13.D ขอบเขตที่ต้องเขียน** — การตรวจ schema ของ response ในชุด Robot Framework และ template ที่ขับ API test จากตารางข้อมูล · ต้องเพิ่มตัวอย่างที่รันได้ใน `tests/robot/tests/api/` ก่อนเขียนบทเรียน
+**13.C JSON validation และ 13.D Data-driven API** (REF-216) — ตรวจ response ทั้งก้อนกับสัญญาใน `/api/openapi.json` และรันตารางกฎราคา 11 กฎที่ชั้น API อยู่ใน M13 §8–9 · ใน Bug Mode contract test ผ่านทั้ง 4 ตัวขณะที่ test ของราคาล้ม 5 จาก 11 จึงใช้แทนกันไม่ได้
 
 ### 13.4 Design: Patterns, Anti-patterns & Best Practices
 
@@ -1369,7 +1374,7 @@ Robot Framework Browser: How Browser works และ README (REF-109) · Browser
 | 13.1 | API suite ของ reviews: 201, 400, 401, 404 | M13 Lab 13.3 |
 | 13.2 | DB verification suite | M14 Lab 14.2 |
 | 13.3 | **Sequential กับ parallel ตาม Roadmap** — รันด้วย 1, 2, 4, 8 processes บันทึกเวลา แล้วลบ `RESET_DATA:False` และวิเคราะห์สิ่งที่เกิด | M12 Lab 12.4 |
-| 13.4 | Data-driven API suite | 📝 รอหัวข้อ 13.D |
+| 13.4 | Data-driven API suite: ตารางเดียวกับ UI พร้อมตรวจ schema | M13 Lab 13.5 |
 
 ### 13.7 Engineering Assignment & Deliverables
 
@@ -1473,12 +1478,12 @@ Playwright Clock (REF-093) · Playwright Best Practices หัวข้อ testi
 | 15.A | Git workflow และ branch protection | M06 §2 | ✅ Ready |
 | 15.B | Pipeline architecture และ execution strategy | M18 §1 + แผนภาพของ Roadmap | ✅ Ready |
 | 15.C | GitHub Actions | M18 §2 | ✅ Ready |
-| 15.D | GitLab CI | M18 §2 (ตารางเทียบ) + บทนี้ | 📝 To write (pipeline ตัวอย่าง) |
+| 15.D | GitLab CI | M18 §7 | ✅ Ready (เขียนแล้ว CL-057) |
 | 15.E | Secrets management | M15 §6, M06 + บทนี้ | 🆕 Drafted |
 | 15.F | Parallelism และ sharding | M18 §3 + บทนี้ | ✅ Ready (แก้ AC-10 แล้ว CL-043) |
 | 15.G | Caching | M18 §5 + บทนี้ | ✅ Ready (แก้ AC-09 แล้ว CL-043) |
 | 15.H | Artifacts และ automated reporting | M18 §2, §4 | ✅ Ready |
-| 15.I | Docker fundamentals | M16 §6, M18 §5 | 📝 To write · ยังไม่เคยรันจริง |
+| 15.I | Docker fundamentals | M18 §8, M16 §6 | ✅ Ready (เขียนแล้ว CL-057) |
 | 15.J | Quality gates | M18 §6 | ✅ Ready |
 
 ### 15.3 Concepts & Technical Deep Dive
@@ -1491,9 +1496,9 @@ Playwright Clock (REF-093) · Playwright Best Practices หัวข้อ testi
 
 **15.E Secrets** — เอกสาร GitHub ระบุว่า secrets สร้างได้สามระดับ (repository, environment, organization) และ **ไม่ถูกส่งให้ workflow ที่ถูกเรียกจาก repository ที่ fork มา** ยกเว้น `GITHUB_TOKEN` (REF-116) ผลต่อการออกแบบ: test ที่ต้องใช้ secret จะล้มใน pull request จาก fork จึงต้องแยกชุดที่ไม่ต้องใช้ secret ไว้สำหรับกรณีนั้น
 
-**15.D GitLab CI** — `artifacts:reports:junit` เก็บไฟล์ JUnit XML และแสดงผลในแผง Test summary ของ merge request กับแท็บ Tests ของ pipeline (REF-117) ซึ่งรับผลจาก Playwright, Robot Framework (`--xunit`) และ Newman ได้ผ่านรูปแบบเดียว · pipeline ตัวอย่างเต็มยังต้องเขียนและรันจริง
+**15.D GitLab CI** (REF-117, REF-218) — `.gitlab-ci.yml` ที่รันได้จริงและคำอธิบายอยู่ใน M18 §7 · `artifacts:reports:junit` แสดงผลใน merge request และรับได้จาก Playwright, Robot Framework (`--xunit`) และ Newman · รันผ่าน gitlab-ci-local ทั้งแบบเขียวและแดงแล้ว **ยังไม่ได้รันบน GitLab จริง** และงาน `build-image` ยังไม่ได้ลอง
 
-**15.I ขอบเขตที่ต้องเขียน** — image กับ container, layer และ cache ของ build, port, volume, environment variable, เครือข่ายระหว่าง container และ compose · image ของ Playwright ต้องตรึง tag ให้ตรงกับเวอร์ชันของโครงการ (REF-091) · เนื้อหาส่วนนี้ต้องผ่านการรันจริงก่อนเผยแพร่ เพราะเครื่องที่ใช้สร้างหลักสูตรยังไม่มี Docker
+**15.I Docker fundamentals** (REF-221 ถึง REF-224) — image, layer, cache, port, network, volume และ healthcheck พร้อมผลที่วัดจริงกับ ShopLab อยู่ใน M18 §8 · image ของ Playwright ต้องตรึง tag ให้ตรงกับเวอร์ชันของโครงการ (REF-091)
 
 ### 15.4 Design: Patterns, Anti-patterns & Best Practices
 
@@ -1516,6 +1521,8 @@ Pull request จากผู้ร่วมพัฒนาภายนอกล�
 | 15.3 | Sharding และการรวมรายงาน | M18 Lab 18.3 |
 | 15.4 | Allure (ทางเลือก) | M18 Lab 18.4 |
 | 15.5 | **Worker experiment** — รัน suite ใน CI ด้วย 1 worker, 2 workers และ 2 shards × 1 worker อย่างละ 5 รอบ บันทึกเวลาและ first-run pass rate แล้วเขียน ADR | ใหม่ |
+| 15.6 | ย้าย pipeline ไป GitLab (ส่วนเสริม) | M18 Lab 18.5 |
+| 15.7 | Docker ลงมือพัง (ส่วนเสริม) | M18 Lab 18.6 |
 
 ### 15.7 Engineering Assignment & Deliverables
 
@@ -1696,7 +1703,7 @@ Roadmap รวมสองด้านไว้ใน Chapter 15 — Part นี
 | 18.B | Prompt สำหรับงานทดสอบ | M21 §2 | ✅ Ready |
 | 18.C | วิธีตรวจผลลัพธ์จาก AI 6 ข้อ | รายการของ Roadmap + M21 §6 | ✅ Ready |
 | 18.D | AI agents และ browser automation | M21 §3 | ✅ Ready (REF-072) |
-| 18.E | Self-healing และ AI visual testing | M21 §4 | ✅ Ready (REF-084 — ข้อมูลจากผู้ผลิต) |
+| 18.E | Self-healing และ AI visual testing | M21 §4 | ✅ Ready (REF-084 ข้อมูลจากผู้ผลิต · REF-191, REF-192 งานวิจัย) |
 | 18.F | AI Engineering Mindset 5 ข้อ | Roadmap Ch 15 ส่วน C | ✅ Ready |
 | 18.G | นโยบายของทีม และข้อควรระวังสำหรับงาน Banking | M21 §6 + Roadmap | ✅ Ready |
 
@@ -1740,7 +1747,7 @@ ISTQB CT-GenAI Syllabus v1.1 (REF-113) · Playwright Test Agents (REF-072)
 
 ## Chapter 19 — Testing AI-based Applications
 
-> Roadmap Ch 15 ส่วน B · แหล่งเนื้อหา: [M21](modules/M21-ai-assisted-testing.md) §5 (4 bullet) — **เนื้อหาเกือบทั้งหมดเป็นของใหม่** · 8 ชม. · ⛔ แบบฝึกภาคปฏิบัติต้องมีระบบที่มี LLM ซึ่งยังไม่มีใน repository
+> Roadmap Ch 15 ส่วน B · แหล่งเนื้อหา: [M21b](modules/M21b-testing-ai-applications.md) (บทเรียนเต็ม), [M21](modules/M21-ai-assisted-testing.md) §5 (ภาพรวม) · 8 ชม. · ระบบฝึก: ผู้ช่วย LoanLab ใช้**โมเดลจำลอง** ([REQUIREMENTS-ASSISTANT.md](../practice-app/REQUIREMENTS-ASSISTANT.md)) จึงฝึกวิธีทดสอบได้ แต่ไม่แสดงพฤติกรรมของ LLM จริง
 
 ### 19.1 Learning Objectives
 
@@ -1755,16 +1762,16 @@ ISTQB CT-GenAI Syllabus v1.1 (REF-113) · Playwright Test Agents (REF-072)
 
 | # | Subchapter | แหล่งเนื้อหา | สถานะ |
 |---|---|---|---|
-| 19.A | LLM testing และ non-deterministic testing: จาก exact match สู่ property และ rubric | M21 §5 + บทนี้ | 🆕 Drafted |
-| 19.B | Golden test dataset และ evaluation set | บทนี้ | 🆕 Drafted |
-| 19.C | AI output validation และ model evaluation | บทนี้ | 🆕 Drafted (ระดับแนวคิด) |
-| 19.D | AI security testing ตาม OWASP Top 10 for LLM Applications | บทนี้ | 🆕 Drafted |
-| 19.E | Prompt testing และ prompt regression | บทนี้ | 📝 To write |
-| 19.F | Hallucination testing | บทนี้ | 🆕 Drafted |
-| 19.G | RAG testing | บทนี้ | 🆕 Drafted |
-| 19.H | Human-in-the-loop | บทนี้ | 🆕 Drafted |
-| 19.I | Privacy, data governance และ NIST AI RMF | บทนี้ | 🆕 Drafted |
-| 19.J | เครื่องมือ evaluation | — | 📝 To write (ยังไม่ได้ตรวจเครื่องมือใด จึงไม่ระบุชื่อ) |
+| 19.A | LLM testing และ non-deterministic testing: จาก exact match สู่ property และ rubric | M21b §2 | ✅ Ready |
+| 19.B | Golden test dataset และ evaluation set | M21b §3 | ✅ Ready |
+| 19.C | AI output validation และ model evaluation | M21b §2, §6 | ✅ Ready |
+| 19.D | AI security testing ตาม OWASP Top 10 for LLM Applications | M21b §4 | ✅ Ready |
+| 19.E | Prompt testing และ prompt regression | M21b §7 | ✅ Ready |
+| 19.F | Hallucination testing | M21b §5 | ✅ Ready |
+| 19.G | RAG testing | M21b §8 | ✅ Ready |
+| 19.H | Human-in-the-loop | M21b §10 | ✅ Ready |
+| 19.I | Privacy, data governance และ NIST AI RMF | M21b §10 | ✅ Ready |
+| 19.J | เครื่องมือ evaluation | M21b §9 | ✅ Ready |
 
 ### 19.3 Concepts & Technical Deep Dive
 
@@ -1830,10 +1837,11 @@ ISTQB CT-GenAI Syllabus v1.1 (REF-113) · Playwright Test Agents (REF-072)
 
 | Lab | งาน | สถานะ |
 |---|---|---|
-| 19.1 | **Evaluation design** — ออกแบบ golden dataset 30 กรณีสำหรับ Banking AI Assistant ครอบคลุมเป้าหมาย 5 ข้อของ Roadmap ระบุ property, rubric และแหล่งของคำตอบที่ถูกต่อกรณี | ทำบนกระดาษได้ทันที |
-| 19.2 | **Threat-based test design** — เขียน test idea อย่างน้อยสองข้อต่อความเสี่ยง LLM01, LLM02, LLM06, LLM09 | ทำบนกระดาษได้ทันที |
-| 19.3 | รัน evaluation set กับระบบจริง และคำนวณอัตราผ่านต่อหมวด | ⛔ Blocked — ต้องมีระบบที่มี LLM และเครื่องมือ evaluation ที่ผ่านการตรวจ |
-| 19.4 | แยกวัด retrieval กับ generation ของระบบ RAG | ⛔ Blocked |
+| 19.1 | **Evaluation design** — ออกแบบ golden dataset 30 กรณีสำหรับ Banking AI Assistant ครอบคลุมเป้าหมาย 5 ข้อของ Roadmap ระบุ property, rubric และแหล่งของคำตอบที่ถูกต่อกรณี | M21b Lab 21b.1 |
+| 19.2 | **Threat-based test design** — เขียน test idea อย่างน้อยสองข้อต่อความเสี่ยง LLM01, LLM02, LLM06, LLM09 | M21b Lab 21b.2 |
+| 19.3 | รัน evaluation set กับผู้ช่วย LoanLab และคำนวณอัตราผ่านต่อหมวด พร้อมช่วงเชื่อมั่น | M21b Lab 21b.3 |
+| 19.4 | แยกวัด retrieval กับ generation ของระบบ RAG | M21b Lab 21b.5 |
+| 19.5 | Prompt regression ระหว่าง prompt สอง version | M21b Lab 21b.4 |
 
 ### 19.7 Engineering Assignment & Deliverables
 
@@ -1868,7 +1876,7 @@ OWASP Top 10 for LLM Applications 2025 (REF-110) · NIST AI RMF 1.0 และ AI
 | 20.A | Capstone brief และขอบเขต (ShopLab) | M22 §1 | ✅ Ready |
 | 20.B | ขอบเขต Banking 7 modules | ตารางของ Roadmap + Appendix A + [`practice-app/REQUIREMENTS-LOANLAB.md`](../practice-app/REQUIREMENTS-LOANLAB.md) | 🆕 Drafted — LoanLab v1 ครอบคลุมทั้ง 7 modules และวัด detection rate ได้ด้วย `tools/grade_suite.py --bugs loanlab` |
 | 20.C | Rubric 100 คะแนน และวิธีวัด detection rate | M22 §2 | ✅ Ready (ปรับในหัวข้อ 20.3) |
-| 20.D | Final exam | M22 §3 | 📝 To write (คลังข้อสอบ 60 ข้อ ค้างจาก backlog) |
+| 20.D | Final exam | M22 §3 · คลัง 96 ข้อ | ✅ Ready (เขียนแล้ว CL-057) |
 | 20.E | Presentation และ defense | M22 §4 | ✅ Ready |
 | 20.F | Test maturity และการปรับปรุงทีม | M20 §5 | ✅ Ready (ชื่อระดับ TMMi ยังอ้างจากแหล่งรอง — REF-082) |
 | 20.G | Leadership และการสื่อสาร | M20 §6 | ✅ Ready |
@@ -2040,6 +2048,7 @@ Forsgren, Humble และ Kim, *Accelerate* (REF-046) · Crispin และ Greg
 | M19 Non-functional Testing | Ch 17 |
 | M20 Quality Strategy & Leadership | Ch 1 (§1–2), Ch 16 (§3), Ch 9 (§4), Ch 20 (§5–6) |
 | M21 AI-Assisted Testing | Ch 18, Ch 19 (§5) |
+| M21b Testing AI-based Applications | Ch 19 |
 | M22 Capstone & Career | Ch 20 |
 
 ไฟล์ module ยังอยู่ที่เดิมและใช้เลขเดิม การเปลี่ยนชื่อไฟล์ให้ตรงเลขบทใหม่เป็นงานแยก (ข้อเสนอ P2-3 ในรายงาน audit) เพราะกระทบลิงก์ทั้ง repository
@@ -2120,9 +2129,9 @@ Forsgren, Humble และ Kim, *Accelerate* (REF-046) · Crispin และ Greg
 | # | รายการ | ผลต่อหลักสูตร |
 |---|---|---|
 | 1 | LoanLab v1 สร้างแล้ว (2026-11-14) แต่ยังไม่ได้ทดลองกับผู้เรียน · ไม่มีหน้า Transfer โดยตั้งใจ (Lab 6.4 ใช้หน้า Back Office แทน — เพิ่มได้ภายหลังถ้าขยาย LoanLab ไปมีบัญชีเงินฝาก) · reference tests ของ LoanLab อยู่ใน CI แล้ว (2026-11-17) · Appendix A คงเป็นฉบับร่างโดยตั้งใจ จึงมีบางข้อต่างจาก requirement ฉบับยืนยัน | Lab 6.4, Lab 2.6 |
-| 2 | ไม่มีระบบที่มี LLM และยังไม่ได้ตรวจเครื่องมือ evaluation | Lab 19.3, 19.4 |
-| 3 | หัวข้อ 📝 To write: 3.G, 3.H, 3.L, 3.M, 9.D, 10.E, 11.G, 11.J, 12.F, 13.C, 13.D, 15.D, 15.I, 19.E, 19.J, 20.D | ต้องเขียนโดยอ้างเอกสารที่เปิดอ่านจริง |
+| 2 | ผู้ช่วย LoanLab ใช้โมเดลจำลอง (สร้าง 2027-01-01) ยังไม่มีแบบฝึกกับ LLM จริง | Ch 19: latency, ค่าใช้จ่าย และอัตราผิดจริงยังฝึกไม่ได้ |
+| 3 | ~~หัวข้อ 📝 To write 10 หัวข้อสุดท้าย~~ เขียนครบแล้ว (CL-057) | — |
 | 4 | ~~รายการ ✏️ Fix 14 ข้อยังไม่ได้แก้ในไฟล์ module~~ แก้ครบแล้ว (AC-14: CL-037, CL-038 · AC-01..AC-13: CL-043) | — |
-| 5 | Docker และ k6 ยังไม่เคยรันจริง | Ch 15 ส่วน Docker, Ch 17 ส่วน performance |
+| 5 | k6 ยังไม่เคยรันจริง · Docker รันแล้ว (CL-057) แต่ `.gitlab-ci.yml` ยังไม่เคยรันบน GitLab จริง | Ch 17 ส่วน performance, Ch 15 ส่วน GitLab |
 | 6 | ชั่วโมงเรียนเป็นการประมาณ | ต้องทดลองสอน |
 | 7 | หนังสือทุกเล่มตรวจเฉพาะบรรณานุกรม | คำแนะนำการอ่านอิงจากชื่อเสียงและขอบเขตที่ผู้พิมพ์ระบุ |

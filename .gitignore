@@ -35,3 +35,9 @@ tests/robot-step-by-step/**/playwright-log.txt
 
 # real names of the source project, used by sanitize_handbooks.py — never commit
 4. script folder/local/
+
+# gitlab-ci-local (Module 18 §7) state and the caches of .gitlab-ci.yml
+.gitlab-ci-local/
+.npm/
+.pip/
+newman.xml

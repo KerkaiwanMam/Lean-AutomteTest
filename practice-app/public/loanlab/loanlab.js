@@ -26,6 +26,7 @@ window.LL = (() => {
           <nav aria-label="Main">
             ${link('/loanlab/', 'Accounts', 'accounts')}
             ${user && user.role === 'admin' ? link('/loanlab/officer', 'Back Office', 'officer') : ''}
+            ${user && user.role !== 'admin' ? link('/loanlab/assistant', 'Assistant', 'assistant') : ''}
             ${link('/api-docs', 'API Docs', 'api')}
             ${link('/', 'ShopLab', 'shoplab')}
           </nav>

@@ -5,8 +5,8 @@ suite ชุดนี้เขียนให้ **ผ่านและเป�
 
 | โฟลเดอร์ | ทดสอบอะไร | เครื่องมือ |
 |---|---|---|
-| `ui/` | login, catalog, cart/pricing, checkout (BDD), Elements Lab | Browser library |
-| `api/` | products, orders | RequestsLibrary |
+| `ui/` | login, catalog, cart/pricing, checkout (BDD), Elements Lab, session (M12 §9) | Browser library |
+| `api/` | products, orders · ตารางราคา 11 กฎ และ contract (M13 §8–9) · standard library (M11 §10) | RequestsLibrary, `jsonschema` |
 | `db/` | ตรวจฐานข้อมูลหลังทำรายการ | DatabaseLibrary |
 | `loanlab/` | LoanLab: ชำระ, reverse, EOD (acceptance) | Browser + RequestsLibrary |
 | `legacy/` | login ด้วย SeleniumLibrary (เทียบกับ Browser library) | SeleniumLibrary — ใช้ `--exclude legacy` ใน CI |

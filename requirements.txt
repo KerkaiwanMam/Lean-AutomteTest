@@ -5,5 +5,7 @@ robotframework-requests>=0.9.7
 robotframework-databaselibrary>=2.0
 robotframework-pabot>=4.0
 robotframework-seleniumlibrary>=6.7
+# contract checks: tests/robot/libraries/ContractLibrary.py (Module 13 §8)
+jsonschema>=4.23
 # Optional — Lab 12.2 (data-driven tests from CSV)
 # robotframework-datadriver>=1.11

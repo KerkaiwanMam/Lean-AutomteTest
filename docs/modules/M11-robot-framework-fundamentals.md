@@ -9,6 +9,7 @@
 4. ใช้ **Setup/Teardown**, **Tags**, **Documentation**, **resource files**
 5. ใช้ control structures: `IF/ELSE`, `FOR`, `WHILE`, `TRY/EXCEPT`, `VAR`
 6. อ่าน **log.html / report.html / output.xml** เพื่อ debug
+7. เลือกใช้ **standard library** ที่ติดมากับ Robot Framework ก่อนเขียน Python เอง
 
 ---
 
@@ -141,6 +142,42 @@ robot --rerunfailed results/output.xml --output rerun.xml tests     # รัน�
 ดู `tests/robot/tests/legacy/selenium_login.robot` — ต่างจาก Browser library ตรงที่ต้อง `Wait Until Element Is Visible` เอง, ไม่มี assertion operators ในตัว, ใช้ WebDriver
 **การย้ายจาก Selenium → Browser:** ทำทีละ suite, สร้าง keyword ชื่อเดิมใน resource ใหม่ (adapter) เพื่อไม่ต้องแก้ test case
 
+## 📖 10. Standard library — ของที่มีอยู่แล้ว
+งานเล็ก ๆ อย่างตัดข้อความ เทียบ list หรือบวกวันที่ ไม่ต้องติดตั้งอะไรเพิ่ม Robot Framework มี library มาให้ในตัว (REF-211) `BuiltIn` ใช้ได้ทันที ตัวอื่นต้องเขียน `Library    <ชื่อ>` ก่อน
+
+| Library | ใช้เมื่อ | Keyword ที่ใช้บ่อย |
+|---|---|---|
+| `BuiltIn` | ตรวจค่า แปลงชนิด ควบคุมการรัน | `Should Be Equal`, `Should Be Equal As Integers`, `Should Match Regexp`, `Evaluate`, `Wait Until Keyword Succeeds`, `Skip If` |
+| `Collections` | เทียบ list และ dictionary ทั้งก้อน | `Lists Should Be Equal`, `Dictionary Should Contain Sub Dictionary`, `Dictionary Should Contain Key` |
+| `String` | ตัดและค้นข้อความ | `Split String`, `Get Line`, `Get Lines Matching Regexp`, `Generate Random String` |
+| `DateTime` | แปลงและคำนวณเวลา | `Get Current Date`, `Convert Date`, `Add Time To Date`, `Subtract Date From Date` |
+| `OperatingSystem` | ไฟล์และโฟลเดอร์ | `Create File`, `Get File`, `File Should Exist`, `Join Path`, `Get Environment Variable` |
+| `Process`, `XML` | รันโปรแกรมอื่น, อ่าน XML | `Run Process`, `Parse XML`, `Element Text Should Be` |
+
+ดู keyword ทั้งหมดของ library ใดก็ได้โดยไม่ต้องต่อเน็ต: `libdoc Collections list` หรือ `libdoc Collections collections.html`
+
+**ตัวอย่างจริง:** [`tests/api/standard_libraries_api.robot`](../../tests/robot/tests/api/standard_libraries_api.robot) มี 4 test ที่ใช้ library เหล่านี้ตรวจ API ของ ShopLab ข้างล่างคือส่วนที่ตรวจว่าวันที่ในเลข order ตรงกับเวลาที่สร้าง
+```robotframework
+${prefix}    ${date_part}    ${running_no}=    Split String    ${order_no}    -
+${created}=    Convert Date    ${order.json()}[createdAt]    datetime    date_format=%Y-%m-%dT%H:%M:%S.%fZ
+Should Be Equal    ${date_part}    ${created.strftime('%Y%m%d')}
+${now}=    Get Current Date    UTC    result_format=datetime
+${age}=    Subtract Date From Date    ${now}    ${created}
+Should Be True    -5 < ${age} < 60
+```
+สองบรรทัดท้ายตรวจเป็น **ช่วงเวลา** ไม่ใช่ตรวจว่าเท่ากัน เพราะนาฬิกาสองเรือนไม่เคยอ่านได้มิลลิวินาทีเดียวกัน
+
+**5 จุดที่พลาดบ่อย** (ลองบน Robot Framework 7.5.1 แล้ว)
+| เขียนแบบนี้ | ได้ผลอย่างไร | ควรเขียน |
+|---|---|---|
+| `Should Be Equal    1    ${1}` | ล้ม: `1 (string) != 1 (integer)` | `Should Be Equal As Integers` หรือระบุ `type=` |
+| `Lists Should Be Equal` กับข้อมูลที่ไม่รับประกันลำดับ | ล้มแม้สมาชิกครบ | เพิ่ม `ignore_order=True` ถ้า requirement ไม่ได้กำหนดลำดับ |
+| `GET On Session    shoplab    /api/products?page=0&sort=cheap` | error ว่าไม่มี argument `url` เพราะ Robot อ่านข้อความก่อน `=` เป็นชื่อ argument | ส่ง query ผ่าน `params=` หรือเขียน `url=` นำหน้า |
+| `Get File` กับ CSV ที่ export ให้ Excel | ตัวอักษรแรกมี BOM ที่มองไม่เห็น หัวตารางจึงไม่เท่ากับ `sku` | `encoding=UTF-8-SIG` |
+| `Get Current Date` เทียบกับเวลาจาก API | ต่างกันตาม time zone ของเครื่องที่รัน | `Get Current Date    UTC` |
+
+**เมื่อไรควรเลิกใช้:** ถ้าต้องเรียก `Evaluate` ซ้อนกันหลายชั้น หรือ keyword เริ่มยาวกว่าโค้ด Python ที่ทำงานเดียวกัน ให้ย้ายไปเป็น Python library (M12 §2) แล้วเขียน unit test ให้มัน
+
 ---
 
 ## 🧪 Lab 11.1 — Suite แรก (60 นาที)
@@ -155,6 +192,15 @@ robot --rerunfailed results/output.xml --output rerun.xml tests     # รัน�
 ## 🧪 Lab 11.4 — อ่าน log (20 นาที)
 เปิด Bug Mode รัน `03_cart_pricing.robot` แล้วใช้ `log.html` หาว่า R4 fail เพราะค่าอะไรต่างกัน (ดู screenshot ที่ฝังไว้)
 
+## 🧪 Lab 11.5 — ตรวจไฟล์ CSV ด้วย standard library (ส่วนเสริม ~40 นาที)
+API `GET /api/admin/products/export.csv` ส่งรายการสินค้าเป็น CSV เขียน suite `export_api.robot` ที่ตรวจไฟล์นี้ โดย **ห้ามเขียน Python library ใหม่**
+1. บันทึกไฟล์ไว้ใน `${OUTPUT_DIR}` เพื่อเก็บเป็นหลักฐาน แล้วอ่านกลับมาตรวจ
+2. ตรวจหัวตาราง และตรวจว่า SKU ไม่ซ้ำกัน (`Collections`)
+3. เทียบ SKU ทั้งหมดในไฟล์กับ SKU จาก `GET /api/products` ที่อ่านครบทุกหน้า โดยไม่สนลำดับ
+4. ทำให้ test ล้มหนึ่งครั้ง (เช่น ลบ SKU ออกจาก list ก่อนเทียบ) แล้วดูว่าข้อความ error บอกได้ไหมว่า SKU ไหนหายไป
+
+**ส่งมอบ:** `export_api.robot` และข้อความ error จากข้อ 4
+
 ---
 
 ## ✅ Check Your Understanding
@@ -163,6 +209,8 @@ robot --rerunfailed results/output.xml --output rerun.xml tests     # รัน�
 3. `[Teardown]` ทำงานเมื่อ test fail หรือไม่?
 4. `Get Text    sel    ==    x` ต่างจาก `${t}= Get Text sel` + `Should Be Equal ${t} x` อย่างไร?
 5. ลำดับความสำคัญของตัวแปรจาก command line vs Variables section?
+6. `Should Be Equal    ${resp.json()}[total]    28` ล้ม ทั้งที่ API ตอบ 28 เพราะอะไร?
+7. เขียน `GET On Session    shoplab    /api/products?sort=price_asc` แล้ว Robot บอกว่าไม่มี argument `url` แก้อย่างไร?
 
 <details><summary>เฉลย</summary>
 
@@ -171,6 +219,8 @@ robot --rerunfailed results/output.xml --output rerun.xml tests     # รัน�
 3. ทำงานเสมอ — จึงใช้สำหรับ cleanup
 4. แบบแรก **retry** จนตรงหรือ timeout (assertion engine) · แบบหลังอ่านครั้งเดียว อาจ flaky
 5. command line ชนะ
+6. ค่าจาก JSON เป็น integer ส่วน `28` ที่พิมพ์ใน `.robot` เป็น string ใช้ `Should Be Equal As Integers` หรือเขียน `${28}`
+7. Robot เห็น `=` จึงตีความข้อความข้างหน้าเป็นชื่อ argument ให้ส่ง `params=sort=price_asc` หรือส่ง dictionary ผ่าน `params=`
 </details>
 
 > 🪜 เพิ่งเริ่ม Robot Framework? ทำ [Robot Framework ทีละขั้น](../robot-step-by-step/README.md) ก่อนหรือคู่กับโมดูลนี้ — 9 บทที่สอนพิมพ์ รัน อ่านผล และแบ่งไฟล์/โฟลเดอร์ทีละขั้น จากไฟล์เดียวจนเป็นโปรเจกต์ `tests/` + `resources/pages/` + `libraries/`
@@ -183,6 +233,7 @@ robot --rerunfailed results/output.xml --output rerun.xml tests     # รัน�
 - [ ] ใช้ resource files แยก locator ออกจาก test
 - [ ] ใช้ IF/FOR/TRY และ setup/teardown ได้
 - [ ] อ่าน log.html หาสาเหตุ fail ได้
+- [ ] เลือก keyword จาก standard library ได้ถูกตัวก่อนเขียน Python เอง
 
 ## 🚀 Real-world Notes
 - ตั้ง **naming convention** ของ keyword ทั้งทีม (เช่น `<Verb> <Object>`: `Apply Coupon`, `Cart Count Should Be`)

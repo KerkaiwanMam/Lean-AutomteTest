@@ -12,5 +12,6 @@ COPY public ./public
 # For a production-like image set NODE_ENV=production (hooks are then not mounted, REQ-SEC-05).
 ENV PORT=3000 SHOPLAB_DATA_DIR=/app/data
 EXPOSE 3000
-HEALTHCHECK --interval=10s --timeout=3s CMD wget -qO- http://localhost:3000/api/health || exit 1
+# start-interval: probe every second while starting, so "healthy" comes after ~1 s instead of the first 10 s tick
+HEALTHCHECK --interval=10s --timeout=3s --start-period=20s --start-interval=1s CMD wget -qO- http://localhost:3000/api/health || exit 1
 CMD ["node", "--no-warnings=ExperimentalWarning", "src/server.js"]

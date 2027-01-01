@@ -40,7 +40,8 @@ META_KEYS = ["area", "module", "chapter", "level", "type", "answer"]
 
 # Topics the bank must not cover yet. A question that matches one of these is reported by `check`.
 # Audit corrections AC-01..AC-14 used to be listed here; all are applied to the modules
-# (AC-14 in CL-037/CL-038, AC-01..AC-13 in CL-043), so only Ch 19 (no lab yet) is left.
+# (AC-14 in CL-037/CL-038, AC-01..AC-13 in CL-043). Ch 19 stays out because its lesson M21b is a
+# supplement outside the course hours: learners who skipped it must not lose marks.
 EXCLUDED_TOPICS = {
     "Ch 19 testing AI-based apps": r"\bchapter: 19\b",
 }

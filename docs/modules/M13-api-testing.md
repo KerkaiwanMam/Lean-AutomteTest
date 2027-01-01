@@ -9,6 +9,7 @@
 3. ทำ **contract testing** ด้วย OpenAPI + JSON Schema (Ajv)
 4. ทดสอบ **authentication/authorization** (401/403/IDOR)
 5. ใช้ API เป็น **test data factory** ให้ UI tests
+6. ทำ **JSON/contract validation** และ **data-driven API test** ใน Robot Framework
 
 ---
 
@@ -101,6 +102,74 @@ Login Via API
 | API5 Broken Function Level Authorization | customer เรียก admin endpoint | 403 |
 | *(Injection — อยู่ในฉบับ 2019 และใน OWASP Top 10 web A05:2025)* | `' OR 1=1 --` ใน search | ShopLab ใช้ parameterized query |
 
+## 📖 8. JSON และ contract validation ใน Robot
+ตรวจ JSON ได้ 3 ระดับ แต่ละระดับตอบคนละคำถาม
+
+| ระดับ | Keyword | ตอบว่า |
+|---|---|---|
+| ช่องเดียว | `Should Be Equal As Numbers    ${body}[total]    1016.50` | ค่านี้ถูกไหม |
+| บางส่วนของ object | `Dictionary Should Contain Sub Dictionary    ${body}    ${expected}` | ค่ากลุ่มนี้ถูกไหม โดยไม่พังเมื่อ API เพิ่ม field |
+| โครงทั้งก้อน | `Response Should Match Schema    ${resp}    Order` | รูปร่างตรงกับสัญญาไหม |
+
+ระดับที่สามใช้ [`ContractLibrary.py`](../../tests/robot/libraries/ContractLibrary.py) ซึ่งห่อ package `jsonschema` (REF-216) และอ่านสัญญาจาก `/api/openapi.json` ของแอปที่กำลังรัน ไม่ใช่จากไฟล์ที่ก๊อปมา
+```robotframework
+*** Settings ***
+Resource       ../../resources/api/contract.resource
+Suite Setup    Load ShopLab Contract
+
+*** Test Cases ***
+Product List Follows The Contract
+    Create ShopLab Session
+    ${list}=    GET On Session    shoplab    /api/products    expected_status=200
+    Response Should Match Schema    ${list}    ProductList
+```
+เมื่อไม่ตรง ตัวตรวจรายงาน **ทุกจุดในครั้งเดียว** พร้อมตำแหน่ง
+```text
+Response does not match schema 'ProductList' (3 problem(s)):
+$.items[0]: 'name' is a required property
+$.items[0].category: 'toys' is not one of [...]
+$.items[0].price: '…' is not of type 'number'
+```
+
+**กับดักของ OpenAPI 3.0:** ใช้ `nullable: true` บอกว่าเป็น null ได้ (REF-007) แต่ JSON Schema ไม่รู้จักคำนี้ ถ้าส่ง schema เข้าตัวตรวจตรง ๆ quote ที่ไม่มีคูปองจะถูกฟ้องว่า `$.couponCode: None is not of type 'string'` ทั้งที่ถูกต้อง library ของเราจึงแปลงเป็น `["string", "null"]` ก่อน
+
+**schema มองไม่เห็นอะไรบ้าง** ลองแก้ response ของสินค้าแล้วส่งเข้าตัวตรวจ
+| แก้อะไร | ตัวตรวจพบไหม | เพราะ |
+|---|---|---|
+| เปลี่ยนชื่อ `name` (อยู่ใน `required`) | พบ | – |
+| เปลี่ยนชื่อ `rating` (ไม่อยู่ใน `required`) | **ไม่พบ** | สัญญาไม่ได้บังคับให้มี |
+| เพิ่ม field ใหม่ | ไม่พบ | ถูกต้องแล้ว การเพิ่ม field ไม่ใช่ breaking change |
+| ราคาผิดเป็น 1 บาท | **ไม่พบ** | รูปร่างถูก แต่ค่าผิด |
+
+ใน Bug Mode contract test ทั้ง 4 ตัว **ยังผ่านหมด** ขณะที่ test ของราคาล้ม 5 จาก 11 ข้อ schema จึงใช้ **คู่กับ** การตรวจกฎธุรกิจ ใช้แทนกันไม่ได้ และสัญญาที่ไม่ใส่ `required` ก็แทบไม่ป้องกันอะไร
+
+## 📖 9. Data-driven API testing
+กฎราคาเป็น decision table 11 กฎ (M02) ตารางเดียวกันรันได้ทั้งสองชั้น วัดบนเครื่องเดียวกัน
+
+| ชั้น | ไฟล์ | จำนวน | เวลารวม | ต่อแถว |
+|---|---|---|---|---|
+| API | [`api/quote_api.robot`](../../tests/robot/tests/api/quote_api.robot) | 11 กฎ | 1.5 วินาที | 0.12–0.15 วินาที |
+| UI | [`ui/03_cart_pricing.robot`](../../tests/robot/tests/ui/03_cart_pricing.robot) | 9 กฎ | 9.8 วินาที | 0.9–1.1 วินาที |
+
+จึงวาง **ทุกกฎไว้ที่ API** และเหลือที่ UI เท่าที่ต้องพิสูจน์ว่าหน้าจอแสดงผลถูก
+```robotframework
+*** Settings ***
+Test Template       Quote Should Follow Pricing Rules
+
+*** Test Cases ***                          SKU         QTY    COUPON       SHIPPING    DISCOUNT    FREESHIP    COUPON ERROR
+R4 Discount Applied Before VAT (BUG-02)     ELEC-003    1      SAVE10       standard    100         False       ${NONE}
+    [Tags]    REQ-PRC-02
+R7 Fixed Coupon Below Minimum               FASH-001    1      BIG500       standard    0           False       COUPON_MIN_SUBTOTAL
+    [Tags]    REQ-PRC-07
+```
+
+**ออกแบบตารางให้เชื่อได้**
+- หนึ่งแถว = หนึ่งกฎ ชื่อแถวบอกกฎ ไม่ใช่ `Case 1`, `Case 2`
+- ค่าคาดหวังมาจาก requirement หรือสูตรที่เขียนแยก (`Expected Quote`) ห้ามคัดจากคำตอบของ API
+- แต่ละแถวใช้ผู้ใช้ใหม่ แถวหนึ่งล้มจึงไม่ลากแถวอื่น และรันขนานได้
+- ใส่แถวที่ต้อง **ถูกปฏิเสธ** ด้วย พร้อมรหัส error ที่คาดไว้
+- ถ้า BA ดูแลข้อมูลเอง ย้ายตารางไป CSV ด้วย DataDriver (M12 §3, Lab 13.5) ถ้ามีแค่ทีม test แก้ ตารางใน `.robot` อ่านง่ายกว่า
+
 ---
 
 ## 🧪 Lab 13.1 — Postman (60 นาที)
@@ -115,6 +184,16 @@ Import collection + environment รันใน Postman → เพิ่ม fold
 ## 🧪 Lab 13.4 — Contract (45 นาที)
 เพิ่ม schema `Review` ใน `practice-app/src/openapi.js` แล้วเขียน contract test · จากนั้นลอง "ทำ breaking change" (เปลี่ยน `username` เป็น `user`) ดูว่า test จับได้ไหม แล้ว revert
 
+## 🧪 Lab 13.5 — ตารางเดียว สองชั้น (ส่วนเสริม ~60 นาที)
+[`data/pricing.csv`](../../tests/robot/data/pricing.csv) เป็นตารางที่ใช้กับ UI ใน Lab 12.2 ให้ใช้ไฟล์เดิมนี้ทดสอบ API
+1. สร้าง suite ที่ใช้ DataDriver อ่าน CSV แล้วเรียก `POST /api/cart/quote` ห้ามแก้ CSV
+2. CSV เก็บ **ข้อความบนหน้าจอ** แต่ API ตอบเป็น **รหัส error** ออกแบบวิธีแปลงที่คนอ่านเข้าใจ
+3. ตรวจทุก response กับ schema `Quote` ด้วย
+4. รันใน Bug Mode แล้วเทียบกับ Lab 12.2: กฎที่ล้มเหมือนกันไหม ใช้เวลาต่างกันเท่าไร
+5. หา field หนึ่งใน schema `Product` ที่ควรอยู่ใน `required` แต่ไม่ได้ใส่ พิสูจน์ว่า contract test มองไม่เห็นเมื่อ field นั้นหาย แล้วเสนอการแก้ใน `openapi.js`
+
+**ส่งมอบ:** suite 11 test ที่ผ่าน ตารางเปรียบเทียบสองชั้น และข้อเสนอแก้สัญญา
+
 ---
 
 ## ✅ Check Your Understanding
@@ -123,6 +202,8 @@ Import collection + environment รันใน Postman → เพิ่ม fold
 3. เพิ่ม field ใหม่ใน response เป็น breaking change หรือไม่?
 4. ทดสอบ IDOR ต้องมีผู้ใช้กี่คน?
 5. API test ที่ assert เฉพาะ status 200 มีปัญหาอะไร?
+6. contract test ผ่านทุกตัว แต่ลูกค้าถูกคิดเงินเกิน เป็นไปได้อย่างไร?
+7. มีกฎราคา 11 กฎ ควรทดสอบผ่าน UI กี่กฎ?
 
 <details><summary>เฉลย</summary>
 
@@ -131,12 +212,15 @@ Import collection + environment รันใน Postman → เพิ่ม fold
 3. โดยทั่วไปไม่ (backward compatible) — ยกเว้น consumer เขียน parser แบบ strict
 4. อย่างน้อย 2 (เจ้าของ resource และผู้บุกรุก)
 5. ไม่ได้ตรวจว่า "ข้อมูลถูกต้อง" — API อาจคืน 200 พร้อมข้อมูลผิด/ว่าง
+6. schema ตรวจแค่รูปร่างและชนิดข้อมูล ยอดที่คำนวณผิดยังเป็น number จึงผ่าน ต้องมี test ของกฎธุรกิจคู่กัน
+7. ทดสอบครบ 11 กฎที่ API ส่วน UI ใช้เท่าที่ต้องพิสูจน์ว่าหน้าจอแสดงแต่ละส่วนถูก เช่น มีส่วนลด ค่าส่งฟรี และข้อความคูปองผิด ไม่จำเป็นต้องครบทุกกฎ
 </details>
 
 ## 📋 Skills Checklist
 - [ ] ออกแบบ API test ครบ 10 หมวดในตาราง
 - [ ] ใช้ได้ทั้ง Postman, Playwright request, RequestsLibrary
-- [ ] ทำ schema validation จาก OpenAPI
+- [ ] ทำ schema validation จาก OpenAPI และบอกได้ว่ามันมองไม่เห็นอะไร
+- [ ] ทำ data-driven API test ที่ค่าคาดหวังไม่ได้คัดจาก API
 - [ ] ทดสอบ 401/403/IDOR ได้
 
 ## 🚀 Real-world Notes

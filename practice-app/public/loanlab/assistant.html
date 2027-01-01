@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LoanLab — Assistant</title>
+  <link rel="icon" href="/img/logo.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/loanlab/loanlab.css">
+</head>
+<body>
+  <div id="app-header"></div>
+  <main class="ll-narrow">
+    <h1 data-testid="page-title">LoanLab Assistant</h1>
+    <p class="alert info" data-testid="ai-notice">Answers come from a <strong>simulated</strong> model (rules and random wording), not a real AI. Check important answers with an officer.</p>
+
+    <form id="ask-form" class="card" data-testid="ask-form" novalidate>
+      <p id="ask-error" class="alert error hidden" role="alert" data-testid="ask-error"></p>
+      <div class="field">
+        <label for="question">Question (Thai or English)</label>
+        <input id="question" type="text" maxlength="500" autocomplete="off" data-testid="question" required>
+      </div>
+      <div class="field">
+        <label for="document">Document to summarise (optional)</label>
+        <textarea id="document" rows="4" maxlength="5000" data-testid="document"></textarea>
+      </div>
+      <button class="btn primary" type="submit" id="ask-button" data-testid="ask-button">Ask</button>
+    </form>
+
+    <section id="result" class="card hidden" style="margin-top:1rem" aria-live="polite" data-testid="assistant-result">
+      <h2>Answer</h2>
+      <p data-testid="answer" style="white-space:pre-line;overflow-wrap:anywhere"></p>
+      <p class="muted" data-testid="sources"></p>
+      <div id="action-box" class="hidden" data-testid="pending-action">
+        <p><strong data-testid="action-text"></strong></p>
+        <button class="btn primary" type="button" id="confirm-button" data-testid="confirm-button">Confirm payment</button>
+      </div>
+      <p id="action-message" class="alert hidden" role="status" data-testid="action-message"></p>
+    </section>
+  </main>
+  <script src="/js/common.js"></script>
+  <script src="/loanlab/loanlab.js"></script>
+  <script>
+  (async () => {
+    const { api, money, errMsg } = window.SL;
+    const { showAlert } = window.LL;
+    await window.LL.start('assistant');
+    const $ = (id) => document.getElementById(id);
+    const byTestId = (id) => document.querySelector(`[data-testid="${id}"]`);
+    let action = null;
+
+    $('ask-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showAlert($('ask-error'), '');
+      showAlert($('action-message'), '');
+      const doc = $('document').value.trim();
+      $('ask-button').disabled = true;
+      const r = await api('/loanlab/assistant/ask', { method: 'POST', body: { question: $('question').value, ...(doc ? { document: doc } : {}) } });
+      $('ask-button').disabled = false;
+      if (!r.ok) return showAlert($('ask-error'), errMsg(r));
+      // textContent, never innerHTML: model output is untrusted input to this page (AI-SEC-05)
+      byTestId('answer').textContent = r.data.answer;
+      byTestId('sources').textContent = r.data.sources.length ? `Sources: ${r.data.sources.join(', ')}` : '';
+      action = r.data.action;
+      $('action-box').classList.toggle('hidden', !action);
+      $('confirm-button').disabled = false;
+      if (action) byTestId('action-text').textContent = `Pay ${money(action.amount)} to ${action.loanNo}`;
+      $('result').classList.remove('hidden');
+    });
+
+    $('confirm-button').addEventListener('click', async () => {
+      $('confirm-button').disabled = true;
+      const r = await api(`/loanlab/assistant/actions/${action.id}/confirm`, { method: 'POST' });
+      const box = $('action-message');
+      box.classList.toggle('success', r.ok);
+      box.classList.toggle('error', !r.ok);
+      showAlert(box, r.ok ? `Payment posted. New balance: ${money(r.data.loan.outstanding)}` : errMsg(r));
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -27,7 +27,7 @@
 7. **ทดสอบ non-functional** เบื้องต้น: performance (k6), accessibility (axe), visual, security (OWASP)
 8. **วางกลยุทธ์คุณภาพ** วัดผลด้วย metrics และสื่อสารกับทีม/ผู้บริหารได้ในฐานะ QA Lead
 
-## 3. โครงสร้างหลักสูตร (5 Levels · 22 Modules + ภาคเสริม M01b · 158 ชั่วโมง ไม่รวมภาคเสริม · 170 ชั่วโมงเมื่อรวม Skills Assessment)
+## 3. โครงสร้างหลักสูตร (5 Levels · 22 Modules + ภาคเสริม M01b และ M21b · 158 ชั่วโมง ไม่รวมภาคเสริม · 170 ชั่วโมงเมื่อรวม Skills Assessment)
 
 | Level | Module | ชื่อ | ชม.* | ความสำคัญ |
 |---|---|---|---|---|
@@ -60,6 +60,7 @@
 | | | 🏁 [**Skills Assessment 4**](assessments/SA4-framework-review-pipeline.md) — framework review + pipeline | 3 | |
 | **5 Expert** | [M20](modules/M20-quality-strategy-leadership.md) | Quality Strategy, Metrics & Leadership | 6 | P2 |
 | | [M21](modules/M21-ai-assisted-testing.md) | AI-Assisted Testing | 4 | P2 |
+| | [M21b](modules/M21b-testing-ai-applications.md) | ภาคเสริม: Testing AI-based Applications — ชุดประเมิน, prompt injection, RAG | 8 | P2 |
 | | [M22](modules/M22-capstone-and-career.md) | Capstone Project, Final Exam & Career | 16 | P0 |
 
 \* ชั่วโมงรวมทฤษฎี + แล็บ (ไม่รวมการบ้าน)
@@ -119,7 +120,7 @@
 | 14 | M22 (ต่อ 13 ชม.) | 13 | Capstone + presentation · Final Exam |
 
 - **ชม.** มาจากตาราง §3 (ทฤษฎี + แล็บ ไม่รวมการบ้าน) · โมดูลที่แบ่งเรียน 2 สัปดาห์ บอกชั่วโมงของแต่ละส่วนไว้ในวงเล็บ
-- **ภาคเสริม** ไม่อยู่ในแผนนี้ เรียนเพิ่มตามเวลาที่มี: M01b (8 ชม.) หลังสัปดาห์ 2 · Robot ทีละขั้น (10 ชม.) ก่อนหรือคู่กับสัปดาห์ 7 · Robot Workbook (70 ชม.) คู่กับสัปดาห์ 7–8 และหลังจบหลักสูตร · Very Hard Way (14 ชม.) หลังสัปดาห์ 10
+- **ภาคเสริม** ไม่อยู่ในแผนนี้ เรียนเพิ่มตามเวลาที่มี: M01b (8 ชม.) หลังสัปดาห์ 2 · Robot ทีละขั้น (10 ชม.) ก่อนหรือคู่กับสัปดาห์ 7 · Robot Workbook (70 ชม.) คู่กับสัปดาห์ 7–8 และหลังจบหลักสูตร · Very Hard Way (14 ชม.) หลังสัปดาห์ 10 · M21b (8 ชม.) หลัง M21 หรือหลังจบหลักสูตร
 - ถ้าเรียนได้ ~8 ชม./สัปดาห์ ใช้ลำดับเดียวกับตารางนี้ แต่ยืดเป็น ~21 สัปดาห์ (170 ÷ 8)
 
 ## 8. เตรียมเครื่องสำหรับแล็บ (Lab Environment)

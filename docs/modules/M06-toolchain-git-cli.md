@@ -21,6 +21,23 @@
 | หา process ที่ใช้ port | `Get-NetTCPConnection -LocalPort 3000` | `lsof -i :3000` |
 | เรียก API | `Invoke-RestMethod -Method Post http://localhost:3000/api/test/reset` | `curl -X POST http://localhost:3000/api/test/reset` |
 
+### Linux command line ที่ tester ใช้บ่อย
+CI และ server ทดสอบมักเป็น Linux คำสั่งชุดนี้ใช้ตอนหาไฟล์ อ่าน log และหาว่าอะไรจับ port อยู่ (บน Windows ใช้ Git Bash ได้บางคำสั่ง หรือใช้ WSL)
+
+| งาน | คำสั่ง | อ่านผลอย่างไร |
+|---|---|---|
+| หาข้อความในทุกไฟล์ | `grep -rn "ACCOUNT_LOCKED" practice-app/src` | `-r` ค้นทุกโฟลเดอร์ย่อย, `-n` บอกเลขบรรทัด, `-i` ไม่สนตัวพิมพ์ |
+| หาไฟล์ตามชื่อ | `find tests -name '*.robot'` | `-type f` เอาเฉพาะไฟล์, `-mtime -1` แก้ใน 24 ชม. |
+| ตาม log ที่กำลังเขียน | `tail -n 50 -f app.log` | `-f` แสดงบรรทัดใหม่ต่อเนื่อง กด Ctrl+C เพื่อออก |
+| ดูสิทธิ์ไฟล์ / ทำให้รันได้ | `ls -l run.sh` แล้ว `chmod u+x run.sh` | สิทธิ์มี 3 ชุด คือเจ้าของ กลุ่ม และคนอื่น แต่ละชุดมี read, write, execute |
+| หา process | `ps -ef \| grep node` | เลขคอลัมน์ PID ใช้กับ `kill` |
+| หาว่าใครจับ port | `ss -ltnp` | `-l` เฉพาะที่รอรับ, `-t` TCP, `-n` แสดงเลข port, `-p` แสดง process |
+| หยุด process | `kill <PID>` | ส่งสัญญาณ `TERM` ให้ปิดตัวเอง ใช้ `kill -9` เมื่อไม่ยอมปิดเท่านั้น |
+
+**Exit code** คือสิ่งที่ pipeline ใช้ตัดสินว่าขั้นนั้นผ่านหรือไม่ ดูได้ด้วย `echo $?` หลังคำสั่ง โดย `0` คือสำเร็จ ส่วน `grep` คืน `0` เมื่อเจอ, `1` เมื่อไม่เจอ และ `2` เมื่อมี error ดังนั้น `grep` ที่ไม่เจออะไรทำให้ job ล้มได้ทั้งที่ไม่มีอะไรเสีย
+
+อ้างอิง: หน้า manual ของ Ubuntu (REF-195) บนเครื่อง Linux เปิดได้ด้วย `man grep`
+
 ## 📖 2. Git สำหรับ Automation Engineer
 
 **Test code คือ production code** — ต้องอยู่ใน version control, ผ่าน code review, มี history

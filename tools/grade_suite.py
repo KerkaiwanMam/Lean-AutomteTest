@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "practice-app"
 ALL_BUGS = [f"BUG-{i:02d}" for i in range(1, 14)]  # ShopLab; "--bugs all" means exactly this list
 LOANLAB_BUGS = [f"LL-BUG-{i:02d}" for i in range(1, 14)]  # LoanLab module; "--bugs loanlab"
+ASSISTANT_BUGS = [f"AI-BUG-{i:02d}" for i in range(1, 9)]  # LoanLab assistant (simulated AI); "--bugs assistant"
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -101,15 +102,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cmd", required=True, help="test command to run (shell syntax)")
     ap.add_argument("--cwd", default=".", help="folder to run the command in, relative to the repo root")
-    ap.add_argument("--bugs", default="all", help="'all' (ShopLab), 'loanlab' (LoanLab) or a comma list such as BUG-01,LL-BUG-07")
+    ap.add_argument("--bugs", default="all", help="'all' (ShopLab), 'loanlab' (LoanLab), 'assistant' (simulated AI) or a comma list such as BUG-01,LL-BUG-07")
     ap.add_argument("--port", type=int, default=3100)
     ap.add_argument("--timeout", type=int, default=1200, help="seconds per suite run")
     ap.add_argument("--report", default=None, help="folder for report.md, result.json and logs")
     args = ap.parse_args()
 
-    presets = {"all": ALL_BUGS, "loanlab": LOANLAB_BUGS}
+    presets = {"all": ALL_BUGS, "loanlab": LOANLAB_BUGS, "assistant": ASSISTANT_BUGS}
     bugs = presets.get(args.bugs.lower()) or [b.strip().upper() for b in args.bugs.split(",") if b.strip()]
-    unknown = [b for b in bugs if b not in ALL_BUGS + LOANLAB_BUGS]
+    unknown = [b for b in bugs if b not in ALL_BUGS + LOANLAB_BUGS + ASSISTANT_BUGS]
     if unknown:
         ap.error(f"unknown bug ids: {unknown}")
     report_dir = Path(args.report or (ROOT / "grading" / datetime.now().strftime("%Y%m%d-%H%M%S"))).resolve()

@@ -1,0 +1,57 @@
+# ShopLab + its tests in containers (Module 18 §8).
+#
+#   docker compose up --build --wait shoplab          start the app and wait until it is HEALTHY
+#   docker compose run --rm robot-api                 Robot API suite  → tests/robot/results/
+#   docker compose run --rm playwright                Playwright API + UI suites
+#   export BUG_MODE=1   (PowerShell: $env:BUG_MODE="1")   then the same commands: the tests must go red
+#       Set it for the whole terminal. With `BUG_MODE=1 docker compose up` only, the next `compose run` reads
+#       BUG_MODE=0 again, quietly recreates the app without the bugs, and the run is green for the wrong reason.
+#   docker compose down -v                            remove containers, network and volumes
+services:
+  shoplab:
+    build: ./practice-app
+    image: shoplab:local
+    environment:
+      BUG_MODE: ${BUG_MODE:-0}
+    ports:
+      - "127.0.0.1:${SHOPLAB_PORT:-3000}:3000"   # host:container — only this machine can reach it
+
+  # The test containers are in the profile "tests", so a plain `up` starts the app only.
+  # Inside the compose network the app is http://shoplab:3000 (service name + CONTAINER port).
+  robot-api:
+    profiles: [tests]
+    image: python:3.13-slim
+    depends_on:
+      shoplab: { condition: service_healthy }
+    environment:
+      BASE_URL: http://shoplab:3000
+      BUG_MODE: ${BUG_MODE:-0}
+    working_dir: /work/tests/robot
+    volumes:
+      - .:/work                                  # bind mount: results land in your working copy
+      - pip-cache:/root/.cache/pip
+    # "--suite Api tests", not "tests/api": the app keeps running between runs, and only tests/__init__.robot
+    # resets its data. That file also sets bug mode, so it must be told the mode of this terminal.
+    command: >-
+      sh -c "pip install -q --root-user-action=ignore -r /work/requirements.txt &&
+      robot --suite Api --variable BUG_MODE:$$BUG_MODE --outputdir results tests"
+
+  playwright:
+    profiles: [tests]
+    image: mcr.microsoft.com/playwright:v1.65.0-noble   # = @playwright/test in tests/playwright/package-lock.json
+    init: true
+    ipc: host
+    depends_on:
+      shoplab: { condition: service_healthy }
+    environment:
+      BASE_URL: http://shoplab:3000
+      START_SERVER: "0"
+    working_dir: /work/tests/playwright
+    volumes:
+      - .:/work
+      - playwright-modules:/work/tests/playwright/node_modules   # keeps Linux modules apart from your own
+    command: sh -c "npm ci && npx playwright test --project=api --project=ui --project=ui-admin"
+
+volumes:
+  pip-cache:
+  playwright-modules:
