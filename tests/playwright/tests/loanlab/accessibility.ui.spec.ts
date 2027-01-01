@@ -25,6 +25,7 @@ test.describe('LoanLab accessibility (axe-core, WCAG 2.1 AA)', () => {
       [`/loanlab/payment?loanId=${loan.id}`, 'payment-form'],
       [`/loanlab/history?loanId=${loan.id}`, 'txn-row'],
       [`/loanlab/transaction?id=${transaction.id}`, 'txn-detail'],
+      ['/loanlab/assistant', 'ask-form'],
     ] as const) {
       await userPage.goto(path);
       await expect(userPage.getByTestId(ready).first()).toBeVisible();

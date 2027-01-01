@@ -161,8 +161,51 @@ stack = ["AI assistant", "Requirement"]
 deliverable = "รายการช่องโหว่ของ requirement ที่คัดแล้วว่าสมเหตุสมผล เทียบกับคำถามของคุณเองจาก Lab 04.1"
 
 [[module]]
+id = "M21b"
+prereqs = ["M13", "M21"]
+why = "ผู้ช่วย AI ตอบไม่เหมือนเดิมทุกครั้ง และอาจตอบว่ารอยืนยันทั้งที่จ่ายเงินไปแล้ว บทนี้ให้คุณสร้างชุดประเมิน วัดอัตราผ่าน และตรวจผลที่เกิดในระบบจริง"
+resources = [
+  { ref = "REF-205", level = "core", note = "หน้าอธิบายความเสี่ยงของ LLM รายข้อจาก OWASP พร้อมวิธีป้องกัน ใช้กับหัวข้อ 4 และ Lab 21b.2" },
+  { ref = "REF-206", level = "core", note = "รายการ assertion และการต่อ HTTP ของ promptfoo ใช้กับข้อเลือกทำของ Lab 21b.3" },
+  { ref = "REF-208", level = "core", note = "อีกทางเลือกสำหรับทีมที่ใช้ Python: เขียนชุดประเมินแบบเดียวกับ unit test" },
+  { ref = "REF-120", level = "deep", note = "งานวิจัย Ragas ที่แยกวัดการค้นเอกสารกับการเขียนคำตอบ ใช้กับหัวข้อ 8" },
+  { ref = "REF-207", level = "deep", note = "งานวิจัยเรื่องใช้โมเดลเป็นผู้ตัดสิน และอคติที่พบ ใช้กับหัวข้อ 9" },
+]
+gaps = ["ระบบฝึกใช้โมเดลจำลอง จึงยังไม่มีแบบฝึกกับ LLM จริง รวมถึงเรื่อง latency และค่าใช้จ่าย"]
+
+[[module.lab]]
+id = "21b.1"
+kind = "design"
+stack = ["Golden dataset", "LoanLab"]
+deliverable = "golden dataset 30 กรณีที่ทุกกรณีอ้าง requirement และผ่านทั้งหมดเมื่อไม่เปิดบั๊ก"
+
+[[module.lab]]
+id = "21b.2"
+kind = "design"
+stack = ["OWASP LLM Top 10"]
+deliverable = "test idea อย่างน้อย 8 ข้อจากความเสี่ยง 4 ข้อ แต่ละข้อบอกว่าสังเกตผลที่ไหน"
+
+[[module.lab]]
+id = "21b.3"
+kind = "analysis"
+stack = ["Python", "Bug Mode", "Statistics"]
+deliverable = "ตารางจำนวนรอบกับผลที่จับได้ และชุดประเมินที่จับบั๊กได้อย่างน้อย 7 จาก 8 ตัว"
+
+[[module.lab]]
+id = "21b.4"
+kind = "coding"
+stack = ["Prompt", "Regression"]
+deliverable = "prompt v3 ที่ไม่มีกรณีแย่ลงจาก v1 และตารางประโยคที่หายกับกรณีที่ล้ม"
+
+[[module.lab]]
+id = "21b.5"
+kind = "analysis"
+stack = ["RAG", "LoanLab"]
+deliverable = "bug report สองฉบับที่ชี้ถูกว่าผิดที่การค้นหรือการเขียนคำตอบ พร้อมหลักฐานจาก field"
+
+[[module]]
 id = "M22"
-prereqs = ["M01", "M01b", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21"]
+prereqs = ["M01", "M01b", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21", "M21b"]
 why = "ที่ผ่านมาคุณทำทีละชิ้น โปรเจกต์นี้ให้รวมทุกชิ้นเป็น framework ของคุณเอง วัดด้วยจำนวนบั๊กที่จับได้จริง และใช้เป็นผลงานตอนสัมภาษณ์ได้"
 resources = [
   { ref = "REF-193", level = "core", note = "โครงคำตอบ STAR ของ MIT และสัดส่วนเวลาของแต่ละส่วน ใช้กับหัวข้อ 7" },

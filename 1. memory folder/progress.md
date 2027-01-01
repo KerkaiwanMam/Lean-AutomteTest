@@ -1,18 +1,19 @@
 # Progress & Backlog
 
-_Last updated: 2027-01-01 (CL-055)_
+_Last updated: 2027-01-01 (CL-056)_
 
 ## Status
 | Item | Status |
 |---|---|
 | Course v1.0 (22 modules) | ✅ written · structure audit 22/22 |
 | M01b Test Types in Practice (supplement) | ✅ written (CL-021) + architecture §12–13 (CL-023) · 10 test types incl. Batch Process + File Interface (new topics) · structure audit 23/23 · new Playwright `file-interface.admin.spec.ts` 5 tests green · not piloted with learners · committed |
+| M21b Testing AI-based Applications (supplement) + LoanLab assistant | ✅ written (CL-056) · 10 sections, 5 labs, 8 quiz questions · practice system: simulated model (no real LLM, by the user's choice) with 8 planted defects `AI-BUG-01..08` · `tests/assistant/` golden set 30 cases + `run_eval.py`: green without defects, 8/8 defects caught · unit 82, Playwright `loanlab` + `loanlab-eod` 60 green · CI step added but not run yet · not piloted with learners |
 | Robot Framework Workbook + Assignments (supplement) | ✅ written (CL-024) · now 9 levels / 49 exercises / ~70 h (CL-026–CL-030): `docs/exercises/robot/workbook.md`, `robot/assignments.md` A1–A5 + Capstone, keys `docs/instructor/robot-workbook-keys.md` · solutions in `tests/robot/solutions/workbook/` run 80/80 · grader L4 10/10 LoanLab bugs · Robocop config, CI job and Jenkinsfile NOT run · not piloted · committed |
 | ShopLab + reference tests | ✅ green (Playwright 110, Robot 45, unit 12, Newman 29) · Bug Mode 13/13 caught |
 | Content workflow & scripts | ✅ set up (CL-002) |
 | Fact-check rounds 1-2 | done (CL-003, CL-010): queue 105 claims, todo 0 (22 verified, 12 corrected, 10 internal, 61 skip) · references: 60 total — 46 verified, 4 partially verified, 2 superseded, 8 candidate (6 books not opened, Google flaky blog, Marick origin) |
 | Content audit vs 16-chapter roadmap | ✅ done (CL-012): `docs/audit/2026-11-10-content-audit-report.md` — 149 rows: Complete 71, Partial 47, Missing 19, Needs Correction 5, Outdated 3, Misplaced 2, Duplicate 2 |
-| Master Curriculum v2.0 | 🟡 draft for approval (CL-012): `docs/02-master-curriculum.md` — 20 chapters; content-map rows ✅ 141 · ✏️ 0 · 🆕 36 · 📝 12 · ⛔ 0 (after CL-055; after CL-043 was ✅ 135 · 🆕 38 · 📝 16) · audit corrections AC-01..AC-14 applied to the modules · modules not renumbered |
+| Master Curriculum v2.0 | 🟡 draft for approval (CL-012): `docs/02-master-curriculum.md` — 20 chapters; content-map rows ✅ 151 · ✏️ 0 · 🆕 28 · 📝 10 · ⛔ 0 (after CL-056; after CL-055 was ✅ 141 · 🆕 36 · 📝 12; after CL-043 was ✅ 135 · 🆕 38 · 📝 16) · audit corrections AC-01..AC-14 applied to the modules · modules not renumbered |
 | LoanLab practice module | ✅ merged to `main` via PR #1 (CL-013, CL-014) · back office page + Postman folder + CI reporter on branch `feat/loanlab-officer` (CL-015) · local: unit 69, Playwright 165, Robot 51, newman 47 assertions all green · CI on `main`: 4 of 6 runs green, `playwright (2/2)` failed twice — cause not confirmed (logs need sign-in); likely the ShopLab registration avatar race fixed in CL-015 · not piloted with learners · UX/UI polish of the 6 LoanLab pages + axe a11y spec (CL-019, committed) |
 | Research report: test automation at leading companies | ✅ `reports/Test automation บริษัทชั้นนำ SDET.md` + notes in `research_notes/` · sources not yet added to `references.md` |
 | Freelance Pre-launch QA Kit | ✅ draft (CL-020): `freelance-qa-kit/` — 8 templates + Playwright smoke kit (18 pass / 2 skip on ShopLab) + `tcm-generator/` (CL-022: Test Coverage Matrix + step matrix → test cases, coverage, import CSV, Playwright skeletons) · mobile-safari not run · not tried on a real AI-built site · committed |

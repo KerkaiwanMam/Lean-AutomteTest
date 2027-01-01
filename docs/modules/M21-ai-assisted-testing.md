@@ -45,6 +45,8 @@
 - หลักการ: AI ช่วย **ลดงานซ้ำ** แต่ **ความรับผิดชอบต่อ oracle (ค่าคาดหวัง) อยู่ที่คน**
 
 ## 📖 5. ทดสอบระบบที่มี LLM (AI features)
+> หัวข้อนี้เป็นภาพรวม · เรียนเต็มพร้อมระบบฝึกและ 5 lab ที่ภาคเสริม [M21b — Testing AI-based Applications](M21b-testing-ai-applications.md)
+
 - Output ไม่ deterministic → ใช้ **property-based / rubric-based assertions** (มีคำตอบภาษาไทย? ไม่มีข้อมูลส่วนบุคคล? อ้างอิงสินค้าที่มีจริง?) แทน string equality
 - **Eval sets**: ชุดคำถาม + เกณฑ์ ให้คะแนนอัตโนมัติ (LLM-as-judge + human spot check)
 - **Safety/security**: prompt injection, data leakage, jailbreak, bias, hallucination

@@ -93,6 +93,9 @@ jobs:
           pabot --processes 4 --outputdir results --variable RESET_DATA:False \
                 --variable BUG_MODE:${{ env.BUG_MODE == '1' && 'True' || 'False' }} \
                 --exclude legacy --xunit xunit.xml tests
+      - name: Evaluate the LoanLab assistant (simulated model, 30 cases x 20 runs)
+        if: ${{ !cancelled() }}
+        run: python tests/assistant/run_eval.py
       - name: Upload Robot logs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

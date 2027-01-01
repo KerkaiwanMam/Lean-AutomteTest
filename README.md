@@ -10,6 +10,7 @@
 | คู่มือ 22 โมดูล | [docs/modules/](docs/modules/) |
 | Requirement ของเว็บฝึก (ใช้ออกแบบ test) | [practice-app/REQUIREMENTS.md](practice-app/REQUIREMENTS.md) |
 | Requirement ของ LoanLab — โมดูลฝึกโดเมนสินเชื่อ (มี spoiler ของ Lab 2.6) | [practice-app/REQUIREMENTS-LOANLAB.md](practice-app/REQUIREMENTS-LOANLAB.md) |
+| Requirement ของผู้ช่วย LoanLab — โมเดลจำลองสำหรับฝึกทดสอบ AI (M21b) | [practice-app/REQUIREMENTS-ASSISTANT.md](practice-app/REQUIREMENTS-ASSISTANT.md) |
 | Templates / Cheat sheets | [docs/templates/](docs/templates/) · [docs/cheatsheets/](docs/cheatsheets/) |
 | **แบบฝึกและ Assignment** (Robot Workbook 0 → โปร, Playwright, ไฟล์เริ่มต้น, เฉลย) | [docs/exercises/](docs/exercises/README.md) |
 | Skills Assessments 1–4 + grader (วัดว่า test จับบั๊กได้กี่ตัว) | [docs/assessments/](docs/assessments/README.md) · [tools/grade_suite.py](tools/grade_suite.py) |
@@ -26,7 +27,7 @@
 ```bash
 cd practice-app
 npm ci
-npm test            # unit tests: pricing, grading mode, กฎของ LoanLab
+npm test            # unit tests: pricing, grading mode, กฎของ LoanLab, ผู้ช่วย LoanLab
 npm start           # http://localhost:3000
 ```
 - `/` ร้านค้า · `/lab` Elements Lab (15 UI patterns ที่ automate ยาก) · `/admin` back office · `/api-docs` API · `/a11y.html` หน้าฝึก accessibility
@@ -41,6 +42,7 @@ npm start           # http://localhost:3000
 - ใช้บัญชีชุดเดียวกับ ShopLab: `jane` มีสินเชื่อ 3 สัญญาพร้อมประวัติ · `admin` ทำหน้าที่ officer (reverse และรัน EOD)
 - Test hooks: `POST /api/test/loanlab/accounts` (สร้างบัญชีและสินเชื่อในสถานะที่ต้องการ) · `/api/test/loanlab/business-date` · `/api/test/loanlab/eod`
 - Bug Mode ใช้สวิตช์เดียวกับ ShopLab และมีบั๊กของ LoanLab อีก 13 ตัว (`LL-BUG-01` ถึง `LL-BUG-13`)
+- **ผู้ช่วย LoanLab** (`/loanlab/assistant`) — ใช้โมเดลจำลอง ไม่ใช่ LLM จริง ไม่ต่ออินเทอร์เน็ต · บั๊ก 8 ตัว (`AI-BUG-01` ถึง `AI-BUG-08`) · ชุดประเมิน: `python tests/assistant/run_eval.py` (M21b)
 - Reference tests: `npm run test:loanlab` ใน `tests/playwright` · `robot --outputdir results tests/loanlab` ใน `tests/robot`
 
 ### 2) Playwright (TypeScript)
@@ -82,7 +84,7 @@ k6 run tests/performance/k6-smoke-load.js
 ```
 .
 ├── 📖 docs/                              เอกสารทั้งหมดของหลักสูตร
-│   ├── 📖 modules/                       M01…M22 + M01b — เนื้อหาเรียน (ทฤษฎี, ตัวอย่าง, lab, quiz)
+│   ├── 📖 modules/                       M01…M22 + M01b, M21b — เนื้อหาเรียน (ทฤษฎี, ตัวอย่าง, lab, quiz)
 │   ├── 📖 cheatsheets/ · templates/      สรุปคำสั่ง · แม่แบบ test plan/case/bug report
 │   ├── ✍️ exercises/                     ดัชนีแบบฝึกทั้งหมด (README.md) แยกตามเครื่องมือ
 │   │   ├── robot/                        Robot Workbook 0 → โปร + Assignments A1–A5, Capstone
@@ -124,7 +126,7 @@ k6 run tests/performance/k6-smoke-load.js
 | 2 Automation Foundations | [M05 Strategy & Tools](docs/modules/M05-automation-strategy.md) · [M06 Git/CLI/Env](docs/modules/M06-toolchain-git-cli.md) · [M07 Web, Locators, HTTP](docs/modules/M07-web-fundamentals-locators.md) · [M08 Programming](docs/modules/M08-programming-for-testers.md) |
 | 3 Tools | [M09 Playwright Fundamentals](docs/modules/M09-playwright-fundamentals.md) · [M10 Playwright Advanced](docs/modules/M10-playwright-advanced.md) · [M11 Robot Fundamentals](docs/modules/M11-robot-framework-fundamentals.md) · [M12 Robot Advanced](docs/modules/M12-robot-framework-advanced.md) · [Robot Workbook 0 → โปร](docs/exercises/robot/workbook.md) · [M13 API & Contract](docs/modules/M13-api-testing.md) · [M14 Database & Data](docs/modules/M14-database-data-testing.md) |
 | 4 Engineering | [M15 Framework Architecture](docs/modules/M15-framework-architecture.md) · [M16 Test Data & Environments](docs/modules/M16-test-data-environments.md) · [M17 Flaky & Debugging](docs/modules/M17-flaky-tests-debugging.md) · [M18 CI/CD & Reporting](docs/modules/M18-ci-cd-reporting.md) · [M19 Non-functional](docs/modules/M19-non-functional-testing.md) |
-| 5 Expert | [M20 Strategy & Leadership](docs/modules/M20-quality-strategy-leadership.md) · [M21 AI-Assisted Testing](docs/modules/M21-ai-assisted-testing.md) · [M22 Capstone & Career](docs/modules/M22-capstone-and-career.md) |
+| 5 Expert | [M20 Strategy & Leadership](docs/modules/M20-quality-strategy-leadership.md) · [M21 AI-Assisted Testing](docs/modules/M21-ai-assisted-testing.md) · [M21b Testing AI-based Applications](docs/modules/M21b-testing-ai-applications.md) · [M22 Capstone & Career](docs/modules/M22-capstone-and-career.md) |
 
 ## ผลการตรวจสอบ (verified 2026-11-10, Windows 11, Chrome)
 

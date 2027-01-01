@@ -16,6 +16,7 @@ const router = express.Router();
 router.post('/test/reset', (_req, res) => {
   reset();
   clearRevoked();
+  require('../assistant/service').clearActions();
   const keepConfig = _req.query.keepConfig === '1';
   if (!keepConfig) config.reset();
   res.json({ ok: true, config: config.get() });
@@ -23,7 +24,7 @@ router.post('/test/reset', (_req, res) => {
 
 router.get('/test/config', (req, res) => {
   const body = config.get();
-  if (req.query.reveal === '1') { body.bugs = config.BUGS; body.loanlabBugs = config.LOANLAB_BUGS; }
+  if (req.query.reveal === '1') { body.bugs = config.BUGS; body.loanlabBugs = config.LOANLAB_BUGS; body.assistantBugs = config.ASSISTANT_BUGS; }
   res.json(body);
 });
 

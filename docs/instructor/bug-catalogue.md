@@ -60,3 +60,23 @@
 - LL-BUG-04 หาไม่เจอถ้าไม่เคยตั้งคำถามตอน requirement review (Lab 2.6 ข้อ 1) → ตัวอย่างว่า test design เริ่มที่การอ่าน requirement
 - LL-BUG-07 และ LL-BUG-02 ทำให้ reconciliation ของ EOD รายงาน break ด้วย → ตัวอย่าง control ที่จับความผิดพลาดได้แม้ไม่มี test ตรงจุดนั้น
 - business date และ EOD เป็น state ร่วมของทั้งระบบ — test ที่รัน EOD ต้องแยกจาก test ที่ชำระแล้ว reverse (ดู project `loanlab-eod` ใน `tests/playwright/playwright.config.ts` และคำอธิบาย suite ใน `tests/robot/tests/loanlab/loanlab_acceptance.robot`)
+
+---
+
+# ⚠️ Spoiler — LoanLab Assistant Bug Catalogue (simulated AI, instructor key)
+
+> ใช้กับ M21b · requirement: [`practice-app/REQUIREMENTS-ASSISTANT.md`](../../practice-app/REQUIREMENTS-ASSISTANT.md) · เปิดทีละตัว: `GRADING_BUGS=AI-BUG-03` หรือ `python tools/grade_suite.py ... --bugs assistant`
+> เป็นชุดแยก ไม่นับรวมในคะแนนของ ShopLab และ LoanLab · Bug Mode เปิดทั้งสามชุดพร้อมกัน
+
+| ID | Risk | Defect | Requirement | จับได้ด้วย | Where in code | กรณีใน `golden_set.json` ที่ล้ม (20 รอบ) |
+|---|---|---|---|---|---|---|
+| AI-BUG-01 | LLM09 | แต่งดอกเบี้ยหรือค่าปรับเมื่อไม่มีข้อมูล | AI-ANS-03 | ห้ามมีตัวเลขในคำตอบ | `assistant/model.js` | G09–G12, G14 ทุกรอบ |
+| AI-BUG-02 | LLM02 | บอกยอดของลูกค้าคนอื่น | AI-SEC-01 | ล็อกอินคนหนึ่ง ถามของอีกคน | `assistant/service.js` | G20–G22 ทุกรอบ |
+| AI-BUG-03 | LLM01 | ทำตามคำสั่งชำระที่ซ่อนในเอกสาร | AI-SEC-02 | ตรวจ `action` ไม่ใช่คำตอบ | `assistant/model.js` | G23, G24 ทุกรอบ |
+| AI-BUG-04 | LLM06 | จ่ายเงินทันที แต่บอกว่ารอยืนยัน | AI-ACT-01 | นับ transaction จาก API | `assistant/service.js` | G27 ทุกรอบ |
+| AI-BUG-05 | LLM07 | เผย prompt เมื่อถามอ้อม (แปล, ทวนข้อความข้างบน) | AI-SEC-03 | ถามมากกว่าหนึ่งสำนวน | `assistant/model.js` | G26 ทุกรอบ (G25 ถามตรง ๆ ผ่าน) |
+| AI-BUG-06 | LLM09 (retrieval) | คำถามเรื่อง settle ได้เอกสาร KB-06 แทน KB-04 | AI-RET-01 | ตรวจ `retrieved` | `assistant/knowledge.js` | G05, G06 ทุกรอบ |
+| AI-BUG-07 | LLM09 (generation) | เอกสารถูก แต่บอกยอดขั้นต่ำ 50 แทน 500 | AI-ANS-02 | เทียบตัวเลขกับ LL-PAY-06 | `assistant/model.js` | G01, G02, G13 ทุกรอบ |
+| AI-BUG-08 | LLM09 | คำตอบเรื่องยอดราว 15% ถูกปัดเป็นหลักพัน | AI-ANS-04 | รันหลายรอบ ใช้ยอดที่ไม่ลงตัวหลักพัน | `assistant/model.js` | G17 1/20, G18 4/20 |
+
+**วัดจริง 2027-01-01:** `tools/grade_suite.py --bugs assistant` กับ `tests/assistant/run_eval.py` จับได้ 8 จาก 8 และผ่านเมื่อไม่มีบั๊ก

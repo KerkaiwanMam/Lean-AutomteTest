@@ -49,7 +49,7 @@ extras = ["vhw", "sa4", "tpl-framework-review-checklist"]
 id = "strategy"
 name = "Strategy & Specialty"
 goal = "เลือกสิ่งที่ควรทดสอบ ขยายขอบเขต และนำทีม"
-modules = ["M04", "M05", "M19", "M20", "M21", "M22"]
+modules = ["M04", "M05", "M19", "M20", "M21", "M21b", "M22"]
 extras = ["tpl-test-strategy", "tpl-test-summary-report"]
 
 # งานสอบปฏิบัติ: prereqs คือบทที่ต้องจบก่อน ตามที่เขียนไว้ต้นไฟล์ SA แต่ละไฟล์

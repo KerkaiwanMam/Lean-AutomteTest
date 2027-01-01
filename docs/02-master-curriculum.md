@@ -144,7 +144,7 @@
 | | 16 | Reliability Engineering & Test Optimization | 8 | Ch 14 | M17, M20 §3 | 🆕 บางส่วน |
 | | 17 | Non-functional Testing | 10 | *ใหม่* | M19 | ✅ |
 | **V AI Quality Engineering** | 18 | AI-Assisted Quality Engineering | 5 | Ch 15 (A, C) | M21 | ✅ |
-| | 19 | Testing AI-based Applications | 8 | Ch 15 (B) | M21 §5 | 🆕 ⛔ |
+| | 19 | Testing AI-based Applications | 8 | Ch 15 (B) | M21b, M21 §5 | ✅ (โมเดลจำลอง) |
 | **VI Capstone** | 20 | Capstone — Banking Automation Framework & Professional Practice | 20 | Ch 16 | M22, M20 §4–6 | 🆕 บางส่วน |
 
 \* ชั่วโมงเป็นการประมาณจากชั่วโมงของ module เดิมบวกเนื้อหาใหม่ ยังไม่ได้ทดลองสอนจริง · รวม 187 ชม. และ Skills Assessment 4 ครั้งอีก 12 ชม. รวมเป็น 199 ชม.
@@ -209,7 +209,7 @@
 |---|---|---|
 | **ShopLab** (`practice-app/`) — e-commerce พร้อม REST API, SQLite, Bug Mode 13 บั๊ก, chaos, Elements Lab | พร้อมใช้ | ทุกบทที่มี automation |
 | **LoanLab** (`practice-app/`, หน้าเว็บ `/loanlab/`, API `/api/loanlab/*`) — Retail Lending & Payment: Account, Loan, Payment, Reversal, EOD, Security, Reporting พร้อม test hooks และ Bug Mode 13 บั๊ก (`LL-BUG-01` ถึง `LL-BUG-13`) · requirement ฉบับยืนยัน: [`practice-app/REQUIREMENTS-LOANLAB.md`](../practice-app/REQUIREMENTS-LOANLAB.md) | พร้อมใช้ (v1 สร้าง 2026-11-14 · ยังไม่ได้ทดลองกับผู้เรียน) | Workshop ภาคออกแบบของ Ch 1, 2, 4 · automation ของ Ch 6, 8, 10, 12 · capstone โดเมน Banking ของ Ch 20 |
-| ระบบที่มี LLM สำหรับ Ch 19 | **ยังไม่มี** | Ch 19 |
+| **ผู้ช่วย LoanLab** (`/loanlab/assistant`, API `/api/loanlab/assistant/*`) — โมเดลจำลองแบบกฎ พร้อม seed, prompt 2 version, การค้นเอกสาร, การยืนยันก่อนชำระ และ 8 บั๊ก (`AI-BUG-01` ถึง `AI-BUG-08`) · requirement: [`practice-app/REQUIREMENTS-ASSISTANT.md`](../practice-app/REQUIREMENTS-ASSISTANT.md) | พร้อมใช้ (สร้าง 2027-01-01 · ไม่ใช่ LLM จริง · ยังไม่ได้ทดลองกับผู้เรียน) | Ch 19 |
 
 LoanLab อยู่ในแอปเดียวกับ ShopLab และใช้บัญชีผู้ใช้ชุดเดียวกัน (admin ทำหน้าที่ officer) เป็นระบบสมมติเพื่อการเรียน ไม่ได้อ้างอิงกฎของธนาคารจริงแห่งใด · ข้อจำกัดของ v1: ไม่มีหน้า Transfer (เป็นโดเมนสินเชื่อ ไม่มีบัญชีเงินฝาก), ไม่มีดอกเบี้ย ค่าธรรมเนียม และปฏิทินวันหยุด · ผู้เรียนที่ฝึกบน ShopLab มาก่อนใช้ตารางเทียบใน [Appendix A](#appendix-a-loanlab-domain-specification-draft) เพื่อย้ายแนวคิดเดิม (กฎทางการเงิน, state machine, การย้อนรายการ, สิทธิ์เข้าถึง) มาสู่โดเมน Banking
 
@@ -1740,7 +1740,7 @@ ISTQB CT-GenAI Syllabus v1.1 (REF-113) · Playwright Test Agents (REF-072)
 
 ## Chapter 19 — Testing AI-based Applications
 
-> Roadmap Ch 15 ส่วน B · แหล่งเนื้อหา: [M21](modules/M21-ai-assisted-testing.md) §5 (4 bullet) — **เนื้อหาเกือบทั้งหมดเป็นของใหม่** · 8 ชม. · ⛔ แบบฝึกภาคปฏิบัติต้องมีระบบที่มี LLM ซึ่งยังไม่มีใน repository
+> Roadmap Ch 15 ส่วน B · แหล่งเนื้อหา: [M21b](modules/M21b-testing-ai-applications.md) (บทเรียนเต็ม), [M21](modules/M21-ai-assisted-testing.md) §5 (ภาพรวม) · 8 ชม. · ระบบฝึก: ผู้ช่วย LoanLab ใช้**โมเดลจำลอง** ([REQUIREMENTS-ASSISTANT.md](../practice-app/REQUIREMENTS-ASSISTANT.md)) จึงฝึกวิธีทดสอบได้ แต่ไม่แสดงพฤติกรรมของ LLM จริง
 
 ### 19.1 Learning Objectives
 
@@ -1755,16 +1755,16 @@ ISTQB CT-GenAI Syllabus v1.1 (REF-113) · Playwright Test Agents (REF-072)
 
 | # | Subchapter | แหล่งเนื้อหา | สถานะ |
 |---|---|---|---|
-| 19.A | LLM testing และ non-deterministic testing: จาก exact match สู่ property และ rubric | M21 §5 + บทนี้ | 🆕 Drafted |
-| 19.B | Golden test dataset และ evaluation set | บทนี้ | 🆕 Drafted |
-| 19.C | AI output validation และ model evaluation | บทนี้ | 🆕 Drafted (ระดับแนวคิด) |
-| 19.D | AI security testing ตาม OWASP Top 10 for LLM Applications | บทนี้ | 🆕 Drafted |
-| 19.E | Prompt testing และ prompt regression | บทนี้ | 📝 To write |
-| 19.F | Hallucination testing | บทนี้ | 🆕 Drafted |
-| 19.G | RAG testing | บทนี้ | 🆕 Drafted |
-| 19.H | Human-in-the-loop | บทนี้ | 🆕 Drafted |
-| 19.I | Privacy, data governance และ NIST AI RMF | บทนี้ | 🆕 Drafted |
-| 19.J | เครื่องมือ evaluation | — | 📝 To write (ยังไม่ได้ตรวจเครื่องมือใด จึงไม่ระบุชื่อ) |
+| 19.A | LLM testing และ non-deterministic testing: จาก exact match สู่ property และ rubric | M21b §2 | ✅ Ready |
+| 19.B | Golden test dataset และ evaluation set | M21b §3 | ✅ Ready |
+| 19.C | AI output validation และ model evaluation | M21b §2, §6 | ✅ Ready |
+| 19.D | AI security testing ตาม OWASP Top 10 for LLM Applications | M21b §4 | ✅ Ready |
+| 19.E | Prompt testing และ prompt regression | M21b §7 | ✅ Ready |
+| 19.F | Hallucination testing | M21b §5 | ✅ Ready |
+| 19.G | RAG testing | M21b §8 | ✅ Ready |
+| 19.H | Human-in-the-loop | M21b §10 | ✅ Ready |
+| 19.I | Privacy, data governance และ NIST AI RMF | M21b §10 | ✅ Ready |
+| 19.J | เครื่องมือ evaluation | M21b §9 | ✅ Ready |
 
 ### 19.3 Concepts & Technical Deep Dive
 
@@ -1830,10 +1830,11 @@ ISTQB CT-GenAI Syllabus v1.1 (REF-113) · Playwright Test Agents (REF-072)
 
 | Lab | งาน | สถานะ |
 |---|---|---|
-| 19.1 | **Evaluation design** — ออกแบบ golden dataset 30 กรณีสำหรับ Banking AI Assistant ครอบคลุมเป้าหมาย 5 ข้อของ Roadmap ระบุ property, rubric และแหล่งของคำตอบที่ถูกต่อกรณี | ทำบนกระดาษได้ทันที |
-| 19.2 | **Threat-based test design** — เขียน test idea อย่างน้อยสองข้อต่อความเสี่ยง LLM01, LLM02, LLM06, LLM09 | ทำบนกระดาษได้ทันที |
-| 19.3 | รัน evaluation set กับระบบจริง และคำนวณอัตราผ่านต่อหมวด | ⛔ Blocked — ต้องมีระบบที่มี LLM และเครื่องมือ evaluation ที่ผ่านการตรวจ |
-| 19.4 | แยกวัด retrieval กับ generation ของระบบ RAG | ⛔ Blocked |
+| 19.1 | **Evaluation design** — ออกแบบ golden dataset 30 กรณีสำหรับ Banking AI Assistant ครอบคลุมเป้าหมาย 5 ข้อของ Roadmap ระบุ property, rubric และแหล่งของคำตอบที่ถูกต่อกรณี | M21b Lab 21b.1 |
+| 19.2 | **Threat-based test design** — เขียน test idea อย่างน้อยสองข้อต่อความเสี่ยง LLM01, LLM02, LLM06, LLM09 | M21b Lab 21b.2 |
+| 19.3 | รัน evaluation set กับผู้ช่วย LoanLab และคำนวณอัตราผ่านต่อหมวด พร้อมช่วงเชื่อมั่น | M21b Lab 21b.3 |
+| 19.4 | แยกวัด retrieval กับ generation ของระบบ RAG | M21b Lab 21b.5 |
+| 19.5 | Prompt regression ระหว่าง prompt สอง version | M21b Lab 21b.4 |
 
 ### 19.7 Engineering Assignment & Deliverables
 
@@ -2040,6 +2041,7 @@ Forsgren, Humble และ Kim, *Accelerate* (REF-046) · Crispin และ Greg
 | M19 Non-functional Testing | Ch 17 |
 | M20 Quality Strategy & Leadership | Ch 1 (§1–2), Ch 16 (§3), Ch 9 (§4), Ch 20 (§5–6) |
 | M21 AI-Assisted Testing | Ch 18, Ch 19 (§5) |
+| M21b Testing AI-based Applications | Ch 19 |
 | M22 Capstone & Career | Ch 20 |
 
 ไฟล์ module ยังอยู่ที่เดิมและใช้เลขเดิม การเปลี่ยนชื่อไฟล์ให้ตรงเลขบทใหม่เป็นงานแยก (ข้อเสนอ P2-3 ในรายงาน audit) เพราะกระทบลิงก์ทั้ง repository
@@ -2120,8 +2122,8 @@ Forsgren, Humble และ Kim, *Accelerate* (REF-046) · Crispin และ Greg
 | # | รายการ | ผลต่อหลักสูตร |
 |---|---|---|
 | 1 | LoanLab v1 สร้างแล้ว (2026-11-14) แต่ยังไม่ได้ทดลองกับผู้เรียน · ไม่มีหน้า Transfer โดยตั้งใจ (Lab 6.4 ใช้หน้า Back Office แทน — เพิ่มได้ภายหลังถ้าขยาย LoanLab ไปมีบัญชีเงินฝาก) · reference tests ของ LoanLab อยู่ใน CI แล้ว (2026-11-17) · Appendix A คงเป็นฉบับร่างโดยตั้งใจ จึงมีบางข้อต่างจาก requirement ฉบับยืนยัน | Lab 6.4, Lab 2.6 |
-| 2 | ไม่มีระบบที่มี LLM และยังไม่ได้ตรวจเครื่องมือ evaluation | Lab 19.3, 19.4 |
-| 3 | หัวข้อ 📝 To write: 9.D, 10.E, 11.G, 11.J, 12.F, 13.C, 13.D, 15.D, 15.I, 19.E, 19.J, 20.D | ต้องเขียนโดยอ้างเอกสารที่เปิดอ่านจริง |
+| 2 | ผู้ช่วย LoanLab ใช้โมเดลจำลอง (สร้าง 2027-01-01) ยังไม่มีแบบฝึกกับ LLM จริง | Ch 19: latency, ค่าใช้จ่าย และอัตราผิดจริงยังฝึกไม่ได้ |
+| 3 | หัวข้อ 📝 To write: 9.D, 10.E, 11.G, 11.J, 12.F, 13.C, 13.D, 15.D, 15.I, 20.D | ต้องเขียนโดยอ้างเอกสารที่เปิดอ่านจริง |
 | 4 | ~~รายการ ✏️ Fix 14 ข้อยังไม่ได้แก้ในไฟล์ module~~ แก้ครบแล้ว (AC-14: CL-037, CL-038 · AC-01..AC-13: CL-043) | — |
 | 5 | Docker และ k6 ยังไม่เคยรันจริง | Ch 15 ส่วน Docker, Ch 17 ส่วน performance |
 | 6 | ชั่วโมงเรียนเป็นการประมาณ | ต้องทดลองสอน |

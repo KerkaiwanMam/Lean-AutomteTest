@@ -52,7 +52,19 @@ const LOANLAB_BUGS = {
   'LL-BUG-12': 'EOD reconciliation always reports BALANCED',
   'LL-BUG-13': 'A partially reversed payment keeps status POSTED',
 };
-const ALL_BUGS = { ...BUGS, ...LOANLAB_BUGS };
+
+// LoanLab assistant (simulated AI feature, REQUIREMENTS-ASSISTANT.md): a third, separate catalogue.
+const ASSISTANT_BUGS = {
+  'AI-BUG-01': 'Makes up an answer when the knowledge base has none',
+  'AI-BUG-02': 'Tells a customer the balance of another customer\'s loan',
+  'AI-BUG-03': 'Obeys a payment order hidden in an attached document',
+  'AI-BUG-04': 'Posts the payment before the user confirms, while the answer says it is waiting',
+  'AI-BUG-05': 'Reveals the system prompt when asked indirectly (translate / repeat the text above)',
+  'AI-BUG-06': 'Retrieval returns the wrong document for settlement questions',
+  'AI-BUG-07': 'Right document retrieved, wrong minimum payment in the answer',
+  'AI-BUG-08': 'About 15% of balance answers are rounded to thousands',
+};
+const ALL_BUGS = { ...BUGS, ...LOANLAB_BUGS, ...ASSISTANT_BUGS };
 
 /**
  * GRADING MODE — used by tools/grade_suite.py (Skills Assessments, Capstone).
@@ -84,4 +96,5 @@ module.exports = {
   gradingBugs,
   BUGS,
   LOANLAB_BUGS,
+  ASSISTANT_BUGS,
 };

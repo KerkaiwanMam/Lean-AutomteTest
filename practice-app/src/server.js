@@ -35,6 +35,7 @@ api.use(require('./routes/orders'));
 api.use(require('./routes/admin'));
 api.use(require('./routes/lab'));
 api.use(require('./routes/loanlab'));
+api.use(require('./routes/assistant'));
 api.use((req, res) => fail(res, 404, 'NOT_FOUND', `No route for ${req.method} ${req.baseUrl}${req.path}`));
 app.use('/api', api);
 
