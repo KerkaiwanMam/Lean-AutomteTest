@@ -10,9 +10,10 @@ resources = [
   { ref = "REF-002", level = "start", note = "syllabus CTAL-TAE บทที่ 3 และชั้นของ gTAA" },
   { ref = "REF-153", level = "core", note = "แนวคิด page object ของ Martin Fowler และข้อถกเถียงว่าควรใส่ assertion ข้างในไหม" },
   { ref = "REF-162", level = "core", note = "fixture เป็นวิธีส่งของที่ test ต้องใช้โดยไม่ต้องสร้างเอง" },
-  { ref = "REF-167", level = "deep", note = "page object ตามเอกสาร Playwright ใช้เทียบกับของตัวเองใน Lab 15.2" },
+  { ref = "REF-183", level = "core", note = "ต้นฉบับแนวคิด ADR: 5 หัวข้อสั้น ๆ เก็บไว้ใน repo ใช้กับ ADR ใน Lab 15.2" },
+  { ref = "REF-184", level = "deep", note = "Screenplay มี 5 ส่วน: actor, ability, interaction, task, question ใช้กับ Lab 15.3" },
 ]
-gaps = ["เรื่อง Screenplay และ ADR ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+gaps = []
 
 [[module.lab]]
 id = "15.1"
@@ -47,8 +48,9 @@ resources = [
   { ref = "REF-094", level = "core", note = "assertion ที่ลองซ้ำเอง ใช้แทนการอ่านค่าครั้งเดียวใน Lab 17.2" },
   { ref = "REF-086", level = "core", note = "repeatEachIndex ที่โจทย์ Lab 17.2 ใช้ทำให้ช้าแบบทำซ้ำได้" },
   { ref = "REF-133", level = "deep", note = "วิธี Wilson สำหรับช่วงความเชื่อมั่นของอัตรา flaky เมื่อจำนวนรอบยังน้อย" },
+  { ref = "REF-061", level = "deep", note = "งานวิจัยจาก 51 โปรเจกต์: 45% ของเคสที่จำแนกได้ล้มเพราะไม่รอผลของงาน async" },
 ]
-gaps = ["งานวิจัยสาเหตุของ flaky test (REF-061) ลงทะเบียนแล้วแต่อ่านจากสรุปเท่านั้น ยังไม่ได้เปิด paper"]
+gaps = []
 
 [[module.lab]]
 id = "17.1"
@@ -76,10 +78,10 @@ resources = [
   { ref = "REF-098", level = "start", note = "คำแนะนำของ Playwright สำหรับ CI รวมเรื่องจำนวน worker และการไม่ cache browser" },
   { ref = "REF-090", level = "core", note = "แบ่ง shard และรวมรายงานด้วย blob reporter ใช้กับ Lab 18.3" },
   { ref = "REF-116", level = "core", note = "เก็บ secret ใน GitHub Actions และข้อจำกัดเมื่อ PR มาจาก fork" },
-  { ref = "REF-091", level = "core", note = "รัน test ใน image ของ Playwright ที่ตรึงเวอร์ชัน" },
+  { ref = "REF-187", level = "core", note = "ติดตั้ง Allure กับ Playwright และ Robot ใช้กับ Lab 18.4 ต้องดูคู่เวอร์ชันกับ Playwright" },
   { ref = "REF-139", level = "deep", note = "ทำไม log.html ของ Robot เปิดใน Jenkins แล้วว่าง และทางแก้ที่ปลอดภัย" },
 ]
-gaps = ["เรื่อง Allure (Lab 18.4) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+gaps = []
 
 [[module.lab]]
 id = "18.1"

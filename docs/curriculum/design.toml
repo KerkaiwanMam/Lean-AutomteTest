@@ -72,9 +72,11 @@ why = "ลองทุกค่าไม่ได้ และการเดา
 resources = [
   { ref = "REF-097", level = "start", note = "เทคนิค black-box 4 แบบใน §4.2: EP, BVA, decision table และ state transition" },
   { ref = "REF-067", level = "core", note = "ข้อมูลของ NIST ว่าบั๊กส่วนใหญ่เกิดจาก 1–2 ปัจจัย เป็นเหตุผลของ pairwise" },
+  { ref = "REF-095", level = "core", note = "วิธีทำ BVA แบบ 2 ค่าและ 3 ค่า พร้อมตัวอย่างบั๊กที่แบบ 2 ค่าจับไม่ได้" },
+  { ref = "REF-026", level = "core", note = "คู่มือ PICT: การเขียน model เงื่อนไข IF/THEN และการเพิ่มจาก 2 เป็น 3 ปัจจัย" },
   { ref = "REF-060", level = "deep", note = "paper เบื้องหลังแนวคิด combinatorial testing เราอ่านเฉพาะบทคัดย่อ" },
 ]
-gaps = ["white paper เรื่อง BVA ของ ISTQB (REF-095) และเครื่องมือ PICT (REF-026) ลงทะเบียนแล้วแต่ยังไม่ได้เปิดอ่านต้นฉบับ"]
+gaps = []
 
 [[module.lab]]
 id = "02.1"
@@ -107,6 +109,7 @@ why = "หาบั๊กเจอแต่คนอื่นทำซ้ำไ�
 resources = [
   { ref = "REF-001", level = "start", note = "หน้าทางการของ CTFL บทที่ 5 คือเรื่องการจัดการงานทดสอบ" },
   { ref = "REF-097", level = "core", note = "การจัดลำดับ test (§5.1.5) และความเสี่ยงแบบ likelihood × impact (§5.2) ใช้กับ Lab 03.1" },
+  { ref = "REF-173", level = "core", note = "แนวทางเขียน bug report ของ Bugzilla: ขั้นตอนทำซ้ำ ผลจริง ผลที่ควรได้ ใช้กับ Lab 03.3" },
 ]
 gaps = ["มาตรฐาน ISO/IEC/IEEE 29119 (REF-003) ตรวจได้เฉพาะข้อมูลในแค็ตตาล็อก ยังไม่ได้อ่านตัวมาตรฐาน"]
 

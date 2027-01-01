@@ -44,10 +44,11 @@ id = "M14"
 prereqs = ["M13"]
 why = "หน้าจอบอกว่าสั่งซื้อสำเร็จ แต่ยอดหรือ stock ในฐานข้อมูลอาจผิด บทนี้ให้คุณใช้ SQL พิสูจน์ผล และรู้ว่าเมื่อไรไม่ควรผูก test กับฐานข้อมูล"
 resources = [
+  { ref = "REF-182", level = "start", note = "บทสอน PostgreSQL เรื่อง JOIN, GROUP BY และ HAVING ใช้กับ Lab 14.1 ไวยากรณ์ส่วนนี้ใช้กับ SQLite ได้" },
   { ref = "REF-170", level = "core", note = "DatabaseLibrary ของ Robot มี keyword เชื่อมต่อ query และนับแถว ใช้กับ Lab 14.2" },
   { ref = "REF-146", level = "core", note = "sqlite3 ของ Python และการเปิดฐานข้อมูลแบบอ่านอย่างเดียว ใช้กับ Lab 14.3" },
 ]
-gaps = ["ภาษา SQL และกฎหมาย PDPA (หัวข้อ 6) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+gaps = ["ตัวบทกฎหมาย PDPA (หัวข้อ 6) ยังไม่ได้อ่าน: ลองเปิดฉบับเต็มจากเว็บของมหาวิทยาลัยมหิดล 2 แห่งเมื่อ 2027-01-01 แล้วถูกปฏิเสธทั้งคู่"]
 
 [[module.lab]]
 id = "14.1"
@@ -75,8 +76,10 @@ resources = [
   { ref = "REF-100", level = "start", note = "browser context แยกแต่ละ test ออกจากกันอย่างไร" },
   { ref = "REF-093", level = "core", note = "page.clock ตั้งและเดินเวลาในหน้าเว็บ ใช้กับ Lab 16.4" },
   { ref = "REF-091", level = "core", note = "image ของ Playwright และการตรึงเวอร์ชันให้ตรงกับโปรเจกต์" },
+  { ref = "REF-186", level = "core", note = "ความต่างของ stub, mock และ fake และวิธีตรวจผลของแต่ละแบบ" },
+  { ref = "REF-185", level = "deep", note = "WireMock ทำ mock server ได้ทั้งจากโค้ด ไฟล์ JSON และการบันทึก HTTP จริง" },
 ]
-gaps = ["เรื่อง service virtualization และ mock server (หัวข้อ 7) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+gaps = []
 
 [[module.lab]]
 id = "16.1"

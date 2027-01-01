@@ -7,9 +7,13 @@ id = "M06"
 prereqs = []
 why = "ทุกบทต่อจากนี้เริ่มด้วยการรันคำสั่ง ถ้าเครื่องยังไม่พร้อมคุณจะเสียเวลากับการติดตั้งแทนการทดสอบ บทนี้ทำให้ระบบฝึกรันได้ครบ และฝึกส่งงานผ่าน Git แบบทีมจริง"
 resources = [
+  { ref = "REF-174", level = "start", note = "บทเรียน shell ของ MIT: คำสั่ง การต่อคำสั่งด้วย | และ PATH ตัวอย่างเป็น Linux/macOS" },
   { ref = "REF-089", level = "core", note = "npm ci ติดตั้งตาม lock file เท่านั้น จึงได้ชุดเดียวกันทุกเครื่องและใน CI" },
+  { ref = "REF-175", level = "core", note = "หนังสือ Pro Git: สถานะของไฟล์ การแตก branch และการแก้ conflict ใช้กับ Lab 06.2" },
+  { ref = "REF-176", level = "core", note = "venv คืออะไร คำสั่งเปิดใช้ของแต่ละ shell และเหตุผลที่ไม่เก็บเข้า Git" },
+  { ref = "REF-177", level = "deep", note = "วาง breakpoint และดูค่าตัวแปรใน VS Code" },
 ]
-gaps = ["เรื่อง Git, command line, Python venv และ VS Code ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+gaps = []
 
 [[module.lab]]
 id = "06.1"
@@ -35,10 +39,12 @@ prereqs = ["M06"]
 why = "test ที่พังบ่อยมักหา element ผิดตัวหรือไม่รู้ว่าหน้ากำลังโหลด บทนี้ให้คุณอ่านโครงหน้าเว็บและ HTTP ออก แล้วเลือก locator ที่ทนเมื่อหน้าเปลี่ยน"
 resources = [
   { ref = "REF-071", level = "start", note = "locator ของ Playwright และการทะลุ shadow DOM แบบเปิด ใช้กับ Lab 07.1" },
+  { ref = "REF-178", level = "start", note = "ภาพรวม HTTP และเหตุผลที่ต้องมี cookie เพื่อจำผู้ใช้" },
   { ref = "REF-136", level = "core", note = "คำสั่ง $x() ใน DevTools สำหรับทดสอบ XPath ใช้กับ Lab 07.4" },
-  { ref = "REF-135", level = "deep", note = "นิยามทางการของ XPath 1.0 เปิดเมื่อสงสัยว่าทำไม //para[1] ได้หลายตัว" },
+  { ref = "REF-179", level = "core", note = "HttpOnly, Secure และ SameSite ใช้ตอนตรวจ cookie ใน DevTools" },
+  { ref = "REF-180", level = "deep", note = "CORS และ preflight เปิดเมื่อ request ล้มแต่โค้ดบอกสาเหตุไม่ได้" },
 ]
-gaps = ["เรื่อง HTTP, cookie และ CORS ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+gaps = []
 
 [[module.lab]]
 id = "07.1"
@@ -72,8 +78,9 @@ resources = [
   { ref = "REF-114", level = "start", note = "ชนิดข้อมูลพื้นฐานของ TypeScript และความต่างของ type กับ interface" },
   { ref = "REF-158", level = "core", note = "การเขียน assert ใน pytest และข้อความที่ได้เมื่อล้ม ใช้กับ Lab 08.1 ฝั่ง Python" },
   { ref = "REF-152", level = "core", note = "ชื่อไฟล์และชื่อ function ที่ pytest มองเห็น ใช้กับ Lab 08.1 ฝั่ง Python" },
+  { ref = "REF-181", level = "core", note = "promise, await และ Promise.all ใช้ตามหา await ที่หายใน Lab 08.3" },
 ]
-gaps = ["เรื่อง async/await ของ JavaScript (หัวข้อ 3) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+gaps = []
 
 [[module.lab]]
 id = "08.1"

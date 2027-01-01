@@ -36,6 +36,21 @@
 | JavaScript | JavaScript | | M08 |
 | GitHub Actions | GitHub Actions | CI/CD ของ GitHub | M18 |
 | OpenAPI | OpenAPI | มาตรฐานอธิบาย REST API | M13 |
+| Given / When / Then | | บริบทก่อนเริ่ม / เหตุการณ์ที่เกิด / ผลที่คาดหวัง เป็นคำหลักของ Gherkin (REF-188) | M04 |
+| BDD (Behaviour-Driven Development) | | วิธีทำงานที่ให้ทีมคุยกันด้วยตัวอย่างจริงก่อนเขียนโค้ด แล้วใช้ตัวอย่างนั้นเป็น test (REF-188) | M04 |
+| Merge conflict | | สอง branch แก้ส่วนเดียวกันของไฟล์เดียวกัน Git จึงหยุด merge ให้คนเลือก (REF-175) | M06 |
+| Virtual environment (venv) | | ชุด package ของ Python ที่แยกต่อโปรเจกต์ ลบแล้วสร้างใหม่ได้ และไม่เก็บเข้า Git (REF-176) | M06 |
+| CORS | | กติกาที่ server ใช้บอก browser ว่าเว็บจาก origin อื่นใดอ่านข้อมูลของตนได้ (REF-180) | M07 |
+| HttpOnly cookie | | cookie ที่ JavaScript ในหน้าเว็บอ่านไม่ได้ ช่วยลดความเสียหายจาก XSS (REF-179) | M07 |
+| Promise / await | | ค่าที่จะได้ในอนาคต / คำสั่งที่รอจนค่านั้นมาหรือเกิด error (REF-181) | M08 |
+| HAR file | | ไฟล์บันทึก request และ response ของหน้าเว็บ Playwright ใช้เล่นซ้ำเป็น mock ได้ (REF-172) | M10 |
+| LEFT JOIN | | เก็บทุกแถวของตารางซ้าย ถ้าไม่มีคู่ทางขวาจะได้ NULL (REF-182) | M14 |
+| ADR (Architecture Decision Record) | | บันทึกสั้น ๆ ของการตัดสินใจหนึ่งเรื่อง: บริบท ทางที่เลือก และผลที่ตามมา (REF-183) | M15 |
+| Screenplay pattern | | รูปแบบที่เขียน test เป็น actor ทำ task ผ่าน ability แล้วถาม question (REF-184) | M15 |
+| Stub / Mock | | ตัวแทนที่ตอบค่าตามที่เตรียมไว้ / ตัวแทนที่ตั้งความคาดหวังไว้ว่าต้องถูกเรียกอย่างไร (REF-186) | M16 |
+| Async wait | | สาเหตุ flaky ที่พบบ่อยที่สุดในงานวิจัยของ Luo และคณะ: test ไม่รอผลของงานที่ทำแบบ async ให้เสร็จก่อนใช้ (REF-061) | M17 |
+| Self-healing locator | | เครื่องมือเดา locator ใหม่เมื่อของเดิมพัง ต้องมีคนตรวจ เพราะอาจเลือกผิดหรือซ่อมไม่ได้ (REF-191) | M21 |
+| STAR | | โครงคำตอบสัมภาษณ์: Situation, Task, Action, Result โดยเน้น Action มากที่สุด (REF-193) | M22 |
 | ShopLab | ShopLab | เว็บฝึกของหลักสูตร | ทุกโมดูล |
 | Test condition | | สิ่งที่ต้องทดสอบ ได้จาก test analysis (CTFL v4.0.1 §1.4.1) | Ch 2 |
 | Product risk / Project risk | | ความเสี่ยงต่อคุณภาพของผลิตภัณฑ์ / ความเสี่ยงต่อการบริหารโครงการ | Ch 1 |

@@ -9,9 +9,11 @@ why = "ทีมที่ส่งงานทุกสองสัปดาห�
 resources = [
   { ref = "REF-063", level = "start", note = "test pyramid ฉบับ Martin Fowler ไม่ได้กำหนดเปอร์เซ็นต์ตายตัว" },
   { ref = "REF-064", level = "core", note = "testing trophy มองต่างจาก pyramid โดยเน้นชั้น integration" },
+  { ref = "REF-188", level = "core", note = "เขียน scenario ให้บอกว่าระบบทำอะไร ไม่ใช่กดปุ่มไหน ใช้กับ Lab 04.1" },
   { ref = "REF-068", level = "deep", note = "ตัวชี้วัด 5 ตัวของ DORA ใช้คุยเรื่องความเร็วกับความเสถียรของการส่งงาน" },
+  { ref = "REF-189", level = "deep", note = "ข้อโต้แย้งว่าแกนแนวนอนของ testing quadrants ไม่เข้ากับงานที่ส่งต่อเนื่อง" },
 ]
-gaps = ["เรื่อง BDD กับ Gherkin ยังไม่มีแหล่ง และบทความเรื่อง testing quadrants (REF-085) ยังอ่านจากสรุปเท่านั้น"]
+gaps = []
 
 [[module.lab]]
 id = "04.1"
@@ -63,10 +65,10 @@ resources = [
   { ref = "REF-024", level = "core", note = "ตั้งเกณฑ์ผ่านของ k6 เช่น p(95) และอัตราผิดพลาด ใช้กับ Lab 19.1" },
   { ref = "REF-004", level = "core", note = "หลัก 4 ข้อของ WCAG และทางไปเกณฑ์แต่ละข้อ ใช้อ้างใน bug report ของ Lab 19.2" },
   { ref = "REF-092", level = "core", note = "ตัวเลือกของ toHaveScreenshot เช่น mask และค่าต่างที่ยอมรับได้ ใช้กับ Lab 19.3" },
-  { ref = "REF-076", level = "core", note = "OWASP Top 10 ฉบับ 2025 ใช้จัดหมวดสิ่งที่พบใน Lab 19.4" },
   { ref = "REF-075", level = "core", note = "ZAP baseline ตรวจแบบ passive ไม่ได้โจมตีระบบ ใช้กับ Lab 19.4" },
+  { ref = "REF-190", level = "deep", note = "Appium มี 4 ส่วน และต้องติดตั้ง driver ของแต่ละแพลตฟอร์มแยก" },
 ]
-gaps = ["เรื่อง mobile testing และ Appium (หัวข้อ 5) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+gaps = []
 
 [[module.lab]]
 id = "19.1"
@@ -135,9 +137,10 @@ resources = [
   { ref = "REF-072", level = "start", note = "agent ของ Playwright 3 ตัว และคำเตือนว่า healer อาจข้าม test ที่คิดว่าพัง ตรงกับ Lab 21.2" },
   { ref = "REF-113", level = "core", note = "ใบรับรอง CT-GenAI ของ ISTQB: หัวข้อ prompt และความเสี่ยง เช่น hallucination และความเป็นส่วนตัว" },
   { ref = "REF-110", level = "core", note = "ความเสี่ยง 10 ข้อของระบบที่มี LLM ใช้กับหัวข้อ 5" },
+  { ref = "REF-191", level = "core", note = "ทดลองเครื่องมือ AI จริง 2 ตัว: self-healing ซ่อมได้ไม่ครบ และ visual testing พลาดจุดเล็กได้" },
   { ref = "REF-112", level = "deep", note = "ใบรับรอง CT-AI v2.0 สำหรับคนที่จะทดสอบระบบ AI จริงจัง" },
 ]
-gaps = ["ยังไม่พบผลทดสอบอิสระของ AI visual testing มีเพียงข้อมูลจากผู้ขาย (REF-084)"]
+gaps = ["ยังไม่พบการวัดอัตราแจ้งเตือนผิดของเครื่องมือ AI visual testing เชิงพาณิชย์ (REF-191 วัดเฉพาะการตรวจเจอ และ REF-192 ระบุว่ายังไม่มีการประเมินสาธารณะ)"]
 
 [[module.lab]]
 id = "21.1"
@@ -161,5 +164,8 @@ deliverable = "รายการช่องโหว่ของ requirement �
 id = "M22"
 prereqs = ["M01", "M01b", "M02", "M03", "M04", "M05", "M06", "M07", "M08", "M09", "M10", "M11", "M12", "M13", "M14", "M15", "M16", "M17", "M18", "M19", "M20", "M21"]
 why = "ที่ผ่านมาคุณทำทีละชิ้น โปรเจกต์นี้ให้รวมทุกชิ้นเป็น framework ของคุณเอง วัดด้วยจำนวนบั๊กที่จับได้จริง และใช้เป็นผลงานตอนสัมภาษณ์ได้"
-resources = []
-gaps = ["บทนี้เป็นโปรเจกต์จบและใช้แหล่งของบทก่อนหน้า ส่วนเรื่องอาชีพและการสัมภาษณ์ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+resources = [
+  { ref = "REF-193", level = "core", note = "โครงคำตอบ STAR ของ MIT และสัดส่วนเวลาของแต่ละส่วน ใช้กับหัวข้อ 7" },
+  { ref = "REF-194", level = "core", note = "README ควรตอบอะไรบ้าง ใช้กับ portfolio ในหัวข้อ 6" },
+]
+gaps = ["ข้อมูลตลาดงานในหัวข้อ 5 ยังไม่มีแหล่งที่เปิดอ่านแล้ว · ส่วน capstone ใช้แหล่งของบทก่อนหน้า"]

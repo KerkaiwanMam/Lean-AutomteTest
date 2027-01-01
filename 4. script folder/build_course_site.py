@@ -6,7 +6,7 @@ Usage (from the repo root):
     python "4. script folder/build_course_site.py" --check     # only validate the curriculum data
 
 Pages: knowledge map, 7 skill tracks, every lesson, exercises, lesson series, assessments, cheat
-sheets, templates, "my skills", source library, flashcards made from the quizzes, source status.
+sheets, templates, "my skills", source library, flashcards made from the quizzes and the glossary, source status.
 Data: docs/curriculum/course.toml (tracks, assessments, big projects) and docs/curriculum/<track>.toml
 (module cards); the fields are explained in docs/curriculum/README.md. Lessons stay in docs/*.md, and
 references in "2. reference folder/references.md". Fails on wrong data, dead links, or a page that lost
@@ -26,6 +26,7 @@ from site_pages import (CORE, EXTRA, GROUP_MODULES, HANDBOOKS, SERIES, check as 
 from mdsite import Renderer, split_row  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+GLOSSARY = ROOT / "3. asset folder" / "glossary.md"
 DATA = ROOT / "docs" / "curriculum"
 REFS = ROOT / "2. reference folder" / "references.md"
 OUT = ROOT / "docs" / "site" / "index.html"
@@ -227,6 +228,20 @@ def quiz_cards(code, text, rend):
     return [{"m": code, "q": rend.inline(x), "a": rend.inline(y)} for x, y in zip(q, a)]
 
 
+def glossary_cards(mods):
+    """Terms of the glossary that belong to a module (rows for 'Ch n' or every module are left out)."""
+    cards = []
+    for line in GLOSSARY.read_text(encoding="utf-8").splitlines():
+        c = split_row(line) if line.startswith("| ") else []
+        m = re.match(r"M\d\d[a-z]?", c[3]) if len(c) == 4 else None
+        if m and c[2]:
+            if m.group(0) not in mods:
+                raise SystemExit(f"glossary: {c[0]} names a module that does not exist: {m.group(0)}")
+            text = Renderer(lambda t: ("missing", t)).inline(re.sub(r" \(REF-\d+\)$", "", c[2]))
+            cards.append({"m": m.group(0), "q": E(c[0]), "a": text, "term": 1})
+    return cards
+
+
 def lab_card(lab, info):
     stack = "".join(f"<li>{E(s)}</li>" for s in info["stack"])
     mins = (f" · {lab['min']} นาที" if lab["min"] else "") + (f" · {E(lab['extra'])}" if lab["extra"] else "")
@@ -319,7 +334,7 @@ def doc_page(pid, path, ids, titles, seq):
     return page, search_index(rend)
 
 
-def lesson(c, info, mods, refs, ids, after, seq, titles, practice):
+def lesson(c, info, mods, refs, ids, after, seq, titles, practice, terms):
     m = mods[c]
     pid = m["id"]
     rend = Renderer(make_resolver(m["path"], ids, pid), page_id=pid)
@@ -339,7 +354,7 @@ def lesson(c, info, mods, refs, ids, after, seq, titles, practice):
         extra.insert(0, ("practice", "ฝึกต่อจากบทนี้"))
     pre = "".join(chip(p, mods) for p in info["prereqs"]) if len(info["prereqs"]) < 8 else "<span>ทุกบทก่อนหน้า</span>"
     nxt = "".join(chip(p, mods) for p in after[c]) or "<span>บทสุดท้ายของเส้นทาง</span>"
-    cards = quiz_cards(c, m["text"], rend)
+    cards = quiz_cards(c, m["text"], rend) + [t for t in terms if t["m"] == c]
     review = (f'<a class="btn ghost" href="#cards" data-go="{c}">ทบทวนด้วย flashcard {len(cards)} ใบ</a>' if cards else "")
     page = (
         f'<article id="{pid}" class="page" hidden><header class="band lhead"><p class="crumb"><a href="#track-{info["track"]}">'
@@ -486,6 +501,7 @@ def build():
     if [p for p in route if p[0] == "m"] != [m["id"] for m in mods.values()]:
         raise SystemExit("the module table in 01-course-overview.md does not list every module in order")
     pages, deck, index, lost = "", [], {}, []
+    terms = glossary_cards(mods)
     for data in tracks.values():              # a source recommended in a card counts as used there
         for m in data["module"]:
             for r in m["resources"]:
@@ -503,7 +519,7 @@ def build():
                 practice += [(f"handbook/{fn}", name, note) for fn, name, note in HANDBOOKS]
             if c in sa_of:
                 practice.append((f"#{sa_of[c]['page']}", titles[sa_of[c]["page"]], f"สอบปฏิบัติเมื่อจบ Level {mods[c]['level']}"))
-            html_page, cards, index[pid] = lesson(c, info, mods, refs, ids, after, route, titles, practice)
+            html_page, cards, index[pid] = lesson(c, info, mods, refs, ids, after, route, titles, practice, terms)
             pages += html_page
             deck += cards
             src = mods[c]["text"].splitlines()

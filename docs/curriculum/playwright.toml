@@ -47,9 +47,9 @@ resources = [
   { ref = "REF-162", level = "core", note = "fixture เตรียมของก่อน test และเก็บกวาดหลัง test" },
   { ref = "REF-103", level = "core", note = "เลือกวิธี login ให้ตรงกับว่า test แก้ข้อมูลฝั่ง server หรือไม่" },
   { ref = "REF-104", level = "core", note = "ใช้ API เตรียมข้อมูลและตรวจผลหลังบ้าน" },
-  { ref = "REF-101", level = "deep", note = "worker, fullyParallel และเหตุผลที่ไม่แนะนำ serial mode" },
+  { ref = "REF-172", level = "core", note = "ปลอมคำตอบของ API แก้คำตอบจริง และเล่นซ้ำจากไฟล์ HAR ใช้กับ Lab 10.3" },
 ]
-gaps = ["เรื่อง network mocking (หัวข้อ 5) ยังไม่มีแหล่งที่เปิดอ่านแล้ว"]
+gaps = []
 
 [[module.lab]]
 id = "10.1"

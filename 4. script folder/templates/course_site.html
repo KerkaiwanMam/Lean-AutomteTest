@@ -178,7 +178,7 @@ table{font-size:.86rem}.stack thead{display:none}.stack tr{display:grid;padding-
 <div class="pick" id="kinds" role="group" aria-label="ชนิดแหล่ง"><button type="button" data-kind="" aria-pressed="true">ทุกชนิด</button>{{KINDS}}</div>
 <p class="hint" id="found" role="status" style="margin-top:16px"></p><ul class="lib" id="lib">{{LIBRARY}}</ul></div></section>
 
-<section id="cards" hidden><div class="band sec"><h1>ทบทวนด้วย flashcard</h1><p class="why" style="margin:12px 0 20px">คำถามมาจากแบบทดสอบท้ายบท ใบที่ตอบว่ายังไม่ได้จะวนกลับมาก่อน</p>
+<section id="cards" hidden><div class="band sec"><h1>ทบทวนด้วย flashcard</h1><p class="why" style="margin:12px 0 20px">คำถามมาจากแบบทดสอบท้ายบทและคำศัพท์ของคอร์ส ใบที่ตอบว่ายังไม่ได้จะวนกลับมาก่อน</p>
 <div class="filters one"><select id="deck" aria-label="เลือกบทที่จะทบทวน"></select></div><div class="flash" id="flash" aria-live="polite"></div></div></section>
 
 <section id="sources" hidden><div class="band sec"><h1>สถานะแหล่งอ้างอิง</h1><p class="why" style="margin:12px 0 24px">เราแสดงเฉพาะแหล่งที่เปิดอ่านแล้ว และบอกตรง ๆ ว่าบทไหนยังขาด</p>
@@ -293,13 +293,13 @@ function paint() {
 
 /* flashcards */
 let deck = '', cur = null, open = false;
-{ const n = {}; for (const k of D.deck) k.key = k.m + ':' + (n[k.m] = (n[k.m] || 0) + 1); }
+{ const n = {}; for (const k of D.deck) k.key = k.term ? 'term:' + k.q : k.m + ':' + (n[k.m] = (n[k.m] || 0) + 1); }
 const key = k => k.key;
 const draw = again => {
   const ds = [...new Set(D.deck.map(k => k.m))], pool = D.deck.filter(k => !deck || k.m === deck), left = pool.filter(k => know[key(k)] !== 1);
   $('deck').innerHTML = ['', ...ds].map(m => `<option value="${m}"${m === deck ? ' selected' : ''}>${m ? m + ' ' + esc(M[m].name) : 'ทุกบท'}</option>`).join('');
   if (!again) { const miss = left.filter(k => know[key(k)] === 0 && k !== cur), fresh = left.filter(k => !(key(k) in know) && k !== cur); cur = fresh[0] || miss[0] || left[0] || null; open = false; }
-  $('flash').innerHTML = cur ? `<small>${cur.m} · จำได้ ${pool.length - left.length} จาก ${pool.length} ใบ</small><div class="q">${cur.q}</div>${open ? `<div class="a">${cur.a}</div><div class="acts"><button type="button" class="btn" data-know="1">จำได้</button><button type="button" class="btn ghost" data-know="0">ยังไม่ได้</button></div>` : '<div><button type="button" class="btn" data-flip>ดูคำตอบ</button></div>'}` : `<div class="q">จำได้ครบ ${pool.length} ใบแล้ว</div><div><button type="button" class="btn ghost" data-reset>เริ่มชุดนี้ใหม่</button></div>`;
+  $('flash').innerHTML = cur ? `<small>${cur.m} · ${cur.term ? 'คำนี้หมายความว่าอะไร' : 'คำถามท้ายบท'} · จำได้ ${pool.length - left.length} จาก ${pool.length} ใบ</small><div class="q">${cur.q}</div>${open ? `<div class="a">${cur.a}</div><div class="acts"><button type="button" class="btn" data-know="1">จำได้</button><button type="button" class="btn ghost" data-know="0">ยังไม่ได้</button></div>` : '<div><button type="button" class="btn" data-flip>ดูคำตอบ</button></div>'}` : `<div class="q">จำได้ครบ ${pool.length} ใบแล้ว</div><div><button type="button" class="btn ghost" data-reset>เริ่มชุดนี้ใหม่</button></div>`;
 };
 
 /* library */

@@ -1696,7 +1696,7 @@ Roadmap รวมสองด้านไว้ใน Chapter 15 — Part นี
 | 18.B | Prompt สำหรับงานทดสอบ | M21 §2 | ✅ Ready |
 | 18.C | วิธีตรวจผลลัพธ์จาก AI 6 ข้อ | รายการของ Roadmap + M21 §6 | ✅ Ready |
 | 18.D | AI agents และ browser automation | M21 §3 | ✅ Ready (REF-072) |
-| 18.E | Self-healing และ AI visual testing | M21 §4 | ✅ Ready (REF-084 — ข้อมูลจากผู้ผลิต) |
+| 18.E | Self-healing และ AI visual testing | M21 §4 | ✅ Ready (REF-084 ข้อมูลจากผู้ผลิต · REF-191, REF-192 งานวิจัย) |
 | 18.F | AI Engineering Mindset 5 ข้อ | Roadmap Ch 15 ส่วน C | ✅ Ready |
 | 18.G | นโยบายของทีม และข้อควรระวังสำหรับงาน Banking | M21 §6 + Roadmap | ✅ Ready |
 
