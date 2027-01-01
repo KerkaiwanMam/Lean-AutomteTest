@@ -116,7 +116,7 @@ projects: [
 ]
 ```
 - `fullyParallel: true` — ทุก test รันขนานกันได้ → **ต้องอิสระต่อกัน** (ข้อมูลไม่ชน)
-- `--shard=1/4` — แบ่งงานข้ามเครื่องใน CI (ดู `.github/workflows/test.yml`)
+- `--shard=1/4` — แบ่งงานข้ามเครื่องใน CI · project ที่มี `dependencies` ทำให้แบ่งไม่เท่ากัน (ตัวเลขจริงใน M18 §7)
 - `test.describe.configure({ mode: 'serial' })` — ใช้เมื่อจำเป็นจริงๆ เท่านั้น
 
 > 🔑 **บทเรียนจริง:** admin test สร้างสินค้าใหม่ระหว่างที่ catalog test นับ "28 products" → fail แบบสุ่ม แก้โดยแยก admin tests เป็น project `ui-admin` ที่รัน **หลัง** `ui`

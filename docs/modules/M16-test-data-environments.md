@@ -56,8 +56,8 @@ ShopLab มี `/api/test/reset`, `/api/test/config`, `/api/test/users` → moun
 ```
  เครื่องของเรา (local)                      GitHub Actions — ทุก job สร้าง env ของตัวเอง
  ┌───────────────────────────┐            ┌─────────────────────────────────────────────┐
- │ instance 1  :3000         │            │ job: playwright (shard 1/2)  ShopLab :3000  │
- │ instance 2  :3001         │            │ job: playwright (shard 2/2)  ShopLab :3000  │
+ │ instance 1  :3000         │            │ job: playwright (shoplab)    ShopLab :3000  │
+ │ instance 2  :3001         │            │ job: playwright (loanlab)    ShopLab :3000  │
  │   BUG_MODE=1              │            │ job: robot (pabot 4 process) ShopLab :3000  │
  │ 2 instance ต้องแยกที่เก็บ  │            │ job: api-newman              ShopLab :3000  │
  │ DB: Docker คนละ container │            └─────────────────────────────────────────────┘
@@ -67,7 +67,7 @@ ShopLab มี `/api/test/reset`, `/api/test/config`, `/api/test/users` → moun
  ตัวแปรที่ทำให้ test เดียวกันรันได้ทุกที่:  BASE_URL · BUG_MODE · NODE_ENV (ปิด /api/test/* ใน production)
 ```
 
-> **ข้อควรระวังจากแผนผัง:** shard 2 ตัวใน CI ไม่ชนกัน เพราะอยู่คนละเครื่อง — แต่ worker หลายตัวในเครื่องเดียว (Playwright `workers`, `pabot --processes`) **ใช้ ShopLab และไฟล์ DB ตัวเดียวกัน** จึงต้องมี isolation ระดับข้อมูล (หัวข้อ 2)
+> **ข้อควรระวังจากแผนผัง:** job Playwright 2 ตัวใน CI ไม่ชนกัน เพราะอยู่คนละเครื่อง — แต่ worker หลายตัวในเครื่องเดียว (Playwright `workers`, `pabot --processes`) **ใช้ ShopLab และไฟล์ DB ตัวเดียวกัน** จึงต้องมี isolation ระดับข้อมูล (หัวข้อ 2)
 
 **Environment parity:** เวอร์ชัน OS/browser/DB/config ใกล้ prod · ใช้ Docker/IaC · ระวัง "works on staging"
 **Ephemeral environments** (preview env ต่อ PR) = isolation สูงสุด

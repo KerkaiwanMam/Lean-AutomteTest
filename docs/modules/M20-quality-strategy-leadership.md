@@ -53,14 +53,14 @@ Checklist (ใช้ใน PR):
 - [ ] ถ้าเป็น regression ของบั๊ก: อ้าง bug ID และเคย fail กับโค้ดที่มีบั๊ก
 
 ## 📖 5. Test maturity
-| ระดับ | ลักษณะ |
-|---|---|
-| 1 Initial | manual ล้วน, ทดสอบท้าย project |
-| 2 Managed | มี test plan/case, bug tracking, automation บางส่วนรันมือ |
-| 3 Defined | automation ใน CI, pyramid, test data strategy |
-| 4 Measured | metrics, quality gates, flaky management, NFR อัตโนมัติ |
-| 5 Optimizing | whole-team quality, shift-left/right, data-driven improvement |
-ตารางนี้เป็นฉบับย่อของหลักสูตร โดยตั้งชื่อระดับตาม **TMMi** (5 ระดับแบบ staged: Initial, Managed, Defined, Measured, Optimization — ต้องผ่านทุก process area ของระดับหนึ่งก่อนขึ้นระดับถัดไป · ชื่อระดับนี้อ้างจากแหล่งรอง ยังไม่ได้ตรวจกับเอกสาร TMMi Model ฉบับเต็ม) ส่วนคำอธิบายแต่ละระดับเป็นตัวอย่างของหลักสูตรเอง ไม่ใช่นิยามทางการ · อีกโมเดลคือ **TPI NEXT** (Sogeti) แบบ continuous ที่ประเมินและปรับปรุงทีละ key area ได้
+| ระดับ | Process area ใน TMMi v2.0 (REF-082) | ตัวอย่างของหลักสูตร |
+|---|---|---|
+| 1 Initial | ไม่มี ทุกองค์กรอยู่ระดับนี้เป็นอย่างน้อย | manual ล้วน, ทดสอบท้าย project |
+| 2 Managed | test policy และ strategy, planning, monitoring และ control, design และ execution, environment, implementation และ habit | มี test plan/case, bug tracking, automation บางส่วนรันมือ |
+| 3 Defined | test organization, training, process และ integration, **non-functional testing**, peer review | automation ใน CI, pyramid, test data strategy, NFR test |
+| 4 Measured | test measurement, product quality evaluation | metrics, quality gates, flaky management |
+| 5 Optimization | defect prevention, quality control, test process optimization | whole-team quality, shift-left/right, data-driven improvement |
+**TMMi** เป็นโมเดล 5 ระดับแบบ staged จะถึงระดับใดต้องผ่านทุก process area ของระดับนั้นและระดับที่ต่ำกว่า เอกสารระบุว่าการข้ามระดับมักได้ผลตรงข้าม แต่หยิบ process area ของระดับสูงกว่ามาใช้ก่อนได้ถ้าตรงกับความต้องการ (REF-082) คอลัมน์ขวาเป็นตัวอย่างของหลักสูตร ไม่ใช่นิยามทางการ · อีกโมเดลคือ **TPI NEXT** (Sogeti) แบบ continuous ที่ประเมินและปรับปรุงทีละ key area ได้
 
 ## 📖 6. Leadership & communication
 - **รายงานผู้บริหาร:** 1 หน้า — สถานะ (🟢🟠🔴), ความเสี่ยงหลัก 3 ข้อ, สิ่งที่ต้องการให้ตัดสินใจ — ไม่ใช่ตาราง pass/fail 500 แถว
