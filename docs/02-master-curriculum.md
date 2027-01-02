@@ -251,14 +251,16 @@ LoanLab อยู่ในแอปเดียวกับ ShopLab และใ
 
 **1.C Quality Engineering (นิยามของหลักสูตร)** — Quality Assurance มุ่งกระบวนการที่ป้องกันข้อบกพร่อง Quality Control มุ่งตรวจผลิตภัณฑ์ ส่วน Quality Engineering ในหลักสูตรนี้หมายถึงการนำหลักวิศวกรรมมาใช้สร้างคุณภาพตลอดวงจรพัฒนา: ออกแบบระบบให้ทดสอบได้ สร้าง feedback อัตโนมัติ และวัดผลด้วยข้อมูล นิยามนี้เป็นของหลักสูตร ไม่ได้อ้างจากมาตรฐานใด
 
-**1.D SDLC models และผลต่อการทดสอบ** (ความรู้ทั่วไป ยังไม่ตรวจกับแหล่งทางการ)
+**1.D SDLC models และผลต่อการทดสอบ** (REF-225 §2.1.1, REF-097 §2.1.4)
 
 | Model | ลักษณะ | ผลต่อการทดสอบ |
 |---|---|---|
-| Waterfall | ทำทีละช่วง ทดสอบหลังพัฒนาเสร็จ | พบข้อบกพร่องช้า · เอกสารเป็น test basis หลัก |
-| V-model | จับคู่แต่ละช่วงพัฒนากับ test level | วางแผนและออกแบบ test ได้ตั้งแต่ช่วง requirement |
-| Iterative / Agile (Scrum, Kanban) | ส่งมอบเป็นรอบสั้น | ทดสอบในรอบเดียวกับการพัฒนา · regression ต้องอัตโนมัติ |
-| DevOps | รวมการพัฒนาและการปฏิบัติการ ส่งมอบต่อเนื่อง | test อยู่ใน pipeline · ใช้ข้อมูลจาก production |
+| Waterfall (sequential) | ทำทีละช่วง ทดสอบหลังพัฒนาเสร็จ | กิจกรรมทดสอบเกิดหลังงานพัฒนาอื่นเสร็จทั้งหมด จึงพบข้อบกพร่องช้า |
+| V-model (sequential) | จับคู่แต่ละช่วงพัฒนากับ test level | รวมการทดสอบไว้ตลอดกระบวนการ เริ่มวิเคราะห์และออกแบบ test ได้ตั้งแต่ช่วงพัฒนาที่คู่กัน |
+| Iterative / Agile (Scrum, Kanban) | ส่งมอบเป็นรอบสั้น | ทดสอบหลายระดับซ้อนกันในแต่ละรอบ · regression สำคัญขึ้นเรื่อยๆ ตามขนาดของระบบ จึงควรอัตโนมัติ |
+| DevOps | ให้ฝ่ายพัฒนา (รวมการทดสอบ) กับฝ่ายปฏิบัติการทำงานสู่เป้าหมายเดียวกัน ใช้ CI/CD | feedback เร็ว · regression อัตโนมัติใน pipeline · ยังต้องมี manual testing โดยเฉพาะจากมุมผู้ใช้ |
+
+REF-225 คือ CTFL รุ่น 2018 (v3.1.1) ซึ่งถูกแทนด้วย v4.0 แล้ว ใช้อ้างเพราะอธิบายแต่ละ model ละเอียดกว่า v4.0.1 ที่ยกเพียงชื่อเป็นตัวอย่าง
 
 CTFL v4.0.1 §2.1.5 ระบุแนวปฏิบัติของ shift left ไว้ เช่น review specification จากมุมมอง tester (มักพบ ambiguity, incompleteness, inconsistency), เขียน test case ก่อนเขียนโค้ด, ใช้ CI, ทำ static analysis ก่อน dynamic testing และเริ่ม non-functional testing ตั้งแต่ระดับ component (REF-097)
 
@@ -388,7 +390,7 @@ ISTQB CTFL Syllabus v4.0.1 บทที่ 1, 2, 3, 5 (REF-097) · Crispin แ�
 
 ทดสอบ invalid transition ทีละหนึ่งรายการต่อ test case เพื่อเลี่ยง defect masking · เกณฑ์ 1-switch ใน M02 อยู่นอกขอบเขตของ CTFL
 
-**2.G Use Case Testing** (ความรู้ทั่วไป ยังไม่ตรวจกับแหล่งทางการ · เทคนิคนี้ไม่อยู่ใน CTFL v4.0.1 §4.2 ซึ่งมี 4 เทคนิค) — ออกแบบ test จาก use case ซึ่งมี actor, precondition, main flow, alternative flows และ exception flows โดยสร้างอย่างน้อยหนึ่ง test ต่อ flow เหมาะกับการตรวจเส้นทางที่ข้ามหลายหน้าหรือหลายระบบ จุดอ่อนคือไม่ครอบคลุมค่าขอบเขตของข้อมูล จึงใช้คู่กับ BVA และ decision table
+**2.G Use Case Testing** (REF-225 §4.2.5 · CTFL v4.0 ตัดเทคนิคนี้ออก และระบุว่ายังอยู่ใน syllabus Advanced Test Analyst) — ออกแบบ test จาก use case ซึ่งมี actor, precondition, postcondition และพฤติกรรมสามแบบ คือ basic, alternative หรือ exceptional และ error handling · coverage = จำนวนพฤติกรรมที่ทดสอบ ÷ จำนวนทั้งหมด หลักสูตรนี้จึงใช้อย่างน้อยหนึ่ง test ต่อ flow เหมาะกับการตรวจเส้นทางที่ข้ามหลายหน้าหรือหลายระบบ จุดอ่อนคือไม่ครอบคลุมค่าขอบเขตของข้อมูล จึงใช้คู่กับ BVA และ decision table
 
 **2.I Acceptance criteria** — CTFL v4.0.1 §4.5.2 ระบุสองรูปแบบที่ใช้บ่อย: scenario-oriented (Given/When/Then) และ rule-oriented (รายการตรวจ หรือตาราง input กับ output) (REF-097) กฎทางการเงินที่มีหลายเงื่อนไขมักเขียนแบบ rule-oriented ได้ชัดกว่า
 
@@ -636,7 +638,7 @@ ISTQB CTAL-TAE Syllabus v2.0 (REF-002) · Fewster และ Graham, *Software Te
 
 | # | Subchapter | แหล่งเนื้อหา | สถานะ |
 |---|---|---|---|
-| 5.A | Browser automation architecture | บทนี้ | 🆕 Drafted (บางส่วนยังไม่ตรวจ) |
+| 5.A | Browser automation architecture | บทนี้ | 🆕 Drafted |
 | 5.B | Browser, BrowserContext, Page | บทนี้ | 🆕 Drafted |
 | 5.C | Test runner: discovery, workers, execution order | บทนี้ | 🆕 Drafted |
 | 5.D | ติดตั้ง และโครงสร้างของ test | M09 §1–2 | ✅ Ready |
@@ -648,7 +650,7 @@ ISTQB CTAL-TAE Syllabus v2.0 (REF-002) · Fewster และ Graham, *Software Te
 
 ### 5.3 Concepts & Technical Deep Dive
 
-**5.A Browser automation architecture** — เครื่องมือ browser automation มีสองแนวหลัก แนว WebDriver สื่อสารผ่านมาตรฐาน W3C (REF-080) ส่วน Playwright ควบคุม Chromium, Firefox และ WebKit โดยไม่ใช้ driver แยกต่อ browser รายละเอียดของ protocol ที่ Playwright ใช้กับแต่ละ browser **ยังไม่ได้ตรวจกับเอกสารทางการในรอบนี้** จึงยังไม่ระบุในบทเรียน
+**5.A Browser automation architecture** — เครื่องมือ browser automation มีสองแนวหลัก แนว WebDriver สื่อสารผ่านมาตรฐาน W3C (REF-080) ส่วน Playwright ควบคุม Chromium, Firefox และ WebKit โดยไม่ใช้ driver แยกต่อ browser เอกสารระบุว่า Firefox และ WebKit ที่ Playwright ใช้เป็นรุ่นที่ปรับแก้เอง จึงใช้กับ Firefox หรือ Safari ที่ติดตั้งในเครื่องไม่ได้ ส่วน Chromium ใช้กับ Chrome และ Edge ในเครื่องได้ (REF-138) และ `connectOverCDP` ใช้ได้เฉพาะ browser ที่รองรับ Chrome DevTools Protocol (REF-227) · **ผลต่อการทดสอบ:** ผ่านบน WebKit ของ Playwright ยังไม่เท่ากับผ่านบน Safari จริง ถ้าต้องรับรอง Safari ให้มีรอบตรวจบนเครื่องจริงด้วย
 
 **5.B Browser → BrowserContext → Page** (REF-100)
 
@@ -1056,7 +1058,7 @@ Pipeline ตอนกลางคืนล้ม 14 test พร้อมกั�
 
 ### 9.8 Recommended Reading
 
-Playwright docs: Retries (REF-102), TestInfo (REF-086) · Trace Viewer (ลิงก์ใน Roadmap ใช้งานได้ ยังไม่ได้เปิดอ่านในรอบนี้)
+Playwright docs: Retries (REF-102), TestInfo (REF-086) · Trace Viewer (REF-138)
 
 ---
 
@@ -1384,7 +1386,7 @@ Robot Framework Browser: How Browser works และ README (REF-109) · Browser
 
 ### 13.8 Recommended Reading
 
-Pabot README และ PabotLib (REF-023) · เอกสาร RequestsLibrary และ DatabaseLibrary (ยังไม่ได้เปิดอ่าน — บันทึกเดิมใน REF-023)
+Pabot README และ PabotLib (REF-023) · README ของ RequestsLibrary (REF-228) และ DatabaseLibrary (REF-229) ส่วนเอกสารรายตัวของ keyword เปิดจากลิงก์ใน README
 
 ---
 
@@ -1878,7 +1880,7 @@ OWASP Top 10 for LLM Applications 2025 (REF-110) · NIST AI RMF 1.0 และ AI
 | 20.C | Rubric 100 คะแนน และวิธีวัด detection rate | M22 §2 | ✅ Ready (ปรับในหัวข้อ 20.3) |
 | 20.D | Final exam | M22 §3 · คลัง 96 ข้อ | ✅ Ready (เขียนแล้ว CL-057) |
 | 20.E | Presentation และ defense | M22 §4 | ✅ Ready |
-| 20.F | Test maturity และการปรับปรุงทีม | M20 §5 | ✅ Ready (ชื่อระดับ TMMi ยังอ้างจากแหล่งรอง — REF-082) |
+| 20.F | Test maturity และการปรับปรุงทีม | M20 §5 | ✅ Ready (ตรวจกับ TMMi v2.0 แล้ว — REF-082) |
 | 20.G | Leadership และการสื่อสาร | M20 §6 | ✅ Ready |
 | 20.H | Career path, portfolio, interview | M22 §5–7 + Career Progression ของ Roadmap | ✅ Ready |
 | 20.I | Certification mapping | บทนี้ | 🆕 Drafted |

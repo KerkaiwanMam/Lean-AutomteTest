@@ -1,6 +1,6 @@
 # Progress & Backlog
 
-_Last updated: 2027-01-01 (CL-057)_
+_Last updated: 2027-01-01 (CL-058)_
 
 ## Status
 | Item | Status |
@@ -11,6 +11,7 @@ _Last updated: 2027-01-01 (CL-057)_
 | Robot Framework Workbook + Assignments (supplement) | ✅ written (CL-024) · now 9 levels / 49 exercises / ~70 h (CL-026–CL-030): `docs/exercises/robot/workbook.md`, `robot/assignments.md` A1–A5 + Capstone, keys `docs/instructor/robot-workbook-keys.md` · solutions in `tests/robot/solutions/workbook/` run 80/80 · grader L4 10/10 LoanLab bugs · Robocop config, CI job and Jenkinsfile NOT run · not piloted · committed |
 | ShopLab + reference tests | ✅ green (re-run 2027-01-01, CL-057: Playwright 179, Robot 74 with pabot ×3 and in sequence, unit 82, Newman 47 assertions) · Bug Mode 13/13 caught |
 | Content workflow & scripts | ✅ set up (CL-002) |
+| Fact-check queue | ✅ todo 0 of 974 claims (CL-058): 220 verified, 14 corrected, 290 internal, 448 skip, 2 unverifiable (books not opened) |
 | Fact-check rounds 1-2 | done (CL-003, CL-010): queue 105 claims, todo 0 (22 verified, 12 corrected, 10 internal, 61 skip) · references: 60 total — 46 verified, 4 partially verified, 2 superseded, 8 candidate (6 books not opened, Google flaky blog, Marick origin) |
 | Content audit vs 16-chapter roadmap | ✅ done (CL-012): `docs/audit/2026-11-10-content-audit-report.md` — 149 rows: Complete 71, Partial 47, Missing 19, Needs Correction 5, Outdated 3, Misplaced 2, Duplicate 2 |
 | Master Curriculum v2.0 | 🟡 draft for approval (CL-012): `docs/02-master-curriculum.md` — 20 chapters; content-map rows ✅ 161 · ✏️ 0 · 🆕 28 · 📝 0 · ⛔ 0 (after CL-057; after CL-056 was ✅ 151 · 📝 10; after CL-055 was ✅ 141 · 🆕 36 · 📝 12; after CL-043 was ✅ 135 · 🆕 38 · 📝 16) · audit corrections AC-01..AC-14 applied to the modules · modules not renumbered |
@@ -38,7 +39,7 @@ _Last updated: 2027-01-01 (CL-057)_
 
 ## Backlog from the audit (priority order)
 - **P0** ~~apply AC-01..AC-14~~ done (CL-043) · ~~build LoanLab~~ done (CL-013) · confirm structure
-- **LoanLab follow-ups** ~~CI~~ (CL-014) · ~~Postman~~ · ~~officer UI~~ (CL-015) · ~~Transfer~~ not built (CL-017) · CI shard imbalance known and accepted (CL-017) · run in Docker · pilot Lab 6.4, 12.4 and the banking capstone with learners
+- **LoanLab follow-ups** ~~CI~~ (CL-014) · ~~Postman~~ · ~~officer UI~~ (CL-015) · ~~Transfer~~ not built (CL-017) · ~~CI shard imbalance~~ split by project (CL-058) · run in Docker · pilot Lab 6.4, 12.4 and the banking capstone with learners
 - **P1** ~~write Ch 19 (Testing AI-based Applications) labs~~ done with a simulated model (CL-056) · ~~fill Ch 3 gaps~~ done (CL-055) · ~~the 12 "📝 To write" subchapters~~ done (CL-056, CL-057)
 - **P2** ~~Docker fundamentals with a real run · GitLab CI example pipeline · JSON validation and data-driven API tests in the Robot suite~~ done (CL-057) · run `.gitlab-ci.yml` on a real GitLab project (`build-image`, merge request test summary) · rename module files to the new chapter numbers
 

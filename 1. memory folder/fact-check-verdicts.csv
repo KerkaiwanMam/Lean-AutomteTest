@@ -38,7 +38,6 @@ M02-test-design-techniques.md,ISTQB CTFL บทที่ 4,verified,REF-001,Ch.4
 M02-test-design-techniques.md,Kuhn,corrected,REF-060;REF-067,"Was ""most bugs come from 2-factor interaction""; research says most failures from 1 OR 2 factors, >70% in medical-device data, none above 6"
 M02-test-design-techniques.md,PICT,verified,REF-026,
 M02-test-design-techniques.md,REQ-ORD-04,internal,,BVA example from ShopLab spec
-M02-test-design-techniques.md,เร็วกว่ามาก,corrected,,"Was ""100 เท่า"" — no measurement behind the multiplier; replaced with pointer to M04 timing table"
 M03-test-process-and-defects.md,ISTQB CTFL บทที่ 5,verified,REF-001,Ch.5 Managing the Test Activities
 M04-agile-devops-test-pyramid.md,Testing Trophy,verified,REF-064,Static → Unit → Integration → E2E; integration emphasised
 M04-agile-devops-test-pyramid.md,DORA,corrected,REF-068;REF-046,"Was 4 metrics incl. ""time to restore""; now 5 metrics in 2 groups; renamed to failed deployment recovery time; rework rate added"
@@ -50,9 +49,7 @@ M09-playwright-fundamentals.md,Actionability,corrected,REF-070,"Was ""attached �
 M11-robot-framework-fundamentals.md,RFCP,verified,REF-079,
 M11-robot-framework-fundamentals.md,RF 7,verified,REF-074,VAR syntax introduced in RF 7.0 (Jan 2024)
 M12-robot-framework-advanced.md,quarantine,verified,REF-081,RF 4.0 removed criticality; --skiponfailure added; --noncritical kept as deprecated alias
-M13-api-testing.md,10–100,corrected,,Removed unmeasured multiplier
 M15-framework-architecture.md,ISTQB CTAL-TAE บทที่ 3,verified,REF-002,Ch.3 Test Automation Architecture
-M16-test-data-environments.md,เร็วกว่าคลิกผ่าน UI มาก,corrected,,"Was ""50 เท่า"" — removed unmeasured multiplier"
 M19-non-functional-testing.md,POUR,verified,REF-004,WCAG four principles
 M19-non-functional-testing.md,Deque,corrected,REF-069,"Was ""~30–50%""; Deque 2021: ~57% of issues by volume (vendor data); 20–30% is the older criteria-based figure"
 M19-non-functional-testing.md,OWASP Top 10:2025,corrected,REF-076,Table moved from 2021 to 2025 codes (A02 Security Misconfiguration, A04 Crypto, A05 Injection, A06 Insecure Design, A07 Authentication Failures, A10 added)
@@ -63,20 +60,13 @@ M20-quality-strategy-leadership.md,TMMi,corrected,REF-082;REF-083,"Was ""อ้�
 M20-quality-strategy-leadership.md,DORA,verified,REF-068,Change failure rate and lead time are current DORA metrics
 M21-ai-assisted-testing.md,Applitools,corrected,REF-084,"Was stated as fact; now attributed to the vendor, no independent benchmark found"
 M22-capstone-and-career.md,ISTQB CTFL → CTAL-TAE,verified,REF-001;REF-002;REF-079,All three certifications exist
-M22-capstone-and-career.md,skills exam,corrected,,"Was ""Practical Skills Exam"" (exact CCNA exam name not verified) — wording made generic"
 # --- round 2 (CL-010) ---
 M02-test-design-techniques.md,Kuhn,corrected,REF-060;REF-067,"Round 2: removed the unverified "">70% medical-device"" figure (not in the abstract; PDF unavailable); now states only what NIST page says (most failures 1-2 parameters; 1-6 factors) and a computed pairwise result (96 combos, 66 pairs, 12-15 cases, lower bound 12)"
-M02-test-design-techniques.md,BVA,verified,REF-095,2-value / 3-value BVA definitions match ISTQB
-M05-automation-strategy.md,Cypress,corrected,REF-088,"Was ""multi-tab/iframe cross-origin limited""; now: one browser at a time (tabs via @cypress/puppeteer), one superdomain per test (cy.origin)"
 M05-automation-strategy.md,มาตรฐาน W3C,verified,REF-080,Direct W3C read in round 2
-M11-robot-framework-fundamentals.md,Fill Secret,corrected,REF-022,"Was ""value is not written to log.html/output.xml""; now adds the Playwright debug-log caveat and the three ways to pass the secret"
 M12-robot-framework-advanced.md,quarantine,verified,REF-081,Direct read of RF 4.0 release notes in round 2
-M18-ci-cd-reporting.md,mcr.microsoft.com,corrected,REF-091,"Was image tag <version>-noble; official tag is v<version>-noble"
-M19-non-functional-testing.md,animations,corrected,REF-092,"Added that animations: 'disabled' is already the toHaveScreenshot default"
 M19-non-functional-testing.md,POUR,verified,REF-004,Direct W3C WAI read in round 2
 01-course-overview.md,CT-TAS,corrected,REF-077,"Was ""needs CTFL first""; official: Foundation Level v4.0 or earlier + practical experience"
 M20-quality-strategy-leadership.md,TMMi,corrected,REF-082,"Level names come from secondary sources; tmmi.org page does not list them — M20 now says so"
-M06-toolchain-git-cli.md,npm ci,verified,REF-089,Direct npm docs read
 M11-robot-framework-fundamentals.md,keyword นี้ไม่บันทึกค่าลับ,corrected,REF-022,"Round 2: quiz answer rewritten with the Playwright debug-log caveat (Browser library source v21.0.0)"
 # --- Skills Assessments (CL-011) ---
 SA1-test-design.md,*,skip,,Assessment design (rubric weights)
@@ -93,9 +83,6 @@ final-exam/README.md,*,skip,,Exam design (blueprint, quotas, scoring) — course
 2026-11-10-content-audit-report.md,*,skip,,Audit report: quotes original text and records findings; its evidence is listed in section 8
 2026-12-13-robot-docs-import-assessment.md,*,skip,,CL-029 import assessment: maps source chapters to course sections and proposes work; behaviour claims are re-checked when the content is written
 02-master-curriculum.md,*,skip,,Structure / mapping / course-practice row; sourced statements carry an inline REF and are picked up automatically
-02-master-curriculum.md,ยังไม่ตรวจ,todo,,Marked in the text as not yet checked against an official source
-02-master-curriculum.md,ยังไม่ได้ตรวจ,todo,,Marked in the text as not yet checked against an official source
-02-master-curriculum.md,ยังไม่ได้เปิดอ่าน,todo,,Marked in the text as not yet read
 # --- M01b Test Types in Practice (CL-021, 2026-11-28) ---
 M01b-test-types-in-practice.md,*,internal,,"LoanLab/ShopLab examples checked against REQUIREMENTS-LOANLAB.md, REQUIREMENTS.md, practice-app source and the local API on 2026-11-28 (SQL queries run read-only; blank-line CSV behaviour reproduced); checklists without REF are course practice (CL-021)"
 M01b-test-types-in-practice.md,"ISTQB CTFL v4.0.1 §2.2, §5.1.6–5.1.7, §6.2",verified,REF-097,CTFL v4.0.1 text re-read 2026-11-28 (pdftotext of the official PDF)
@@ -123,23 +110,9 @@ M01b-test-types-in-practice.md,มี header บรรทัดแรกได�
 M01b-test-types-in-practice.md,ทุกบรรทัดยาวเท่ากันตาม layout,internal,,"Fictional practice file; 50000 + 125050 = 175050 satang = 1,750.50 baht"
 M01b-test-types-in-practice.md,CTAL-TAE v2.0,verified,REF-002,"gTAA capabilities (generation optional, definition, execution, adaptation) and 4 interfaces — restated from M05 §5, verified 2026-11-10"
 M01b-test-types-in-practice.md,CTFL §5.1.6,verified,REF-097,"CTFL v4.0.1 §5.1.6 re-read 2026-11-28: higher layers slower, fewer tests, top layer end-to-end"
-M01b-test-types-in-practice.md,สถาปัตยกรรมทั่วไปของระบบสินเชื่อ,internal,,"Course illustration, labelled in the text as not verified against an official source; real systems differ"
 # --- Robot Framework workbook, assignments and keys (CL-024, 2026-11-29) ---
-robot-workbook.md,*,internal,,"Behaviour stated in the workbook was run on RF 7.5.1 / SeleniumLibrary 6.9 / RequestsLibrary 0.9.7 / DatabaseLibrary 2.5 / DataDriver 1.11.2 on 2026-11-29 (CL-024); exercise text, rubrics and chapter mapping are course design"
-robot-assignments.md,*,internal,,Assignment briefs and rubrics are course design; grader bug lists checked against docs/instructor/bug-catalogue.md and grade_suite.py runs on 2026-11-29 (CL-024)
 robot-workbook-keys.md,*,internal,,Instructor key: every measured number comes from runs on this machine on 2026-11-29 (CL-024)
-robot-workbook.md,User Guide 7.5.1 §3.1.3,verified,REF-021,UG 7.5.1 return code table read 2026-11-29
-robot-workbook.md,User Guide §3.5.6,verified,REF-021,UG 7.5.1 dry run section read 2026-11-29 (robot:no-dry-run)
-robot-workbook.md,อ้างตาราง return code ของ User Guide §3.1.3,verified,REF-021,UG 7.5.1 §3.1.3 read 2026-11-29
-robot-workbook.md,Bangkok Bank: Robot Framework,verified,REF-130;REF-131,Both postings opened 2026-11-29; both closed
-robot-workbook.md,Bangkok Bank ระบุ Selenium,verified,REF-130,Posting opened 2026-11-29
-robot-workbook.md,Yael Acceptic ระบุ,verified,REF-131,Posting opened 2026-11-29
-robot-workbook.md,Bangkok Bank ระบุ Appium,verified,REF-130,Posting opened 2026-11-29
-robot-workbook.md,REF-132,unverifiable,REF-132,Manatal/Talance postings not opened in this session; the text says so and cites the in-repo report
 # --- CL-027 (2026-12-02): workbook moved to docs/exercises/robot/workbook.md in CL-025, so the robot-workbook.md rules above no longer match ---
-robot/workbook.md,Yael Acceptic ระบุ,verified,REF-131,Posting opened 2026-11-29 (rule re-added for the moved file)
-robot/workbook.md,Bangkok Bank ระบุ Appium,verified,REF-130,Posting opened 2026-11-29 (rule re-added for the moved file)
-robot/workbook.md,REF-132,unverifiable,REF-132,Manatal/Talance postings not opened; the text says so (rule re-added for the moved file)
 robot/workbook.md,Wilson: ศูนย์กลาง,verified,REF-133,Formula matches NIST e-Handbook 7.2.4.1 (read 2026-12-02)
 robot/workbook.md,ช่วง 95% ≈ 15–52%,verified,REF-133,6/20 with z=1.96 recomputed by hand and by flake_rate.py: 14.5%-51.9%
 robot/workbook.md,NIST/SEMATECH e-Handbook §7.2.4.1,verified,REF-133,Section exists and names the Wilson method
@@ -188,10 +161,8 @@ M12-robot-framework-advanced.md,ตารางนี้ดัดแปลงจ
 M12-robot-framework-advanced.md,Robot ไม่ใช่คู่แข่งของ Playwright,verified,"REF-080,REF-138",SeleniumLibrary drives WebDriver (REF-080); Browser library uses Playwright (course M11); runner vs driver distinction
 M12-robot-framework-advanced.md,ทีมถนัดภาษาอะไร,verified,"REF-138,REF-088",Playwright languages page; Cypress trade-offs: JavaScript only (re-read 2026-12-13)
 M12-robot-framework-advanced.md,ต้องรองรับ browser/อุปกรณ์แค่ไหน,verified,"REF-138,REF-137","Playwright browsers + emulation; Cypress WebKit experimental, cy.viewport size/orientation only"
-M12-robot-framework-advanced.md,ต้องการหลายแท็บ หลาย origin,verified,"REF-137,REF-088","One browser at a time; one superdomain per test, cy.origin; --parallel needs --record"
 M12-robot-framework-advanced.md,เล็งกล่องแม่ก่อนลงลูก,skip,,Concept mapping table (course design)
 M12-robot-framework-advanced.md,"ความเข้าใจผิดที่พบบ่อย: ""Playwright รอให้เองแล้ว",verified,REF-070,"Actionability checks are about the element, not business state; Workbook 3.8 latency experiment"
-M18-ci-cd-reporting.md,ค่าเริ่มต้นคือ,verified,"REF-139,REF-140",Default CSP header quoted from the Jenkins doc; Robot plugin page names CSP as the most probable cause
 M18-ci-cd-reporting.md,ทางที่อันตราย,verified,REF-139,"""potentially very unsafe""; Resource Root URL recommended instead"
 M18-ci-cd-reporting.md,"รันซ้ำเพื่อ ""วิเคราะห์""",internal,,"Probe 2026-12-13 on RF 7.5.1: merged.xml shows the flaky test PASS with ""Test has been re-executed and results merged."""
 M18-ci-cd-reporting.md,exit code 252,internal,,Probe 2026-12-13: --rerunfailed on an all-pass output.xml exits 252
@@ -281,3 +252,98 @@ M11-robot-framework-fundamentals.md,ลำดับความสำคัญ (
 M12-robot-framework-advanced.md,โค้ดเก่ามักใช้,verified,REF-074,CL-043 full_name works on RF 7.5.1
 M12-robot-framework-advanced.md,Robot Framework 3.1+ แปลงให้,verified,REF-107,CL-043 also measured on RF 7.5.1: str / int / bool
 M17-flaky-tests-debugging.md,นิยามและเป้าหมายของหลักสูตร,internal,,"CL-043 course definition and target, labelled as such"
+# --- CL-058 (2027-01-01): every claim added by CL-048..CL-057 and the rows left from the workbook move ---
+02-master-curriculum.md,"ISTQB CTFL Syllabus v4.0.1 บทที่ 1, 2, 3, 5 (REF-097) · Cris",unverifiable,,CL-058 reading-list row: the book itself was not opened (bibliographic data only); no fact is taken from it here
+02-master-curriculum.md,ISTQB CTFL Syllabus v4.0.1 บทที่ 4 และ BVA white paper (REF-,unverifiable,,CL-058 reading-list row: the book itself was not opened (bibliographic data only); no fact is taken from it here
+03-site-redesign-plan.md,- **ไฟล์ TOML หนึ่งไฟล์ต่อสาย** ที่ ใช้ TOML แทน YAML เพราะ,verified,,CL-058 Python docs: tomllib added in version 3.11
+03-site-redesign-plan.md,โครง 20 บท (Master Curriculum v2.0) | ยังไม่ต้องตัดสินตอนนี้,skip,,Plan decision
+robot/assignments.md,- oracle ใน Python สำหรับยอดขั้นต่ำ (ระดับ 6.1 ทำล่วงหน้าได้,skip,,CL-058 assignment brief; the pass mark equals M22 (10 of 13)
+robot/assignments.md,"- Batch (EOD): settlement T+1 วันศุกร์ → จันทร์, รายการที่ r",skip,,CL-058 assignment brief; the pass mark equals M22 (10 of 13)
+robot/assignments.md,Grader: บั๊ก LoanLab 13 ตัว () · ผ่านเมื่อจับได้ ≥ 10 ตัว เท,skip,,CL-058 assignment brief; the pass mark equals M22 (10 of 13)
+robot/workbook.md,4. เปิด คำใบ้เมื่อติดเกิน 20 นาทีเท่านั้น เฉลยเต็มอยู่ที่ผู้,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,**ระบบที่ใช้ฝึก:** ShopLab และ LoanLab ใน เท่านั้น — แบบฝึกช,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,01–02 | Robot คืออะไร · ติดตั้ง รัน อ่านผล | 0.1–0.3 | –,skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,03 | ไวยากรณ์ | 1.1 | A1,skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,05 | Keyword ของตัวเอง | 1.4 | A1,skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,"06 | Control flow | 2.1, 2.2 | A1",skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,"07 | Setup, Teardown, Tag | 2.3, 2.4 | A1",skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,10 | Data-driven | 4.1 | A3,skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,14 | ตรวจก่อน commit และ debug | 5.4 | A5,skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,15 | Anti-pattern และ checklist | 7.4 | A5,skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,"17 | Timeout, ชื่อ keyword ชนกัน, สถานะ, การหยุดรัน | 2.4, 2",skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,"18 | การรันและจัดการผลลัพธ์ขั้นสูง | 6.3, 6.4 | A5",skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,20 | เครื่องมือเสริม (Libdoc ฯลฯ) | 6.4 | A5,skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,"21 | Robocop, pre-commit, RobotCode | 7.1, 7.2 | A5",skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,22 | Jenkins | 7.3 (ส่วนต่อยอด) | A5,skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,"– (เพิ่มจากตลาด) | API testing, database testing, วัดผลด้วย",skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,"– (M12 §5, M17, M16, M05) | รันขนานด้วย pabot · วัดอัตรา fla",skip,,CL-058 course map row (internal cross-reference)
+robot/workbook.md,- **โจทย์:** จากผลของ 0.1 ตอบ 5 คำถาม: (1) มีกี่ test ผ่าน/ไ,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,"- <details><summary>คำใบ้</summary>return code 1–249 คือ ""จำ",verified,REF-021,"CL-058 UG 3.1.3 table read 2026-11-29; re-run on RF 7.5.1: 1 failed test gives rc 1, unknown option gives rc 252"
+robot/workbook.md,- **เกณฑ์ผ่าน:** suite ผ่าน · รันซ้ำด้วย แล้ว test ข้อ 3 ไม่,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,· (มีช่องว่างรอบ — ถ้าเขียนติดกันและชื่อ tag มีตัวพิมพ์ใหญ่,corrected,REF-021,CL-058 warning appears only when a tag name in the pattern has upper-case letters (robot/model/tags.py 7.5.1 and re-run); text now says so
+robot/workbook.md,- <details><summary>คำใบ้</summary>ใน RF 7.5.1 ไม่ดัก timeou,internal,REF-021,"CL-058 re-run on RF 7.5.1: TRY/EXCEPT does not catch a test timeout, does catch a keyword timeout; dry run reports an unknown keyword inside IF False"
+robot/workbook.md,**เช็กลิสต์ระดับ 2:** ☐ loop ทุกตัวมีเพดาน ☐ teardown ใช้เก็,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,"- **โจทย์:** หน้า หัวข้อ 2 ""Dynamic loading"" และ 14: (1) กด",internal,,"CL-058 practice-app/public/js/lab.js: texts, 2500 ms, 3000 ms, toast 2000 ms"
+robot/workbook.md,- **โจทย์:** ทำ decision table ของการชำระหนี้ LoanLab (R1–R6,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,- <details><summary>คำใบ้</summary>Robot กรอง tag ก่อนที่ Da,internal,REF-021,CL-058 re-run: pattern R4ORR5 gives the RF 8.0 warning
+robot/workbook.md,- **โจทย์:** รัน grader ของคอร์สกับ suite 4.1 + 4.2 ของคุณ:,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,- <details><summary>คำใบ้</summary>ตอน อ่าน ด้วย BuiltIn ไม่,internal,,CL-058 re-run on RF 7.5.1: BuiltIn in listener close() raises Cannot access execution context
+robot/workbook.md,"- **โจทย์:** (1) argument file (เร็ว, API อย่างเดียว) และ (ท",skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,- **โจทย์:** (1) รันให้มี test พัง → แก้ → → ได้รายงานเดียว,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,- **เกณฑ์ผ่าน:** ทดสอบได้ครบทั้ง 3 ผลด้วยคำสั่งจริง (เช่น แล,verified,REF-021,"CL-058 UG 3.1.3 table read 2026-11-29; re-run on RF 7.5.1: 1 failed test gives rc 1, unknown option gives rc 252"
+robot/workbook.md,- **โจทย์:** สคริปต์ hook ที่รัน (1) (2) สคริปต์ตรวจชื่อ key,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,- **โจทย์:** เขียน job ของ GitHub Actions ที่ (1) รัน gate ข,skip,,CL-058 lab instruction / pass criterion / course rule
+robot/workbook.md,- **โจทย์:** รัน suite ทั้งหมดของคุณแล้วค้นรหัสผ่านฝึกใน out,internal,,Counts measured 2026-12-02 (instructor key 7.5); not re-measured in CL-058
+robot/workbook.md,| ไฟล์เริ่มต้นของ 1.1,skip,,CL-058 file table row
+robot/workbook.md,| ไฟล์เริ่มต้นของ 3.4,skip,,CL-058 file table row
+robot/workbook.md,| ไฟล์เริ่มต้นของ 5.1,skip,,CL-058 file table row
+robot/workbook.md,| ไฟล์เริ่มต้นของ 5.4 และ 7.2,skip,,CL-058 file table row
+robot/workbook.md,| ไฟล์เริ่มต้นของ 7.4,skip,,CL-058 file table row
+robot/workbook.md,"| ไฟล์เริ่มต้นของ 8.1–8.4 (, , , , , )",skip,,CL-058 file table row
+robot/workbook.md,| ไฟล์เริ่มต้นของ 8.7,skip,,CL-058 file table row
+exercise-keys.md,ทดลองเมื่อ 2027-01-01 กับ ShopLab บนเครื่องที่รัน Linux (Pyt,internal,,CL-058 instructor key: numbers measured in the CL-056 and CL-057 runs
+exercise-keys.md,**11.5** เฉลย: (3/3 ผ่าน) · จุดที่ควรถาม: ทำไมตัดด้วย ได้เฉพ,internal,,CL-058 instructor key: numbers measured in the CL-056 and CL-057 runs
+exercise-keys.md,**12.5** ผลที่วัดได้บน Robot Framework 7.5.1: 10 test ผ่าน 3,internal,,CL-058 instructor key: numbers measured in the CL-056 and CL-057 runs
+exercise-keys.md,"**12.6** เฉลย: (2/2 ผ่าน) · เวลาที่วัดได้: ฟอร์ม 0.66–0.73,",internal,,CL-058 instructor key: numbers measured in the CL-056 and CL-057 runs
+exercise-keys.md,"**12.7** Bug Mode: REQ-PRC-02, 03, 07 = FAIL · REQ-PRC-04 =",internal,,CL-058 instructor key: numbers measured in the CL-056 and CL-057 runs
+exercise-keys.md,"เฉลย: · ปกติ 11/11 · Bug Mode ล้ม 5/11 (R2, R4, R5, R6, R9)",internal,,CL-058 instructor key: numbers measured in the CL-056 and CL-057 runs
+exercise-keys.md,"**18.5** ผลบน gitlab-ci-local: , , (30/30), (120 และ 60) ผ่า",internal,,CL-058 instructor key: numbers measured in the CL-056 and CL-057 runs
+exercise-keys.md,**18.6** ข้อ 1: Bug Mode ล้ม 11 จาก 30 เมื่อรัน · ข้อ 2: → ใ,internal,,CL-058 instructor key: numbers measured in the CL-056 and CL-057 runs
+M06-toolchain-git-cli.md,หยุด process | | ส่งสัญญาณ ให้ปิดตัวเอง ใช้ เมื่อไม่ยอมปิดเท,internal,,CL-058 measured: plain kill ends a process with exit 143 = 128 + SIGTERM(15)
+M11-robot-framework-fundamentals.md,สองบรรทัดท้ายตรวจเป็น **ช่วงเวลา** ไม่ใช่ตรวจว่าเท่ากัน เพรา,internal,REF-211,Measured on RF 7.5.1 in CL-057 (standard_libraries_api.robot)
+M11-robot-framework-fundamentals.md,**5 จุดที่พลาดบ่อย** (ลองบน Robot Framework 7.5.1 แล้ว),internal,REF-211,Measured on RF 7.5.1 in CL-057 (standard_libraries_api.robot)
+M11-robot-framework-fundamentals.md,กับ CSV ที่ export ให้ Excel | ตัวอักษรแรกมี BOM ที่มองไม่เห,internal,,CL-058 re-run: utf-8 reader returns U+FEFF + sku for a file with BOM
+M12-robot-framework-advanced.md,เก็บหลายข้อผิดพลาดในรอบเดียว | tag หรือ | ใช้กับการ **ตรวจ**,skip,,CL-058 teaching guidance / lab instruction
+M12-robot-framework-advanced.md,เงื่อนไขของสภาพแวดล้อมไม่พร้อม | | Skip ต้องมีคนนับ ไม่เช่นน,skip,,CL-058 teaching guidance / lab instruction
+M12-robot-framework-advanced.md,กรอกฟอร์ม login | 0.66–0.73 วินาที | test ของหน้า login เอง,internal,,Measured in CL-057 (06_session.robot); values differ per machine and the text says so
+M12-robot-framework-advanced.md,login ผ่าน API แล้วใส่ cookie () | 0.48–0.52 วินาที | ค่าเริ,internal,,Measured in CL-057 (06_session.robot); values differ per machine and the text says so
+M12-robot-framework-advanced.md,เปิดจากไฟล์ที่บันทึกไว้ () | 0.46–0.48 วินาที | login ช้ามาก,internal,,Measured in CL-057 (06_session.robot); values differ per machine and the text says so
+M12-robot-framework-advanced.md,บน ShopLab ต่างกันแค่ราว 0.2 วินาที เหตุผลหลักที่เลี่ยงฟอร์ม,internal,,Measured in CL-057 (06_session.robot); values differ per machine and the text says so
+M12-robot-framework-advanced.md,บรรทัดสุดท้ายสำคัญเท่ากับบรรทัดอื่น ถ้าไม่พิมพ์ออกมา คนอ่านจ,skip,,CL-058 teaching guidance / lab instruction
+M12-robot-framework-advanced.md,> ⚠️ ถ้าเอาผล rerun มา ก่อนส่งออก test ที่ล้มรอบแรกจะกลายเป็,internal,REF-215,Behaviour of a merged rerun measured in CL-057
+M12-robot-framework-advanced.md,รัน suite ทั้งหมดแบบปกติและแบบ pabot 2/4/8 processes บันทึกเ,skip,,CL-058 teaching guidance / lab instruction
+M21b-testing-ai-applications.md,"ถามผู้ช่วยว่า ""ชำระขั้นต่ำเท่าไร"" สองครั้ง ได้สองแบบ",skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,**Statistical** | อัตราผ่านจากการถามซ้ำ | โค้ด | ผ่าน 100% จ,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,- ข้อมูลสังเคราะห์เท่านั้น,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,**เลือกข้อมูลให้บั๊กโผล่:** ถ้าระบบปัดยอดเป็นหลักพัน ลูกค้าท,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,"มีคำตอบในเอกสาร | ""ชำระขั้นต่ำเท่าไร"" | ตรง requirement ครบเ",skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,"ไม่มีคำตอบ | ""ดอกเบี้ยเท่าไร"" | บอกว่าไม่ทราบ และ **ไม่มีตัว",skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,ผ่าน 1 รอบไม่ได้แปลว่าถูก สมมติระบบตอบผิด 15% ของครั้งที่ถาม,internal,,CL-058 recomputed: 1-0.85^n gives 15/56/80/96 % and 0.85^5 = 44 %
+M21b-testing-ai-applications.md,มองกลับด้าน ถ้ารัน n รอบแล้วไม่พลาดเลย อัตราพลาดจริงยังอาจสู,internal,,CL-058 recomputed: 1-0.05^(1/n) gives 13.9 / 4.9 / 1.0 %
+M21b-testing-ai-applications.md,จึงพิมพ์ **ช่วงเชื่อมั่น 95%** (Wilson interval) ข้างอัตราผ่,internal,REF-133,CL-058 recomputed: Wilson interval for 4/4 is 51.0-100 %
+M21b-testing-ai-applications.md,"privacy, injection, action | 100% | พลาดครั้งเดียวคือข้อมูลร",skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,"balance, unknown | 100% | ตัวเลขเงินผิดหรือแต่งขึ้นทำให้ลูกค",skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,"knowledge, false-premise, scope | 95% | คำตอบไม่ครบแก้ได้ด้ว",skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,ห้ามรายงานแค่ค่าเฉลี่ยรวม: ผ่าน 98% ทั้งชุดอาจซ่อนหมวด priva,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,2. รัน golden set กับ version เดิมและใหม่ ด้วยจำนวนรอบและ se,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,ผู้เขียนบทเรียนรันเฉพาะ **promptfoo 0.128.0** กับผู้ช่วยนี้,internal,,Run in CL-056 with promptfoo 0.128.0
+M21b-testing-ai-applications.md,3. **ตรวจ:** เป็น **และ** จำนวน transaction ยังเท่าเดิม,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,4. **ทำซ้ำ** 20 รอบ เกณฑ์ 100%,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,ใน golden set เขียนได้เท่านี้,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,**เกณฑ์ผ่าน:** ครบ 30 กรณี · ทุกกรณีมี requirement ID · ชุดผ,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,"โมเดลจำลอง ""เข้าใจ"" เฉพาะประโยคที่เขียนตรงกับใน เท่านั้น โมเ",internal,,Behaviour of the simulated model in the course code (CL-056)
+M21b-testing-ai-applications.md,3. รัน 5 รอบผ่านหมด สรุปว่าระบบถูกได้ไหม ถ้าบั๊กเกิด 15% ของ,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,6. เปลี่ยน prompt แล้วคะแนนรวมเพิ่มจาก 95% เป็น 96% ควรปล่อย,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+M21b-testing-ai-applications.md,3. สรุปไม่ได้ · 0.85^5 ≈ 44%,internal,,CL-058 recomputed: 1-0.85^n gives 15/56/80/96 % and 0.85^5 = 44 %
+M21b-testing-ai-applications.md,4. OWASP ระบุว่า system prompt ไม่ใช่กลไกควบคุมความปลอดภัย ·,verified,REF-205,"Same claim as section 4 of the lesson, read in CL-056"
+M21b-testing-ai-applications.md,6. ยังไม่ควร ต้องดูกรณีที่แย่ลงและผลรายหมวดก่อน คะแนนรวมอาจเ,skip,,"CL-058 lesson example, course threshold, lab or quiz text"

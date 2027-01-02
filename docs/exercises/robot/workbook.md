@@ -171,7 +171,7 @@ npm start --prefix practice-app
 ### 2.4 Tag เลือกว่าจะรันอะไร · SKIP คือสถานะที่สาม
 - **อ่านก่อน:** handbook บท 07 (Tag, SKIP) และ 17 ("สถานะของเคส")
 - **โจทย์:** ติด tag `smoke`, `REQ-xxx`, `slow`, `known-issue` ให้ test ใน suite ของคุณ แล้วรันคำสั่งต่อไปนี้ จดจำนวน test และ return code:
-  `--include smoke` · `--include "api AND REQ-AUTH-03"` (มีช่องว่างรอบ `AND` — แบบติดกัน RF 7.5.1 เตือนว่าความหมายจะเปลี่ยนใน RF 8) · `--exclude slow` · `--skip known-issue` · `--variable TARGET_ENV:production` (คู่กับ `Skip If` ใน test ที่ใช้ได้เฉพาะนอก production)
+  `--include smoke` · `--include "api AND REQ-AUTH-03"` (มีช่องว่างรอบ `AND` — ถ้าเขียนติดกันและชื่อ tag มีตัวพิมพ์ใหญ่ RF 7.5.1 จะเตือนว่าความหมายจะเปลี่ยนใน RF 8) · `--exclude slow` · `--skip known-issue` · `--variable TARGET_ENV:production` (คู่กับ `Skip If` ใน test ที่ใช้ได้เฉพาะนอก production)
 - **เกณฑ์ผ่าน:** ตารางผลครบ 5 คำสั่ง · อธิบายได้ว่า `--skip` ต่างจาก `--exclude` ตรงไหนในรายงาน · test รหัสผิดใช้ user ใหม่
 
 ### 2.5 Timeout และ keyword ชื่อชนกัน

@@ -25,12 +25,12 @@
     │
     ▼
  ┌──────┐   ผ่าน   ┌───────────────────────────────────────────────────────────┐
- │ unit │─────────▶│ playwright   matrix shard [1/2, 2/2]  → 2 job ขนานกัน      │
+ │ unit │─────────▶│ playwright   matrix area [shoplab, loanlab] → 2 job ขนาน │
  │ npm  │   ผ่าน   │ robot        ShopLab + pabot --processes 4                │
- │ test │─────────▶│ api-newman   ShopLab + newman → newman.xml (JUnit)         │
+ │ test │─────────▶│ api-newman   ShopLab + newman → newman.xml (JUnit)       │
  └──┬───┘   ผ่าน   └──────────────────────────┬────────────────────────────────┘
     │ แดง = สามงานที่เหลือถูกข้าม               │ upload artifact เมื่อ !cancelled() (แม้ test fail):
-    ▼ ไม่เสียเวลารัน UI                        │   playwright-report-N (+ test-results) · robot-results
+    ▼ ไม่เสียเวลารัน UI                        │   playwright-report-<area> (+ test-results) · robot-results
                                                ▼ api-newman ออกผลเป็น newman.xml ไม่ได้ upload ใน workflow นี้
  ShopLab ใน job: Playwright เริ่มเองผ่าน webServer (เมื่อ START_SERVER ไม่เป็น 0) · Robot/Newman เริ่มด้วย npm start + รอ /api/health
 ```
@@ -42,7 +42,7 @@
 on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: {inputs: {bug_mode: …}}, schedule: [{ cron: '0 1 * * 1-5' }] }
 jobs:
   unit:        # node:test ของ pricing
-  playwright:  # needs: unit · matrix shard [1/2, 2/2] · upload playwright-report + test-results
+  playwright:  # needs: unit · matrix area [shoplab, loanlab] · upload playwright-report + test-results
   robot:       # needs: unit · start ShopLab · pabot 4 processes · upload results
   api-newman:  # newman + junit reporter
 ```
@@ -50,6 +50,7 @@ jobs:
 - `concurrency` ยกเลิก run เก่าเมื่อ push ใหม่ (ประหยัดเวลา)
 - `workflow_dispatch` input `bug_mode` — **ทดลองว่า pipeline แดงจริงเมื่อมีบั๊ก** (pipeline ที่ไม่เคยแดง น่าสงสัย)
 - `if: ${{ !cancelled() }}` → upload artifact แม้ test fail
+- action ทุกตัวระบุ major version (`actions/checkout@v7`) · ดู annotation ของแต่ละ run ด้วย รุ่นเดิมของเรา (`@v4`) เขียวทุกครั้ง แต่ GitHub เตือนว่าใช้ Node.js 20 ที่เลิกใช้แล้ว · ก่อนขึ้น major ให้อ่านหัวข้อ "What's new" และ "Breaking changes" ใน README ของ action (REF-226)
 - `webServer` ใน Playwright config start ShopLab ให้เอง · Robot job start ด้วย `npm start &` + `wait-on`
 
 **เทียบเครื่องมือ CI**
@@ -64,7 +65,7 @@ jobs:
 | ระดับ | Playwright | Robot |
 |---|---|---|
 | ในเครื่องเดียว | `workers: N`, `fullyParallel` | `pabot --processes N` (`--testlevelsplit`) |
-| ข้ามเครื่อง | `--shard=i/n` + `merge-reports` (blob reporter) | แบ่ง suite ตาม tag/โฟลเดอร์ ต่อ job + `rebot --merge` |
+| ข้ามเครื่อง | `--shard=i/n` + `merge-reports` (blob reporter) | `pabot --shard i/n` (REF-023) หรือแบ่ง suite ตาม tag/โฟลเดอร์ ต่อ job แล้วรวมด้วย `rebot` |
 
 ```bash
 # รวม report ของ shard (Playwright)
@@ -135,13 +136,15 @@ robot-api:
 | `rules` | อ่านจากบนลงล่าง ใช้ข้อแรกที่ตรง |
 | ความลับ | ตั้งใน Settings → CI/CD → Variables แบบ masked ห้ามเขียนในไฟล์ |
 
-**แบ่งงานตาม project ไม่ใช่ตาม shard** ครั้งแรกเราใช้ `--shard=$CI_NODE_INDEX/$CI_NODE_TOTAL` แล้วพบว่าแบ่งไม่เท่ากันเลย
+**แบ่งงานตาม project ไม่ใช่ตาม shard** ครั้งแรกเราใช้ `--shard=$CI_NODE_INDEX/$CI_NODE_TOTAL` แล้วพบว่าแบ่งไม่เท่ากันเลย workflow ของ GitHub ก็เคยเป็นแบบเดียวกัน (ขั้นรัน test 6 กับ 54 วินาที) ตอนนี้ทั้งสองที่แบ่งตาม project
 | วิธี | job 1 | job 2 |
 |---|---|---|
 | `--shard` กับทุก project | 26 test | 154 test |
 | แบ่งตาม project (`parallel: matrix`) | 120 test | 60 test |
 
 project `ui-admin` ต้องรอ `ui` และเอกสารบอกว่าเมื่อเลือกบางส่วนของ project ที่มี dependency test ทั้งหมดของ dependency จะรันด้วย (REF-219) shard ที่ได้ `ui-admin` จึงต้องรัน `ui` ทั้งชุด **ให้สั่ง `--list` ดูจำนวนต่อ shard ก่อนเชื่อว่าแบ่งแล้ว**
+
+> 🔎 **job ช้า ดูเวลาทีละขั้นก่อนสรุป** run หนึ่งของ repo นี้ job หนึ่งใช้เกือบ 8 นาที อีกตัวครึ่งนาที ดูเผินๆ เหมือน shard แบ่งไม่เท่ากัน แต่ขั้นรัน test ใช้ 54 วินาที ส่วนขั้นติดตั้งใช้ 406 วินาที เพราะวันนั้นดาวน์โหลดแพ็กเกจฟอนต์ของระบบช้า run อื่นขั้นเดียวกันใช้ 13–38 วินาที การแบ่ง test ใหม่แก้เรื่องนี้ไม่ได้
 
 **ลองบนเครื่องก่อน push** ด้วย gitlab-ci-local ซึ่งเป็นเครื่องมือของชุมชน (REF-220) ต้องมี Docker
 ```bash
@@ -283,7 +286,7 @@ docker compose down -v                       # ลบ container, network แล�
 5. font rendering, anti-aliasing, OS ต่างกันทำให้ screenshot ต่างกัน → false failure
 6. localhost ใน container คือตัวมันเอง ให้อยู่ network เดียวกับแอปแล้วเรียกด้วยชื่อ service และ port ใน container เช่น `http://shoplab:3000`
 7. `artifacts: when: always` เพราะค่าเริ่มต้นเก็บเฉพาะเมื่อ job ผ่าน
-8. สั่ง `--shard=1/2 --list` และ `2/2 --list` นับจำนวน test ถ้ามี project dependency ชุดที่ถูกพึ่งจะรันทั้งหมดใน shard นั้น
+8. ดูเวลาแต่ละขั้นก่อนว่าช้าที่รัน test หรือที่ติดตั้ง ถ้าช้าที่ test ให้สั่ง `--shard=1/2 --list` และ `2/2 --list` นับจำนวน test ถ้ามี project dependency ชุดที่ถูกพึ่งจะรันทั้งหมดใน shard นั้น
 </details>
 
 ## 📋 Skills Checklist

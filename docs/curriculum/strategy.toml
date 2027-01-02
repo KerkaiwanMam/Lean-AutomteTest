@@ -101,7 +101,7 @@ why = "ผู้บริหารไม่ได้ถามว่ามี tes
 resources = [
   { ref = "REF-097", level = "start", note = "ความเสี่ยงแบบ likelihood × impact และความต่างของ project risk กับ product risk (§5.2)" },
   { ref = "REF-068", level = "core", note = "ตัวชี้วัด 5 ตัวของ DORA ใช้เลือก metrics ใน Lab 20.1" },
-  { ref = "REF-082", level = "deep", note = "โมเดล TMMi แบ่งวุฒิภาวะของงานทดสอบเป็น 5 ระดับ หน้าที่เราอ่านไม่ได้บอกชื่อระดับ" },
+  { ref = "REF-082", level = "deep", note = "โมเดล TMMi v2.0 บทที่ 2 อธิบาย 5 ระดับและ process area ของแต่ละระดับ ใช้เทียบกับตารางใน §5" },
 ]
 gaps = ["หนังสือ Accelerate (REF-046) และ TPI NEXT (REF-083) ตรวจเฉพาะข้อมูลหนังสือ ยังไม่ได้เปิดอ่านเล่มจริง"]
 
