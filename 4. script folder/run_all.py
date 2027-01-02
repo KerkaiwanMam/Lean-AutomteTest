@@ -22,6 +22,7 @@ STEPS = [
     ("3D file pages (paths, code excerpts, pages up to date)", ["build_flow_pages.py", "--check"], False),
     ("Text lint", ["text_lint.py"], True),
     ("Fact-check queue", ["extract_claims.py"], True),
+    ("Content gap report (evidence still holds)", ["gap_check.py"], False),
     ("Final exam bank", ["exam_bank.py", "check"], False),
 ]
 

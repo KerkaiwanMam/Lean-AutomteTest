@@ -347,3 +347,9 @@ M21b-testing-ai-applications.md,6. เปลี่ยน prompt แล้วค�
 M21b-testing-ai-applications.md,3. สรุปไม่ได้ · 0.85^5 ≈ 44%,internal,,CL-058 recomputed: 1-0.85^n gives 15/56/80/96 % and 0.85^5 = 44 %
 M21b-testing-ai-applications.md,4. OWASP ระบุว่า system prompt ไม่ใช่กลไกควบคุมความปลอดภัย ·,verified,REF-205,"Same claim as section 4 of the lesson, read in CL-056"
 M21b-testing-ai-applications.md,6. ยังไม่ควร ต้องดูกรณีที่แย่ลงและผลรายหมวดก่อน คะแนนรวมอาจเ,skip,,"CL-058 lesson example, course threshold, lab or quiz text"
+2027-01-02-content-gap-audit.md,ISTQB Foundation v4.0.1 (REF-097),verified,REF-097,"CL-062: objectives counted from the PDF; statuses are the auditor's, evidence in gap-topics.toml"
+2027-01-02-content-gap-audit.md,ISTQB Test Automation Engineering v2.0 (REF-002),verified,REF-002,CL-062: same method
+2027-01-02-content-gap-audit.md,Static testing และ review | หนึ่งบรรทัดใน M01,internal,,"CL-062: statement about our own lessons, checked by gap_check.py"
+2027-01-02-content-gap-audit.md,วัตถุประสงค์ระดับลงมือทำ (K3,verified,REF-002;REF-097,CL-062: K-levels read from both PDFs by script
+2027-01-02-content-gap-audit.md,อ่าน learning objective ครบ 64 และ 29 ข้อ,verified,REF-002;REF-097,CL-062: id lists in the PDFs equal the ids in gap-topics.toml
+2027-01-02-content-gap-audit.md,**ตลาดงาน:** หลักฐานบาง,verified,REF-130,Posting read on 2026-11-29; not opened again in CL-062
