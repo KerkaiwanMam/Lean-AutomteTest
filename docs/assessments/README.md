@@ -1,13 +1,13 @@
 # Skills Assessments — การสอบภาคปฏิบัติประจำ Level
 
-> สอบเมื่อจบแต่ละ Level (ดูตารางใน [01-course-overview.md](../01-course-overview.md#3-โครงสร้างหลักสูตร-5-levels--22-modules--ภาคเสริม-m01b-และ-m21b--158-ชั่วโมง-ไม่รวมภาคเสริม--170-ชั่วโมงเมื่อรวม-skills-assessment)) · รวมเป็น **25%** ของคะแนนหลักสูตร (ข้อละ 6.25%)
+> สอบเมื่อจบแต่ละ Level (ดูตารางใน [01-course-overview.md](../01-course-overview.md#3-โครงสร้างหลักสูตร-5-levels--22-modules--ภาคเสริม-m01b-และ-m21b--163-ชั่วโมง-ไม่รวมภาคเสริม--176-ชั่วโมงเมื่อรวม-skills-assessment)) · รวมเป็น **25%** ของคะแนนหลักสูตร (ข้อละ 6.25%)
 
 | ครั้ง | หลังจบ | หัวข้อ | เวลา | ลักษณะ | ตรวจด้วย |
 |---|---|---|---|---|---|
 | [SA1](SA1-test-design.md) | Level 1 | ออกแบบ test จาก requirement + bug report | 3 ชม. | เอกสาร (ไม่ต้องเขียนโค้ด) | rubric |
 | [SA2](SA2-locators-first-script.md) | Level 2 | Locator challenge + script แรก | 2 ชม. | โค้ด Playwright | **test อัตโนมัติ** + rubric |
 | [SA3](SA3-automate-checkout.md) | Level 3 | Automate checkout ด้วย Playwright **และ** Robot Framework | 4 ชม. | โค้ด 2 เครื่องมือ | **grader (bug detection)** + rubric |
-| [SA4](SA4-framework-review-pipeline.md) | Level 4 | Framework review + CI pipeline | 3 ชม. | เอกสาร + GitHub Actions | rubric + ผลรัน pipeline |
+| [SA4](SA4-framework-review-pipeline.md) | Level 4 | Framework review + CI pipeline + non-functional 2 ด้าน | 4 ชม. | เอกสาร + GitHub Actions + k6/axe/visual/security | rubric + ผลรัน pipeline |
 
 ## กติกาทั่วไป (ทุกครั้ง)
 

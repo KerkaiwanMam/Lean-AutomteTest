@@ -36,6 +36,7 @@ robot --include smoke --outputdir results tests       # ตาม tag
 robot -t "Locked Account Is Rejected" tests            # ตามชื่อ
 robot --variable HEADLESS:False tests/ui/01_login.robot
 ```
+ไม่มี Node.js ในเครื่อง? README ของ Browser library ให้อีกทาง: `pip install robotframework-browser[bb]` แล้ว `rfbrowser install` (REF-109 · คอร์สนี้ยังไม่ได้ทดลองทางนี้)
 
 ## 📖 3. โครงสร้างไฟล์
 ```robotframework
@@ -84,6 +85,11 @@ Submit Credentials
 **RF 7 syntax:** `VAR    ${total}    ${0}` · `VAR    ${x}    value    scope=SUITE` (แทน `Set Suite Variable`)
 
 ## 📖 5. Browser library — คำสั่งหลัก
+```
+Robot Framework → Browser library (Python) → gRPC → Node.js + Playwright → browser
+```
+ข้างในคือ Playwright จึงใช้แนวคิดเดียวกันได้: context ต่อ test, รอ element ให้เอง และ locator ต้องตรงตัวเดียว · เมื่อมีปัญหาให้ดูสองที่ คือ log ของ Robot และ log ฝั่ง Playwright (REF-109)
+
 | งาน | Keyword |
 |---|---|
 | เปิด | `New Browser    chromium    headless=True` → `New Context` → `New Page    url` |

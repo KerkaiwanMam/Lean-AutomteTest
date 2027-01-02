@@ -35,7 +35,7 @@
 
 | งาน | อยู่ที่ | หมายเหตุ |
 |---|---|---|
-| Skills Assessment 1 (ออกแบบ test) · SA4 (review framework + pipeline) | [docs/assessments/](../assessments/README.md) | SA4 รีวิว Robot suite และ pipeline |
+| Skills Assessment 1 (ออกแบบ test) · SA4 (review framework + pipeline + non-functional) | [docs/assessments/](../assessments/README.md) | SA4 รีวิว Robot suite สร้าง pipeline และตรวจ non-functional 2 ด้าน |
 | Lab ที่ไม่ใช้เครื่องมือเฉพาะ (M01–M08, M16, M18–M21) | ท้ายแต่ละโมดูลใน [docs/modules/](../modules/) | – |
 | Lab 01b.1–01b.5 (ประเภทการทดสอบ, batch, file, DB, สถาปัตยกรรม) | [M01b](../modules/M01b-test-types-in-practice.md) | reference test ของ Lab 01b.3 อยู่ที่ `tests/playwright/tests/ui/file-interface.admin.spec.ts` |
 | Final Exam | [docs/instructor/final-exam/](../instructor/final-exam/README.md) | ผู้สอนเท่านั้น |

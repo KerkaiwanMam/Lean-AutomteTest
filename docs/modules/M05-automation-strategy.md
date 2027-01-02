@@ -80,6 +80,19 @@ Automation = **การตรวจสอบซ้ำ (checking)** ที่ร
 | เดือน 4–6 | data-driven, cross-browser, report → test management, test data API | regression manual ลด 60% |
 | ต่อเนื่อง | non-functional, contract tests, ขยายให้ dev เขียน test ร่วม | change failure rate ลด |
 
+## 📖 7. Testability — ระบบนี้ทดสอบอัตโนมัติได้ง่ายแค่ไหน
+
+ก่อนเลือกเครื่องมือ ถาม 4 ข้อนี้กับระบบ (แนวปฏิบัติของหลักสูตร) ข้อที่ตอบว่า "ไม่" คือสิ่งที่ต้องขอจาก dev
+
+| ด้าน | คำถาม | ใน ShopLab |
+|---|---|---|
+| **Controllability** | ตั้งสถานะเริ่มต้นได้ไหม | `POST /api/test/reset`, `POST /api/test/users` |
+| **Observability** | เห็นผลและสถานะภายในได้ไหม | API อ่านสถานะ order · error code ที่สม่ำเสมอ |
+| **Stable interfaces** | มีจุดอ้างอิงที่ไม่เปลี่ยนตาม design ไหม | `data-testid`, HTML ที่มีความหมาย, OpenAPI |
+| **Isolation** | แยกจากระบบภายนอกและ test อื่นได้ไหม | ผู้ใช้ใหม่ต่อ test |
+
+Test hook ต้องปิดใน production และป้องกันด้วย secret หรือเครือข่าย (M16 §4)
+
 ---
 
 ## 🧪 Lab 05.1 — Automation candidate scoring (45 นาที)

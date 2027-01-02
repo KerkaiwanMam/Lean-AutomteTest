@@ -6,7 +6,7 @@
  *   k6 run -e PROFILE=load tests/performance/k6-smoke-load.js      # load: ramp to 20 users
  *   k6 run -e BASE_URL=http://staging.example.test tests/performance/k6-smoke-load.js
  *
- * Practise: turn on latency (POST /api/test/config {"latencyMs":300}) and watch the thresholds fail.
+ * Practise: turn on latency (POST /api/test/config {"latencyMs":600}) and watch the p95 threshold fail.
  */
 import http from 'k6/http';
 import { check, group, sleep } from 'k6';

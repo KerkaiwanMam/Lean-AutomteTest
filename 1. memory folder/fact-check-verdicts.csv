@@ -38,7 +38,7 @@ M02-test-design-techniques.md,ISTQB CTFL บทที่ 4,verified,REF-001,Ch.4
 M02-test-design-techniques.md,Kuhn,corrected,REF-060;REF-067,"Was ""most bugs come from 2-factor interaction""; research says most failures from 1 OR 2 factors, >70% in medical-device data, none above 6"
 M02-test-design-techniques.md,PICT,verified,REF-026,
 M02-test-design-techniques.md,REQ-ORD-04,internal,,BVA example from ShopLab spec
-M03-test-process-and-defects.md,ISTQB CTFL บทที่ 5,verified,REF-001,Ch.5 Managing the Test Activities
+M03-test-process-and-defects.md,ISTQB CTFL บทที่ 3 และ 5,verified,REF-001,Ch.5 Managing the Test Activities
 M04-agile-devops-test-pyramid.md,Testing Trophy,verified,REF-064,Static → Unit → Integration → E2E; integration emphasised
 M04-agile-devops-test-pyramid.md,DORA,corrected,REF-068;REF-046,"Was 4 metrics incl. ""time to restore""; now 5 metrics in 2 groups; renamed to failed deployment recovery time; rework rate added"
 M04-agile-devops-test-pyramid.md,ทดสอบแต่ละ business rule,skip,,Guidance
@@ -353,3 +353,45 @@ M21b-testing-ai-applications.md,6. ยังไม่ควร ต้องด�
 2027-01-02-content-gap-audit.md,วัตถุประสงค์ระดับลงมือทำ (K3,verified,REF-002;REF-097,CL-062: K-levels read from both PDFs by script
 2027-01-02-content-gap-audit.md,อ่าน learning objective ครบ 64 และ 29 ข้อ,verified,REF-002;REF-097,CL-062: id lists in the PDFs equal the ids in gap-topics.toml
 2027-01-02-content-gap-audit.md,**ตลาดงาน:** หลักฐานบาง,verified,REF-130,Posting read on 2026-11-29; not opened again in CL-062
+SA4-framework-review-pipeline.md,Performance | k6 อย่างน้อย,internal,,"CL-063: 600 ms delay makes p95<500 fail (k6 1.5.0 run 2027-01-02: 649 ms, exit 99)"
+SA4-framework-review-pipeline.md,Security | ผู้ใช้ A,internal,,"CL-063: IDOR test fails with the bug on, passes without (run 2027-01-02)"
+SA4-framework-review-pipeline.md,ตรวจกับ ShopLab ของตัวเองเท่านั้น,skip,,CL-063: Assessment rule
+exercise-keys.md,วัดด้วย nyc 18,internal,,CL-063: measured 2027-01-02
+exercise-keys.md,1 ชุดเดิม,internal,,CL-063: measured with nyc 18
+exercise-keys.md,4 เพิ่ม 2 test,internal,,CL-063: measured with nyc 18
+exercise-keys.md,6 ลบ,internal,,CL-063: measured with nyc 18
+exercise-keys.md,ผลของ test ไม่มี assertion,internal,,CL-063: measured with nyc 18 and GRADING_BUGS
+exercise-keys.md,WSH-05,skip,,CL-063: Lab key
+exercise-keys.md,Review | 3.00,internal,,CL-063: computed by script
+exercise-keys.md,ออกแบบ | 6.00,internal,,CL-063: computed by script
+exercise-keys.md,API | 10.00,internal,,CL-063: computed by script
+exercise-keys.md,UI | 9.00,internal,,CL-063: computed by script
+exercise-keys.md,ข้อมูลและ environment | 3.00,internal,,CL-063: computed by script
+exercise-keys.md,**31.00**,internal,,CL-063: computed by script
+exercise-keys.md,อัตราส่วน 80:32,internal,,CL-063: computed by script
+M01-testing-fundamentals.md,ใช้กับ | เอกสารหรือโค้ด,verified,REF-097,"CL-063: §3.1.1, §3.1.3"
+M01-testing-fundamentals.md,ทั้งสองแบบเสริมกัน,verified,REF-097,CL-063: §3.1.3
+M02-test-design-techniques.md,**Test condition** | ทดสอบอะไร,verified,REF-097,CL-063: §1.4.1; example from REQ-PRC-03
+M02-test-design-techniques.md,1/2 = **50%**,internal,REF-097,CL-063: §4.3; same result from nyc 18
+M02-test-design-techniques.md,2/2 = **100%**,internal,REF-097,CL-063: §4.3; same result from nyc 18
+M02-test-design-techniques.md,ได้ branch 100% แปลว่า,verified,REF-097,CL-063: §4.3.2 branch subsumes statement
+M02-test-design-techniques.md,**แต่ชุดที่สองยังไม่พอ**,internal,,CL-063: run 2027-01-02: both tests pass with > and coverage stays 100%
+M02-test-design-techniques.md,"(nyc 18, Node.js 22)",internal,,CL-063: measured 2027-01-02
+M02-test-design-techniques.md,95.65%,internal,,"CL-063: measured; GRADING_BUGS runs fail for BUG-01, 02, 07"
+M02-test-design-techniques.md,97.82%,internal,,"CL-063: measured; GRADING_BUGS runs pass for BUG-01, 02, 07"
+M02-test-design-techniques.md,(Istanbul) | 100%,internal,,CL-063: measured with nyc 18
+M02-test-design-techniques.md,ไม่รายงาน | 100%,internal,REF-232,CL-063: measured with Node.js 22.24
+M02-test-design-techniques.md,วัดใหม่โดยใส่ทั้งสองไฟล์,internal,,CL-063: lab run as written
+M02-test-design-techniques.md,= 100% และ test ผ่านทั้งหมด,skip,,CL-063: Lab criteria
+M02-test-design-techniques.md,statement coverage และ branch coverage เป็นเท่าไร,skip,,CL-063: Quiz question
+M02-test-design-techniques.md,8. Coverage 100% แต่,skip,,CL-063: Quiz question
+M02-test-design-techniques.md,7. Statement 100%,verified,REF-097,CL-063: §4.3; also measured
+M02-test-design-techniques.md,ถ้าหัวหน้าตั้งเป้า,skip,,CL-063: Guidance
+M04-agile-devops-test-pyramid.md,"1,000 | 100 | ลด 10%",internal,,CL-063: REQ-PRC-02
+M04-agile-devops-test-pyramid.md,"5,000 | 500 |",internal,,"CL-063: REQ-PRC-02: 10% of 5,000 = cap 500"
+M04-agile-devops-test-pyramid.md,ตัวอย่าง: แต้มสะสม,internal,,CL-063: every red and green step run 2027-01-02
+M04-agile-devops-test-pyramid.md,"Story: *""As a member",skip,,CL-063: Lab scenario
+M09-playwright-fundamentals.md,Playwright ใช้ Firefox และ WebKit,verified,REF-138,CL-063: moved from master 5.A
+2027-01-02-content-gap-audit.md,| **60** (เดิม 36),internal,,CL-063: counted by gap_check.py
+2027-01-02-content-gap-audit.md,Test Automation Engineering | 29 | 19 | 9,internal,,CL-063: counted by gap_check.py
+2027-01-02-content-gap-audit.md,Foundation ที่ยังผิวเผิน 4 ข้อ,internal,,CL-063: counted by gap_check.py

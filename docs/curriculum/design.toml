@@ -7,7 +7,8 @@ id = "M01"
 prereqs = []
 why = "ก่อนเลือกเครื่องมือ คุณต้องบอกได้ว่ากำลังหาอะไรและทดสอบไปเพื่ออะไร บทนี้ให้คำศัพท์กลางที่ทั้งทีมใช้ตรงกัน และฝึกสำรวจระบบจริงตั้งแต่วันแรก"
 resources = [
-  { ref = "REF-097", level = "start", note = "syllabus CTFL v4.0.1: หลักการ 7 ข้อ (§1.3) กิจกรรมการทดสอบ (§1.4.1) และระดับกับประเภทการทดสอบ (§2.2)" },
+  { ref = "REF-097", level = "start", note = "syllabus CTFL v4.0.1: หลักการ 7 ข้อ (§1.3) กิจกรรมการทดสอบ (§1.4.1) และระดับกับประเภทการทดสอบ (§2.2) static testing และ review (§3)" },
+  { ref = "REF-225", level = "deep", note = "CTFL รุ่น 2018 §2.1.1 อธิบาย waterfall และ V-model ละเอียดกว่ารุ่นปัจจุบัน" },
   { ref = "REF-066", level = "deep", note = "หนังสือที่ตรวจสอบความเชื่อในวงการ เช่น กราฟต้นทุนการแก้บั๊ก เราเปิดเฉพาะหน้าแนะนำหนังสือ" },
 ]
 gaps = []
@@ -23,6 +24,12 @@ id = "01.2"
 kind = "analysis"
 stack = ["ShopLab", "Bug Mode"]
 deliverable = "รายการ failure อย่างน้อย 3 อย่าง แต่ละอย่างบอกว่าผิด requirement ข้อไหน"
+
+[[module.lab]]
+id = "01.3"
+kind = "analysis"
+stack = ["Static testing", "SDLC"]
+deliverable = "ตาราง 6 สถานการณ์ที่บอกว่าใช้ static หรือ dynamic ทำอะไรก่อน และเพราะอะไร"
 
 [[module]]
 id = "M01b"
@@ -74,7 +81,7 @@ resources = [
   { ref = "REF-067", level = "core", note = "ข้อมูลของ NIST ว่าบั๊กส่วนใหญ่เกิดจาก 1–2 ปัจจัย เป็นเหตุผลของ pairwise" },
   { ref = "REF-095", level = "core", note = "วิธีทำ BVA แบบ 2 ค่าและ 3 ค่า พร้อมตัวอย่างบั๊กที่แบบ 2 ค่าจับไม่ได้" },
   { ref = "REF-026", level = "core", note = "คู่มือ PICT: การเขียน model เงื่อนไข IF/THEN และการเพิ่มจาก 2 เป็น 3 ปัจจัย" },
-  { ref = "REF-060", level = "deep", note = "paper เบื้องหลังแนวคิด combinatorial testing เราอ่านเฉพาะบทคัดย่อ" },
+  { ref = "REF-233", level = "core", note = "ทำไมตัวเลข coverage สูงไม่ได้แปลว่า test ดี ใช้คิดก่อนตอบ Lab 02.5" },
 ]
 gaps = []
 
@@ -102,13 +109,19 @@ kind = "analysis"
 stack = ["Exploratory", "Bug Mode"]
 deliverable = "session notes จาก charter 2 ข้อ และบั๊กอย่างน้อย 4 ตัวพร้อม requirement ที่ถูกละเมิด"
 
+[[module.lab]]
+id = "02.5"
+kind = "analysis"
+stack = ["nyc", "node:test"]
+deliverable = "statement coverage ของ pricing.js ครบ 100% พร้อมเหตุผลว่าแต่ละบรรทัดที่เหลือควรมี test หรือไม่"
+
 [[module]]
 id = "M03"
 prereqs = ["M01", "M02"]
 why = "หาบั๊กเจอแต่คนอื่นทำซ้ำไม่ได้ก็เท่ากับยังไม่เจอ บทนี้ฝึกเขียนแผน ผูก test กับ requirement และรายงานผลให้คนตัดสินใจใช้ต่อได้ทันที"
 resources = [
   { ref = "REF-001", level = "start", note = "หน้าทางการของ CTFL บทที่ 5 คือเรื่องการจัดการงานทดสอบ" },
-  { ref = "REF-097", level = "core", note = "การจัดลำดับ test (§5.1.5) และความเสี่ยงแบบ likelihood × impact (§5.2) ใช้กับ Lab 03.1" },
+  { ref = "REF-097", level = "core", note = "review (§3.2) การประมาณเวลา (§5.1.4) และการจัดลำดับ test (§5.1.5) ใช้กับ Lab 03.5 และ 03.6" },
   { ref = "REF-173", level = "core", note = "แนวทางเขียน bug report ของ Bugzilla: ขั้นตอนทำซ้ำ ผลจริง ผลที่ควรได้ ใช้กับ Lab 03.3" },
 ]
 gaps = ["มาตรฐาน ISO/IEC/IEEE 29119 (REF-003) ตรวจได้เฉพาะข้อมูลในแค็ตตาล็อก ยังไม่ได้อ่านตัวมาตรฐาน"]
@@ -136,3 +149,15 @@ id = "03.4"
 kind = "analysis"
 stack = ["Playwright", "Summary report"]
 deliverable = "รายงานสรุปที่ตอบว่าพร้อมปล่อยหรือไม่ พร้อมเหตุผลจากผลรันทั้งสองโหมด"
+
+[[module.lab]]
+id = "03.5"
+kind = "analysis"
+stack = ["Review checklist", "Requirement"]
+deliverable = "บันทึก review ที่พบอย่างน้อย 7 จุดพร้อมผลตัดสิน และ requirement 2 ข้อที่เขียนใหม่ให้ทดสอบได้"
+
+[[module.lab]]
+id = "03.6"
+kind = "design"
+stack = ["Three-point", "Prioritization"]
+deliverable = "ประมาณเวลา 3 วิธีพร้อมคำตอบถึงหัวหน้า และลำดับ test ที่รันได้จริงใน 30 นาที"

@@ -1,6 +1,6 @@
 # Progress & Backlog
 
-_Last updated: 2027-01-02 (CL-062)_
+_Last updated: 2027-01-02 (CL-063)_
 
 ## Status
 | Item | Status |
@@ -11,11 +11,11 @@ _Last updated: 2027-01-02 (CL-062)_
 | Robot Framework Workbook + Assignments (supplement) | ✅ written (CL-024) · now 9 levels / 49 exercises / ~70 h (CL-026–CL-030): `docs/exercises/robot/workbook.md`, `robot/assignments.md` A1–A5 + Capstone, keys `docs/instructor/robot-workbook-keys.md` · solutions in `tests/robot/solutions/workbook/` run 80/80 · grader L4 10/10 LoanLab bugs · Robocop config, CI job and Jenkinsfile NOT run · not piloted · committed |
 | ShopLab + reference tests | ✅ green (re-run 2027-01-01, CL-057: Playwright 179, Robot 74 with pabot ×3 and in sequence, unit 82, Newman 47 assertions) · Bug Mode 13/13 caught |
 | Content workflow & scripts | ✅ set up (CL-002) |
-| Fact-check queue | ✅ todo 0 of 980 claims (CL-062): 220 verified, 14 corrected, 290 internal, 448 skip, 2 unverifiable (books not opened) |
+| Fact-check queue | ✅ todo 0 of 1047 claims (CL-063): 240 verified, 14 corrected, 322 internal, 469 skip, 2 unverifiable (books not opened) |
 | Fact-check rounds 1-2 | done (CL-003, CL-010): queue 105 claims, todo 0 (22 verified, 12 corrected, 10 internal, 61 skip) · references: 60 total — 46 verified, 4 partially verified, 2 superseded, 8 candidate (6 books not opened, Google flaky blog, Marick origin) |
 | Content audit vs 16-chapter roadmap | ✅ done (CL-012): `docs/audit/2026-11-10-content-audit-report.md` — 149 rows: Complete 71, Partial 47, Missing 19, Needs Correction 5, Outdated 3, Misplaced 2, Duplicate 2 |
-| Content gap audit vs ISTQB and work topics | ✅ done (CL-062): `docs/audit/2027-01-02-content-gap-audit.md` · CTFL 36 of 64 objectives taught, CTAL-TAE 19 of 29 · lessons not changed yet · job-market evidence is thin |
-| Master Curriculum v2.0 | 🟡 draft for approval (CL-012): `docs/02-master-curriculum.md` — 20 chapters; content-map rows ✅ 161 · ✏️ 0 · 🆕 28 · 📝 0 · ⛔ 0 (after CL-057; after CL-056 was ✅ 151 · 📝 10; after CL-055 was ✅ 141 · 🆕 36 · 📝 12; after CL-043 was ✅ 135 · 🆕 38 · 📝 16) · audit corrections AC-01..AC-14 applied to the modules · modules not renumbered |
+| Content gap audit vs ISTQB and work topics | ✅ done (CL-062): `docs/audit/2027-01-02-content-gap-audit.md` · P0 filled in CL-063: CTFL 60 of 64 objectives taught (was 36), CTAL-TAE 19 of 29 · job-market evidence is thin |
+| Master Curriculum v2.0 | 🟡 draft for approval (CL-012): `docs/02-master-curriculum.md` — 20 chapters; content-map rows ✅ 187 · ✏️ 0 · 🆕 2 (20.B, 20.I) · 📝 0 · ⛔ 0 (after CL-063; after CL-057 was ✅ 161 · 🆕 28; after CL-056 was ✅ 151 · 📝 10; after CL-055 was ✅ 141 · 🆕 36 · 📝 12; after CL-043 was ✅ 135 · 🆕 38 · 📝 16) · audit corrections AC-01..AC-14 applied to the modules · modules not renumbered |
 | LoanLab practice module | ✅ merged to `main` via PR #1 (CL-013, CL-014) · back office page + Postman folder + CI reporter on branch `feat/loanlab-officer` (CL-015) · local: unit 69, Playwright 165, Robot 51, newman 47 assertions all green · CI on `main`: 4 of 6 runs green, `playwright (2/2)` failed twice — cause not confirmed (logs need sign-in); likely the ShopLab registration avatar race fixed in CL-015 · not piloted with learners · UX/UI polish of the 6 LoanLab pages + axe a11y spec (CL-019, committed) |
 | Research report: test automation at leading companies | ✅ `reports/Test automation บริษัทชั้นนำ SDET.md` + notes in `research_notes/` · sources not yet added to `references.md` |
 | Freelance Pre-launch QA Kit | ✅ draft (CL-020): `freelance-qa-kit/` — 8 templates + Playwright smoke kit (18 pass / 2 skip on ShopLab) + `tcm-generator/` (CL-022: Test Coverage Matrix + step matrix → test cases, coverage, import CSV, Playwright skeletons) · mobile-safari not run · not tried on a real AI-built site · committed |
@@ -46,7 +46,7 @@ _Last updated: 2027-01-02 (CL-062)_
 - **P2** ~~Docker fundamentals with a real run · GitLab CI example pipeline · JSON validation and data-driven API tests in the Robot suite~~ done (CL-057) · run `.gitlab-ci.yml` on a real GitLab project (`build-image`, merge request test summary) · rename module files to the new chapter numbers
 
 ## Backlog from the gap audit (CL-062)
-- **P0** static testing and reviews · white-box and code coverage · estimation and prioritization · SDLC, maintenance testing, TDD/ATDD · project vs product risk · move the 🆕 drafts of `docs/02-master-curriculum.md` into the lessons · give SA4 a task for M19
+- **P0** ~~static testing and reviews · white-box and code coverage · estimation and prioritization · SDLC, maintenance testing, TDD/ATDD · project vs product risk · move the 🆕 drafts of `docs/02-master-curriculum.md` into the lessons · give SA4 a task for M19~~ done (CL-063) · left over: final-exam questions for the new topics
 - **P1** system logs and correlation ID · Pact lab · GraphQL, WebSocket, message queue · cross-browser runs · Appium lesson · deeper performance · code and dependency scans in CI · practical assessment for M21/M21b
 - **P2** see the report, section 2
 

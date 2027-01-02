@@ -126,22 +126,22 @@
 
 | Part | Ch | Chapter | ชม.* | Roadmap เดิม | Module เดิม | ความพร้อม |
 |---|---:|---|---:|---|---|---|
-| **I Foundations** | 1 | Software Testing Principles & Quality Engineering | 10 | Ch 1 | M01, M04, M20 §1–2 | 🆕 บางส่วน |
-| | 2 | Test Analysis & Test Design Techniques | 12 | Ch 2 | M02, M03 | 🆕 บางส่วน |
+| **I Foundations** | 1 | Software Testing Principles & Quality Engineering | 10 | Ch 1 | M01, M04, M20 §1–2 | ✅ |
+| | 2 | Test Analysis & Test Design Techniques | 12 | Ch 2 | M02, M03 | ✅ |
 | | 3 | Programming & Technical Foundations | 20 | Ch 3 | M06, M08, M07 §4–5, M14 §3 | ✅ |
-| | 4 | Test Automation Strategy & Testability | 5 | *ใหม่* | M05 | 🆕 บางส่วน |
-| **II Playwright** | 5 | Playwright Architecture | 8 | Ch 4 | M09 | 🆕 บางส่วน |
+| | 4 | Test Automation Strategy & Testability | 5 | *ใหม่* | M05 | ✅ |
+| **II Playwright** | 5 | Playwright Architecture | 8 | Ch 4 | M09 | ✅ |
 | | 6 | Locator Strategy & Reliable Test Design | 8 | Ch 5 | M07 §1–3, M09 | ✅ |
-| | 7 | Test Architecture & Design Patterns | 12 | Ch 6 | M10, M15 | 🆕 บางส่วน |
+| | 7 | Test Architecture & Design Patterns | 12 | Ch 6 | M10, M15 | ✅ |
 | | 8 | API Testing with Playwright | 8 | Ch 7 | M13, M10 §3 | ✅ |
-| | 9 | Debugging, Reporting & Test Maintenance | 6 | Ch 8 | M09 §8, M17 §4, M18 §4 | 🆕 บางส่วน |
+| | 9 | Debugging, Reporting & Test Maintenance | 6 | Ch 8 | M09 §8, M17 §4, M18 §4 | ✅ |
 | **III Robot Framework** | 10 | Robot Framework Fundamentals | 8 | Ch 9 | M11 | ✅ |
 | | 11 | Advanced Robot Framework Design | 8 | Ch 10 | M12 | ✅ |
-| | 12 | Browser Automation with Robot Framework | 6 | Ch 11 | M11 §5–6, M12 §9 | 🆕 บางส่วน |
+| | 12 | Browser Automation with Robot Framework | 6 | Ch 11 | M11 §5–6, M12 §9 | ✅ |
 | | 13 | API Automation & Parallel Execution | 6 | Ch 12 | M13 §5, §8–9, M12 §5 | ✅ |
 | **IV Test Engineering & Operations** | 14 | Test Data, Database & Environment Engineering | 9 | *ใหม่* | M14, M16 | ✅ |
-| | 15 | CI/CD & Test Automation Operations | 10 | Ch 13 | M18, M06 §2 | 🆕 บางส่วน |
-| | 16 | Reliability Engineering & Test Optimization | 8 | Ch 14 | M17, M20 §3 | 🆕 บางส่วน |
+| | 15 | CI/CD & Test Automation Operations | 10 | Ch 13 | M18, M06 §2 | ✅ |
+| | 16 | Reliability Engineering & Test Optimization | 8 | Ch 14 | M17, M20 §3 | ✅ |
 | | 17 | Non-functional Testing | 10 | *ใหม่* | M19 | ✅ |
 | **V AI Quality Engineering** | 18 | AI-Assisted Quality Engineering | 5 | Ch 15 (A, C) | M21 | ✅ |
 | | 19 | Testing AI-based Applications | 8 | Ch 15 (B) | M21b, M21 §5 | ✅ (โมเดลจำลอง) |
@@ -236,15 +236,15 @@ LoanLab อยู่ในแอปเดียวกับ ShopLab และใ
 |---|---|---|---|
 | 1.A | ทำไมต้องทดสอบ · error, defect, failure | M01 §1 | ✅ Ready |
 | 1.B | Seven testing principles | M01 §2 | ✅ Ready |
-| 1.C | QA, QC, Testing · Verification กับ Validation · Quality Engineering | M01 §3 + บทนี้ | 🆕 Drafted |
-| 1.D | SDLC models และผลต่อการทดสอบ | บทนี้ | 🆕 Drafted |
+| 1.C | QA, QC, Testing · Verification กับ Validation · Quality Engineering | M01 §3 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
+| 1.D | SDLC models และผลต่อการทดสอบ | M01 §5 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 1.E | Test levels และ test types | M01 §4, M01b (10 ประเภทในงานจริง) + บทนี้ | ✅ Ready (แก้ AC-01, AC-02 แล้ว CL-043) |
-| 1.F | Static testing และ review | บทนี้ | 🆕 Drafted |
+| 1.F | Static testing และ review | M01 §4, §7 · M03 §7 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 1.G | Test process | M01 §5 + บทนี้ | ✅ Ready (แก้ AC-03 แล้ว CL-043) |
 | 1.H | Agile testing, 3 Amigos, BDD | M04 §1–2 | ✅ Ready |
 | 1.I | Test Pyramid, Testing Quadrants | M04 §3–4 | ✅ Ready |
 | 1.J | Shift left, shift right, DevOps, DORA | M04 §5 | ✅ Ready |
-| 1.K | Risk-Based Testing | M20 §1 + บทนี้ | 🆕 Drafted (ย้ายมา) |
+| 1.K | Risk-Based Testing | M20 §1 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 1.L | Test Strategy และ Test Plan | M20 §2, M03 §1–2 | ✅ Ready |
 
 ### 1.3 Concepts & Technical Deep Dive
@@ -359,16 +359,16 @@ ISTQB CTFL Syllabus v4.0.1 บทที่ 1, 2, 3, 5 (REF-097) · Crispin แ�
 
 | # | Subchapter | แหล่งเนื้อหา | สถานะ |
 |---|---|---|---|
-| 2.A | Requirement review และ testability ของ requirement | บทนี้ | 🆕 Drafted |
-| 2.B | Test condition, test case, test procedure | บทนี้ | 🆕 Drafted |
+| 2.A | Requirement review และ testability ของ requirement | M03 §7 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
+| 2.B | Test condition, test case, test procedure | M02 §8 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 2.C | Equivalence Partitioning, Boundary Value Analysis | M02 §2–3 | ✅ Ready |
 | 2.D | Decision Table Testing | M02 §4 | ✅ Ready |
 | 2.E | State Transition Testing | M02 §5 | ✅ Ready (แก้ AC-04 แล้ว CL-043) |
 | 2.F | Pairwise Testing | M02 §6 | ✅ Ready |
-| 2.G | Use Case Testing | บทนี้ | 🆕 Drafted |
+| 2.G | Use Case Testing | M02 §9 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 2.H | Error guessing, exploratory, checklist-based | M02 §7 | ✅ Ready |
 | 2.I | Acceptance criteria | M04 §1–2 + บทนี้ | ✅ Ready |
-| 2.J | Test coverage: ความหมายและข้อจำกัด | บทนี้ | 🆕 Drafted |
+| 2.J | Test coverage: ความหมายและข้อจำกัด | M02 §10 · M03 §3 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 2.K | Traceability Matrix | M03 §3 | ✅ Ready |
 | 2.L | Defect report, lifecycle, severity กับ priority | M03 §4–5 | ✅ Ready |
 
@@ -570,7 +570,7 @@ TypeScript Handbook (REF-114) · Python documentation: `csv` (REF-115) · npm `c
 | 4.C | ROI และจุดคุ้มทุน | M05 §3 | ✅ Ready |
 | 4.D | เปรียบเทียบเครื่องมือ และเหตุผลที่เรียนทั้ง Playwright กับ Robot Framework | M05 §4 + Roadmap หัวข้อ 5 | ✅ Ready |
 | 4.E | gTAA: capabilities และ interfaces | M05 §5 | ✅ Ready (REF-002) |
-| 4.F | Testability | M05, M07, M16 §4 + บทนี้ | 🆕 Drafted |
+| 4.F | Testability | M05 §7 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 4.G | Automation roadmap ของทีม | M05 §6 | ✅ Ready |
 
 ### 4.3 Concepts & Technical Deep Dive
@@ -638,9 +638,9 @@ ISTQB CTAL-TAE Syllabus v2.0 (REF-002) · Fewster และ Graham, *Software Te
 
 | # | Subchapter | แหล่งเนื้อหา | สถานะ |
 |---|---|---|---|
-| 5.A | Browser automation architecture | บทนี้ | 🆕 Drafted |
-| 5.B | Browser, BrowserContext, Page | บทนี้ | 🆕 Drafted |
-| 5.C | Test runner: discovery, workers, execution order | บทนี้ | 🆕 Drafted |
+| 5.A | Browser automation architecture | M09 §10 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
+| 5.B | Browser, BrowserContext, Page | M09 §10 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
+| 5.C | Test runner: discovery, workers, execution order | M09 §10 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 5.D | ติดตั้ง และโครงสร้างของ test | M09 §1–2 | ✅ Ready |
 | 5.E | Actions และ actionability checks | M09 §4 | ✅ Ready (REF-070) |
 | 5.F | Web-first assertions, soft assertions | M09 §5 | ✅ Ready (REF-094) |
@@ -810,11 +810,11 @@ Playwright docs: Locators, Best Practices, Actionability (REF-071, REF-099, REF-
 | 7.B | Layered architecture และกฎของ dependency | M15 §2–3 | ✅ Ready |
 | 7.C | Page Object และ Component Object | M10 §1, M15 §4.1 | ✅ Ready (รวมสองที่) |
 | 7.D | Fixture และ Dependency Injection | M10 §2, M15 §4.4 | ✅ Ready |
-| 7.E | Service Object และ **Facade** | M15 §4.2 + บทนี้ | 🆕 Drafted |
+| 7.E | Service Object และ **Facade** | M15 §4.2 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 7.F | Factory และ Builder | M15 §4.3 | ✅ Ready |
-| 7.G | **Strategy** และ Adapter | M15 §4.6 + บทนี้ | 🆕 Drafted |
+| 7.G | **Strategy** และ Adapter | M15 §4.6 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 7.H | Screenplay (ทางเลือก) | M15 §4.5 | ✅ Ready |
-| 7.I | **SOLID ครบ 5 ข้อ**, DRY, DAMP, KISS | M15 §5 + บทนี้ | 🆕 Drafted |
+| 7.I | **SOLID ครบ 5 ข้อ**, DRY, DAMP, KISS | M15 §5 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 7.J | Authentication strategies | M10 §4 + บทนี้ | ✅ Ready (แก้ AC-13 แล้ว CL-043) |
 | 7.K | Configuration และ secrets | M15 §6 | ✅ Ready |
 | 7.L | Anti-patterns | M15 §7 | ✅ Ready |
@@ -1002,13 +1002,13 @@ Playwright docs: API testing (REF-104) · OWASP API Security Top 10 2023 (REF-00
 |---|---|---|---|
 | 9.A | Trace viewer, screenshot, video, HTML report | M09 §7–8 | ✅ Ready |
 | 9.B | Debugging toolkit และรูปแบบอาการ | M17 §4 | ✅ Ready |
-| 9.C | Failure triage: product, test, environment | บทนี้ | 🆕 Drafted |
+| 9.C | Failure triage: product, test, environment | M17 §2 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 9.D | Console logs และ network errors เป็นหลักฐาน | M17 §4 | ✅ Ready (เขียนแล้ว CL-057) |
-| 9.E | Retries และสถานะ flaky | บทนี้ + M17 §5 | 🆕 Drafted (AC-12) |
+| 9.E | Retries และสถานะ flaky | M17 §1, §5 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 9.F | Tags, annotations, projects, cross-browser | M10 §7–8, M19 §5 | ✅ Ready |
 | 9.G | Reporting ตามผู้อ่าน | M18 §4 | ✅ Ready |
-| 9.H | Observability and diagnostics | บทนี้ | 🆕 Drafted |
-| 9.I | Code review และ test maintenance | M20 §4 + บทนี้ | 🆕 Drafted |
+| 9.H | Observability and diagnostics | M17 §4 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
+| 9.I | Code review และ test maintenance | M20 §4 · M17 §5 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 
 ### 9.3 Concepts & Technical Deep Dive
 
@@ -1256,8 +1256,8 @@ Robot Framework User Guide: Creating test libraries (REF-107) · DataDriver READ
 
 | # | Subchapter | แหล่งเนื้อหา | สถานะ |
 |---|---|---|---|
-| 12.A | Browser library architecture | บทนี้ | 🆕 Drafted |
-| 12.B | ติดตั้ง: สองทางเลือก | บทนี้ | 🆕 Drafted |
+| 12.A | Browser library architecture | M11 §5 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
+| 12.B | ติดตั้ง: สองทางเลือก | M11 §2 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 12.C | Browser, Context, Page | M11 §5–6 | ✅ Ready |
 | 12.D | Selector strategy | M11 §5, M07 §2 | ✅ Ready |
 | 12.E | Keywords และ assertion operators | M11 §5 | ✅ Ready |
@@ -1481,7 +1481,7 @@ Playwright Clock (REF-093) · Playwright Best Practices หัวข้อ testi
 | 15.B | Pipeline architecture และ execution strategy | M18 §1 + แผนภาพของ Roadmap | ✅ Ready |
 | 15.C | GitHub Actions | M18 §2 | ✅ Ready |
 | 15.D | GitLab CI | M18 §7 | ✅ Ready (เขียนแล้ว CL-057) |
-| 15.E | Secrets management | M15 §6, M06 + บทนี้ | 🆕 Drafted |
+| 15.E | Secrets management | M15 §6 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 | 15.F | Parallelism และ sharding | M18 §3 + บทนี้ | ✅ Ready (แก้ AC-10 แล้ว CL-043) |
 | 15.G | Caching | M18 §5 + บทนี้ | ✅ Ready (แก้ AC-09 แล้ว CL-043) |
 | 15.H | Artifacts และ automated reporting | M18 §2, §4 | ✅ Ready |
@@ -1559,10 +1559,10 @@ Playwright docs: CI, Sharding, Docker (REF-098, REF-090, REF-091) · GitHub Docs
 | 16.C | Wait strategy | M17 §3 | ✅ Ready |
 | 16.D | Quarantine และ retry policy | M17 §5 | ✅ Ready |
 | 16.E | Case studies จากการสร้าง reference | M17 §6 | ✅ Ready |
-| 16.F | Reliability metrics | บทนี้ + M17 §1, M20 §3 | 🆕 Drafted |
-| 16.G | Regression test optimization | บทนี้ | 🆕 Drafted |
-| 16.H | Environment stability และ dependency | M16 §5, §7 + บทนี้ | 🆕 Drafted |
-| 16.I | Test effectiveness: detection rate และ mutation testing | M20 §3 + บทนี้ | 🆕 Drafted |
+| 16.F | Reliability metrics | M17 §1 · M20 §3 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
+| 16.G | Regression test optimization | M03 §9 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
+| 16.H | Environment stability และ dependency | M16 §5 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
+| 16.I | Test effectiveness: detection rate และ mutation testing | M20 §3 + บทนี้ | ✅ Ready (เข้าบทเรียนแล้ว CL-063) |
 
 ### 16.3 Concepts & Technical Deep Dive
 

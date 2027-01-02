@@ -13,7 +13,7 @@ TAE = 29
 
 [lo]
 "FL-1.1.1" = {s="taught", at="M01-|**ให้ข้อมูล** แก่ผู้ตัดสินใจ"}
-"FL-1.1.2" = {s="missing", absent="debugging.{0,40}testing|testing.{0,40}debugging", n="ความต่างของ testing กับ debugging"}
+"FL-1.1.2" = {s="taught", at="M01-|Testing กับ debugging เป็นคนละงาน"}
 "FL-1.2.1" = {s="taught", at="M01-|ทำไมต้องทดสอบ"}
 "FL-1.2.2" = {s="taught", at="M01-|QA vs QC vs Testing"}
 "FL-1.2.3" = {s="taught", at="M01-|Error → Defect → Failure"}
@@ -25,50 +25,50 @@ TAE = 29
 "FL-1.4.5" = {s="thin", at="M22|Test Architect / Lead", n="มีชื่อตำแหน่ง ไม่มีการเทียบบทบาท test management กับ testing"}
 "FL-1.5.1" = {s="taught", at="M01-|professional skepticism"}
 "FL-1.5.2" = {s="taught", at="M04|ทีมรับผิดชอบคุณภาพ"}
-"FL-1.5.3" = {s="missing", absent="independence|independent test|อิสระของผู้ทดสอบ", n="ข้อดีข้อเสียของการให้ทีมอิสระเป็นผู้ทดสอบ"}
-"FL-2.1.1" = {s="draft", at="V-model", absent="V-model|Iterative", n="SDLC แต่ละแบบเปลี่ยนงานทดสอบอย่างไร"}
-"FL-2.1.2" = {s="thin", at="M01-|เริ่มทำงานตั้งแต่ requirement", n="มีแนวปฏิบัติข้อเดียว"}
-"FL-2.1.3" = {s="thin", at="M04|BDD และ Gherkin", absent="\\bTDD\\b|\\bATDD\\b|test-driven", n="มี BDD แต่ไม่มี TDD และ ATDD"}
+"FL-1.5.3" = {s="taught", at="M01-|Independence of testing"}
+"FL-2.1.1" = {s="taught", at="M01-|SDLC แต่ละแบบเปลี่ยนงานทดสอบอย่างไร"}
+"FL-2.1.2" = {s="taught", at="M01-|ไม่ว่าใช้ SDLC แบบใด ให้ทำ 4 ข้อนี้"}
+"FL-2.1.3" = {s="taught", at="M04|เขียน test ก่อนโค้ด: TDD, ATDD, BDD"}
 "FL-2.1.4" = {s="taught", at="M04|DevOps & Continuous Testing"}
 "FL-2.1.5" = {s="taught", at="M04|**Shift-left:**"}
-"FL-2.1.6" = {s="missing", absent="retrospective", n="ใช้ retrospective ปรับปรุงงานทดสอบ"}
+"FL-2.1.6" = {s="taught", at="M04|Retrospective — ปรับวิธีทำงานทุกรอบ"}
 "FL-2.2.1" = {s="taught", at="M01-|Component integration"}
 "FL-2.2.2" = {s="taught", at="M01-|**White-box** — ออกแบบ test จากโครงสร้างภายใน"}
 "FL-2.2.3" = {s="taught", at="M01-|**Confirmation testing**"}
-"FL-2.3.1" = {s="missing", absent="maintenance test", n="การทดสอบระบบที่ใช้งานอยู่แล้ว: แก้ไข ย้าย เลิกใช้"}
-"FL-3.1.1" = {s="thin", at="M01-|*Static*: ไม่รันโค้ด", n="ทั้งเรื่อง static testing มีหนึ่งบรรทัด"}
-"FL-3.1.2" = {s="thin", at="M01-|*Static*: ไม่รันโค้ด", n="ไม่ได้บอกว่าคุ้มเพราะอะไร"}
-"FL-3.1.3" = {s="thin", at="M01-|*Dynamic*: รันโปรแกรมแล้วตรวจผล", n="มีนิยาม ไม่มีการเทียบ defect ที่แต่ละแบบพบ"}
+"FL-2.3.1" = {s="taught", at="M01-|Maintenance testing — ระบบที่ใช้งานอยู่แล้ว"}
+"FL-3.1.1" = {s="taught", at="M01-|เอกสารหรือโค้ดที่อ่านเข้าใจได้"}
+"FL-3.1.2" = {s="taught", at="M01-|**ทำไมคุ้ม:**"}
+"FL-3.1.3" = {s="taught", at="M01-|พบได้ง่ายกว่า"}
 "FL-3.2.1" = {s="taught", at="M04|3 Amigos (Business + Dev + Test)"}
-"FL-3.2.2" = {s="missing", absent="review process|ขั้นตอนการ review", n="ขั้นตอนของการ review"}
-"FL-3.2.3" = {s="missing", absent="review leader|moderator|\\bscribe\\b", n="บทบาทในการ review"}
-"FL-3.2.4" = {s="draft", at="technical review", absent="informal review|technical review|inspection", n="ชนิดของ review"}
-"FL-3.2.5" = {s="missing", absent="review process|review ที่สำเร็จ", n="ปัจจัยที่ทำให้ review ได้ผล"}
+"FL-3.2.2" = {s="taught", at="M01-|5 ขั้นของการ review"}
+"FL-3.2.3" = {s="taught", at="M01-|Review leader"}
+"FL-3.2.4" = {s="taught", at="M01-|เลือกชนิดของ review"}
+"FL-3.2.5" = {s="taught", at="M01-|ทำให้ review ได้ผล"}
 "FL-4.1.1" = {s="taught", at="M02|**Experience-based**"}
 "FL-4.2.1" = {s="taught", at="M02|Equivalence Partitioning (EP)"}
 "FL-4.2.2" = {s="taught", at="M02|3-value BVA"}
 "FL-4.2.3" = {s="taught", at="M02|Decision Table Testing"}
 "FL-4.2.4" = {s="taught", at="M02|0-switch"}
-"FL-4.3.1" = {s="thin", at="M02|Statement / Branch coverage", n="มีหนึ่งแถวในตาราง ไม่มีตัวอย่างหรือวิธีคำนวณ"}
-"FL-4.3.2" = {s="thin", at="M02|Statement / Branch coverage", n="เหมือนข้อบน"}
-"FL-4.3.3" = {s="thin", at="M02|วัดว่า test ครอบคลุมโค้ดแค่ไหน", n="ไม่ได้บอกว่า coverage ไม่เห็นอะไร"}
+"FL-4.3.1" = {s="taught", at="M02|**Statement coverage** | คำสั่งที่ถูกรัน"}
+"FL-4.3.2" = {s="taught", at="M02|**Branch coverage** | ทางแยกที่ถูกรัน"}
+"FL-4.3.3" = {s="taught", at="M02|Coverage บอกอะไรและไม่บอกอะไร"}
 "FL-4.4.1" = {s="taught", at="M02|**Error guessing**"}
 "FL-4.4.2" = {s="taught", at="M02|**Exploratory testing**"}
 "FL-4.4.3" = {s="taught", at="M02|**Checklist-based**"}
 "FL-4.5.1" = {s="taught", at="M04|Specification by Example"}
-"FL-4.5.2" = {s="thin", at="M04|BDD และ Gherkin", n="มีแบบ Given/When/Then แบบเดียว"}
-"FL-4.5.3" = {s="missing", absent="\\bATDD\\b|acceptance test-driven", n="ใช้ ATDD ออกแบบ test"}
+"FL-4.5.2" = {s="taught", at="M04|Acceptance criteria เขียนได้สองแบบ"}
+"FL-4.5.3" = {s="taught", at="M04|ATDD: ตกลงกันด้วยตัวอย่าง"}
 "FL-5.1.1" = {s="taught", at="M03|Test Plan ที่ใช้ได้จริง"}
-"FL-5.1.2" = {s="missing", absent="release planning|iteration planning|sprint planning", n="tester ทำอะไรตอนวางแผน sprint และ release"}
+"FL-5.1.2" = {s="taught", at="M03|Tester ทำอะไรตอนวางแผน"}
 "FL-5.1.3" = {s="taught", at="M03|Entry/Exit criteria"}
-"FL-5.1.4" = {s="thin", at="M20|three-point (O+4M+P)/6", n="มีสูตรหนึ่งบรรทัด ไม่มีตัวอย่างหรือแบบฝึก"}
-"FL-5.1.5" = {s="thin", at="M20|ทดสอบหนัก/ลึก/อัตโนมัติก่อน", n="มีแบบ risk-based แบบเดียว · coverage-based และ requirements-based อยู่ในฉบับร่าง"}
+"FL-5.1.4" = {s="taught", at="M03|คำนวณ three-point"}
+"FL-5.1.5" = {s="taught", at="M03|จัดลำดับ test case"}
 "FL-5.1.6" = {s="taught", at="M04|Test Pyramid"}
 "FL-5.1.7" = {s="taught", at="M04|Agile Testing Quadrants"}
 "FL-5.2.1" = {s="taught", at="M20|Likelihood × Impact"}
-"FL-5.2.2" = {s="draft", at="**Project risk**", absent="project risk", n="project risk กับ product risk"}
+"FL-5.2.2" = {s="taught", at="M20|Project risk กับ product risk"}
 "FL-5.2.3" = {s="taught", at="M20|E2E smoke ทุก PR"}
-"FL-5.2.4" = {s="thin", at="M20|risk workshop", n="มีแนวทางทดสอบต่อความเสี่ยง ไม่มีทางเลือกอื่น เช่น ยอมรับหรือโอนความเสี่ยง"}
+"FL-5.2.4" = {s="taught", at="M20|เจอความเสี่ยงแล้วทำอะไรได้บ้าง"}
 "FL-5.3.1" = {s="taught", at="M03|Test Metrics พื้นฐาน"}
 "FL-5.3.2" = {s="taught", at="M03|Test Summary Report"}
 "FL-5.3.3" = {s="taught", at="M20|**รายงานผู้บริหาร:**"}
@@ -78,7 +78,7 @@ TAE = 29
 "FL-6.2.1" = {s="taught", at="M01b|ลดความผิดพลาดของคนด้วยความสม่ำเสมอ"}
 
 "TAE-1.1.1" = {s="taught", at="M01b|ลดความผิดพลาดของคนด้วยความสม่ำเสมอ"}
-"TAE-1.2.1" = {s="missing", absent="V-model|Iterative", n="automation ใน SDLC แต่ละแบบ"}
+"TAE-1.2.1" = {s="thin", at="M01-|automation ของ regression จำเป็น", n="ตาราง SDLC บอกว่า agile ต้องมี automation ไม่ได้เทียบว่า automation ใน waterfall และ V-model ทำอย่างไร"}
 "TAE-1.2.2" = {s="taught", at="M05|**เกณฑ์เลือกเครื่องมือ:**"}
 "TAE-2.1.1" = {s="taught", at="M01b|**control point**"}
 "TAE-2.1.2" = {s="taught", at="M16|CI ephemeral"}
@@ -88,7 +88,7 @@ TAE = 29
 "TAE-3.1.2" = {s="taught", at="M15|Layered Architecture"}
 "TAE-3.1.3" = {s="taught", at="M15|dependency ไหลลงเท่านั้น"}
 "TAE-3.1.4" = {s="taught", at="M15|Keyword-driven / Data-driven / BDD"}
-"TAE-3.1.5" = {s="taught", at="M15|**D**ependency inversion", absent="\\bFacade\\b|Liskov|Interface segregation", n="สอนพอใช้ · Facade และ SOLID ตัว L, I อยู่ในฉบับร่าง"}
+"TAE-3.1.5" = {s="taught", at="M15|**L**iskov substitution"}
 "TAE-4.1.1" = {s="thin", at="M05|**PoC 1–2 สัปดาห์**", n="มีหนึ่งบรรทัดกับตาราง roadmap ไม่มีขอบเขต เกณฑ์ตัดสิน และการประเมินผล"}
 "TAE-4.2.1" = {s="missing", absent="deployment risk|firewall", n="ความเสี่ยงตอนนำ framework ไปใช้ เช่น firewall และทรัพยากรเครื่อง"}
 "TAE-4.3.1" = {s="taught", at="M15|**Maintainability**"}
@@ -130,7 +130,7 @@ lab = false
 id = "realtime"
 name = "WebSocket, SSE, gRPC"
 s = "missing"
-absent = "WebSocket|Server-Sent|gRPC"
+absent = "WebSocket|Server-Sent|gRPC (test|service|API)"
 lab = false
 [[topic]]
 id = "queue"
@@ -147,9 +147,9 @@ lab = false
 [[topic]]
 id = "coverage"
 name = "วัด code coverage และเติม unit test จากผลที่ได้"
-s = "thin"
-at = "M02|วัดว่า test ครอบคลุมโค้ดแค่ไหน"
-lab = false
+s = "taught"
+at = "M02|Lab 02.5 — วัด coverage"
+lab = true
 [[topic]]
 id = "mutation"
 name = "Mutation testing ด้วยเครื่องมือจริง"

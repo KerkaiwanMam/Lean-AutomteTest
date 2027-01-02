@@ -39,7 +39,7 @@ export default function () {
 k6 run tests/performance/k6-smoke-load.js
 k6 run -e PROFILE=load tests/performance/k6-smoke-load.js
 ```
-ฝึก: ตั้ง chaos `{"latencyMs": 300}` แล้วดู threshold `p(95)<500` เริ่ม fail
+ฝึก: ตั้ง chaos `{"latencyMs": 600}` แล้วดู threshold `p(95)<500` เริ่ม fail (วัดจริงด้วย smoke: 300 ms ยังผ่านที่ p95 349 ms · 600 ms ไม่ผ่านที่ 649 ms)
 เครื่องมืออื่น: **JMeter** (GUI, protocol เยอะ), **Gatling** (Scala/Java), **Locust** (Python), **Artillery**
 ⚠️ ห้ามยิง load ใส่ production/ระบบคนอื่นโดยไม่ได้รับอนุญาต · ทดสอบใน env ที่ขนาดใกล้ prod
 
@@ -63,7 +63,7 @@ await expect(page.getByTestId('visual-card')).toHaveScreenshot('visual-card.png'
 await expect(page).toHaveScreenshot({ fullPage: true, mask: [page.getByTestId('cart-count')] });
 ```
 - ครั้งแรก: `npx playwright test --project=visual --update-snapshots` สร้าง baseline → commit baseline
-- ใน Bug Mode การ์ด 15 ของ `/lab` เลื่อน 6px และเปลี่ยนสีปุ่ม → test ต้องจับได้
+- ใน Bug Mode การ์ด 15 ของ `/lab` เลื่อน 6px และเปลี่ยนสีปุ่ม → test ต้องจับได้ · เปิดด้วย `BUG_MODE=1 npm run test:visual` เพราะ global setup ตั้งค่า Bug Mode ใหม่ทุกครั้งที่รัน เปิดผ่าน API ไว้ก่อนจึงไม่มีผล (PowerShell: `$env:BUG_MODE="1"; npm run test:visual`)
 - ความเสถียร: รันใน Docker เดียวกัน, **mask** ส่วนที่เปลี่ยน (วันที่, ตัวเลขสุ่ม, รูปโฆษณา), ปิด animation (`animations: 'disabled'` ซึ่งเป็นค่าเริ่มต้นของ `toHaveScreenshot` อยู่แล้ว), ขนาด viewport คงที่, ฟอนต์ติดตั้งครบ
 - เครื่องมือ SaaS: Percy, Applitools (AI diff), Chromatic (Storybook)
 
@@ -94,7 +94,7 @@ docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://host
 ---
 
 ## 🧪 Lab 19.1 — k6 (60 นาที)
-ติดตั้ง k6 → รัน smoke → รัน load → ตั้ง latency 300ms รันใหม่ → เขียนรายงาน 1 หน้า: p95, error rate, จุดคอขวด, ข้อเสนอ
+ติดตั้ง k6 → รัน smoke → รัน load → ตั้ง latency 600 ms รันใหม่ → เขียนรายงาน 1 หน้า: p95, error rate, จุดคอขวด, ข้อเสนอ
 
 ## 🧪 Lab 19.2 — a11y audit (60 นาที)
 (1) รัน axe บนทุกหน้าของ ShopLab สรุป violation ตาม impact (2) ทดสอบ checkout ด้วย keyboard ล้วน (3) เขียน bug report a11y 3 ฉบับพร้อม WCAG criterion

@@ -41,3 +41,6 @@ tests/robot-step-by-step/**/playwright-log.txt
 .npm/
 .pip/
 newman.xml
+
+# coverage lab in M02 (Lab 02.5)
+.nyc_output/

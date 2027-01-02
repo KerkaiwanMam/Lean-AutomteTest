@@ -11,7 +11,7 @@ resources = [
   { ref = "REF-064", level = "core", note = "testing trophy มองต่างจาก pyramid โดยเน้นชั้น integration" },
   { ref = "REF-188", level = "core", note = "เขียน scenario ให้บอกว่าระบบทำอะไร ไม่ใช่กดปุ่มไหน ใช้กับ Lab 04.1" },
   { ref = "REF-068", level = "deep", note = "ตัวชี้วัด 5 ตัวของ DORA ใช้คุยเรื่องความเร็วกับความเสถียรของการส่งงาน" },
-  { ref = "REF-189", level = "deep", note = "ข้อโต้แย้งว่าแกนแนวนอนของ testing quadrants ไม่เข้ากับงานที่ส่งต่อเนื่อง" },
+  { ref = "REF-234", level = "core", note = "TDD 3 ขั้นและข้อผิดพลาดที่พบบ่อยที่สุดคือข้าม refactor ใช้กับส่วนเสริมของ Lab 04.4" },
 ]
 gaps = []
 
@@ -32,6 +32,12 @@ id = "04.3"
 kind = "analysis"
 stack = ["Reference framework"]
 deliverable = "จำนวน test ของแต่ละชั้นใน repo คำตอบว่าเป็น pyramid หรือไม่ และข้อเสนอปรับ 3 ข้อ"
+
+[[module.lab]]
+id = "04.4"
+kind = "design"
+stack = ["ATDD", "Gherkin"]
+deliverable = "acceptance criteria สองแบบ และ acceptance test 6–8 ตัวที่ทุกตัวชี้กลับไปที่ criteria ได้"
 
 [[module]]
 id = "M05"
@@ -128,6 +134,12 @@ id = "20.4"
 kind = "design"
 stack = ["Email"]
 deliverable = "อีเมล 150 คำถึง CTO ที่ตอบว่าควรปล่อยหรือไม่ พร้อมเหตุผลจากผลทดสอบ"
+
+[[module.lab]]
+id = "20.5"
+kind = "design"
+stack = ["Risk register"]
+deliverable = "ความเสี่ยงอย่างน้อย 8 ข้อที่แยก product กับ project risk พร้อมทางรับมือและผู้รับผิดชอบ"
 
 [[module]]
 id = "M21"

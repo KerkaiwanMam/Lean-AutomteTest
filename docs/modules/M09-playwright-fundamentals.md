@@ -110,6 +110,27 @@ npx playwright test --repeat-each=5                  # หา flaky
 ```
 Hooks: `test.beforeEach`, `test.afterEach`, `test.beforeAll`, `test.afterAll` · `test.skip()`, `test.fixme()`, `test.fail()` (ใช้กับ known bug), `test.slow()`
 
+## 📖 10. ข้างใน Playwright ทำงานอย่างไร
+
+### Browser → Context → Page (REF-100)
+```
+Browser                 หนึ่ง process ของ browser
+ └─ BrowserContext      โปรไฟล์แยก เหมือนหน้าต่าง incognito
+     └─ Page            หนึ่งแท็บ
+```
+- ทุก test ได้ context ใหม่ จึงไม่มี cookie ค้างจาก test ก่อน · context สร้างเร็วกว่าเปิด browser ใหม่
+- test เดียวสร้างหลาย context ได้ เช่น ลูกค้าและ admin พร้อมกัน
+
+### Worker: ใครรันพร้อมใคร (REF-101)
+- แต่ละ test รันใน **worker process** และมีหลาย worker ทำงานพร้อมกัน
+- ค่าเริ่มต้น: **คนละไฟล์รันขนานกัน** ไฟล์เดียวกันรันตามลำดับ · `fullyParallel` ทำให้ขนานทุก test (M10)
+- test ล้มเมื่อไร worker นั้นถูกปิดและเริ่มใหม่ test ถัดไปจึงได้สภาพแวดล้อมสะอาด
+
+**ผลต่อการเขียน test:** อย่าพึ่งลำดับหรือข้อมูลที่ test อื่นทิ้งไว้
+
+### Browser ที่ใช้ไม่ใช่ตัวเดียวกับในเครื่อง (REF-138)
+Playwright ใช้ Firefox และ WebKit รุ่นที่ปรับแก้เอง จึงรันกับ Firefox หรือ Safari ที่ติดตั้งไว้ไม่ได้ ส่วน Chrome และ Edge ใช้ตัวในเครื่องได้ · **ผ่านบน WebKit ยังไม่เท่ากับผ่านบน Safari จริง** ถ้าต้องรับรอง Safari ให้ตรวจบนเครื่องจริงด้วย
+
 ---
 
 ## 💡 Worked Example

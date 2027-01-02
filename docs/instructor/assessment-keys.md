@@ -61,4 +61,14 @@ python tools/grade_suite.py --cwd <path>/robot --cmd "robot --outputdir {out} te
 5. SKU และบัญชี seed (`customer`, `jane`) ฝังอยู่ใน test โดยตรง; negative login ใช้บัญชี seed ร่วม (เพิ่ม `failed_attempts`)
 6. ไม่มี tag สำหรับ quarantine flaky test และไม่มี tag requirement ID แบบสม่ำเสมอ
 7. legacy Selenium suite ต้องมี Chrome + driver และถูกตัดออกด้วย tag เท่านั้น
-ข้อที่ **ไม่ควร** ให้คะแนนเป็นจุดอ่อน: การใช้ `Get Url` แทน `Wait For Navigation` (ตั้งใจแก้ race แล้ว, CL-008) และ `browser.resource` (ตั้งใจแก้ปัญหา import ซ้ำ)
+### Part C — ค่าที่วัดได้จริง (2027-01-02, Linux, ShopLab บนเครื่องเดียวกัน)
+| ด้าน | ปกติ | รอบที่ต้องแดง |
+|---|---|---|
+| Performance (k6 1.5.0, profile smoke ของ repo) | p95 45 ms, exit 0 | หน่วง 600 ms: p95 649 ms, exit 99 · **หน่วง 300 ms ยังเขียว (p95 349 ms)** ผู้เรียนที่ใช้ 300 ต้องอธิบายได้ว่าทำไมไม่แดง |
+| Accessibility (axe) | `/login`, `/register`, `/a11y-fixed.html` ผ่าน | `/a11y.html` พบ image-alt, button-name, link-name, html-has-lang, color-contrast |
+| Visual | ผ่าน | การ์ด 15 ต่าง 1,811 pixel (3%) · หน้าที่มีแถบ BUG MODE สูงขึ้นจึงแดงด้วย ไม่นับว่าเป็นบั๊กของหน้า |
+| Security | 404 | IDOR ได้ 200 |
+
+ให้คะแนนหลักฐานรอบแดงเมื่อเห็นว่าแดงที่เกณฑ์ที่ตั้งไว้ ไม่ใช่แดงเพราะต่อระบบไม่ได้ · **ตัวเลขเวลาจะต่างกันตามเครื่อง**
+
+ข้อที่ **ไม่ควร** ให้คะแนนเป็นจุดอ่อนใน Part A: การใช้ `Get Url` แทน `Wait For Navigation` (ตั้งใจแก้ race แล้ว, CL-008) และ `browser.resource` (ตั้งใจแก้ปัญหา import ซ้ำ)

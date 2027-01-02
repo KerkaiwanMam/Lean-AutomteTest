@@ -27,15 +27,15 @@
 7. **ทดสอบ non-functional** เบื้องต้น: performance (k6), accessibility (axe), visual, security (OWASP)
 8. **วางกลยุทธ์คุณภาพ** วัดผลด้วย metrics และสื่อสารกับทีม/ผู้บริหารได้ในฐานะ QA Lead
 
-## 3. โครงสร้างหลักสูตร (5 Levels · 22 Modules + ภาคเสริม M01b และ M21b · 158 ชั่วโมง ไม่รวมภาคเสริม · 170 ชั่วโมงเมื่อรวม Skills Assessment)
+## 3. โครงสร้างหลักสูตร (5 Levels · 22 Modules + ภาคเสริม M01b และ M21b · 163 ชั่วโมง ไม่รวมภาคเสริม · 176 ชั่วโมงเมื่อรวม Skills Assessment)
 
 | Level | Module | ชื่อ | ชม.* | ความสำคัญ |
 |---|---|---|---|---|
-| **1 Foundations** | [M01](modules/M01-testing-fundamentals.md) | Software Testing Fundamentals | 4 | P0 |
+| **1 Foundations** | [M01](modules/M01-testing-fundamentals.md) | Software Testing Fundamentals | 5 | P0 |
 | | [M01b](modules/M01b-test-types-in-practice.md) | ภาคเสริม: Test Types in Practice — 10 ประเภทการทดสอบในงานจริง | 8 | P1 |
-| | [M02](modules/M02-test-design-techniques.md) | Test Design Techniques | 8 | P0 |
-| | [M03](modules/M03-test-process-and-defects.md) | Test Process, Documentation & Defect Management | 5 | P0 |
-| | [M04](modules/M04-agile-devops-test-pyramid.md) | Agile, DevOps & Test Pyramid | 4 | P0 |
+| | [M02](modules/M02-test-design-techniques.md) | Test Design Techniques | 9 | P0 |
+| | [M03](modules/M03-test-process-and-defects.md) | Test Process, Documentation & Defect Management | 7 | P0 |
+| | [M04](modules/M04-agile-devops-test-pyramid.md) | Agile, DevOps & Test Pyramid | 5 | P0 |
 | | | 🏁 [**Skills Assessment 1**](assessments/SA1-test-design.md) — ออกแบบ test suite จาก REQUIREMENTS.md | 3 | |
 | **2 Automation Foundations** | [M05](modules/M05-automation-strategy.md) | Automation Strategy & Tool Selection | 4 | P0 |
 | | [M06](modules/M06-toolchain-git-cli.md) | Tester's Toolchain: Git, CLI, VS Code | 5 | P1 |
@@ -57,7 +57,7 @@
 | | [M17](modules/M17-flaky-tests-debugging.md) | Reliability: Flaky Tests & Debugging | 5 | P1 |
 | | [M18](modules/M18-ci-cd-reporting.md) | CI/CD, Docker, Parallelism & Reporting | 8 | P1 |
 | | [M19](modules/M19-non-functional-testing.md) | Performance, Accessibility, Visual, Security, Mobile | 10 | P2 |
-| | | 🏁 [**Skills Assessment 4**](assessments/SA4-framework-review-pipeline.md) — framework review + pipeline | 3 | |
+| | | 🏁 [**Skills Assessment 4**](assessments/SA4-framework-review-pipeline.md) — framework review + pipeline + non-functional 2 ด้าน | 4 | |
 | **5 Expert** | [M20](modules/M20-quality-strategy-leadership.md) | Quality Strategy, Metrics & Leadership | 6 | P2 |
 | | [M21](modules/M21-ai-assisted-testing.md) | AI-Assisted Testing | 4 | P2 |
 | | [M21b](modules/M21b-testing-ai-applications.md) | ภาคเสริม: Testing AI-based Applications — ชุดประเมิน, prompt injection, RAG | 8 | P2 |
@@ -100,12 +100,12 @@
 | Non-functional | รู้จัก | รัน axe/k6 ตามตัวอย่าง | ออกแบบ performance scenario | รับผิดชอบ NFR ของผลิตภัณฑ์ |
 | Communication | เขียน bug report ชัด | รายงานผลทดสอบ | นำ 3-amigos, risk workshop | สื่อสารกับผู้บริหาร, mentor |
 
-## 7. แผนการเรียน 14 สัปดาห์ (part-time ~12 ชม./สัปดาห์ · รวม 170 ชม.)
+## 7. แผนการเรียน 14 สัปดาห์ (part-time ~13 ชม./สัปดาห์ · รวม 176 ชม.)
 
 | สัปดาห์ | โมดูล | ชม. | ผลงานที่ต้องส่ง |
 |---|---|---|---|
-| 1 | M01, M02 | 12 | Lab 02.1–02.4 (EP + BVA, decision table, state transition, exploratory) |
-| 2 | M03, M04, SA1 | 12 | Test plan + test cases ของ ShopLab · **SA1** |
+| 1 | M01, M02 | 14 | Lab 02.1–02.5 (EP + BVA, decision table, state transition, exploratory, coverage) |
+| 2 | M03, M04, SA1 | 15 | Test plan + test cases ของ ShopLab · review และประมาณเวลา (Lab 03.5–03.6) · **SA1** |
 | 3 | M05, M06, M07 (ส่วนแรก 4 ชม.) | 13 | Automation candidate list, repo แรกบน Git |
 | 4 | M07 (ต่อ 4 ชม.), M08 | 14 | Lab ของ M07 ครบ (locator challenge, HTTP ด้วยมือ) · pricing oracle + script แรกที่คุย API (Lab 08.1–08.2) |
 | 5 | SA2, M09 | 10 | **SA2** · Playwright: login + catalog tests |
@@ -115,13 +115,13 @@
 | 9 | M14, SA3, M15 (ส่วนแรก 5 ชม.) | 13 | DB verification suite (Lab 14.2) · **SA3** · framework review (Lab 15.1) |
 | 10 | M15 (ต่อ 5 ชม.), M16 | 10 | Refactor framework ตาม architecture review (Lab 15.2, 15.4) · data factory (Lab 16.2) |
 | 11 | M17, M18 | 13 | แก้ flaky test (Lab 17.2) · pipeline + report (Lab 18.1) |
-| 12 | M19, SA4 | 13 | a11y/perf report (Lab 19.1–19.2) · **SA4** |
+| 12 | M19, SA4 | 14 | a11y/perf report (Lab 19.1–19.2) · **SA4** |
 | 13 | M20, M21, M22 (เริ่ม Capstone 3 ชม.) | 13 | Test strategy document (Lab 20.1) · อ่าน Capstone brief และ rubric (M22 §1–2) |
 | 14 | M22 (ต่อ 13 ชม.) | 13 | Capstone + presentation · Final Exam |
 
 - **ชม.** มาจากตาราง §3 (ทฤษฎี + แล็บ ไม่รวมการบ้าน) · โมดูลที่แบ่งเรียน 2 สัปดาห์ บอกชั่วโมงของแต่ละส่วนไว้ในวงเล็บ
 - **ภาคเสริม** ไม่อยู่ในแผนนี้ เรียนเพิ่มตามเวลาที่มี: M01b (8 ชม.) หลังสัปดาห์ 2 · Robot ทีละขั้น (10 ชม.) ก่อนหรือคู่กับสัปดาห์ 7 · Robot Workbook (70 ชม.) คู่กับสัปดาห์ 7–8 และหลังจบหลักสูตร · Very Hard Way (14 ชม.) หลังสัปดาห์ 10 · M21b (8 ชม.) หลัง M21 หรือหลังจบหลักสูตร
-- ถ้าเรียนได้ ~8 ชม./สัปดาห์ ใช้ลำดับเดียวกับตารางนี้ แต่ยืดเป็น ~21 สัปดาห์ (170 ÷ 8)
+- ถ้าเรียนได้ ~8 ชม./สัปดาห์ ใช้ลำดับเดียวกับตารางนี้ แต่ยืดเป็น ~22 สัปดาห์ (176 ÷ 8)
 
 ## 8. เตรียมเครื่องสำหรับแล็บ (Lab Environment)
 

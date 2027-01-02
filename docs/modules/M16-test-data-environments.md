@@ -72,6 +72,8 @@ ShopLab มี `/api/test/reset`, `/api/test/config`, `/api/test/users` → moun
 **Environment parity:** เวอร์ชัน OS/browser/DB/config ใกล้ prod · ใช้ Docker/IaC · ระวัง "works on staging"
 **Ephemeral environments** (preview env ต่อ PR) = isolation สูงสุด
 
+**ตรวจก่อนรัน แล้วหยุดถ้าไม่พร้อม** (แนวปฏิบัติของหลักสูตร): health check ผ่าน · เวอร์ชันที่ deploy ตรงกับที่จะทดสอบ · ข้อมูลตั้งต้นครบ · ตรึงเวอร์ชันของเครื่องมือและ browser — หยุดตั้งแต่ต้นดีกว่าได้ test แดง 200 ตัวที่ไม่มีความหมาย
+
 ## 📖 6. Docker สำหรับ tester
 ```bash
 docker build -t shoplab ./practice-app

@@ -1,6 +1,6 @@
 # M02 — Test Design Techniques
 
-> **Level 1 · Foundations** · ⏱ 8 ชม. · Prerequisite: M01 · ISTQB CTFL บทที่ 4
+> **Level 1 · Foundations** · ⏱ 9 ชม. · Prerequisite: M01 · ISTQB CTFL บทที่ 4
 > โมดูลที่ **สำคัญที่สุด** ของหลักสูตร — automation ที่ดีเริ่มจาก test case ที่ดี
 
 ## 🎯 Learning Objectives
@@ -10,6 +10,7 @@
 4. ใช้ **Pairwise testing** ลดจำนวน combination
 5. ใช้เทคนิค **experience-based**: error guessing, exploratory testing, checklist
 6. เลือกเทคนิคให้เหมาะกับความเสี่ยง และเขียน test case ที่ **automate ได้**
+7. วัด **statement coverage** และ **branch coverage** แล้วบอกได้ว่าควรเพิ่ม test ตรงไหน และตัวเลขไม่ได้บอกอะไร
 
 ---
 
@@ -141,6 +142,16 @@ Coupon:   none, SAVE10, BIG500, FREESHIP
 
 ## 📖 8. จาก test condition สู่ test case ที่ automate ได้
 
+สามคำนี้มักใช้ปนกัน (REF-097 §1.4.1)
+
+| คำ | ตอบว่า | ตัวอย่าง |
+|---|---|---|
+| **Test condition** | ทดสอบอะไร | ค่าส่งเมื่อยอดหลังหักส่วนลดเท่ากับ 1,000 พอดี |
+| **Test case** | ทดสอบอย่างไร: ข้อมูล ขั้นตอน ผลที่คาดหวัง | TC-PRC-004 ข้างล่าง |
+| **Test procedure** | รัน test case ไหนก่อนหลัง | สมัคร → login → TC-PRC-004 → TC-PRC-005 |
+
+"Test scenario" เป็นคำที่หลายทีมใช้เรียกเส้นทางการใช้งานที่ครอบหลาย test case ให้ตกลงความหมายกันในทีมก่อน
+
 Test case ที่ดีต้อง **ชัดเจน, ทำซ้ำได้, ตรวจสอบได้, อิสระต่อกัน**
 
 ```
@@ -154,6 +165,75 @@ Expected:      Discount 100.00 · Shipping 50.00 · VAT 66.50 · Total 1,016.50
                ข้อความ "Coupon SAVE10 applied"
 Priority:      High          Automation: Yes (UI + API)
 ```
+
+## 📖 9. Use case testing
+
+Use case เล่าว่าผู้ใช้ทำงานหนึ่งให้เสร็จอย่างไร มีทางหลัก ทางเลือก และทางที่ผิดพลาด ออกแบบ **อย่างน้อยหนึ่ง test ต่อหนึ่งทาง** (เกณฑ์ของหลักสูตร)
+
+| ทาง | Use case "สั่งซื้อสินค้า" | Test |
+|---|---|---|
+| หลัก (basic) | ใส่ตะกร้า → ที่อยู่ → จ่ายด้วยบัตร → ได้เลข order | สั่งซื้อสำเร็จ |
+| เลือกอื่น (alternative) | เลือกเก็บเงินปลายทางแทนบัตร | สั่งซื้อแบบ COD |
+| ผิดพลาด (exceptional) | บัตรถูกปฏิเสธ | ไม่มี order และของยังอยู่ในตะกร้า |
+
+เหมาะกับงานที่ข้ามหลายหน้า แต่ไม่ครอบคลุมค่าขอบ จึงใช้คู่กับ BVA และ decision table · เทคนิคนี้มาจาก CTFL รุ่น 2018 (REF-225 §4.2.5) รุ่นปัจจุบันตัดออกแล้ว
+
+## 📖 10. White-box: statement coverage และ branch coverage
+
+Black-box ถามว่า "ทดสอบครบตาม requirement ไหม" ส่วน white-box ถามว่า "**โค้ดส่วนไหนยังไม่เคยถูกรันเลย**" (REF-097 §4.3)
+
+| วัดอะไร | สูตร |
+|---|---|
+| **Statement coverage** | คำสั่งที่ถูกรัน ÷ คำสั่งทั้งหมด |
+| **Branch coverage** | ทางแยกที่ถูกรัน ÷ ทางแยกทั้งหมด (`if` หนึ่งตัวมี 2 ทาง: จริงกับเท็จ) |
+
+### ตัวอย่าง: ค่าส่ง
+
+```js
+function shippingFee(afterDiscount) {
+  let fee = 50;
+  if (afterDiscount >= 1000) {
+    fee = 0;
+  }
+  return fee;
+}
+```
+
+| ชุด test | Statement | Branch | เหตุผล |
+|---|---|---|---|
+| `1200` | 4/4 = **100%** | 1/2 = **50%** | ไม่เคยลองตอนที่ `if` เป็นเท็จ |
+| `1200`, `999` | 4/4 = 100% | 2/2 = **100%** | ผ่านทั้งสองทาง |
+
+- ได้ branch 100% แปลว่าได้ statement 100% เสมอ แต่กลับกันไม่จริง
+- **แต่ชุดที่สองยังไม่พอ** ถ้าเปลี่ยน `>=` เป็น `>` test ทั้งสองตัวยังผ่าน และ coverage ยังเป็น 100% ต้องมีค่า `1000` จาก BVA จึงจะจับบั๊กนี้ได้
+
+### Coverage บอกอะไรและไม่บอกอะไร
+
+| ✅ บอก | ❌ ไม่บอก |
+|---|---|
+| โค้ดตรงไหนยังไม่มี test รันผ่านเลย | test ตรวจผลลัพธ์ถูกหรือไม่ |
+| ทางแยกไหนถูกลืม แม้ requirement ไม่ได้เขียนไว้ | requirement ที่ dev **ลืมเขียนโค้ด** เพราะไม่มีโค้ดให้วัด |
+| | บั๊กที่เกิดกับข้อมูลบางค่า เช่น ค่าขอบ |
+
+**วัดจริงกับ `practice-app/src/pricing.js`** (nyc 18, Node.js 22):
+
+| ชุด test | Statement | จับบั๊ก BUG-01, 02, 07 ได้ |
+|---|---|---|
+| `pricing.test.js` ของจริง | 95.65% | 3 จาก 3 |
+| test ที่เรียกทุกฟังก์ชันแต่**ไม่มี assertion** | **97.82%** | **0 จาก 3** |
+
+ชุดที่ตัวเลขสูงกว่ากลับจับบั๊กไม่ได้เลย Martin Fowler จึงแนะนำให้ใช้ coverage **หาโค้ดที่ยังไม่ถูกทดสอบ** อย่าใช้เป็นคะแนนวัดว่า test ดีแค่ไหน (REF-233)
+
+### ระวัง: เครื่องมือนับไม่เหมือนกัน
+
+รันด้วย `1200` ค่าเดียวกับตัวอย่างข้างบน (วัดจริง)
+
+| เครื่องมือ | Statement | Line | Branch |
+|---|---|---|---|
+| `nyc` (Istanbul) | 100% | 100% | **50%** |
+| `node --test --experimental-test-coverage` | ไม่รายงาน | 100% | **100%** |
+
+ตัวที่มากับ Node.js ไม่ต้องติดตั้ง แต่ยังเป็น experimental (REF-232) และในตัวอย่างนี้ไม่บอกว่าทาง "เท็จ" ยังไม่ถูกรัน คอร์สนี้จึงใช้ `nyc` · **Line coverage ก็ไม่ใช่ statement coverage**: `if (!x) throw …` ที่เขียนบรรทัดเดียวนับว่าบรรทัดนั้นถูกรันแล้ว แม้ `throw` ไม่เคยทำงาน · เทียบตัวเลขได้เฉพาะที่วัดด้วยเครื่องมือเดียวกัน
 
 ---
 
@@ -173,6 +253,39 @@ Priority:      High          Automation: Yes (UI + API)
 ใช้ charter 2 ข้อที่เขียนเอง จด session notes (เวลา, สิ่งที่ทำ, บั๊ก, คำถาม)
 **เกณฑ์ผ่าน:** พบบั๊กใน Bug Mode ≥ 4 ตัว พร้อมระบุ requirement ที่ถูกละเมิด
 
+## 🧪 Lab 02.5 — วัด coverage แล้วตัดสินใจว่าจะเพิ่ม test ตรงไหน (60 นาที)
+ไม่ต้องเขียนโค้ดเอง แค่เติมช่องว่าง · ต้องต่ออินเทอร์เน็ตเพื่อให้ `npx` ดาวน์โหลด `nyc` ครั้งแรก (คำเตือนเรื่อง deprecated ตอนดาวน์โหลดไม่เป็นปัญหา)
+
+1. เข้าโฟลเดอร์ แล้ววัด coverage ของ unit test ที่มีอยู่
+   ```bash
+   cd practice-app
+   npx --yes nyc@18 --reporter=text node --test test/pricing.test.js
+   ```
+   จดแถว `pricing.js`: `% Stmts`, `% Branch` และ `Uncovered Line #s`
+2. เปิด `src/pricing.js` ไปที่บรรทัด 19 และ 31 แล้วตอบว่า **ต้องส่งอะไรเข้าไป** บรรทัดนั้นจึงจะทำงานครบ
+3. สร้างไฟล์ `test/coverage-lab.test.js` แล้วเติมช่อง `____` ให้ถูก
+   ```js
+   const test = require('node:test');
+   const assert = require('node:assert/strict');
+   const { quote } = require('../src/pricing');
+
+   const SAVE10 = { code: 'SAVE10', type: 'percent', value: 10, max_discount: 500, active: 1 };
+
+   test('inactive coupon is rejected', () => {
+     const q = quote([{ price: 100, qty: 1 }], { coupon: { ...SAVE10, active: ____ } });
+     assert.equal(q.couponError, '____');
+   });
+
+   test('unknown shipping method is an error', () => {
+     assert.throws(() => quote([{ price: 100, qty: 1 }], { shippingMethod: '____' }), /____/);
+   });
+   ```
+4. วัดใหม่โดยใส่ทั้งสองไฟล์ต่อท้ายคำสั่ง statement ต้องเป็น **100%** แต่ branch ยังไม่ครบ
+5. ดูบรรทัดที่เหลือ แล้วเขียนตัดสินใจทีละบรรทัดว่า **ควรเพิ่ม test หรือไม่ เพราะอะไร** โดยอ้าง REQ-PRC ถ้ามี
+6. ลบบรรทัด `assert.equal` ใน test แรกออกชั่วคราว แล้ววัดอีกครั้ง ตัวเลขเปลี่ยนไหม แปลว่าอะไร (เสร็จแล้วใส่คืน)
+
+**เกณฑ์ผ่าน:** statement ของ `pricing.js` = 100% และ test ผ่านทั้งหมด · มีเหตุผลของทุกบรรทัดที่เหลือในข้อ 5 · อธิบายข้อ 6 ได้ใน 2 ประโยค
+
 ---
 
 ## ✅ Check Your Understanding
@@ -182,6 +295,8 @@ Priority:      High          Automation: Yes (UI + API)
 4. Order สถานะ SHIPPED ลูกค้ากด cancel ควรได้ผลอย่างไร? ใช้เทคนิคใดค้นหา case นี้?
 5. ระบบมีพารามิเตอร์ 6 ตัว ตัวละ 3 ค่า ต้องการลดจำนวน case — ใช้เทคนิคใด?
 6. ทำไม test อายุ 18 ปีห้ามใช้วันเกิดแบบ hard-code `2008-01-01`?
+7. โค้ดมี `if` หนึ่งตัวที่ไม่มี `else` และมี test เดียวที่ทำให้เงื่อนไขเป็นจริง statement coverage และ branch coverage เป็นเท่าไร?
+8. Coverage 100% แต่ผู้ใช้ยังเจอบั๊ก เป็นไปได้อย่างไร? ตอบ 2 เหตุผล
 
 <details><summary>เฉลย</summary>
 
@@ -191,6 +306,8 @@ Priority:      High          Automation: Yes (UI + API)
 4. ต้องถูกปฏิเสธ (409 INVALID_TRANSITION) — State transition testing (invalid transition)
 5. Pairwise / combinatorial testing (เช่น PICT)
 6. เพราะอายุเปลี่ยนตามวันที่รัน test — test จะเริ่ม fail เองเมื่อเวลาผ่านไป (time bomb) ต้องคำนวณจาก "วันนี้"
+7. Statement 100% (ทุกคำสั่งถูกรัน) แต่ branch 50% เพราะทางที่เงื่อนไขเป็นเท็จยังไม่ถูกลอง
+8. ตอบ 2 ข้อจาก: test ไม่มี assertion หรือตรวจผิด · บั๊กเกิดเฉพาะบางค่า เช่น ค่าขอบ · dev ลืมเขียน requirement ข้อนั้น จึงไม่มีโค้ดให้วัด
 </details>
 
 ## 📋 Skills Checklist
@@ -198,9 +315,11 @@ Priority:      High          Automation: Yes (UI + API)
 - [ ] สร้างและยุบ decision table ได้
 - [ ] วาด state diagram + state table และหา invalid transitions ได้
 - [ ] เขียน exploratory charter และ session notes ได้
+- [ ] วัด statement และ branch coverage และบอกได้ว่าบรรทัดที่เหลือควรมี test หรือไม่
 - [ ] เขียน test case ที่มี precondition, data, expected ชัดเจนพอจะ automate
 
 ## 🚀 Real-world Notes
 - เขียน decision table **ร่วมกับ BA/PO** — มักพบว่า requirement ไม่ครบ (เช่น "ใช้ FREESHIP กับ express ได้ไหม?") นี่คือ shift-left ที่มีค่ามาก
 - เก็บ decision table เป็น **data file** (CSV/JSON) แล้วให้ automation อ่าน → BA แก้ตาราง test ก็อัปเดตตาม
 - อย่าทดสอบทุกอย่างผ่าน UI — BVA ของ field ควรทดสอบที่ API/unit level (เร็วกว่ามาก — ดูเวลาต่อ test ในตาราง pyramid ของ M04) แล้วเก็บ UI ไว้ 1–2 case
+- ถ้าหัวหน้าตั้งเป้า "coverage ต้อง 90%" ให้เสนอดูคู่กับจำนวนบั๊กที่ test จับได้ (M20 §3) เพราะตัวเลข coverage เพิ่มได้โดยไม่ต้องตรวจอะไรเลย

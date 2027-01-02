@@ -1,14 +1,14 @@
-# SA4 — Framework Review + CI Pipeline
+# SA4 — Framework Review + CI Pipeline + Non-functional Checks
 
-> **หลัง Level 4 (M15–M19)** · ⏱ 3 ชั่วโมง · เอกสาร + GitHub Actions · AI assistant: ใช้ได้ (ต้องระบุ) · ผ่าน ≥ 70/100
+> **หลัง Level 4 (M15–M19)** · ⏱ 4 ชั่วโมง · เอกสาร + GitHub Actions · AI assistant: ใช้ได้ (ต้องระบุ) · ผ่าน ≥ 70/100
 
-## Part A — Framework review (40 คะแนน)
+## Part A — Framework review (30 คะแนน)
 Review **reference Robot Framework suite** ใน [`tests/robot/`](../../tests/robot/) (ไม่ใช่งานของตัวเอง) ด้วย [framework-review-checklist](../templates/framework-review-checklist.md)
 
 ส่ง `SA4-review.md` ที่มี
-1. คะแนน checklist ทุกข้อ (0–2) พร้อม **หลักฐาน** เป็นชื่อไฟล์/บรรทัด สำหรับทุกข้อที่ให้ 0 หรือ 1 (15)
-2. **ข้อเสนอปรับปรุง 5 ข้อ** เรียงตามผลกระทบ × ความยาก แต่ละข้อมี: ปัญหา → ผลกระทบ → วิธีแก้ → ความเสี่ยงของการแก้ (15)
-3. **ADR 1 ฉบับ** สำหรับข้อเสนอที่สำคัญที่สุด (Context / Decision / Consequences) (10)
+1. คะแนน checklist ทุกข้อ (0–2) พร้อม **หลักฐาน** เป็นชื่อไฟล์/บรรทัด สำหรับทุกข้อที่ให้ 0 หรือ 1 (10)
+2. **ข้อเสนอปรับปรุง 5 ข้อ** เรียงตามผลกระทบ × ความยาก แต่ละข้อมี: ปัญหา → ผลกระทบ → วิธีแก้ → ความเสี่ยงของการแก้ (12)
+3. **ADR 1 ฉบับ** สำหรับข้อเสนอที่สำคัญที่สุด (Context / Decision / Consequences) (8)
 
 | ระดับ | ลักษณะ |
 |---|---|
@@ -16,22 +16,47 @@ Review **reference Robot Framework suite** ใน [`tests/robot/`](../../tests/r
 | ผ่าน | หลักฐานส่วนใหญ่ถูก, ข้อเสนอกว้างไปบางข้อ |
 | ต้องปรับปรุง | ให้คะแนนโดยไม่มีหลักฐาน / ข้อเสนอเป็นคำแนะนำทั่วไปที่ใช้กับทุกโปรเจกต์ได้ |
 
-## Part B — CI pipeline (60 คะแนน)
+## Part B — CI pipeline (45 คะแนน)
 สร้าง GitHub Actions workflow ใน repo ของคุณ สำหรับงาน **SA3** ของตัวเอง
 
 | ข้อกำหนด | คะแนน |
 |---|---|
-| รันเมื่อ push และ pull request; ยกเลิกรอบเก่าเมื่อ push ใหม่ (`concurrency`) | 5 |
-| ติดตั้ง + start ShopLab + รอ `/api/health` ก่อนรัน test | 10 |
-| รัน Playwright และ Robot เป็น **job แยก** ขนานกัน | 10 |
-| Playwright แบ่ง **shard ≥ 2** | 5 |
-| เก็บ artifact (HTML report/trace, Robot log) **แม้ test ล้ม** | 10 |
-| ส่งผลเป็น JUnit XML | 5 |
-| มี `workflow_dispatch` input `grading_bug` ที่ start ShopLab ด้วย `GRADING_BUGS=<input>` และ **แสดงให้เห็นว่า pipeline แดง** เมื่อมีบั๊ก (แนบลิงก์ run ที่แดง 1 รอบ และเขียว 1 รอบ) | 15 |
+| รันเมื่อ push และ pull request; ยกเลิกรอบเก่าเมื่อ push ใหม่ (`concurrency`) | 4 |
+| ติดตั้ง + start ShopLab + รอ `/api/health` ก่อนรัน test | 8 |
+| รัน Playwright และ Robot เป็น **job แยก** ขนานกัน | 7 |
+| Playwright แบ่ง **shard ≥ 2** | 4 |
+| เก็บ artifact (HTML report/trace, Robot log) **แม้ test ล้ม** | 7 |
+| ส่งผลเป็น JUnit XML | 3 |
+| มี `workflow_dispatch` input `grading_bug` ที่ start ShopLab ด้วย `GRADING_BUGS=<input>` และ **แสดงให้เห็นว่า pipeline แดง** เมื่อมีบั๊ก (แนบลิงก์ run ที่แดง 1 รอบ และเขียว 1 รอบ) | 12 |
 
 **เงื่อนไขบังคับ:** ต้องมี run ที่เขียวอย่างน้อย 1 รอบบน GitHub (แนบลิงก์ใน README)
 
+## Part C — Non-functional checks (25 คะแนน · ~60 นาที)
+เลือก **2 ด้านจาก 4** ตาม M19 เขียนการตรวจที่รันอัตโนมัติได้ แล้ว**พิสูจน์ว่ามันแดงได้จริง** รันบนเครื่องตัวเองหรือใน CI ก็ได้
+
+| ด้าน | ตรวจอะไร (เกณฑ์ขั้นต่ำ) | วิธีทำให้แดง |
+|---|---|---|
+| Performance | k6 อย่างน้อย 2 endpoint · `p(95)<500` ms และ error < 1% (REQ-NFR-01) | หน่วงระบบ: `LATENCY_MS=600` ตอน start ShopLab |
+| Accessibility | axe อย่างน้อย 3 หน้า · serious และ critical = 0 (REQ-NFR-02) | ให้ test เดียวกันตรวจ `/a11y.html` |
+| Visual | baseline อย่างน้อย 2 ภาพ และ mask ส่วนที่เปลี่ยนเอง | start ShopLab ด้วย `BUG_MODE=1` แล้วตรวจการ์ด 15 ของ `/lab` |
+| Security | ผู้ใช้ A อ่าน order ของผู้ใช้ B ไม่ได้ และอีก 1 ข้อจาก OWASP ใน M19 §4 | start ShopLab ด้วย `GRADING_BUGS=BUG-08` |
+
+ให้คะแนน**ด้านละ 10**
+
+| เกณฑ์ | คะแนน |
+|---|---|
+| การตรวจรันซ้ำได้ มีเกณฑ์ผ่านชัดเจน และครบตามขั้นต่ำ | 4 |
+| มีหลักฐานทั้งรอบที่ **ผ่าน** และรอบที่ **แดง** จากวิธีในตาราง | 4 |
+| สรุปผล 2–3 บรรทัด: พบอะไร กระทบใคร ทำอะไรต่อ | 2 |
+
+**อีก 5 คะแนน:** เขียน `SA4-nfr.md` ไม่เกินครึ่งหน้า ตอบว่า "ปล่อยได้ไหม" จากผลทั้งสองด้าน และบอกด้านที่ **ไม่ได้ตรวจ** พร้อมความเสี่ยงที่เหลือ
+
+> ถ้า suite ของคุณ reset ระบบก่อนรัน (reference framework ทำใน global setup) ค่าที่ตั้งผ่าน API จะหายไป ให้ตั้งตอน start ShopLab และใส่ `BUG_MODE=1` กับคำสั่งรัน test ด้วย (M19 §3)
+>
+> ตรวจกับ ShopLab ของตัวเองเท่านั้น ห้ามยิง load หรือสแกนระบบที่ไม่ได้รับอนุญาต
+
 ## ส่งงาน
 - `SA4-review.md`
+- `SA4-nfr.md` พร้อมโค้ดของการตรวจ 2 ด้าน และหลักฐานรอบที่ผ่านกับรอบที่แดง
 - ลิงก์ repo + ลิงก์ 2 runs (เขียว 1, แดงจาก `grading_bug` 1)
 - ถ้าใช้ AI: ระบุว่าใช้กับส่วนไหน และส่วนไหนตรวจ/แก้เอง

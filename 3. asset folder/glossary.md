@@ -5,15 +5,28 @@
 | Term | Canonical spelling | ภาษาไทย / คำอธิบาย | Module |
 |---|---|---|---|
 | Error / Defect / Failure | | ความผิดพลาดของคน / ข้อบกพร่องในงาน / อาการผิดที่สังเกตได้ | M01 |
+| Testing / Debugging | | หาว่าระบบทำผิดหรือไม่ / หาสาเหตุและแก้ | M01 |
+| Static testing | | ตรวจงานโดยไม่รันโปรแกรม ด้วยการ review หรือเครื่องมือวิเคราะห์ | M01 |
+| Review (informal, walkthrough, technical review, inspection) | | การอ่านตรวจเอกสารหรือโค้ด 4 ชนิด เรียงจากเป็นทางการน้อยไปมาก | M01 |
+| Maintenance testing | | ทดสอบระบบที่ใช้งานอยู่แล้วเมื่อมีการแก้ไข ย้าย หรือเลิกใช้ | M01 |
+| Impact analysis | | หาว่าการเปลี่ยนแปลงกระทบส่วนใด เพื่อกำหนดขอบเขต regression | M01 |
 | Equivalence Partitioning (EP) | | การแบ่งกลุ่มค่าที่ระบบน่าจะทำงานเหมือนกัน แล้วทดสอบตัวแทนกลุ่มละค่า | M02 |
 | Boundary Value Analysis (BVA) | | ทดสอบค่าที่ขอบและติดขอบของช่วง | M02 |
 | Decision table | | ตารางเงื่อนไข × ผลลัพธ์ ครอบคลุมทุก combination | M02 |
 | State transition | | ทดสอบการเปลี่ยนสถานะ valid/invalid | M02 |
 | Pairwise testing | | ครอบคลุมทุกคู่ของค่าพารามิเตอร์ด้วย case น้อยที่สุด | M02 |
+| Statement coverage | | คำสั่งที่ test รันผ่าน ÷ คำสั่งทั้งหมด | M02 |
+| Branch coverage | | ทางแยกที่ test รันผ่าน ÷ ทางแยกทั้งหมด ได้ 100% แล้ว statement ครบ 100% ด้วย | M02 |
 | Exploratory testing | | เรียนรู้ ออกแบบ และรันไปพร้อมกัน ภายใต้ charter และ time-box | M02 |
 | Regression testing | | ทดสอบซ้ำว่าส่วนเดิมยังไม่พังหลังการเปลี่ยนแปลง | M01 |
 | Severity / Priority | | ความรุนแรงทางเทคนิค / ความเร่งด่วนทางธุรกิจ | M03 |
 | Traceability (RTM) | | การโยง requirement ↔ test ↔ ผลลัพธ์ | M03 |
+| Three-point estimation | | ประมาณ 3 ค่า: E = (a + 4m + b) ÷ 6 และ SD = (b − a) ÷ 6 | M03 |
+| Test case prioritization | | จัดลำดับว่า test ใดรันก่อน ตามความเสี่ยง coverage หรือ requirement | M03 |
+| TDD (Test-Driven Development) | | เขียน unit test ก่อนโค้ด: red, green, refactor | M04 |
+| ATDD (Acceptance Test-Driven Development) | | ทีมเขียน test จาก acceptance criteria ก่อนพัฒนา | M04 |
+| Retrospective | | ประชุมทบทวนหลังจบรอบเพื่อปรับวิธีทำงาน | M04 |
+| Product risk / Project risk | | ความเสี่ยงต่อคุณภาพของสิ่งที่ส่ง / ความเสี่ยงที่งานจะไม่สำเร็จตามแผน | M20 |
 | Test pyramid | | สัดส่วน unit > API > UI | M04 |
 | Shift-left / Shift-right | | ทดสอบเร็วขึ้นในวงจร / ทดสอบและสังเกตใน production | M04 |
 | Locator | | วิธีระบุ element บนหน้าเว็บ | M07 |

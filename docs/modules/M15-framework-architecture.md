@@ -115,6 +115,16 @@ tests/robot/
 ### 4.2 Service Object (API client)
 `ShopLabApi` ห่อ HTTP — test เรียก `userApi.addToCart(id, 2)` แทน `request.post('/api/cart/items', …)` · เปลี่ยน endpoint/auth ที่เดียว
 
+**Facade** — เมื่อการเตรียมข้อมูลต้องเรียกหลายขั้น ให้รวมไว้หลัง method เดียวที่บอกเจตนาทางธุรกิจ
+```ts
+class ShopFacade {
+  constructor(private api: ShopLabApi) {}
+  /** ลูกค้าที่มี order จ่ายแล้ว 1 ใบ พร้อมให้ test เรื่องยกเลิกหรือจัดส่งใช้ต่อ */
+  async customerWithPaidOrder() { /* สร้างผู้ใช้ → ใส่ตะกร้า → checkout ด้วยบัตร */ }
+}
+```
+test เหลือบรรทัดเดียว: `const { order } = await shop.customerWithPaidOrder()` · ตัวอย่างนี้เป็นโครง ยังไม่มีใน reference framework · ระวังอย่าให้ Facade ซ่อน**สิ่งที่ test กำลังตรวจ** ใช้กับการเตรียมข้อมูลเท่านั้น
+
 ### 4.3 Builder / Factory (Test Data)
 ```ts
 const order = buildCheckout({ paymentMethod: 'cod', card: undefined });   // default ครบ + override เฉพาะที่สนใจ
@@ -140,6 +150,17 @@ Actor (Jane) ──has──▶ Abilities (BrowseTheWeb, CallAnApi)
 ### 4.6 Strategy / Adapter
 เช่น `PaymentStrategy` (card/cod/qr) หรือ adapter ระหว่าง SeleniumLibrary → Browser library ตอน migrate (keyword ชื่อเดิม implementation ใหม่)
 
+ใช้เมื่อกฎเดียวกันต้องตรวจหลายช่องทาง โดยไม่มี `if` ใน test (โครงตัวอย่าง)
+```ts
+interface PaymentChannel { pay(loanId: string, amount: number): Promise<{ outstanding: number }>; }
+
+for (const channel of [apiChannel, webChannel]) {          // คนละวิธีจ่าย กฎเดียวกัน
+  test(`partial payment reduces the balance via ${channel.name}`, async () => {
+    expect((await channel.pay(loan.id, 500)).outstanding).toBe(9_500);
+  });
+}
+```
+
 ### 4.7 Keyword-driven / Data-driven / BDD — เมื่อไรใช้อะไร
 | แนวทาง | เหมาะกับ | ระวัง |
 |---|---|---|
@@ -150,6 +171,8 @@ Actor (Jane) ──has──▶ Abilities (BrowseTheWeb, CallAnApi)
 ## 📖 5. หลักการออกแบบโค้ด (สำหรับ test)
 - **S**ingle responsibility — `CartPage` ไม่ควรรู้เรื่อง checkout
 - **O**pen/closed — เพิ่ม project/browser ผ่าน config ไม่ต้องแก้ test
+- **L**iskov substitution — page object ลูกต้องใช้แทนแม่ได้โดยความหมายไม่เปลี่ยน เช่น `AdminLoginPage.login()` ที่ไม่รอผลเหมือนแม่จะทำให้ test ที่เคยผ่านพังแบบเดาไม่ออก
+- **I**nterface segregation — fixture เล็กและขอเฉพาะที่ใช้ ไม่ใช่ `BasePage` ที่มี 40 method ให้ทุกหน้ารับไป
 - **D**ependency inversion — test พึ่ง fixture/abstraction ไม่ใช่ `new Browser()` เอง
 - **DRY** สำหรับ framework code · **DAMP** สำหรับ test body
 - **KISS / YAGNI** — อย่าสร้าง "framework ของ framework" ก่อนมีความต้องการจริง
@@ -170,6 +193,8 @@ export const env = {
 | องค์กร | HashiCorp Vault, Azure Key Vault, AWS Secrets Manager |
 
 ❌ ห้าม commit รหัสผ่านจริง · ❌ ห้าม log รหัสผ่าน (`Fill Secret`, mask ใน report)
+
+**Pull request จาก fork ไม่ได้รับ secret** ของ GitHub Actions ยกเว้น `GITHUB_TOKEN` (REF-116) test ที่ต้องใช้ secret จึงล้มใน PR แบบนี้ ให้แยกชุดที่ไม่ใช้ secret ไว้รันแทน
 
 ## 📖 7. Anti-patterns ที่เจอบ่อย (Framework smells)
 | Smell | อาการ | แก้ |
