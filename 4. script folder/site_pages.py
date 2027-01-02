@@ -164,6 +164,12 @@ def check(page):
     for target in sorted(set(re.findall(r'href="(handbook/[^"#]+)', page))):
         if not (DOCS / "site" / target).exists():
             problems.append(f"link to a handbook copy that is missing (run sanitize_handbooks.py): {target}")
+    for target, anchor in sorted(set(re.findall(r'href="([\w-]+\.html)(?:#([^"]+))?"', page))):   # 3D pages
+        flow = DOCS / "site" / "flows" / f"{target[:-5]}.toml"
+        if not (flow.exists() and (DOCS / "site" / target).exists()):
+            problems.append(f"link to a 3D page that is missing (run build_flow_pages.py): {target}")
+        elif anchor and f'id = "{anchor}"' not in flow.read_text(encoding="utf-8").split("[[route]]", 1)[1]:
+            problems.append(f"link to a route that does not exist: {target}#{anchor}")
     for target, anchor in sorted(set(re.findall(r'href="(handbook/[^"#]+)#([^"]+)"', page))):
         copy = DOCS / "site" / target
         if copy.exists() and f'id="{anchor}"' not in copy.read_text(encoding="utf-8"):

@@ -446,6 +446,16 @@ def lesson(c, info, mods, refs, ids, after, seq, titles, practice, terms, names)
     return page, cards, search_index(rend)
 
 
+# 3D pages made by build_flow_pages.py; they sit beside index.html, so the links are relative file names.
+FLOWS = [("file-flow.html", "เส้นทางไฟล์ 3 มิติ", "ดูไฟล์วิ่งทีละขั้น ตั้งแต่รัน test อัปโหลด CSV จนถึง push ขึ้น GitHub"),
+         ("robot-files.html", "ไฟล์ของ Robot Framework 3 มิติ", "ไฟล์ไหนทำอะไร ใคร import ใคร และส่งไฟล์เข้าแอปอย่างไร")]
+FLOW_IN_LESSON = {
+    "m09": [("file-flow.html#playwright", "ดู Playwright ทำงานแบบ 3 มิติ", "test login หนึ่งตัวผ่านไฟล์ไหนบ้าง")],
+    "m11": [("robot-files.html#load", "ดู Robot อ่านไฟล์แบบ 3 มิติ", "Robot เปิดไฟล์ไหนก่อน และแต่ละไฟล์ทำอะไร")],
+    "m12": [("robot-files.html#upload-api", "ดูการส่งไฟล์ด้วย Robot แบบ 3 มิติ", "ส่ง CSV ผ่านหน้าเว็บและผ่าน API")],
+    "m18": [("file-flow.html#github", "ดูเส้นทางจาก push ถึงรายงานแบบ 3 มิติ", "งานไหนใน CI เริ่มก่อน และรายงานไปอยู่ที่ไหน")]}
+
+
 def link_list(items):
     """items: (href, title, note)"""
     return '<ul class="plain links">' + "".join(
@@ -499,7 +509,7 @@ def exams_page(files, ids, mods, titles, overview):
                         ("#pw-ex", "แบบฝึก Playwright", "lab และไฟล์เริ่มต้นของฝั่ง Playwright"),
                         ("#exercises", "แบบฝึกทั้งหมดอยู่ที่ไหน", "หน้ารวมของทุกชุด"),
                         ("#robot-ex", "เส้นทาง 90 วันของ Robot Framework", "แผน 3 ช่วงพร้อมเกณฑ์ผ่าน")])
-    helps = link_list([(f"#{p}", b["name"], b["note"]) for p, b in BOOKS.items()]
+    helps = link_list(FLOWS + [(f"#{p}", b["name"], b["note"]) for p, b in BOOKS.items()]
                       + [(f"#{p}", titles[p], "") for p in sorted(files) if p.startswith("cs-")])
     forms = link_list([(f"#{p}", titles[p], "") for p in sorted(files) if p.startswith("tpl-")])
     sa = ""
@@ -551,6 +561,7 @@ def contents_page(course, mods, titles, files, names):
     groups.append(("ฝึกและสอบ", rows([(p, "", titles[p], "") for p in
                                      ("exercises", "workbook", "assignments", "robot-ex", "pw-ex", "sa", "sa1", "sa2", "sa3", "sa4")])))
     groups.append(("ตัวช่วยและแม่แบบ", rows([(p, "", titles[p], "") for p in sorted(files) if p[:3] in ("cs-", "tpl")])))
+    groups.append(("หน้า 3 มิติ", "".join(f'<li><a href="{h}">{E(t)}</a></li>' for h, t, _ in FLOWS)))
     groups.append(("เกี่ยวกับคอร์ส", rows([(p, "", titles[p], "") for p in ("overview", "modules")])))
     body = "".join(f"<div><h3>{E(h)}</h3><ul>{r}</ul></div>" for h, r in groups)
     return ('<section id="contents" hidden><div class="band sec"><h1>สารบัญ</h1><div class="filters one"><input type="search" id="find" '
@@ -609,6 +620,7 @@ def build():
             c, pid = info["id"], mods[info["id"]]["id"]
             info |= {"track": t["id"], "track_name": t["name"]}
             practice = [(f"#{p}", titles[p], "แบบฝึกเพิ่ม") for p in EXTRA.get(pid, [])]
+            practice += FLOW_IN_LESSON.get(pid, [])
             if c in sa_of:
                 practice.append((f"#{sa_of[c]['page']}", titles[sa_of[c]["page"]], f"สอบปฏิบัติเมื่อจบ Level {mods[c]['level']}"))
             html_page, cards, index[pid] = lesson(c, info, mods, refs, ids, after, route, titles, practice, terms, names)
@@ -673,6 +685,7 @@ def build():
     page = TEMPLATE.read_text(encoding="utf-8")
     reps = {
         "{{PAGES}}": pages, "{{DATA}}": json.dumps(payload, ensure_ascii=False).replace("</", "<\\/"),
+        "{{FLOWS}}": link_list(FLOWS),
         "{{NMOD}}": str(len(mods)), "{{NLAB}}": str(n_labs), "{{NREF}}": str(len(shown)), "{{HOURS}}": str(sum(mods[c]["hours"] for c in CORE)),
         "{{LIBRARY}}": rows, "{{KINDS}}": "".join(f'<button type="button" data-kind="{E(k)}" aria-pressed="false">{E(k)}</button>'
                                                    for k in REF_KINDS.values()),

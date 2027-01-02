@@ -18,6 +18,7 @@ h1{font-size:22px}h2{font-size:23px}h3{font-size:16px;font-weight:600;margin:0}p
 header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between;padding:8px 16px;background:var(--deep);border-bottom:1px solid var(--line)}
 button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px;cursor:pointer;text-align:start}
 button:hover{border-color:var(--soft)}button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}#home{display:inline-flex;align-items:center;min-height:44px;color:var(--hot);font-weight:600}#home:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .views,.tabs{display:flex;gap:6px;overflow-x:auto}.views button,.tabs button{flex:none}
 .views button{min-height:44px;font-size:15px}
 aside{grid-row:2;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel);min-height:0}
@@ -64,7 +65,7 @@ dd ul{margin:0;padding-left:20px}
 </style>
 </head>
 <body>
-<header><h1>ไฟล์ส่งไปไหน ใช้อย่างไร</h1><div class="views" id="views" role="group" aria-label="มุมกล้อง"></div></header>
+<header><div class="ttl"><a id="home" href="index.html" hidden>เว็บคอร์ส</a><h1>ไฟล์ส่งไปไหน ใช้อย่างไร</h1></div><div class="views" id="views" role="group" aria-label="มุมกล้อง"></div></header>
 <aside><div class="tabs" id="tabs" role="tablist"></div><div id="pane" role="tabpanel" tabindex="-1"></div></aside>
 <main id="stage"><div id="wait">กำลังสร้างฉาก 3 มิติ</div><div id="tags" aria-hidden="true"></div><div id="say" role="status" hidden></div></main>
 
@@ -1283,6 +1284,7 @@ function build(){
  document.fonts&&document.fonts.ready.then(()=>{labels.forEach(l=>l.w=0);dirty=true});
  requestAnimationFrame(frame);$('wait').hidden=true;return{show,view,screen:id=>{const l=labels.find(l=>l.id===id&&!l.zone);v.set(N[id][1],1,N[id][2]).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*Hh]}}}
 try{if(!window.THREE||!THREE.OrbitControls)throw Error('three');scene3d=build()}catch(e){console.warn(e);$('wait').textContent='เครื่องนี้แสดงฉาก 3 มิติไม่ได้ แต่ยังอ่านทุกขั้นตอนในแผงได้ครบ'}
+$('home').hidden=!/\/(file-flow|robot-files)\.html$/.test(location.pathname);
 window.fileFlow={scene:()=>scene3d,R,N};
 fromHash();
 }
