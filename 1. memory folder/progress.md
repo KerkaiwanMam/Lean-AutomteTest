@@ -1,6 +1,6 @@
 # Progress & Backlog
 
-_Last updated: 2027-01-01 (CL-058)_
+_Last updated: 2027-01-02 (CL-059)_
 
 ## Status
 | Item | Status |
@@ -22,6 +22,7 @@ _Last updated: 2027-01-01 (CL-058)_
 | Robot Framework ทีละขั้น (supplement, P1) | ✅ written (CL-041): `docs/robot-step-by-step/` README + 9 lessons (first test → ShopLab → resource files → folders + `__init__.robot` → variable/argument files → Python library + Test Template → where-does-this-file-go guide) · runnable snapshots `tests/robot-step-by-step/step01–08/` all green (step08 9/9), exercise answers run · `audit_structure.py --rsb` checks lesson code = snapshot files · linked from overview §3/§7, M11, M12 §1, exercise pages and the learner website (artifact updated) · lesson 05 teaches `--dryrun` and every lesson ends with a "read more in the handbook" box, anchors checked by `--rsb` and the site check (CL-042) · Windows/PowerShell only · not piloted · committed |
 | Learner website (whole course) | ✅ built (CL-036), replaced by the knowledge-map site in CL-051 (see the redesign row) · first version: route map of 5 levels, learner-group path highlight, 58 pages (modules, exercises, SA1–SA4, cheat sheets, templates, Very Hard Way), exams page; instructor keys left out · private claude.ai artifact · overview §3 hours set to 158 h (170 with SA) in CL-037; §7 plan reworked to 14 weeks × ~12 h = 170 h in CL-038 · Robot handbook + Field Manual linked from home, M11/M12 and Workbook as copies with identifiers replaced (`docs/site/handbook/`, `sanitize_handbooks.py`, CL-040; remaining screen, menu, field and column names replaced and the real-name table moved to a Git-ignored local file in CL-044 — claude.ai artifact updated in CL-047; its older versions in history still hold the earlier copies; phone layout of the handbooks fixed in CL-046) · not tried on a phone · committed |
 | Robot handbooks inside the site | ✅ both books are pages of the course site (CL-053): 22 chapters + UG2, UG map, appendix, and 11 Field Manual sections; linked with M11–M12 and the Workbook · closed 2027-01-01: the user confirmed these two books are all there is (CL-054) |
+| 3D file-flow page | ✅ `docs/site/file-flow.html` (CL-059): 5 routes, 34 steps, commands, quiz · hand-written, no build script · not linked from the course site · not tried on a real phone |
 | Course site redesign ("knowledge map") | 🟡 phases 1–4 done: `docs/site/index.html` is now the new site for the whole course (CL-051): 7 tracks, 68 pages, search, flashcards, practice and exams page; the prototype folder and the first builder are gone · card data in `docs/curriculum/` (CL-050) · phase 4 (CL-052): 23 new sources, 156 flashcards, stated gaps left in M03, M14, M20, M21, M22 · phase 5 approved 2027-01-01: Chapter 3 gaps written (CL-055: M06 Linux commands, M07 REST/HTTPS/JWT/OAuth/XML + Lab 07.5, M08 §7–11 + Lab 08.4; module hours unchanged) · Ch 19 written (CL-056) · last 10 'To write' subchapters written (CL-057) → phase 5 done; not piloted with learners · plan: `docs/03-site-redesign-plan.md` |
 
 ## Open decisions for the user (from CL-013)
