@@ -41,7 +41,7 @@ ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .send{display:grid;gap:2px;font-size:15px}.send b{font-weight:500;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{font-size:15px;padding:5px 12px;display:inline-flex;gap:8px;align-items:center}
 .dot{width:10px;height:10px;border-radius:3px;flex:none}
-.grp{display:grid;gap:8px}
+.grp{display:grid;gap:8px}.rows{display:grid;gap:2px}.rows button{border-color:transparent;border-bottom-color:var(--line);border-radius:0;padding:10px 4px}.rows button:hover{background:var(--bg)}.rows b{display:block;font-weight:600;overflow-wrap:anywhere}.rows span{font-size:15px}
 dl{margin:0;display:grid;gap:12px}dt{color:var(--soft);font-size:15px}dd{margin:2px 0 0}
 dd ul{margin:0;padding-left:20px}
 .cmd{display:grid;gap:8px;padding-bottom:16px;border-bottom:1px solid var(--line)}
@@ -60,7 +60,7 @@ dd ul{margin:0;padding-left:20px}
 #wait{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--soft)}
 [hidden]{display:none!important}
 @media(max-width:860px){body{grid-template:auto 42% minmax(0,1fr)/minmax(0,1fr)}#stage{grid-row:2}aside{grid-row:3;border:0;border-top:1px solid var(--line)}
-.views button{padding:6px 11px}#say{bottom:8px;font-size:14px;padding:5px 12px}#say br{display:none}#say b::after{content:" · ";font-weight:400}#tags .zone{font-size:13px}#tags span{font-size:12px;padding:1px 6px}header{padding:6px 16px}h1{font-size:19px}}
+.views button{padding:6px 11px}#say{bottom:8px;font-size:14px;padding:5px 12px}#say br{display:none}#say b:not(:only-child)::after{content:" · ";font-weight:400}#tags .zone{font-size:13px}#tags span{font-size:12px;padding:1px 6px}header{padding:6px 16px}h1{font-size:19px}}
 </style>
 </head>
 <body>
@@ -72,133 +72,1109 @@ dd ul{margin:0;padding-left:20px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
-/* ---------- data: parts of the project ---------- */
-// zone: label, colour, centre x/z, width, depth
-const Z={
- files:['ไฟล์ test ที่คุณเขียน','#f09a7c',-15,-1,14,18],
- run:['ตัวรัน','#e2b95f',-4,-1,5,14],
- brow:['ตัวส่งคำสั่ง','#8fb4ee',3.5,-1,5,14],
- app:['ShopLab (localhost:3000)','#84dab5',13.3,-1,11,14],
- res:['ผลการรัน','#e8a7c0',3.5,12.5,19,6],
- git:['GitHub','#b9a5ee',.5,-16,31,9],
- web:['เว็บคอร์ส','#74c9ba',-15,14,14,8]};
-// node: zone, x, z, shape, text on the shape, name, path, what it is, when you touch it
-const N={
- spec:['files',-19.5,-7,'file','.ts','auth.spec.ts','tests/playwright/tests/ui/auth.spec.ts','ตัว test ของ Playwright เขียนเป็นขั้นตอนที่ผู้ใช้ทำ และสิ่งที่ควรเห็น','เมื่อต้องการเพิ่มหรือแก้กรณีทดสอบ'],
- fix:['files',-16.4,-7,'file','.ts','fixtures/test.ts','tests/playwright/src/fixtures/test.ts','เตรียมของให้ test เช่น ผู้ใช้ใหม่ หน้าเว็บที่ login แล้ว และ page object','เมื่อหลาย test ต้องเตรียมของแบบเดียวกัน'],
- page:['files',-13.3,-7,'file','.ts','LoginPage.ts','tests/playwright/src/pages/LoginPage.ts','Page object เก็บ locator และการกระทำของหน้า login ไว้ที่เดียว','เมื่อหน้าเว็บเปลี่ยนปุ่มหรือช่องกรอก'],
- cfg:['files',-19.5,-3.2,'file','.ts','playwright.config.ts','tests/playwright/playwright.config.ts','บอกตัวรันว่า test อยู่ที่ไหน ใช้ browser อะไร เก็บหลักฐานแบบไหน และเปิดแอปอย่างไร','เมื่อเปลี่ยน browser, timeout หรือ reporter'],
- git0:['files',-10.1,-7,'box','git','Git ในเครื่อง','.git และ .gitignore','เก็บประวัติของไฟล์ในเครื่องคุณ และข้ามไฟล์ที่ระบุใน .gitignore','ทุกครั้งที่งานชิ้นหนึ่งเสร็จ'],
- rtest:['files',-19.5,2.2,'file','.robot','03_cart_pricing.robot','tests/robot/tests/ui/03_cart_pricing.robot','ตัว test ของ Robot Framework หนึ่งแถวคือหนึ่งกฎราคา','เมื่อต้องการเพิ่มหรือแก้กรณีทดสอบ'],
- rres:['files',-16.4,2.2,'file','.resource','common.resource','tests/robot/resources/','keyword ที่ใช้ร่วมกัน และไฟล์ของแต่ละหน้าใน resources/pages','เมื่อหน้าเว็บเปลี่ยน หรืออยากใช้ขั้นตอนซ้ำ'],
- rvar:['files',-13.3,2.2,'file','.py','variables.py','tests/robot/resources/variables.py','ค่าที่เปลี่ยนตามเครื่อง เช่น BASE_URL และบัญชีฝึก','เมื่อรันกับเครื่องอื่น ให้ส่งค่าจากบรรทัดคำสั่งแทนการแก้ไฟล์'],
- rlib:['files',-10.1,2.2,'file','.py','ShopLabLibrary.py','tests/robot/libraries/ShopLabLibrary.py','keyword ที่เขียนด้วย Python เช่น คำนวณราคาที่ถูกต้องไว้เทียบ','เมื่อ logic ซับซ้อนเกินกว่าจะเขียนในไฟล์ .robot'],
- csv:['files',-19.5,6,'file','.csv','products.csv','ไฟล์ของคุณเอง อยู่ที่ไหนในเครื่องก็ได้','ตารางสินค้าที่จะนำเข้าแอป หัวตารางต้องมี sku, name, category, price, stock','เมื่อต้องการเพิ่มหรือแก้สินค้าหลายรายการพร้อมกัน'],
- pw:['run',-4,-5,'gear','','Playwright Test','คำสั่ง npx playwright test','อ่านไฟล์ .ts แบ่งงานให้ worker สั่ง browser และรวบรวมผล','เรียกจากโฟลเดอร์ tests/playwright'],
- rf:['run',-4,2.6,'gear','','Robot Framework','คำสั่ง robot','อ่านไฟล์ .robot แปลงแต่ละ keyword เป็นการทำงานจริง และจดผลทุกขั้น','เรียกจากโฟลเดอร์ tests/robot หลังเปิด venv'],
- chrome:['brow',3.5,-5,'window','','Browser','Chromium','เปิดหน้าเว็บ กรอก และคลิกเหมือนผู้ใช้จริง','เปิดเองเมื่อ test ต้องใช้หน้าเว็บ'],
- http:['brow',3.5,2.6,'plug','','HTTP client','APIRequestContext และ RequestsLibrary','ส่ง request ตรงไปที่ API โดยไม่เปิดหน้าเว็บ จึงเร็วกว่า','ใช้เตรียมข้อมูล และใช้ใน API test'],
- srv:['app',10.2,-1,'rack','','Express server','practice-app/src/server.js','รับ request ทุกตัว ตรวจสิทธิ์ แล้วส่งต่อให้ไฟล์ใน routes/','npm start ใน practice-app'],
- price:['app',13.6,-5.2,'file','.js','pricing.js','practice-app/src/pricing.js','กฎส่วนลด ค่าส่ง และ VAT ของแอป','เมื่อกฎราคาของแอปเปลี่ยน'],
- admin:['app',13.6,3.2,'file','.js','routes/admin.js','practice-app/src/routes/admin.js','งานหลังร้าน รวมการนำเข้าและส่งออก CSV','เมื่อรูปแบบไฟล์นำเข้าเปลี่ยน'],
- db:['app',17,-1,'db','','shoplab.db','practice-app/data/shoplab.db','ฐานข้อมูล SQLite หนึ่งไฟล์ แอปสร้างให้เองและไม่เข้า Git','ไม่แก้ตรงๆ ใช้ POST /api/test/reset เพื่อกลับไปค่าเริ่มต้น'],
- html:['res',-2.8,12.5,'report','','playwright-report','tests/playwright/playwright-report/','รายงาน HTML ของ Playwright','เปิดด้วย npm run report'],
- trace:['res',1.4,12.5,'folder','','test-results','tests/playwright/test-results/','trace, ภาพหน้าจอ และวิดีโอ เก็บเฉพาะ test ที่ไม่ผ่าน','เมื่อหาสาเหตุที่ test แดง'],
- oxml:['res',5.6,12.5,'file','.xml','output.xml','tests/robot/results/output.xml','ผลดิบทุก keyword ของ Robot','ใช้ rebot รวมผลหรือสร้างรายงานใหม่'],
- log:['res',9.8,12.5,'report','','log.html และ report.html','tests/robot/results/','report.html สรุปภาพรวม ส่วน log.html ดูได้ทุกขั้น','เปิดใน browser หลังรันเสร็จ'],
- repo:['git',-12,-16,'cloud','','Repository','github.com','สำเนาของโค้ดและประวัติที่ทุกคนในทีมเห็น','หลัง git push'],
- pr:['git',-6.4,-16,'box','PR','Pull request','บนหน้า GitHub','หน้าที่ทีมดูว่าแก้อะไร และดูผล CI ก่อนรวมเข้า main','เมื่อพร้อมให้คนอื่นตรวจ'],
- unit:['git',-.8,-16,'box','unit','งาน unit','.github/workflows/test.yml','ทดสอบกฎของแอปก่อน ถ้าไม่ผ่าน งานที่เหลือไม่เริ่ม','ทำงานเอง'],
- jpw:['git',5.2,-18.8,'box','PW','งาน playwright','.github/workflows/test.yml','สองงานขนานกัน: shoplab และ loanlab','ทำงานเอง'],
- jrf:['git',5.2,-16,'box','RF','งาน robot','.github/workflows/test.yml','รัน Robot แบบขนานด้วย pabot','ทำงานเอง'],
- jnm:['git',5.2,-13.2,'box','API','งาน api-newman','.github/workflows/test.yml','รันชุด Postman ด้วย newman','ทำงานเอง'],
- art:['git',12.2,-16,'folder','','Artifacts','หน้า run ในแท็บ Actions','รายงานที่ CI เก็บไว้ให้ดาวน์โหลด','เมื่อ CI แดง'],
- md:['web',-19.5,12.2,'file','.md','บทเรียน','docs/modules/*.md','เนื้อหาบทเรียนที่แก้ได้ด้วย text editor','เมื่อแก้เนื้อหา'],
- toml:['web',-19.5,15.8,'file','.toml','ข้อมูลหลักสูตร','docs/curriculum/*.toml','ลำดับบท การ์ดของ lab และแหล่งเรียนต่อ','เมื่อเพิ่ม lab หรือแหล่งอ้างอิง'],
- build:['web',-15,14,'gear','','build_course_site.py','4. script folder/build_course_site.py','อ่านทุกไฟล์ ตรวจลิงก์และข้อมูล แล้วรวมเป็นหน้าเดียว','หลังแก้บทเรียนทุกครั้ง'],
- site:['web',-10.4,14,'window','','index.html','docs/site/index.html','เว็บคอร์สทั้งเว็บในไฟล์เดียว เปิดแบบไม่ต่อเน็ตได้','เปิดอ่าน ห้ามแก้ตรงๆ เพราะสร้างใหม่แล้วจะหาย']};
-
-/* ---------- data: routes. step = [path, title, what is sent, text, code] ---------- */
-const R={
- playwright:['รัน Playwright','test login หนึ่งตัว ตั้งแต่พิมพ์คำสั่งจนได้รายงาน',[
-  [['cfg','pw'],'คำสั่งเปิดไฟล์ตั้งค่าก่อน','ค่าตั้งของการรัน','คุณพิมพ์คำสั่งในโฟลเดอร์ tests/playwright ตัวรันอ่าน playwright.config.ts เป็นไฟล์แรก เพื่อรู้ว่า test อยู่ที่ไหนและใช้ browser อะไร','npx playwright test tests/ui/auth.spec.ts --project=ui'],
-  [['pw','srv','db'],'เปิดแอป แล้วล้างข้อมูล','คำสั่งเปิดแอป และ POST /api/test/reset','ถ้า localhost:3000 ยังไม่ตอบ ตัวรันจะเปิด ShopLab ให้ จากนั้น project ชื่อ setup ล้างฐานข้อมูลกลับเป็นค่าเริ่มต้น ทุกการรันจึงเริ่มจากจุดเดียวกัน',"webServer: { command: 'npm --prefix ../../practice-app start' }"],
-  [['spec','pw'],'อ่านไฟล์ test','รายการ test','ตัวรันเปิดเฉพาะไฟล์ที่ชื่อตรงกับ testMatch ของ project แล้วแจก test ให้ worker หลายตัวทำพร้อมกัน',"test('customer can log in and log out @smoke',\n  async ({ page, loginPage, freshUser }) => {"],
-  [['fix','http','srv','db'],'fixture สร้างผู้ใช้ใหม่','POST /api/test/users','test ขอ freshUser ในวงเล็บ ตัวรันจึงไปเรียก fixtures/test.ts ซึ่งสร้างผู้ใช้ผ่าน API แต่ละ test ได้คนละบัญชี จึงรันพร้อมกันได้โดยไม่ชนกัน','freshUser: async ({ api }, use) => use(await api.createUser()),'],
-  [['page','chrome'],'page object สั่ง browser','คำสั่งกรอกและคลิก','test ไม่รู้ว่าปุ่มอยู่ตรงไหน LoginPage.ts เป็นคนรู้ ถ้าหน้าเว็บเปลี่ยน คุณแก้ไฟล์นี้ไฟล์เดียว','await this.username.fill(username);\nawait this.password.fill(password);\nawait this.submit.click();'],
-  [['chrome','srv','db','srv','chrome'],'browser ส่งข้อมูล login','POST /api/auth/login แล้วได้ cookie sl_token','server หาผู้ใช้ในฐานข้อมูลและตรวจรหัสผ่าน ถ้าถูกต้องจะตอบกลับพร้อม cookie ซึ่ง browser แนบไปกับ request ต่อๆ ไป','res.cookie(COOKIE_NAME, token, { httpOnly: true, … });'],
-  [['chrome','pw'],'เทียบผลกับที่คาดไว้','สิ่งที่เห็นบนหน้าจอ','expect ลองซ้ำจนกว่าจะตรงหรือครบ 5 วินาที จึงไม่ต้องใส่คำสั่งรอเอง',"await expect(page).toHaveURL('/');"],
-  [['pw','html'],'เขียนรายงาน','playwright-report/index.html','ทุก test ไปรวมใน playwright-report ถ้ามี test ไม่ผ่าน จะมี trace, ภาพ และวิดีโอใน test-results ด้วย สองโฟลเดอร์นี้ไม่เข้า Git','npm run report']]],
- robot:['รัน Robot Framework','test ราคาในตะกร้า ที่ใช้ทั้ง API, หน้าเว็บ และ Python',[
-  [['rtest','rf'],'คำสั่งอ่านไฟล์ .robot','ตาราง test','คุณเปิดแอปไว้ก่อน แล้วพิมพ์คำสั่งในโฟลเดอร์ tests/robot ไฟล์ __init__.robot ทำงานก่อนเพื่อล้างข้อมูล จากนั้นจึงถึงไฟล์นี้','robot --outputdir results --suite "03 Cart Pricing" tests'],
-  [['rres','rf'],'ดึง keyword จาก .resource','keyword ที่ใช้ร่วมกัน','บรรทัด Resource ทำให้ test ใช้ keyword จากไฟล์อื่นได้ path นับจากตำแหน่งของไฟล์ที่เขียนบรรทัดนั้น','Resource    ../../resources/common.resource'],
-  [['rvar','rf'],'อ่านค่าของเครื่อง','BASE_URL และบัญชีฝึก','ค่าจากบรรทัดคำสั่งชนะค่าในไฟล์ จึงรันกับเครื่องอื่นได้โดยไม่แก้ไฟล์','robot --variable BASE_URL:http://localhost:3001 …'],
-  [['rf','http','srv','db'],'เตรียมข้อมูลผ่าน API','ผู้ใช้ใหม่ และสินค้าในตะกร้า','Create Test User และ Add To Cart Via API ส่ง request ตรง ไม่ต้องคลิกหน้าเว็บ จึงเร็วและพังยากกว่า','${user}=    Create Test User\n${resp}=    Add To Cart Via API    ${sku}    ${qty}'],
-  [['rf','chrome'],'เปิดหน้าเว็บแบบ login แล้ว','cookie sl_token','Open Page As User ขอ token ผ่าน API แล้วใส่เป็น cookie ให้ browser จึงข้ามหน้า login ได้','Add Cookie    sl_token    ${token}    url=${BASE_URL}'],
-  [['chrome','srv','price','srv','chrome'],'แอปคำนวณราคา','POST /api/cart/quote','browser ส่งคูปองและวิธีส่ง server เรียก pricing.js แล้วส่งยอดรวมกลับมาแสดง','res.json(quote(cartItems(req.user.id),\n  { coupon: findCoupon(couponCode), shippingMethod }));'],
-  [['rlib','rf'],'Python คำนวณคำตอบแยกต่างหาก','ยอดที่ควรได้','ShopLabLibrary.py คำนวณเองโดยไม่ใช้โค้ดของแอป ถ้าแอปคิดผิด ตัวเลขสองชุดจะไม่ตรงกัน และ test จะแดง','${expected}=    Expected Quote    ${subtotal}    ${discount}    …\nDictionaries Should Be Equal    ${actual}    ${expected}'],
-  [['rf','oxml','log'],'เขียนผล แล้วสร้างรายงาน','output.xml แล้วเป็น log.html, report.html','Robot จดทุก keyword ลง output.xml ก่อน แล้วสร้างหน้า HTML จากไฟล์นั้น ใช้ output.xml สร้างรายงานใหม่ได้โดยไม่ต้องรัน test ซ้ำ','rebot --outputdir results results/output.xml']]],
- csv:['อัปโหลดไฟล์ CSV เข้าแอป','ไฟล์จากเครื่องคุณเดินทางไปเป็นแถวในฐานข้อมูล',[
-  [['csv','chrome'],'เลือกไฟล์ในหน้า admin','products.csv','login เป็น admin เปิด /admin แล้วเลือกไฟล์ ตอนนี้ไฟล์ยังอยู่ในเครื่องคุณ ยังไม่ได้ส่งไปไหน','sku,name,category,price,stock\nHOME-901,Import Mug,home,250,10'],
-  [['chrome','srv'],'browser ห่อไฟล์แล้วส่ง','POST แบบ multipart/form-data','กด Import แล้วไฟล์ถูกใส่ในช่องชื่อ file ชื่อช่องต้องตรงกับที่ server รอรับ ถ้าไม่ตรง server จะปฏิเสธ',"fd.append('file', fileInput.files[0]);\napi('/admin/products/import', { method: 'POST', form: fd });"],
-  [['srv','admin'],'ตรวจสิทธิ์และขนาด','เนื้อไฟล์ในหน่วยความจำ','ต้องเป็น admin และไฟล์ต้องไม่เกิน 512 KB ตัวไฟล์ไม่ถูกบันทึกลงดิสก์ของ server อ่านจากหน่วยความจำแล้วทิ้ง','multer({ storage: multer.memoryStorage(),\n         limits: { fileSize: 512 * 1024 } })'],
-  [['admin','db'],'ตรวจทีละแถว แล้วบันทึก','INSERT หรือ UPDATE','sku ที่มีอยู่แล้วจะถูกแก้ ที่ยังไม่มีจะถูกเพิ่ม แถวที่ผิดถูกข้าม แต่แถวที่ถูกยังเข้า ถ้าหัวตารางขาดคอลัมน์ ทั้งไฟล์ไม่เข้า','if (!/^[A-Z]{4}-\\d{3}$/.test(r.sku))\n  errors.push({ line, message: \'Invalid SKU\' });'],
-  [['admin','srv','chrome'],'ตอบกลับเป็นสรุป','JSON บอกจำนวนและแถวที่ผิด','เลข line นับหัวตารางเป็นบรรทัดที่ 1 จึงตรงกับเลขบรรทัดที่เห็นเมื่อเปิดไฟล์','{ "created": 1, "updated": 0,\n  "errors": [{ "line": 3, "message": "Invalid SKU" }] }'],
-  [['db','admin','srv','chrome'],'ส่งออกกลับมาเป็นไฟล์','products.csv','ปุ่ม Export CSV อ่านจากฐานข้อมูลแล้วส่งกลับเป็นไฟล์แนบ ต้นไฟล์มี BOM เพื่อให้ Excel แสดงภาษาไทยถูก','Content-Disposition: attachment; filename="products.csv"'],
-  [['spec','http','srv','admin'],'ใช้ test ส่งไฟล์แทนคน','ไฟล์ที่สร้างในโค้ด','test ไม่ต้องมีไฟล์จริงในเครื่อง สร้างข้อความ CSV แล้วส่งผ่าน API ได้เลย ดูตัวอย่างใน file-interface.admin.spec.ts',"multipart: { file: { name: 'products.csv',\n  mimeType: 'text/csv', buffer: Buffer.from(csvText) } }"]]],
- github:['ส่งโค้ดขึ้น GitHub','จาก commit ในเครื่อง ถึงรายงานที่ CI เก็บไว้',[
-  [['spec','git0'],'เลือกไฟล์แล้ว commit','ไฟล์ที่คุณแก้','git add เลือกไฟล์ git commit บันทึกลงประวัติในเครื่อง ไฟล์ใน .gitignore เช่น node_modules, .env และรายงาน จะถูกข้าม','git switch -c my-test\ngit add tests/playwright/tests/ui/auth.spec.ts\ngit commit -m "Add login test"'],
-  [['git0','repo'],'push ขึ้น GitHub','commit','จนถึงขั้นนี้ไฟล์จึงออกจากเครื่องคุณ ถ้ายังไม่ push คนอื่นจะยังไม่เห็น','git push -u origin my-test'],
-  [['repo','pr'],'เปิด pull request','ส่วนต่างจาก main','ใน repo นี้ push ขึ้น branch อย่างเดียว CI ยังไม่รัน ต้องเปิด pull request หรือ push เข้า main','on:\n  push: { branches: [main] }\n  pull_request:'],
-  [['pr','unit'],'เครื่องใหม่ดึงไฟล์ไปทดสอบ','โค้ดทั้ง repo','GitHub เปิดเครื่องว่างให้ actions/checkout คัดลอกไฟล์ลงไป แล้วติดตั้งและรัน unit test สิ่งที่อยู่แค่ในเครื่องคุณจะไม่มีที่นี่','- uses: actions/checkout@v7\n- run: npm ci\n- run: npm test'],
-  [['unit','jpw'],'แยกไปหลายเครื่องพร้อมกัน','สัญญาณว่า unit ผ่าน','เมื่อ unit ผ่าน งาน playwright สองงาน, robot และ api-newman เริ่มพร้อมกัน แต่ละงานเปิด ShopLab ของตัวเอง ข้อมูลจึงไม่ชนกัน','needs: unit'],
-  [['jpw','art'],'เก็บรายงานไว้ให้','playwright-report และ robot-results','เครื่องของ CI ถูกลบเมื่อจบงาน จึงต้องอัปโหลดรายงานออกมาก่อน เงื่อนไข !cancelled() ทำให้เก็บแม้ test ไม่ผ่าน','- uses: actions/upload-artifact@v7\n  if: ${{ !cancelled() }}'],
-  [['art','pr','repo'],'ดูผล แล้วรวมเข้า main','ผลผ่านหรือไม่ผ่าน','ผลขึ้นที่หน้า pull request ถ้าแดงให้โหลดรายงานจากหน้า Actions ถ้าเขียวและทีมตรวจแล้วจึง merge','gh run download']]],
- course:['สร้างเว็บคอร์ส','บทเรียนเป็นไฟล์ข้อความ แล้วกลายเป็นเว็บหน้าเดียว',[
-  [['md','build'],'แก้บทเรียน','docs/**/*.md','เนื้อหาอยู่ในไฟล์ Markdown ไฟล์เดียวกับที่อ่านบน GitHub','docs/modules/M09-playwright-fundamentals.md'],
-  [['toml','build'],'เติมข้อมูลหลักสูตร','docs/curriculum/*.toml','บอกลำดับบท เวลา lab และแหล่งเรียนต่อ ซึ่งไม่ได้อยู่ในตัวบทเรียน','[[module.lab]]\nid = "20.1"\nkind = "design"'],
-  [['build'],'ตรวจก่อนสร้าง','ผลการตรวจ','สคริปต์จบด้วย error พร้อมบอกสาเหตุ ถ้าลิงก์เสีย ข้อมูลขาด หรือเนื้อหาหายระหว่างแปลง','python "4. script folder/build_course_site.py"'],
-  [['build','site'],'รวมเป็นไฟล์เดียว','docs/site/index.html','ทุกหน้าอยู่ในไฟล์เดียว ส่งให้ผู้เรียนเปิดได้ทันที ความคืบหน้าของแต่ละคนเก็บใน browser ของเขาเอง ไม่ถูกส่งไปที่ไหน','docs/site/index.html']]]};
-
-/* ---------- data: how to use, quiz ---------- */
-const USE=[
- ['เปิดแอปฝึก','รันที่โฟลเดอร์หลักของ repo แล้วเปิด http://localhost:3000','cd practice-app\nnpm ci\nnpm start','app'],
- ['รัน Playwright และเปิดรายงาน','เปิด terminal ใหม่ที่โฟลเดอร์หลักของ repo','cd tests/playwright\nnpm ci\nnpx playwright install chromium\nnpm test\nnpm run report','files'],
- ['ติดตั้ง Robot Framework ครั้งแรก','รันที่โฟลเดอร์หลัก บน Windows เปลี่ยนบรรทัดที่สองเป็น .\\.venv\\Scripts\\Activate.ps1','python -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\nrfbrowser init','files'],
- ['รัน Robot Framework','เปิดแอปและ venv ไว้ก่อน ผลอยู่ใน tests/robot/results','cd tests/robot\nrobot --outputdir results --exclude legacy tests','res'],
- ['ส่ง CSV จากบรรทัดคำสั่ง','ใช้ bash แทนการกดในหน้า admin วาง products.csv ไว้ในโฟลเดอร์ที่ยืนอยู่',`TOKEN=$(curl -s http://localhost:3000/api/auth/login \\
-  -H 'Content-Type: application/json' \\
-  -d '{"username":"admin","password":"Admin123!"}' \\
-  | python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])')
-curl -H "Authorization: Bearer $TOKEN" \\
-  -F file=@products.csv \\
-  http://localhost:3000/api/admin/products/import`,'app'],
- ['ส่งงานขึ้น GitHub','จากนั้นเปิด pull request บนหน้า GitHub','git switch -c my-test\ngit add tests\ngit commit -m "Add my test"\ngit push -u origin my-test','git']];
-const EDIT=[['ปุ่มบนหน้า login เปลี่ยน','page'],['เพิ่มกรณีทดสอบราคา','rtest'],['หลาย test ต้องใช้ผู้ใช้แบบเดียวกัน','fix'],['เปลี่ยน browser หรือ timeout','cfg'],['เพิ่มงานใน CI','unit'],['แก้เนื้อหาบทเรียน','md']];
-const QUIZ=[
- ['ปุ่ม login เปลี่ยนชื่อ มี test 20 ตัวที่ใช้ปุ่มนี้ ควรแก้ที่ไหน',['test ทั้ง 20 ตัว','LoginPage.ts','playwright.config.ts'],1,'locator อยู่ใน page object ที่เดียว test ทุกตัวเรียกผ่านไฟล์นี้','page'],
- ['CSV มี 10 แถว ผิด 2 แถว หัวตารางครบ จะเกิดอะไรขึ้น',['ไม่มีแถวไหนเข้าเลย','เข้า 8 แถว และบอกเลขบรรทัดที่ผิด','เข้า 10 แถว'],1,'แอปตรวจทีละแถว ข้ามแถวที่ผิดแล้วบันทึกแถวที่เหลือ','admin'],
- ['push ขึ้น branch ใหม่แล้ว CI ไม่รัน เพราะอะไร',['CI เสีย','ยังไม่ได้เปิด pull request','ลืม npm ci'],1,'workflow นี้เริ่มเมื่อเปิด pull request หรือ push เข้า main','pr'],
- ['มีแต่ output.xml อยากได้ log.html ทำอย่างไร',['รัน test ใหม่ทั้งหมด','ใช้ rebot','เปลี่ยนนามสกุลไฟล์'],1,'rebot สร้างรายงานจาก output.xml ได้โดยไม่รัน test','oxml'],
- ['ทำไม playwright-report ไม่ขึ้นไปบน repository',['ไฟล์ใหญ่เกิน','อยู่ใน .gitignore','Playwright ลบทิ้ง'],1,'รายงานสร้างใหม่ได้เสมอ จึงไม่เก็บใน Git ส่วน CI เก็บเป็น artifact แยก','git0']];
+/* ---------- data: written by build_flow_pages.py from docs/site/flows/*.toml ---------- */
+const DATA={
+ "title":"เส้นทางไฟล์ 3 มิติ",
+ "heading":"ไฟล์ส่งไปไหน ใช้อย่างไร",
+ "search":"Interactive 3D lab, in Thai, that shows how the files of a test automation project travel: a Playwright run, a Robot Framework run, a CSV upload into the web app, a push to GitHub with CI, and the build of the course website. The viewer plays each route step by step while a file flies between parts, clicks a part to see what it receives and sends, copies commands and answers a short quiz. Dark plum scene with coloured platforms, a side panel and camera buttons.",
+ "home":[
+  -1.6,
+  1.2,
+  17.2,
+  21
+ ],
+ "start":"routes",
+ "views":[
+  "files",
+  "app",
+  "res",
+  "git",
+  "web"
+ ],
+ "routes_intro":"เลือกเส้นทาง แล้วดูไฟล์วิ่งในฉากทีละขั้น ทุกขั้นใช้ไฟล์และโค้ดจริงของโปรเจกต์นี้",
+ "parts_intro":"กดชิ้นส่วนในฉากหรือในรายการ เพื่อดูว่ารับอะไรมาและส่งต่อให้ใคร",
+ "parts_tab":"ชิ้นส่วน",
+ "zone":[
+  {
+   "id":"files",
+   "label":"ไฟล์ test ที่คุณเขียน",
+   "button":"ไฟล์ test",
+   "color":"#f09a7c",
+   "box":[
+    -15,
+    -1,
+    14,
+    18
+   ]
+  },
+  {
+   "id":"run",
+   "label":"ตัวรัน",
+   "color":"#e2b95f",
+   "box":[
+    -4,
+    -1,
+    5,
+    14
+   ]
+  },
+  {
+   "id":"brow",
+   "label":"ตัวส่งคำสั่ง",
+   "color":"#8fb4ee",
+   "box":[
+    3.5,
+    -1,
+    5,
+    14
+   ]
+  },
+  {
+   "id":"app",
+   "label":"ShopLab (localhost:3000)",
+   "button":"ShopLab",
+   "color":"#84dab5",
+   "box":[
+    13.3,
+    -1,
+    11,
+    14
+   ]
+  },
+  {
+   "id":"res",
+   "label":"ผลการรัน",
+   "button":"ผลการรัน",
+   "color":"#e8a7c0",
+   "box":[
+    3.5,
+    12.5,
+    19,
+    6
+   ]
+  },
+  {
+   "id":"git",
+   "label":"GitHub",
+   "button":"GitHub",
+   "color":"#b9a5ee",
+   "box":[
+    0.5,
+    -16,
+    31,
+    9
+   ]
+  },
+  {
+   "id":"web",
+   "label":"เว็บคอร์ส",
+   "button":"เว็บคอร์ส",
+   "color":"#74c9ba",
+   "box":[
+    -15,
+    14,
+    14,
+    8
+   ]
+  }
+ ],
+ "part":[
+  {
+   "id":"spec",
+   "zone":"files",
+   "at":[
+    -19.5,
+    -7
+   ],
+   "shape":"file",
+   "face":".ts",
+   "name":"auth.spec.ts",
+   "path":"tests/playwright/tests/ui/auth.spec.ts",
+   "role":"ตัว test ของ Playwright เขียนเป็นขั้นตอนที่ผู้ใช้ทำ และสิ่งที่ควรเห็น",
+   "when":"เมื่อต้องการเพิ่มหรือแก้กรณีทดสอบ"
+  },
+  {
+   "id":"fix",
+   "zone":"files",
+   "at":[
+    -16.4,
+    -7
+   ],
+   "shape":"file",
+   "face":".ts",
+   "name":"fixtures/test.ts",
+   "path":"tests/playwright/src/fixtures/test.ts",
+   "role":"เตรียมของให้ test เช่น ผู้ใช้ใหม่ หน้าเว็บที่ login แล้ว และ page object",
+   "when":"เมื่อหลาย test ต้องเตรียมของแบบเดียวกัน"
+  },
+  {
+   "id":"page",
+   "zone":"files",
+   "at":[
+    -13.3,
+    -7
+   ],
+   "shape":"file",
+   "face":".ts",
+   "name":"LoginPage.ts",
+   "path":"tests/playwright/src/pages/LoginPage.ts",
+   "role":"Page object เก็บ locator และการกระทำของหน้า login ไว้ที่เดียว",
+   "when":"เมื่อหน้าเว็บเปลี่ยนปุ่มหรือช่องกรอก"
+  },
+  {
+   "id":"cfg",
+   "zone":"files",
+   "at":[
+    -19.5,
+    -3.2
+   ],
+   "shape":"file",
+   "face":".ts",
+   "name":"playwright.config.ts",
+   "path":"tests/playwright/playwright.config.ts",
+   "role":"บอกตัวรันว่า test อยู่ที่ไหน ใช้ browser อะไร เก็บหลักฐานแบบไหน และเปิดแอปอย่างไร",
+   "when":"เมื่อเปลี่ยน browser, timeout หรือ reporter"
+  },
+  {
+   "id":"git0",
+   "zone":"files",
+   "at":[
+    -10.1,
+    -7
+   ],
+   "shape":"box",
+   "face":"git",
+   "name":"Git ในเครื่อง",
+   "path":".git และ .gitignore",
+   "role":"เก็บประวัติของไฟล์ในเครื่องคุณ และข้ามไฟล์ที่ระบุใน .gitignore",
+   "when":"ทุกครั้งที่งานชิ้นหนึ่งเสร็จ"
+  },
+  {
+   "id":"rtest",
+   "zone":"files",
+   "at":[
+    -19.5,
+    2.2
+   ],
+   "shape":"file",
+   "face":".robot",
+   "name":"03_cart_pricing.robot",
+   "path":"tests/robot/tests/ui/03_cart_pricing.robot",
+   "role":"ตัว test ของ Robot Framework หนึ่งแถวคือหนึ่งกฎราคา",
+   "when":"เมื่อต้องการเพิ่มหรือแก้กรณีทดสอบ"
+  },
+  {
+   "id":"rres",
+   "zone":"files",
+   "at":[
+    -16.4,
+    2.2
+   ],
+   "shape":"file",
+   "face":".resource",
+   "name":"common.resource",
+   "path":"tests/robot/resources/",
+   "role":"keyword ที่ใช้ร่วมกัน และไฟล์ของแต่ละหน้าใน resources/pages",
+   "when":"เมื่อหน้าเว็บเปลี่ยน หรืออยากใช้ขั้นตอนซ้ำ"
+  },
+  {
+   "id":"rvar",
+   "zone":"files",
+   "at":[
+    -13.3,
+    2.2
+   ],
+   "shape":"file",
+   "face":".py",
+   "name":"variables.py",
+   "path":"tests/robot/resources/variables.py",
+   "role":"ค่าที่เปลี่ยนตามเครื่อง เช่น BASE_URL และบัญชีฝึก",
+   "when":"เมื่อรันกับเครื่องอื่น ให้ส่งค่าจากบรรทัดคำสั่งแทนการแก้ไฟล์"
+  },
+  {
+   "id":"rlib",
+   "zone":"files",
+   "at":[
+    -10.1,
+    2.2
+   ],
+   "shape":"file",
+   "face":".py",
+   "name":"ShopLabLibrary.py",
+   "path":"tests/robot/libraries/ShopLabLibrary.py",
+   "role":"keyword ที่เขียนด้วย Python เช่น คำนวณราคาที่ถูกต้องไว้เทียบ",
+   "when":"เมื่อ logic ซับซ้อนเกินกว่าจะเขียนในไฟล์ .robot"
+  },
+  {
+   "id":"csv",
+   "zone":"files",
+   "at":[
+    -19.5,
+    6
+   ],
+   "shape":"file",
+   "face":".csv",
+   "name":"products.csv",
+   "path":"ไฟล์ของคุณเอง อยู่ที่ไหนในเครื่องก็ได้",
+   "role":"ตารางสินค้าที่จะนำเข้าแอป หัวตารางต้องมี sku, name, category, price, stock",
+   "when":"เมื่อต้องการเพิ่มหรือแก้สินค้าหลายรายการพร้อมกัน"
+  },
+  {
+   "id":"pw",
+   "zone":"run",
+   "at":[
+    -4,
+    -5
+   ],
+   "shape":"gear",
+   "name":"Playwright Test",
+   "path":"คำสั่ง npx playwright test",
+   "role":"อ่านไฟล์ .ts แบ่งงานให้ worker สั่ง browser และรวบรวมผล",
+   "when":"เรียกจากโฟลเดอร์ tests/playwright"
+  },
+  {
+   "id":"rf",
+   "zone":"run",
+   "at":[
+    -4,
+    2.6
+   ],
+   "shape":"gear",
+   "name":"Robot Framework",
+   "path":"คำสั่ง robot",
+   "role":"อ่านไฟล์ .robot แปลงแต่ละ keyword เป็นการทำงานจริง และจดผลทุกขั้น",
+   "when":"เรียกจากโฟลเดอร์ tests/robot หลังเปิด venv"
+  },
+  {
+   "id":"chrome",
+   "zone":"brow",
+   "at":[
+    3.5,
+    -5
+   ],
+   "shape":"window",
+   "name":"Browser",
+   "path":"Chromium",
+   "role":"เปิดหน้าเว็บ กรอก และคลิกเหมือนผู้ใช้จริง",
+   "when":"เปิดเองเมื่อ test ต้องใช้หน้าเว็บ"
+  },
+  {
+   "id":"http",
+   "zone":"brow",
+   "at":[
+    3.5,
+    2.6
+   ],
+   "shape":"plug",
+   "name":"HTTP client",
+   "path":"APIRequestContext และ RequestsLibrary",
+   "role":"ส่ง request ตรงไปที่ API โดยไม่เปิดหน้าเว็บ จึงเร็วกว่า",
+   "when":"ใช้เตรียมข้อมูล และใช้ใน API test"
+  },
+  {
+   "id":"srv",
+   "zone":"app",
+   "at":[
+    10.2,
+    -1
+   ],
+   "shape":"rack",
+   "name":"Express server",
+   "path":"practice-app/src/server.js",
+   "role":"รับ request ทุกตัว ตรวจสิทธิ์ แล้วส่งต่อให้ไฟล์ใน routes/",
+   "when":"npm start ใน practice-app"
+  },
+  {
+   "id":"price",
+   "zone":"app",
+   "at":[
+    13.6,
+    -5.2
+   ],
+   "shape":"file",
+   "face":".js",
+   "name":"pricing.js",
+   "path":"practice-app/src/pricing.js",
+   "role":"กฎส่วนลด ค่าส่ง และ VAT ของแอป",
+   "when":"เมื่อกฎราคาของแอปเปลี่ยน"
+  },
+  {
+   "id":"admin",
+   "zone":"app",
+   "at":[
+    13.6,
+    3.2
+   ],
+   "shape":"file",
+   "face":".js",
+   "name":"routes/admin.js",
+   "path":"practice-app/src/routes/admin.js",
+   "role":"งานหลังร้าน รวมการนำเข้าและส่งออก CSV",
+   "when":"เมื่อรูปแบบไฟล์นำเข้าเปลี่ยน"
+  },
+  {
+   "id":"db",
+   "zone":"app",
+   "at":[
+    17,
+    -1
+   ],
+   "shape":"db",
+   "name":"shoplab.db",
+   "path":"practice-app/data/shoplab.db",
+   "role":"ฐานข้อมูล SQLite หนึ่งไฟล์ แอปสร้างให้เองและไม่เข้า Git",
+   "when":"ไม่แก้ตรงๆ ใช้ POST /api/test/reset เพื่อกลับไปค่าเริ่มต้น"
+  },
+  {
+   "id":"html",
+   "zone":"res",
+   "at":[
+    -2.8,
+    12.5
+   ],
+   "shape":"report",
+   "name":"playwright-report",
+   "path":"tests/playwright/playwright-report/",
+   "role":"รายงาน HTML ของ Playwright",
+   "when":"เปิดด้วย npm run report"
+  },
+  {
+   "id":"trace",
+   "zone":"res",
+   "at":[
+    1.4,
+    12.5
+   ],
+   "shape":"folder",
+   "name":"test-results",
+   "path":"tests/playwright/test-results/",
+   "role":"trace, ภาพหน้าจอ และวิดีโอ เก็บเฉพาะ test ที่ไม่ผ่าน",
+   "when":"เมื่อหาสาเหตุที่ test แดง"
+  },
+  {
+   "id":"oxml",
+   "zone":"res",
+   "at":[
+    5.6,
+    12.5
+   ],
+   "shape":"file",
+   "face":".xml",
+   "name":"output.xml",
+   "path":"tests/robot/results/output.xml",
+   "role":"ผลดิบทุก keyword ของ Robot",
+   "when":"ใช้ rebot รวมผลหรือสร้างรายงานใหม่"
+  },
+  {
+   "id":"log",
+   "zone":"res",
+   "at":[
+    9.8,
+    12.5
+   ],
+   "shape":"report",
+   "name":"log.html และ report.html",
+   "path":"tests/robot/results/",
+   "role":"report.html สรุปภาพรวม ส่วน log.html ดูได้ทุกขั้น",
+   "when":"เปิดใน browser หลังรันเสร็จ"
+  },
+  {
+   "id":"repo",
+   "zone":"git",
+   "at":[
+    -12,
+    -16
+   ],
+   "shape":"cloud",
+   "name":"Repository",
+   "path":"github.com",
+   "role":"สำเนาของโค้ดและประวัติที่ทุกคนในทีมเห็น",
+   "when":"หลัง git push"
+  },
+  {
+   "id":"pr",
+   "zone":"git",
+   "at":[
+    -6.4,
+    -16
+   ],
+   "shape":"box",
+   "face":"PR",
+   "name":"Pull request",
+   "path":"บนหน้า GitHub",
+   "role":"หน้าที่ทีมดูว่าแก้อะไร และดูผล CI ก่อนรวมเข้า main",
+   "when":"เมื่อพร้อมให้คนอื่นตรวจ"
+  },
+  {
+   "id":"unit",
+   "zone":"git",
+   "at":[
+    -0.8,
+    -16
+   ],
+   "shape":"box",
+   "face":"unit",
+   "name":"งาน unit",
+   "path":".github/workflows/test.yml",
+   "role":"ทดสอบกฎของแอปก่อน ถ้าไม่ผ่าน งานที่เหลือไม่เริ่ม",
+   "when":"ทำงานเอง"
+  },
+  {
+   "id":"jpw",
+   "zone":"git",
+   "at":[
+    5.2,
+    -18.8
+   ],
+   "shape":"box",
+   "face":"PW",
+   "name":"งาน playwright",
+   "path":".github/workflows/test.yml",
+   "role":"สองงานขนานกัน: shoplab และ loanlab",
+   "when":"ทำงานเอง"
+  },
+  {
+   "id":"jrf",
+   "zone":"git",
+   "at":[
+    5.2,
+    -16
+   ],
+   "shape":"box",
+   "face":"RF",
+   "name":"งาน robot",
+   "path":".github/workflows/test.yml",
+   "role":"รัน Robot แบบขนานด้วย pabot",
+   "when":"ทำงานเอง"
+  },
+  {
+   "id":"jnm",
+   "zone":"git",
+   "at":[
+    5.2,
+    -13.2
+   ],
+   "shape":"box",
+   "face":"API",
+   "name":"งาน api-newman",
+   "path":".github/workflows/test.yml",
+   "role":"รันชุด Postman ด้วย newman",
+   "when":"ทำงานเอง"
+  },
+  {
+   "id":"art",
+   "zone":"git",
+   "at":[
+    12.2,
+    -16
+   ],
+   "shape":"folder",
+   "name":"Artifacts",
+   "path":"หน้า run ในแท็บ Actions",
+   "role":"รายงานที่ CI เก็บไว้ให้ดาวน์โหลด",
+   "when":"เมื่อ CI แดง"
+  },
+  {
+   "id":"md",
+   "zone":"web",
+   "at":[
+    -19.5,
+    12.2
+   ],
+   "shape":"file",
+   "face":".md",
+   "name":"บทเรียน",
+   "path":"docs/modules/*.md",
+   "role":"เนื้อหาบทเรียนที่แก้ได้ด้วย text editor",
+   "when":"เมื่อแก้เนื้อหา"
+  },
+  {
+   "id":"toml",
+   "zone":"web",
+   "at":[
+    -19.5,
+    15.8
+   ],
+   "shape":"file",
+   "face":".toml",
+   "name":"ข้อมูลหลักสูตร",
+   "path":"docs/curriculum/*.toml",
+   "role":"ลำดับบท การ์ดของ lab และแหล่งเรียนต่อ",
+   "when":"เมื่อเพิ่ม lab หรือแหล่งอ้างอิง"
+  },
+  {
+   "id":"build",
+   "zone":"web",
+   "at":[
+    -15,
+    14
+   ],
+   "shape":"gear",
+   "name":"build_course_site.py",
+   "path":"4. script folder/build_course_site.py",
+   "role":"อ่านทุกไฟล์ ตรวจลิงก์และข้อมูล แล้วรวมเป็นหน้าเดียว",
+   "when":"หลังแก้บทเรียนทุกครั้ง"
+  },
+  {
+   "id":"site",
+   "zone":"web",
+   "at":[
+    -10.4,
+    14
+   ],
+   "shape":"window",
+   "name":"index.html",
+   "path":"docs/site/index.html",
+   "role":"เว็บคอร์สทั้งเว็บในไฟล์เดียว เปิดแบบไม่ต่อเน็ตได้",
+   "when":"เปิดอ่าน ห้ามแก้ตรงๆ เพราะสร้างใหม่แล้วจะหาย"
+  }
+ ],
+ "route":[
+  {
+   "id":"playwright",
+   "name":"รัน Playwright",
+   "about":"test login หนึ่งตัว ตั้งแต่พิมพ์คำสั่งจนได้รายงาน",
+   "step":[
+    {
+     "path":[
+      "cfg",
+      "pw"
+     ],
+     "title":"คำสั่งเปิดไฟล์ตั้งค่าก่อน",
+     "send":"ค่าตั้งของการรัน",
+     "text":"คุณพิมพ์คำสั่งในโฟลเดอร์ tests/playwright ตัวรันอ่าน playwright.config.ts เป็นไฟล์แรก เพื่อรู้ว่า test อยู่ที่ไหนและใช้ browser อะไร",
+     "code":"npx playwright test tests/ui/auth.spec.ts --project=ui"
+    },
+    {
+     "path":[
+      "pw",
+      "srv",
+      "db"
+     ],
+     "title":"เปิดแอป แล้วล้างข้อมูล",
+     "send":"คำสั่งเปิดแอป และ POST /api/test/reset",
+     "text":"ถ้า localhost:3000 ยังไม่ตอบ ตัวรันจะเปิด ShopLab ให้ จากนั้น project ชื่อ setup ล้างฐานข้อมูลกลับเป็นค่าเริ่มต้น ทุกการรันจึงเริ่มจากจุดเดียวกัน",
+     "code":"webServer: { command: 'npm --prefix ../../practice-app start' }"
+    },
+    {
+     "path":[
+      "spec",
+      "pw"
+     ],
+     "title":"อ่านไฟล์ test",
+     "send":"รายการ test",
+     "text":"ตัวรันเปิดเฉพาะไฟล์ที่ชื่อตรงกับ testMatch ของ project แล้วแจก test ให้ worker หลายตัวทำพร้อมกัน",
+     "source":"tests/playwright/tests/ui/auth.spec.ts",
+     "code":"test('customer can log in and log out @smoke',\n  async ({ page, loginPage, freshUser }) => {"
+    },
+    {
+     "path":[
+      "fix",
+      "http",
+      "srv",
+      "db"
+     ],
+     "title":"fixture สร้างผู้ใช้ใหม่",
+     "send":"POST /api/test/users",
+     "text":"test ขอ freshUser ในวงเล็บ ตัวรันจึงไปเรียก fixtures/test.ts ซึ่งสร้างผู้ใช้ผ่าน API แต่ละ test ได้คนละบัญชี จึงรันพร้อมกันได้โดยไม่ชนกัน",
+     "source":"tests/playwright/src/fixtures/test.ts",
+     "code":"freshUser: async ({ api }, use) => use(await api.createUser()),"
+    },
+    {
+     "path":[
+      "page",
+      "chrome"
+     ],
+     "title":"page object สั่ง browser",
+     "send":"คำสั่งกรอกและคลิก",
+     "text":"test ไม่รู้ว่าปุ่มอยู่ตรงไหน LoginPage.ts เป็นคนรู้ ถ้าหน้าเว็บเปลี่ยน คุณแก้ไฟล์นี้ไฟล์เดียว",
+     "source":"tests/playwright/src/pages/LoginPage.ts",
+     "code":"await this.username.fill(username);\nawait this.password.fill(password);\nawait this.submit.click();"
+    },
+    {
+     "path":[
+      "chrome",
+      "srv",
+      "db",
+      "srv",
+      "chrome"
+     ],
+     "title":"browser ส่งข้อมูล login",
+     "send":"POST /api/auth/login แล้วได้ cookie sl_token",
+     "text":"server หาผู้ใช้ในฐานข้อมูลและตรวจรหัสผ่าน ถ้าถูกต้องจะตอบกลับพร้อม cookie ซึ่ง browser แนบไปกับ request ต่อๆ ไป",
+     "code":"res.cookie(COOKIE_NAME, token, { httpOnly: true, … });"
+    },
+    {
+     "path":[
+      "chrome",
+      "pw"
+     ],
+     "title":"เทียบผลกับที่คาดไว้",
+     "send":"สิ่งที่เห็นบนหน้าจอ",
+     "text":"expect ลองซ้ำจนกว่าจะตรงหรือครบ 5 วินาที จึงไม่ต้องใส่คำสั่งรอเอง",
+     "source":"tests/playwright/tests/ui/auth.spec.ts",
+     "code":"await expect(page).toHaveURL('/');"
+    },
+    {
+     "path":[
+      "pw",
+      "html"
+     ],
+     "title":"เขียนรายงาน",
+     "send":"playwright-report/index.html",
+     "text":"ทุก test ไปรวมใน playwright-report ถ้ามี test ไม่ผ่าน จะมี trace, ภาพ และวิดีโอใน test-results ด้วย สองโฟลเดอร์นี้ไม่เข้า Git",
+     "code":"npm run report"
+    }
+   ]
+  },
+  {
+   "id":"robot",
+   "name":"รัน Robot Framework",
+   "about":"test ราคาในตะกร้า ที่ใช้ทั้ง API, หน้าเว็บ และ Python",
+   "step":[
+    {
+     "path":[
+      "rtest",
+      "rf"
+     ],
+     "title":"คำสั่งอ่านไฟล์ .robot",
+     "send":"ตาราง test",
+     "text":"คุณเปิดแอปไว้ก่อน แล้วพิมพ์คำสั่งในโฟลเดอร์ tests/robot ไฟล์ __init__.robot ทำงานก่อนเพื่อล้างข้อมูล จากนั้นจึงถึงไฟล์นี้",
+     "code":"robot --outputdir results --suite \"03 Cart Pricing\" tests"
+    },
+    {
+     "path":[
+      "rres",
+      "rf"
+     ],
+     "title":"ดึง keyword จาก .resource",
+     "send":"keyword ที่ใช้ร่วมกัน",
+     "text":"บรรทัด Resource ทำให้ test ใช้ keyword จากไฟล์อื่นได้ path นับจากตำแหน่งของไฟล์ที่เขียนบรรทัดนั้น",
+     "source":"tests/robot/tests/ui/03_cart_pricing.robot",
+     "code":"Resource    ../../resources/common.resource"
+    },
+    {
+     "path":[
+      "rvar",
+      "rf"
+     ],
+     "title":"อ่านค่าของเครื่อง",
+     "send":"BASE_URL และบัญชีฝึก",
+     "text":"ค่าจากบรรทัดคำสั่งชนะค่าในไฟล์ จึงรันกับเครื่องอื่นได้โดยไม่แก้ไฟล์",
+     "code":"robot --variable BASE_URL:http://localhost:3001 …"
+    },
+    {
+     "path":[
+      "rf",
+      "http",
+      "srv",
+      "db"
+     ],
+     "title":"เตรียมข้อมูลผ่าน API",
+     "send":"ผู้ใช้ใหม่ และสินค้าในตะกร้า",
+     "text":"Create Test User และ Add To Cart Via API ส่ง request ตรง ไม่ต้องคลิกหน้าเว็บ จึงเร็วและพังยากกว่า",
+     "source":"tests/robot/tests/ui/03_cart_pricing.robot",
+     "code":"${user}=    Create Test User\n${resp}=    Add To Cart Via API    ${sku}    ${qty}"
+    },
+    {
+     "path":[
+      "rf",
+      "chrome"
+     ],
+     "title":"เปิดหน้าเว็บแบบ login แล้ว",
+     "send":"cookie sl_token",
+     "text":"Open Page As User ขอ token ผ่าน API แล้วใส่เป็น cookie ให้ browser จึงข้ามหน้า login ได้",
+     "source":"tests/robot/resources/common.resource",
+     "code":"Add Cookie    sl_token    ${token}    url=${BASE_URL}"
+    },
+    {
+     "path":[
+      "chrome",
+      "srv",
+      "price",
+      "srv",
+      "chrome"
+     ],
+     "title":"แอปคำนวณราคา",
+     "send":"POST /api/cart/quote",
+     "text":"browser ส่งคูปองและวิธีส่ง server เรียก pricing.js แล้วส่งยอดรวมกลับมาแสดง",
+     "source":"practice-app/src/routes/cart.js",
+     "code":"res.json(quote(cartItems(req.user.id),\n  { coupon: findCoupon(couponCode), shippingMethod }));"
+    },
+    {
+     "path":[
+      "rlib",
+      "rf"
+     ],
+     "title":"Python คำนวณคำตอบแยกต่างหาก",
+     "send":"ยอดที่ควรได้",
+     "text":"ShopLabLibrary.py คำนวณเองโดยไม่ใช้โค้ดของแอป ถ้าแอปคิดผิด ตัวเลขสองชุดจะไม่ตรงกัน และ test จะแดง",
+     "code":"${expected}=    Expected Quote    ${subtotal}    ${discount}    …\nDictionaries Should Be Equal    ${actual}    ${expected}"
+    },
+    {
+     "path":[
+      "rf",
+      "oxml",
+      "log"
+     ],
+     "title":"เขียนผล แล้วสร้างรายงาน",
+     "send":"output.xml แล้วเป็น log.html, report.html",
+     "text":"Robot จดทุก keyword ลง output.xml ก่อน แล้วสร้างหน้า HTML จากไฟล์นั้น ใช้ output.xml สร้างรายงานใหม่ได้โดยไม่ต้องรัน test ซ้ำ",
+     "code":"rebot --outputdir results results/output.xml"
+    }
+   ]
+  },
+  {
+   "id":"csv",
+   "name":"อัปโหลดไฟล์ CSV เข้าแอป",
+   "about":"ไฟล์จากเครื่องคุณเดินทางไปเป็นแถวในฐานข้อมูล",
+   "step":[
+    {
+     "path":[
+      "csv",
+      "chrome"
+     ],
+     "title":"เลือกไฟล์ในหน้า admin",
+     "send":"products.csv",
+     "text":"login เป็น admin เปิด /admin แท็บ Products แล้วเลือกไฟล์ ตอนนี้ไฟล์ยังอยู่ในเครื่องคุณ ยังไม่ได้ส่งไปไหน",
+     "code":"sku,name,category,price,stock\nHOME-901,Import Mug,home,250,10"
+    },
+    {
+     "path":[
+      "chrome",
+      "srv"
+     ],
+     "title":"browser ห่อไฟล์แล้วส่ง",
+     "send":"POST แบบ multipart/form-data",
+     "text":"กด Upload แล้วไฟล์ถูกใส่ในช่องชื่อ file ชื่อช่องต้องตรงกับที่ server รอรับ ถ้าไม่ตรง server จะปฏิเสธ",
+     "source":"practice-app/public/js/admin.js",
+     "code":"fd.append('file', fileInput.files[0]);\napi('/admin/products/import', { method: 'POST', form: fd });"
+    },
+    {
+     "path":[
+      "srv",
+      "admin"
+     ],
+     "title":"ตรวจสิทธิ์และขนาด",
+     "send":"เนื้อไฟล์ในหน่วยความจำ",
+     "text":"ต้องเป็น admin และไฟล์ต้องไม่เกิน 512 KB ตัวไฟล์ไม่ถูกบันทึกลงดิสก์ของ server อ่านจากหน่วยความจำแล้วทิ้ง",
+     "source":"practice-app/src/routes/admin.js",
+     "code":"multer({ storage: multer.memoryStorage(),\n         limits: { fileSize: 512 * 1024 } })"
+    },
+    {
+     "path":[
+      "admin",
+      "db"
+     ],
+     "title":"ตรวจทีละแถว แล้วบันทึก",
+     "send":"INSERT หรือ UPDATE",
+     "text":"sku ที่มีอยู่แล้วจะถูกแก้ ที่ยังไม่มีจะถูกเพิ่ม แถวที่ผิดถูกข้าม แต่แถวที่ถูกยังเข้า ถ้าหัวตารางขาดคอลัมน์ ทั้งไฟล์ไม่เข้า",
+     "code":"if (!/^[A-Z]{4}-\\d{3}$/.test(r.sku))\n  errors.push({ line, message: 'Invalid SKU' });"
+    },
+    {
+     "path":[
+      "admin",
+      "srv",
+      "chrome"
+     ],
+     "title":"ตอบกลับเป็นสรุป",
+     "send":"JSON บอกจำนวนและแถวที่ผิด",
+     "text":"เลข line นับหัวตารางเป็นบรรทัดที่ 1 จึงตรงกับเลขบรรทัดที่เห็นเมื่อเปิดไฟล์",
+     "code":"{ \"created\": 1, \"updated\": 0,\n  \"errors\": [{ \"line\": 3, \"message\": \"Invalid SKU\" }] }"
+    },
+    {
+     "path":[
+      "db",
+      "admin",
+      "srv",
+      "chrome"
+     ],
+     "title":"ส่งออกกลับมาเป็นไฟล์",
+     "send":"products.csv",
+     "text":"ปุ่ม Export CSV อ่านจากฐานข้อมูลแล้วส่งกลับเป็นไฟล์แนบ ต้นไฟล์มี BOM เพื่อให้ Excel แสดงภาษาไทยถูก",
+     "code":"Content-Disposition: attachment; filename=\"products.csv\""
+    },
+    {
+     "path":[
+      "spec",
+      "http",
+      "srv",
+      "admin"
+     ],
+     "title":"ใช้ test ส่งไฟล์แทนคน",
+     "send":"ไฟล์ที่สร้างในโค้ด",
+     "text":"test ไม่ต้องมีไฟล์จริงในเครื่อง สร้างข้อความ CSV แล้วส่งผ่าน API ได้เลย ดูตัวอย่างใน file-interface.admin.spec.ts",
+     "code":"multipart: { file: { name: 'products.csv',\n  mimeType: 'text/csv', buffer: Buffer.from(csvText) } }"
+    }
+   ]
+  },
+  {
+   "id":"github",
+   "name":"ส่งโค้ดขึ้น GitHub",
+   "about":"จาก commit ในเครื่อง ถึงรายงานที่ CI เก็บไว้",
+   "step":[
+    {
+     "path":[
+      "spec",
+      "git0"
+     ],
+     "title":"เลือกไฟล์แล้ว commit",
+     "send":"ไฟล์ที่คุณแก้",
+     "text":"git add เลือกไฟล์ git commit บันทึกลงประวัติในเครื่อง ไฟล์ใน .gitignore เช่น node_modules, .env และรายงาน จะถูกข้าม",
+     "code":"git switch -c my-test\ngit add tests/playwright/tests/ui/auth.spec.ts\ngit commit -m \"Add login test\""
+    },
+    {
+     "path":[
+      "git0",
+      "repo"
+     ],
+     "title":"push ขึ้น GitHub",
+     "send":"commit",
+     "text":"จนถึงขั้นนี้ไฟล์จึงออกจากเครื่องคุณ ถ้ายังไม่ push คนอื่นจะยังไม่เห็น",
+     "code":"git push -u origin my-test"
+    },
+    {
+     "path":[
+      "repo",
+      "pr"
+     ],
+     "title":"เปิด pull request",
+     "send":"ส่วนต่างจาก main",
+     "text":"ใน repo นี้ push ขึ้น branch อย่างเดียว CI ยังไม่รัน ต้องเปิด pull request หรือ push เข้า main",
+     "code":"on:\n  push: { branches: [main] }\n  pull_request:"
+    },
+    {
+     "path":[
+      "pr",
+      "unit"
+     ],
+     "title":"เครื่องใหม่ดึงไฟล์ไปทดสอบ",
+     "send":"โค้ดทั้ง repo",
+     "text":"GitHub เปิดเครื่องว่างให้ actions/checkout คัดลอกไฟล์ลงไป แล้วติดตั้งและรัน unit test สิ่งที่อยู่แค่ในเครื่องคุณจะไม่มีที่นี่",
+     "source":".github/workflows/test.yml",
+     "code":"- uses: actions/checkout@v7\n- run: npm ci\n- run: npm test"
+    },
+    {
+     "path":[
+      "unit",
+      "jpw"
+     ],
+     "title":"แยกไปหลายเครื่องพร้อมกัน",
+     "send":"สัญญาณว่า unit ผ่าน",
+     "text":"เมื่อ unit ผ่าน งาน playwright สองงาน, robot และ api-newman เริ่มพร้อมกัน แต่ละงานเปิด ShopLab ของตัวเอง ข้อมูลจึงไม่ชนกัน",
+     "code":"needs: unit"
+    },
+    {
+     "path":[
+      "jpw",
+      "art"
+     ],
+     "title":"เก็บรายงานไว้ให้",
+     "send":"playwright-report และ robot-results",
+     "text":"เครื่องของ CI ถูกลบเมื่อจบงาน จึงต้องอัปโหลดรายงานออกมาก่อน เงื่อนไข !cancelled() ทำให้เก็บแม้ test ไม่ผ่าน",
+     "code":"- uses: actions/upload-artifact@v7\n  if: ${{ !cancelled() }}"
+    },
+    {
+     "path":[
+      "art",
+      "pr",
+      "repo"
+     ],
+     "title":"ดูผล แล้วรวมเข้า main",
+     "send":"ผลผ่านหรือไม่ผ่าน",
+     "text":"ผลขึ้นที่หน้า pull request ถ้าแดงให้โหลดรายงานจากหน้า Actions ถ้าเขียวและทีมตรวจแล้วจึง merge",
+     "code":"gh run download"
+    }
+   ]
+  },
+  {
+   "id":"course",
+   "name":"สร้างเว็บคอร์ส",
+   "about":"บทเรียนเป็นไฟล์ข้อความ แล้วกลายเป็นเว็บหน้าเดียว",
+   "step":[
+    {
+     "path":[
+      "md",
+      "build"
+     ],
+     "title":"แก้บทเรียน",
+     "send":"docs/**/*.md",
+     "text":"เนื้อหาอยู่ในไฟล์ Markdown ไฟล์เดียวกับที่อ่านบน GitHub",
+     "code":"docs/modules/M09-playwright-fundamentals.md"
+    },
+    {
+     "path":[
+      "toml",
+      "build"
+     ],
+     "title":"เติมข้อมูลหลักสูตร",
+     "send":"docs/curriculum/*.toml",
+     "text":"บอกลำดับบท เวลา lab และแหล่งเรียนต่อ ซึ่งไม่ได้อยู่ในตัวบทเรียน",
+     "code":"[[module.lab]]\nid = \"20.1\"\nkind = \"design\""
+    },
+    {
+     "path":[
+      "build"
+     ],
+     "title":"ตรวจก่อนสร้าง",
+     "send":"ผลการตรวจ",
+     "text":"สคริปต์จบด้วย error พร้อมบอกสาเหตุ ถ้าลิงก์เสีย ข้อมูลขาด หรือเนื้อหาหายระหว่างแปลง",
+     "code":"python \"4. script folder/build_course_site.py\""
+    },
+    {
+     "path":[
+      "build",
+      "site"
+     ],
+     "title":"รวมเป็นไฟล์เดียว",
+     "send":"docs/site/index.html",
+     "text":"ทุกหน้าอยู่ในไฟล์เดียว ส่งให้ผู้เรียนเปิดได้ทันที ความคืบหน้าของแต่ละคนเก็บใน browser ของเขาเอง ไม่ถูกส่งไปที่ไหน",
+     "code":"docs/site/index.html"
+    }
+   ]
+  }
+ ],
+ "use":[
+  {
+   "title":"เปิดแอปฝึก",
+   "note":"รันที่โฟลเดอร์หลักของ repo แล้วเปิด http://localhost:3000",
+   "code":"cd practice-app\nnpm ci\nnpm start"
+  },
+  {
+   "title":"รัน Playwright และเปิดรายงาน",
+   "note":"เปิด terminal ใหม่ที่โฟลเดอร์หลักของ repo",
+   "code":"cd tests/playwright\nnpm ci\nnpx playwright install chromium\nnpm test\nnpm run report"
+  },
+  {
+   "title":"ติดตั้ง Robot Framework ครั้งแรก",
+   "note":"รันที่โฟลเดอร์หลัก บน Windows เปลี่ยนบรรทัดที่สองเป็น .\\.venv\\Scripts\\Activate.ps1",
+   "code":"python -m venv .venv\nsource .venv/bin/activate\npip install -r requirements.txt\nrfbrowser init"
+  },
+  {
+   "title":"รัน Robot Framework",
+   "note":"เปิดแอปและ venv ไว้ก่อน ผลอยู่ใน tests/robot/results",
+   "code":"cd tests/robot\nrobot --outputdir results --exclude legacy tests"
+  },
+  {
+   "title":"ส่ง CSV จากบรรทัดคำสั่ง",
+   "note":"ใช้ bash แทนการกดในหน้า admin วาง products.csv ไว้ในโฟลเดอร์ที่ยืนอยู่",
+   "code":"TOKEN=$(curl -s http://localhost:3000/api/auth/login \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"username\":\"admin\",\"password\":\"Admin123!\"}' \\\n  | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"token\"])')\ncurl -H \"Authorization: Bearer $TOKEN\" \\\n  -F file=@products.csv \\\n  http://localhost:3000/api/admin/products/import"
+  },
+  {
+   "title":"ส่งงานขึ้น GitHub",
+   "note":"จากนั้นเปิด pull request บนหน้า GitHub",
+   "code":"git switch -c my-test\ngit add tests\ngit commit -m \"Add my test\"\ngit push -u origin my-test"
+  }
+ ],
+ "edit":[
+  {
+   "want":"ปุ่มบนหน้า login เปลี่ยน",
+   "open":"page"
+  },
+  {
+   "want":"เพิ่มกรณีทดสอบราคา",
+   "open":"rtest"
+  },
+  {
+   "want":"หลาย test ต้องใช้ผู้ใช้แบบเดียวกัน",
+   "open":"fix"
+  },
+  {
+   "want":"เปลี่ยน browser หรือ timeout",
+   "open":"cfg"
+  },
+  {
+   "want":"เพิ่มงานใน CI",
+   "open":"unit"
+  },
+  {
+   "want":"แก้เนื้อหาบทเรียน",
+   "open":"md"
+  }
+ ],
+ "quiz":[
+  {
+   "ask":"ปุ่ม login เปลี่ยนชื่อ มี test 20 ตัวที่ใช้ปุ่มนี้ ควรแก้ที่ไหน",
+   "options":[
+    "test ทั้ง 20 ตัว",
+    "LoginPage.ts",
+    "playwright.config.ts"
+   ],
+   "answer":1,
+   "why":"locator อยู่ใน page object ที่เดียว test ทุกตัวเรียกผ่านไฟล์นี้",
+   "part":"page"
+  },
+  {
+   "ask":"CSV มี 10 แถว ผิด 2 แถว หัวตารางครบ จะเกิดอะไรขึ้น",
+   "options":[
+    "ไม่มีแถวไหนเข้าเลย",
+    "เข้า 8 แถว และบอกเลขบรรทัดที่ผิด",
+    "เข้า 10 แถว"
+   ],
+   "answer":1,
+   "why":"แอปตรวจทีละแถว ข้ามแถวที่ผิดแล้วบันทึกแถวที่เหลือ",
+   "part":"admin"
+  },
+  {
+   "ask":"push ขึ้น branch ใหม่แล้ว CI ไม่รัน เพราะอะไร",
+   "options":[
+    "CI เสีย",
+    "ยังไม่ได้เปิด pull request",
+    "ลืม npm ci"
+   ],
+   "answer":1,
+   "why":"workflow นี้เริ่มเมื่อเปิด pull request หรือ push เข้า main",
+   "part":"pr"
+  },
+  {
+   "ask":"มีแต่ output.xml อยากได้ log.html ทำอย่างไร",
+   "options":[
+    "รัน test ใหม่ทั้งหมด",
+    "ใช้ rebot",
+    "เปลี่ยนนามสกุลไฟล์"
+   ],
+   "answer":1,
+   "why":"rebot สร้างรายงานจาก output.xml ได้โดยไม่รัน test",
+   "part":"oxml"
+  },
+  {
+   "ask":"ทำไม playwright-report ไม่ขึ้นไปบน repository",
+   "options":[
+    "ไฟล์ใหญ่เกิน",
+    "อยู่ใน .gitignore",
+    "Playwright ลบทิ้ง"
+   ],
+   "answer":1,
+   "why":"รายงานสร้างใหม่ได้เสมอ จึงไม่เก็บใน Git ส่วน CI เก็บเป็น artifact แยก",
+   "part":"git0"
+  }
+ ]
+};
+const Z={},N={},R={},P={};
+for(const z of DATA.zone)Z[z.id]=[z.label,z.color,...z.box];
+for(const p of DATA.part)P[p.id]=p,N[p.id]=[p.zone,...p.at,p.shape,p.face||'',p.name,p.path,p.role,p.when];
+for(const r of DATA.route)R[r.id]=[r.name,r.about,r.step.map(s=>[s.path,s.title,s.send,s.text,s.code,s.source])];
+const USE=DATA.use.map(u=>[u.title,u.note,u.code]),EDIT=DATA.edit.map(e=>[e.want,e.open]),QUIZ=DATA.quiz.map(q=>[q.ask,q.options,q.answer,q.why,q.part]);
 
 /* ---------- state and panel ---------- */
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TABS=[['routes','เส้นทาง'],['parts','ชิ้นส่วน'],['use','วิธีใช้'],['quiz','ลองตอบ']];
-let tab='routes',route=null,step=0,part=null,play=false,timer=0,answers={},scene3d=null;
+const TABS=[['routes','เส้นทาง'],['parts',DATA.parts_tab],['use','วิธีใช้'],['quiz','ลองตอบ']];
+if(DATA.start==='parts')TABS.unshift(TABS.splice(1,1)[0]);
+let tab=DATA.start,route=null,step=0,part=null,play=false,timer=0,answers={},scene3d=null;
 const pane=$('pane'),pre=c=>`<pre>${esc(c)}</pre>`,chip=id=>`<button data-part="${id}"><span class="dot" style="background:${Z[N[id][0]][1]}"></span>${esc(N[id][5])}</button>`;
+function uses(id){return[P[id].uses||[],DATA.part.filter(p=>(p.uses||[]).includes(id)).map(p=>p.id)]}
 function links(id){const a=new Map,b=new Map;for(const k in R)for(const s of R[k][2])s[0].forEach((n,i)=>{if(n!==id)return;const p=s[0][i-1],q=s[0][i+1];if(p)a.set(p,1);if(q)b.set(q,1)});return[[...a.keys()],[...b.keys()]]}
 function draw(top=true){
  $('tabs').innerHTML=TABS.map(([k,t])=>`<button role="tab" id="tab-${k}" aria-selected="${k===tab}" aria-controls="pane" data-tab="${k}">${t}</button>`).join('');
  let h='';
- if(tab==='routes'&&!route)h=`<p>เลือกเส้นทาง แล้วดูไฟล์วิ่งในฉากทีละขั้น ทุกขั้นใช้ไฟล์และโค้ดจริงของโปรเจกต์นี้</p>`+Object.entries(R).map(([k,r])=>`<button class="route" data-route="${k}"><b>${r[0]}</b><span class="soft">${r[1]}</span><small class="soft">${r[2].length} ขั้น</small></button>`).join('');
+ if(tab==='routes'&&!route)h=`<p>${DATA.routes_intro}</p>`+Object.entries(R).map(([k,r])=>`<button class="route" data-route="${k}"><b>${r[0]}</b><span class="soft">${r[1]}</span><small class="soft">${r[2].length} ขั้น</small></button>`).join('');
  else if(tab==='routes'){const r=R[route];
   h=`<button data-back style="align-self:start">เส้นทางทั้งหมด</button><h2>${r[0]}</h2><div class="bar"><button data-go="-1" ${step?'':'disabled'}>ก่อนหน้า</button><button data-play>${play?'หยุด':'เล่นต่อเนื่อง'}</button><button class="go" data-go="1">${step<r[2].length-1?'ขั้นถัดไป':'เริ่มใหม่'}</button></div><ol>`+
-  r[2].map((s,i)=>`<li class="${i===step?'now':i<step?'done':''}"><button class="st" data-step="${i}" ${i===step?'aria-current="step"':''}><i>${i+1}</i><span>${s[1]}</span></button>${i===step?`<div class="body"><p class="send"><b>สิ่งที่ส่ง</b><span>${esc(s[2])}</span></p><p>${esc(s[3])}</p>${pre(s[4])}<div class="chips">${[...new Set(s[0])].map(chip).join('')}</div></div>`:''}</li>`).join('')+'</ol>'}
- else if(tab==='parts'&&part){const n=N[part],[a,b]=links(part);
-  h=`<button data-back style="align-self:start">ชิ้นส่วนทั้งหมด</button><h2>${esc(n[5])}</h2><p>${esc(n[7])}</p><dl><div><dt>อยู่ที่</dt><dd><code>${esc(n[6])}</code></dd></div><div><dt>ใช้หรือแก้ตอนไหน</dt><dd>${esc(n[8])}</dd></div>${a.length?`<div><dt>รับมาจาก</dt><dd class="chips">${a.map(chip).join('')}</dd></div>`:''}${b.length?`<div><dt>ส่งต่อให้</dt><dd class="chips">${b.map(chip).join('')}</dd></div>`:''}</dl>`}
- else if(tab==='parts')h=`<p>กดชิ้นส่วนในฉากหรือในรายการ เพื่อดูว่ารับอะไรมาและส่งต่อให้ใคร</p>`+Object.entries(Z).map(([k,z])=>`<div class="grp"><h3>${z[0]}</h3><div class="chips">${Object.keys(N).filter(i=>N[i][0]===k).map(chip).join('')}</div></div>`).join('');
+  r[2].map((s,i)=>`<li class="${i===step?'now':i<step?'done':''}"><button class="st" data-step="${i}" ${i===step?'aria-current="step"':''}><i>${i+1}</i><span>${s[1]}</span></button>${i===step?`<div class="body"><p class="send"><b>สิ่งที่ส่ง</b><span>${esc(s[2])}</span></p><p>${esc(s[3])}</p>${pre(s[4])}${s[5]?`<small class="soft">จากไฟล์ <code>${esc(s[5])}</code></small>`:''}<div class="chips">${[...new Set(s[0])].map(chip).join('')}</div></div>`:''}</li>`).join('')+'</ol>'}
+ else if(tab==='parts'&&part){const n=N[part],[a,b]=links(part),[u,by]=uses(part),ins=P[part].inside||[],row=(t,l)=>l.length?`<div><dt>${t}</dt><dd class="chips">${l.map(chip).join('')}</dd></div>`:'';
+  h=`<button data-back style="align-self:start">${DATA.parts_tab}ทั้งหมด</button><h2>${esc(n[5])}</h2><p>${esc(n[7])}</p><dl><div><dt>อยู่ที่</dt><dd><code>${esc(n[6])}</code></dd></div><div><dt>ใช้หรือแก้ตอนไหน</dt><dd>${esc(n[8])}</dd></div>${ins.length?`<div><dt>${/\.robot$/.test(n[6])?'test ในไฟล์นี้':'keyword ในไฟล์นี้'} ${ins.length} ตัว</dt><dd><ul>${ins.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></dd></div>`:''}${row('import ไฟล์เหล่านี้',u)}${row('ถูก import โดย',by)}${DATA.imports&&(u.length||by.length)?'':row('รับมาจาก',a)+row('ส่งต่อให้',b)}</dl>`}
+ else if(tab==='parts')h=`<p>${DATA.parts_intro}</p>`+(DATA.type?`<h2>ไฟล์มีกี่ชนิด</h2><dl>${DATA.type.map(t=>`<div><dt><code>${esc(t.ext)}</code></dt><dd>${esc(t.role)}</dd></div>`).join('')}</dl><h2>ไฟล์แต่ละตัวทำอะไร</h2>`:'')+DATA.zone.map(z=>`<div class="grp"><h3>${z.label}</h3>${DATA.type?'<div class="rows">'+Object.keys(N).filter(i=>N[i][0]===z.id).map(i=>`<button data-part="${i}"><b>${esc(N[i][5])}</b><span class="soft">${esc(N[i][7])}</span></button>`).join(''):'<div class="chips">'+Object.keys(N).filter(i=>N[i][0]===z.id).map(chip).join('')}</div></div>`).join('');
  else if(tab==='use')h=`<h2>คำสั่งที่ใช้จริง</h2>`+USE.map((u,i)=>`<section class="cmd"><div><h3>${u[0]}</h3><button data-copy="${i}">คัดลอก</button></div><p class="soft">${esc(u[1])}</p>${pre(u[2])}</section>`).join('')+`<h2>อยากแก้เรื่องนี้ เปิดไฟล์ไหน</h2><div>${EDIT.map(e=>`<div class="edit"><span>${e[0]}</span><div class="chips">${chip(e[1])}</div></div>`).join('')}</div>`;
  else h=`<h2>ลองตอบ 5 ข้อ</h2>`+QUIZ.map((q,i)=>`<section class="q"><h3>${q[0]}</h3>${q[1].map((o,j)=>`<button data-q="${i}" data-o="${j}" class="${answers[i]===undefined?'':j===q[2]?'right':j===answers[i]?'wrong':''}">${o}</button>`).join('')}${answers[i]===undefined?'':`<p>${answers[i]===q[2]?'ถูกต้อง':'ยังไม่ถูก'} · ${q[3]}</p>`}</section>`).join('');
  pane.innerHTML=h;if(top)pane.scrollTop=0;
@@ -206,7 +1182,7 @@ function draw(top=true){
  say.hidden=!s;if(s)say.innerHTML=`<b>${step+1}/${R[route][2].length} ${esc(s[1])}</b><br>${[...s[0]].map(n=>esc(N[n][5])).join(' → ')}`;
  if(!s&&part&&tab==='parts'){say.hidden=false;say.innerHTML=`<b>${esc(N[part][5])}</b>`}
 }
-function sync(focus=true){clearTimeout(timer);scene3d&&scene3d.show(route&&tab==='routes'?R[route][2][step][0]:part&&tab==='parts'?[part]:[],focus);
+function sync(focus=true){clearTimeout(timer);scene3d&&scene3d.show(route&&tab==='routes'?R[route][2][step][0]:part&&tab==='parts'?[part]:[],focus,part&&tab==='parts'?[...uses(part)[0].map(i=>[i,part]),...uses(part)[1].map(i=>[part,i])]:null);
  if(play&&route)timer=setTimeout(()=>{if(step<R[route][2].length-1)goStep(step+1);else{play=false;draw(false)}},7500)}
 function goStep(i){const n=R[route][2].length;step=(i+n)%n;draw(false);sync();const e=pane.querySelector('.now');if(e){const y=e.offsetTop-pane.offsetTop-84;pane.scrollTo({top:Math.max(0,y),behavior:calm?'auto':'smooth'})}}
 function setHash(h){try{history.replaceState(null,'','#'+h)}catch(e){location.hash=h}}
@@ -223,7 +1199,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.copy){const t=USE[d.copy][2],ok=m=>{b.textContent=m;setTimeout(()=>b.textContent='คัดลอก',1600)};try{navigator.clipboard.writeText(t).then(()=>ok('คัดลอกแล้ว'),()=>ok('คัดลอกไม่ได้'))}catch(x){ok('คัดลอกไม่ได้')}}});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')openTab(tab);
  if(route&&tab==='routes'){if(e.key==='ArrowRight')play=false,goStep(step+1);if(e.key==='ArrowLeft')play=false,goStep(step-1)}});
-$('views').innerHTML=[['all','ทั้งหมด'],['files','ไฟล์ test'],['app','ShopLab'],['res','ผลการรัน'],['git','GitHub'],['web','เว็บคอร์ส']].map(v=>`<button data-view="${v[0]}">${v[1]}</button>`).join('');
+$('views').innerHTML=[['all','ทั้งหมด'],...DATA.views.map(v=>[v,DATA.zone.find(z=>z.id===v).button])].map(v=>`<button data-view="${v[0]}">${v[1]}</button>`).join('');
 function fromHash(){const h=location.hash.slice(1);if(R[h])openRoute(h);else if(TABS.some(t=>t[0]===h))openTab(h);else{draw();sync(false)}}
 addEventListener('hashchange',fromHash);
 
@@ -273,13 +1249,13 @@ function build(){
  const glow=new T.Group;sc.add(glow);const hot=new T.MeshBasicMaterial({color:'#ff8258'});
  const fly=sheet('#ff8258','',false,.62);fly.visible=false;sc.add(fly);
  const ring=new T.Mesh(new T.TorusGeometry(1.75,.07,8,48),hot),rings=new T.Group;ring.rotation.x=Math.PI/2;sc.add(rings);
- let path=[],curves=[],t0=0,active=new Set,move=null,dirty=true,W=1,Hh=1;
+ let star=null,path=[],curves=[],t0=0,active=new Set,move=null,dirty=true,W=1,Hh=1;
  const dirs={all:[0,.95,1]},fit=(x,z,ext)=>{const asp=W/Hh,half=Math.tan(cam.fov*Math.PI/360),d=ext/(half*Math.min(1.05,asp*.94));return{t:new T.Vector3(x,1,z),p:new T.Vector3(x-.10*d,d*.62+1,z+d*.80)}};
- const home=()=>fit(-1.6,1.2,W/Hh<1.2?21:17.2);
+ const home=()=>fit(DATA.home[0],DATA.home[1],DATA.home[W/Hh<1.2?3:2]);
  function fly2(v){if(calm||document.hidden){cam.position.copy(v.p);ctl.target.copy(v.t);move=null}else move={a:cam.position.clone(),b:v.p,c:ctl.target.clone(),d:v.t,s:performance.now()};dirty=true}
  function view(k){if(k==='all')fly2(home());else{const z=Z[k];fly2(fit(z[2],z[3],Math.max(z[4],z[5])*.62+2))}}
- function show(ids,focus){path=ids;active=new Set(ids);while(glow.children.length){const c=glow.children.pop();c.geometry.dispose()}while(rings.children.length)rings.children.pop();
-  curves=[];const drawn={};ids.forEach((b,i)=>{const a=ids[i-1];if(a){const c=arc(a,b);curves.push(c);const k=[a,b].sort().join();if(!drawn[k]){drawn[k]=1;glow.add(new T.Mesh(new T.TubeGeometry(c,32,.065,8),hot))}}});
+ function show(ids,focus,pairs){path=ids;star=pairs;const star2=pairs&&pairs.length?pairs:null;if(star2)ids=[...new Set([...ids,...star2.flat()])];active=new Set(ids);while(glow.children.length){const c=glow.children.pop();c.geometry.dispose()}while(rings.children.length)rings.children.pop();
+  curves=[];const drawn={};(star2||ids.map((b,i)=>[ids[i-1],b])).forEach(([a,b])=>{if(a){const c=arc(a,b);curves.push(c);const k=[a,b].sort().join();if(!drawn[k]){drawn[k]=1;glow.add(new T.Mesh(new T.TubeGeometry(c,32,.065,8),hot))}}});
   active.forEach(k=>{const r=ring.clone();r.position.set(N[k][1],.04,N[k][2]);rings.add(r)});
   fly.visible=curves.length>0;t0=performance.now();labels.forEach(l=>{if(!l.zone)l.e.className=active.has(l.id)?'on':'';l.w=0});
   if(focus&&ids.length){const xs=ids.map(k=>N[k][1]),zs=ids.map(k=>N[k][2]),x0=Math.min(...xs),x1=Math.max(...xs),z0=Math.min(...zs),z1=Math.max(...zs);fly2(fit((x0+x1)/2,(z0+z1)/2,Math.max((x1-x0)/2,(z1-z0)/2)*1.02+5.4))}dirty=true}
@@ -303,7 +1279,7 @@ function build(){
  gl.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const id=hit(e);if(id)openPart(id)}down=null});
  gl.domElement.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)gl.domElement.style.cursor=hit(e)?'pointer':''});
  size();const v0=home();cam.position.copy(v0.p);ctl.target.copy(v0.t);
- const ro=new ResizeObserver(()=>{size();if(active.size)show(path,true);else view('all')});ro.observe(stage);
+ const ro=new ResizeObserver(()=>{size();if(active.size)show(path,true,star);else view('all')});ro.observe(stage);
  document.fonts&&document.fonts.ready.then(()=>{labels.forEach(l=>l.w=0);dirty=true});
  requestAnimationFrame(frame);$('wait').hidden=true;return{show,view,screen:id=>{const l=labels.find(l=>l.id===id&&!l.zone);v.set(N[id][1],1,N[id][2]).project(cam);return[(v.x+1)/2*W,(1-v.y)/2*Hh]}}}
 try{if(!window.THREE||!THREE.OrbitControls)throw Error('three');scene3d=build()}catch(e){console.warn(e);$('wait').textContent='เครื่องนี้แสดงฉาก 3 มิติไม่ได้ แต่ยังอ่านทุกขั้นตอนในแผงได้ครบ'}

@@ -101,6 +101,7 @@ k6 run tests/performance/k6-smoke-load.js
 │   │   └── src/                          page objects, API client, fixtures, data, config
 │   ├── robot/
 │   │   ├── 📦 tests/{ui,api,db,loanlab,legacy}                     reference suite
+│   │   ├── 📦 examples/                  ตัวอย่างรันแยก: ส่งและรับไฟล์ (send_files.robot)
 │   │   ├── ✍️ exercises/                 ไฟล์เริ่มต้นของ Robot Workbook
 │   │   ├── 🔑 solutions/                 เฉลยที่รันได้ (Lab 12.2 + workbook/)
 │   │   └── resources/ · libraries/ · data/   keyword กลาง, library, ข้อมูล

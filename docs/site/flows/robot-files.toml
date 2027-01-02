@@ -1,0 +1,859 @@
+# Data of docs/site/robot-files.html. Edit this file, then run: python "4. script folder/build_flow_pages.py"
+title = "ไฟล์ Robot Framework 3 มิติ"
+heading = "ไฟล์ของ Robot Framework"
+search = "Interactive 3D map, in Thai, of every file in a Robot Framework project: test suites, resource files, page objects, Python libraries, CSV data, installed libraries and result files. It says what each file does, which file uses which, and plays six routes step by step, including how a test uploads a CSV through the web page or the API and how output.xml becomes a report. Dark plum scene with coloured platforms and a side panel listing the files."
+home = [0.7, 2.2, 18.3, 22]
+start = "parts"
+imports = true
+views = ["tests", "res", "py", "inst", "app", "out"]
+parts_tab = "ไฟล์"
+routes_intro = "เลือกเรื่องที่อยากรู้ แล้วดูว่าไฟล์ไหนส่งอะไรให้ไฟล์ไหนทีละขั้น โค้ดทุกขั้นมาจากไฟล์จริง"
+parts_intro = "กดไฟล์ในฉากหรือในรายการ เพื่อดูว่าอยู่ที่ไหน ใครเรียกใช้ และควรแก้เมื่อไร"
+
+[[type]]
+ext = ".robot"
+role = "ไฟล์ test มีส่วน Test Cases คำสั่ง robot รันไฟล์ชนิดนี้"
+[[type]]
+ext = ".resource"
+role = "keyword และ locator ที่หลายไฟล์ใช้ร่วมกัน ใส่ test case ไม่ได้"
+[[type]]
+ext = ".py"
+role = "ค่าตั้ง (variables.py) หรือ keyword ที่เขียนด้วย Python (libraries/)"
+[[type]]
+ext = ".csv"
+role = "ข้อมูลเป็นแถว ใช้สร้าง test หลายตัว หรือเป็นไฟล์ที่ส่งเข้าแอป"
+[[type]]
+ext = ".xml และ .html"
+role = "ผลการรันที่ Robot สร้างให้ ไม่ต้องเขียนเองและไม่เข้า Git"
+
+# ---------------------------------------------------------------- zones
+[[zone]]
+id = "tests"
+label = "tests/ ไฟล์ test"
+button = "ไฟล์ test"
+color = "#f09a7c"
+box = [-11, 4, 19.6, 12.4]
+[[zone]]
+id = "res"
+label = "resources/ ของที่ใช้ร่วมกัน"
+button = "resource"
+color = "#e2b95f"
+box = [7.2, 4, 14, 12.4]
+[[zone]]
+id = "py"
+label = "libraries/ และ data/"
+button = "Python และข้อมูล"
+color = "#9fca8b"
+box = [18.3, 4, 6.4, 12.4]
+[[zone]]
+id = "run"
+label = "ตัวรัน"
+color = "#cdb3aa"
+box = [-16.6, -9.4, 8.4, 9]
+[[zone]]
+id = "inst"
+label = "library ที่ติดตั้งจาก pip"
+button = "library"
+color = "#8fb4ee"
+box = [-3.9, -9.4, 14.6, 9]
+[[zone]]
+id = "app"
+label = "ShopLab (localhost:3000)"
+button = "ShopLab"
+color = "#84dab5"
+box = [12.8, -9.4, 17.4, 9]
+[[zone]]
+id = "out"
+label = "results/ ผลการรัน และ reporting/"
+button = "ผลการรัน"
+color = "#e8a7c0"
+box = [0.3, 15, 42.4, 6.6]
+
+# ---------------------------------------------------------------- tests/
+[[part]]
+id = "init"
+zone = "tests"
+at = [-18.9, -0.2]
+shape = "file"
+face = ".robot"
+name = "__init__.robot"
+path = "tests/robot/tests/__init__.robot"
+role = "ทำงานก่อน test ทั้งโฟลเดอร์ ล้างข้อมูล ShopLab และตั้ง Bug Mode หนึ่งครั้ง"
+when = "เมื่อต้องเตรียมอะไรครั้งเดียวก่อนรันทั้งชุด ไฟล์อื่นมองไม่เห็น keyword ในไฟล์นี้"
+[[part]]
+id = "db"
+zone = "tests"
+at = [-15.7, -0.2]
+shape = "file"
+face = ".robot"
+name = "database_checks.robot"
+path = "tests/robot/tests/db/database_checks.robot"
+role = "สั่งซื้อผ่าน API แล้วใช้ SQL ตรวจว่าบันทึกลงฐานข้อมูลถูกต้อง"
+when = "เมื่อต้องพิสูจน์ข้อมูลที่หน้าเว็บและ API ไม่แสดง"
+[[part]]
+id = "loan"
+zone = "tests"
+at = [-12.5, -0.2]
+shape = "file"
+face = ".robot"
+name = "loanlab_acceptance.robot"
+path = "tests/robot/tests/loanlab/loanlab_acceptance.robot"
+role = "ทดสอบ LoanLab: ชำระเงินกู้ ย้อนรายการ และปิดสิ้นวัน"
+when = "เมื่อกฎของ LoanLab เปลี่ยน"
+[[part]]
+id = "legacy"
+zone = "tests"
+at = [-9.3, -0.2]
+shape = "file"
+face = ".robot"
+name = "selenium_login.robot"
+path = "tests/robot/tests/legacy/selenium_login.robot"
+role = "test login แบบ SeleniumLibrary ไว้เทียบกับ Browser library"
+when = "เมื่อทีมคุณยังใช้ Selenium ปกติรันแบบ --exclude legacy"
+[[part]]
+id = "send"
+zone = "tests"
+at = [-4.6, -0.2]
+shape = "file"
+face = ".robot"
+name = "send_files.robot"
+path = "tests/robot/examples/send_files.robot"
+role = "ตัวอย่างการส่งไฟล์ 3 แบบ: ผ่านหน้าเว็บ ผ่าน API และรับไฟล์กลับ"
+when = "คัดลอกไปเป็นต้นแบบเมื่อต้องทดสอบการอัปโหลด ไฟล์อยู่ใน examples/ ต้องรันแยก"
+[[part]]
+id = "aprod"
+zone = "tests"
+at = [-18.9, 3.9]
+shape = "file"
+face = ".robot"
+name = "products_api.robot"
+path = "tests/robot/tests/api/products_api.robot"
+role = "ทดสอบ API สินค้า: แบ่งหน้า เรียงราคา และค่าที่ไม่ถูกต้อง"
+when = "เมื่อ API สินค้าเปลี่ยน"
+[[part]]
+id = "aord"
+zone = "tests"
+at = [-15.7, 3.9]
+shape = "file"
+face = ".robot"
+name = "orders_api.robot"
+path = "tests/robot/tests/api/orders_api.robot"
+role = "ทดสอบ API คำสั่งซื้อ: สต็อก การยกเลิก และสิทธิ์ของผู้ใช้"
+when = "เมื่อกฎการสั่งซื้อหรือสิทธิ์เปลี่ยน"
+[[part]]
+id = "aquote"
+zone = "tests"
+at = [-12.5, 3.9]
+shape = "file"
+face = ".robot"
+name = "quote_api.robot"
+path = "tests/robot/tests/api/quote_api.robot"
+role = "ตารางกฎราคา 11 แถว ทดสอบผ่าน API จึงเร็วกว่าผ่านหน้าเว็บ"
+when = "เมื่อกฎส่วนลด ค่าส่ง หรือ VAT เปลี่ยน"
+[[part]]
+id = "acon"
+zone = "tests"
+at = [-9.3, 3.9]
+shape = "file"
+face = ".robot"
+name = "contract_api.robot"
+path = "tests/robot/tests/api/contract_api.robot"
+role = "ตรวจว่ารูปร่างของคำตอบจาก API ตรงกับ OpenAPI"
+when = "เมื่อเพิ่ม endpoint ที่ต้องตรวจรูปร่าง"
+[[part]]
+id = "astd"
+zone = "tests"
+at = [-6.1, 3.9]
+shape = "file"
+face = ".robot"
+name = "standard_libraries_api.robot"
+path = "tests/robot/tests/api/standard_libraries_api.robot"
+role = "ตัวอย่างใช้ library ที่มากับ Robot เช่น String, DateTime และ OperatingSystem"
+when = "เปิดดูเมื่ออยากรู้ว่า library พื้นฐานทำอะไรได้"
+[[part]]
+id = "u1"
+zone = "tests"
+at = [-18.9, 8]
+shape = "file"
+face = ".robot"
+name = "01_login.robot"
+path = "tests/robot/tests/ui/01_login.robot"
+role = "ทดสอบหน้า login: เข้าได้ ถูกล็อก และรหัสผ่านผิด"
+when = "เริ่มอ่านที่ไฟล์นี้ สั้นและเข้าใจง่ายที่สุด"
+[[part]]
+id = "u2"
+zone = "tests"
+at = [-15.7, 8]
+shape = "file"
+face = ".robot"
+name = "02_catalog.robot"
+path = "tests/robot/tests/ui/02_catalog.robot"
+role = "ทดสอบหน้าสินค้า: ค้นหา กรอง เรียงราคา และใส่ตะกร้า"
+when = "เมื่อหน้าสินค้ามีกรณีใหม่"
+[[part]]
+id = "u3"
+zone = "tests"
+at = [-12.5, 8]
+shape = "file"
+face = ".robot"
+name = "03_cart_pricing.robot"
+path = "tests/robot/tests/ui/03_cart_pricing.robot"
+role = "ตารางกฎราคา 9 แถว ตรวจว่าหน้าตะกร้าแสดงยอดถูก"
+when = "เพิ่มแถวในตารางเมื่อมีกฎใหม่ที่ต้องเห็นบนหน้าเว็บ"
+[[part]]
+id = "u4"
+zone = "tests"
+at = [-9.3, 8]
+shape = "file"
+face = ".robot"
+name = "04_checkout_bdd.robot"
+path = "tests/robot/tests/ui/04_checkout_bdd.robot"
+role = "ทดสอบการจ่ายเงิน เขียนแบบ Given / When / Then"
+when = "เมื่ออยากให้คนที่ไม่เขียนโค้ดอ่าน test ได้"
+[[part]]
+id = "u5"
+zone = "tests"
+at = [-6.1, 8]
+shape = "file"
+face = ".robot"
+name = "05_elements_lab.robot"
+path = "tests/robot/tests/ui/05_elements_lab.robot"
+role = "ตัวอย่างหน้าจอที่ทดสอบยาก: iframe, dialog, อัปโหลด และดาวน์โหลด"
+when = "เปิดดูวิธีเขียนเมื่อเจอหน้าจอแบบนั้น"
+[[part]]
+id = "u6"
+zone = "tests"
+at = [-2.9, 8]
+shape = "file"
+face = ".robot"
+name = "06_session.robot"
+path = "tests/robot/tests/ui/06_session.robot"
+role = "ทดสอบการคงสถานะ login รวมถึงการบันทึก session เป็นไฟล์"
+when = "เมื่อต้องเปิดหน้าเว็บแบบ login แล้ว หรือใช้หลายผู้ใช้พร้อมกัน"
+
+# ---------------------------------------------------------------- resources/
+[[part]]
+id = "common"
+zone = "res"
+at = [2, -0.2]
+shape = "file"
+face = ".resource"
+name = "common.resource"
+path = "tests/robot/resources/common.resource"
+role = "จุดเริ่มของ test หน้าเว็บ รวม import และ keyword เปิด browser กับเปิดหน้า"
+when = "เมื่อขั้นตอนนั้นใช้กับทุกหน้าจอ"
+[[part]]
+id = "bres"
+zone = "res"
+at = [5.5, -0.2]
+shape = "file"
+face = ".resource"
+name = "browser.resource"
+path = "tests/robot/resources/browser.resource"
+role = "ที่เดียวที่ import Browser library พร้อมค่า timeout และการถ่ายภาพเมื่อไม่ผ่าน"
+when = "เมื่อเปลี่ยน timeout กลาง"
+[[part]]
+id = "vars"
+zone = "res"
+at = [9, -0.2]
+shape = "file"
+face = ".py"
+name = "variables.py"
+path = "tests/robot/resources/variables.py"
+role = "ค่าที่เปลี่ยนตามเครื่อง: URL, headless, บัญชีฝึก, บัตรทดสอบ และที่อยู่ของฐานข้อมูล"
+when = "เมื่อเพิ่มค่าตั้งใหม่ ถ้าแค่เปลี่ยนค่าชั่วคราวให้ใช้ --variable"
+[[part]]
+id = "sapi"
+zone = "res"
+at = [2, 3.9]
+shape = "file"
+face = ".resource"
+name = "shoplab_api.resource"
+path = "tests/robot/resources/api/shoplab_api.resource"
+role = "keyword เรียก API ของ ShopLab: ล้างข้อมูล สร้างผู้ใช้ login ใส่ตะกร้า และสั่งซื้อ"
+when = "เมื่อ API เปลี่ยน หรืออยากเตรียมข้อมูลแบบใหม่"
+[[part]]
+id = "lapi"
+zone = "res"
+at = [5.5, 3.9]
+shape = "file"
+face = ".resource"
+name = "loanlab_api.resource"
+path = "tests/robot/resources/api/loanlab_api.resource"
+role = "keyword เรียก API ของ LoanLab: สร้างเงินกู้ จ่าย ย้อนรายการ และปิดสิ้นวัน"
+when = "เมื่อ API ของ LoanLab เปลี่ยน"
+[[part]]
+id = "cres"
+zone = "res"
+at = [9, 3.9]
+shape = "file"
+face = ".resource"
+name = "contract.resource"
+path = "tests/robot/resources/api/contract.resource"
+role = "โหลด OpenAPI จากแอป แล้วส่งให้ ContractLibrary ใช้ตรวจ"
+when = "แทบไม่ต้องแก้ แค่ import ไปใช้"
+[[part]]
+id = "plog"
+zone = "res"
+at = [2, 8]
+shape = "file"
+face = ".resource"
+name = "login_page.resource"
+path = "tests/robot/resources/pages/login_page.resource"
+role = "locator และการกระทำของหน้า login"
+when = "เมื่อปุ่มหรือช่องกรอกของหน้า login เปลี่ยน"
+[[part]]
+id = "pcat"
+zone = "res"
+at = [5.5, 8]
+shape = "file"
+face = ".resource"
+name = "catalog_page.resource"
+path = "tests/robot/resources/pages/catalog_page.resource"
+role = "locator และการกระทำของหน้าสินค้า"
+when = "เมื่อหน้าสินค้าเปลี่ยน"
+[[part]]
+id = "pcart"
+zone = "res"
+at = [9, 8]
+shape = "file"
+face = ".resource"
+name = "cart_checkout_page.resource"
+path = "tests/robot/resources/pages/cart_checkout_page.resource"
+role = "locator และการกระทำของหน้าตะกร้าและหน้าจ่ายเงิน"
+when = "เมื่อหน้าตะกร้าหรือหน้าจ่ายเงินเปลี่ยน"
+[[part]]
+id = "ploan"
+zone = "res"
+at = [12.5, 8]
+shape = "file"
+face = ".resource"
+name = "loanlab_page.resource"
+path = "tests/robot/resources/pages/loanlab_page.resource"
+role = "locator และการกระทำของหน้า LoanLab"
+when = "เมื่อหน้า LoanLab เปลี่ยน"
+
+# ---------------------------------------------------------------- libraries/, data/
+[[part]]
+id = "slib"
+zone = "py"
+at = [18.3, -0.5]
+shape = "file"
+face = ".py"
+name = "ShopLabLibrary.py"
+path = "tests/robot/libraries/ShopLabLibrary.py"
+role = "keyword ภาษา Python: แปลงยอดเงิน คำนวณราคาที่ควรได้ และสุ่มข้อมูล"
+when = "เมื่อต้องคำนวณหรือแปลงข้อมูลที่เขียนใน .robot แล้วอ่านยาก"
+[[part]]
+id = "clib"
+zone = "py"
+at = [18.3, 2.5]
+shape = "file"
+face = ".py"
+name = "ContractLibrary.py"
+path = "tests/robot/libraries/ContractLibrary.py"
+role = "เทียบคำตอบของ API กับ JSON Schema แล้วรายงานจุดที่ผิดทุกจุด"
+when = "เมื่อเปลี่ยนวิธีตรวจรูปร่างข้อมูล"
+[[part]]
+id = "pcsv"
+zone = "py"
+at = [18.3, 5.5]
+shape = "file"
+face = ".csv"
+name = "pricing.csv"
+path = "tests/robot/data/pricing.csv"
+role = "ตารางกฎราคาในรูป CSV ใช้ใน Lab 12.2 ที่ให้ DataDriver สร้าง test จากแต่ละแถว"
+when = "ชุด test หลักไม่ได้อ่านไฟล์นี้ ตารางของชุดหลักอยู่ใน .robot"
+[[part]]
+id = "icsv"
+zone = "py"
+at = [18.3, 8.5]
+shape = "file"
+face = ".csv"
+name = "import_products.csv"
+path = "tests/robot/data/import_products.csv"
+role = "ไฟล์สินค้าที่ send_files.robot ส่งเข้าแอป มีแถวถูก 2 แถวและแถวผิด 1 แถว"
+when = "เมื่ออยากลองส่งข้อมูลแบบอื่น"
+
+# ---------------------------------------------------------------- runner and installed libraries
+[[part]]
+id = "req"
+zone = "run"
+at = [-19, -9.4]
+shape = "file"
+face = ".txt"
+name = "requirements.txt"
+path = "requirements.txt"
+role = "รายชื่อ library ที่ต้องติดตั้ง ใช้กับ pip install -r"
+when = "เมื่อโปรเจกต์ต้องใช้ library เพิ่ม"
+[[part]]
+id = "robot"
+zone = "run"
+at = [-15, -9.4]
+shape = "gear"
+name = "คำสั่ง robot"
+path = "โปรแกรม Robot Framework ใน .venv"
+role = "อ่านไฟล์ .robot เรียก keyword ทีละตัว และเขียนผล"
+when = "เรียกจากโฟลเดอร์ tests/robot"
+[[part]]
+id = "browser"
+zone = "inst"
+at = [-9, -9.4]
+shape = "window"
+name = "Browser"
+path = "pip: robotframework-browser"
+role = "เปิดและควบคุม browser รวมถึงเลือกไฟล์อัปโหลด ข้างในใช้ Playwright"
+when = "import ผ่าน browser.resource ที่เดียว"
+[[part]]
+id = "requests"
+zone = "inst"
+at = [-5.4, -9.4]
+shape = "plug"
+name = "RequestsLibrary"
+path = "pip: robotframework-requests"
+role = "ส่ง request ไปที่ API โดยไม่เปิด browser รวมถึงส่งไฟล์"
+when = "import ผ่าน shoplab_api.resource"
+[[part]]
+id = "dblib"
+zone = "inst"
+at = [-2, -9.4]
+shape = "box"
+face = "SQL"
+name = "DatabaseLibrary"
+path = "pip: robotframework-databaselibrary"
+role = "ต่อฐานข้อมูลและรัน SQL"
+when = "ใช้ใน database_checks.robot"
+[[part]]
+id = "selenium"
+zone = "inst"
+at = [1.5, -9.4]
+shape = "window"
+name = "SeleniumLibrary"
+path = "pip: robotframework-seleniumlibrary"
+role = "ควบคุม browser แบบเดิมที่หลายบริษัทยังใช้"
+when = "ใช้ใน selenium_login.robot"
+
+# ---------------------------------------------------------------- application
+[[part]]
+id = "web"
+zone = "app"
+at = [7, -9.4]
+shape = "window"
+name = "หน้าเว็บ"
+path = "practice-app/public"
+role = "หน้าจอที่ Browser library เปิดและคลิก"
+when = "ดูชื่อ data-testid ที่นี่เมื่อเขียน locator"
+[[part]]
+id = "api"
+zone = "app"
+at = [12.6, -9.4]
+shape = "rack"
+name = "API"
+path = "practice-app/src/routes"
+role = "รับ request จากหน้าเว็บและจาก RequestsLibrary"
+when = "ต้องเปิดแอปด้วย npm start ก่อนรัน Robot"
+[[part]]
+id = "sql"
+zone = "app"
+at = [18, -9.4]
+shape = "db"
+name = "shoplab.db"
+path = "practice-app/data/shoplab.db"
+made = true
+role = "ฐานข้อมูล SQLite ของแอป"
+when = "database_checks.robot อ่านไฟล์นี้โดยตรง"
+
+# ---------------------------------------------------------------- results
+[[part]]
+id = "oxml"
+zone = "out"
+at = [-17.5, 15]
+shape = "file"
+face = ".xml"
+name = "output.xml"
+path = "tests/robot/results/output.xml"
+made = true
+role = "ผลดิบของทุก test และทุก keyword ไฟล์ผลอื่นสร้างจากไฟล์นี้"
+when = "เก็บไว้เสมอ ใช้รวมผลหรือสร้างรายงานใหม่"
+[[part]]
+id = "log"
+zone = "out"
+at = [-12.3, 15]
+shape = "report"
+name = "log.html"
+path = "tests/robot/results/log.html"
+made = true
+role = "รายละเอียดทุกขั้น พร้อมค่าที่ส่งและภาพหน้าจอเมื่อไม่ผ่าน"
+when = "เปิดไฟล์นี้ก่อนเมื่อ test แดง"
+[[part]]
+id = "report"
+zone = "out"
+at = [-7.1, 15]
+shape = "report"
+name = "report.html"
+path = "tests/robot/results/report.html"
+made = true
+role = "ภาพรวมว่าผ่านกี่ตัว แยกตาม suite และ tag"
+when = "ส่งให้คนที่อยากรู้แค่ผลสรุป"
+[[part]]
+id = "bdir"
+zone = "out"
+at = [-1.9, 15]
+shape = "folder"
+name = "results/browser"
+path = "tests/robot/results/browser/"
+made = true
+role = "ไฟล์ที่ Browser library สร้าง เช่น trace ของ test ที่ไม่ผ่าน และไฟล์ session"
+when = "เปิด trace เมื่อ log.html ยังบอกสาเหตุไม่พอ"
+[[part]]
+id = "slow"
+zone = "out"
+at = [4.5, 15]
+shape = "file"
+face = ".py"
+name = "FlagSlowTests.py"
+path = "tests/robot/reporting/FlagSlowTests.py"
+role = "ติดป้าย slow ให้ test ที่ช้าเกินกำหนดในรายงาน โดยไม่เปลี่ยนผล"
+when = "เมื่ออยากรู้ว่า test ไหนทำให้ชุดช้า"
+[[part]]
+id = "export"
+zone = "out"
+at = [10.3, 15]
+shape = "file"
+face = ".py"
+name = "export_results.py"
+path = "tests/robot/reporting/export_results.py"
+role = "อ่าน output.xml แล้วสรุปผลต่อ requirement เป็น JSON"
+when = "เมื่อต้องส่งผลเข้าเครื่องมือจัดการ test"
+[[part]]
+id = "json"
+zone = "out"
+at = [16.1, 15]
+shape = "file"
+face = ".json"
+name = "requirements.json"
+path = "tests/robot/results/requirements.json"
+made = true
+role = "ผลต่อ requirement ว่า PASS, FAIL หรือ NOT RUN"
+when = "สร้างจาก export_results.py"
+
+# ---------------------------------------------------------------- routes
+[[route]]
+id = "upload-web"
+name = "ส่งไฟล์ผ่านหน้าเว็บ"
+about = "ให้ Robot เลือกไฟล์และกด Upload เหมือนคนใช้"
+[[route.step]]
+path = ["icsv", "send"]
+title = "เตรียมไฟล์ที่จะส่ง"
+send = "ที่อยู่ของ import_products.csv"
+text = "เก็บไฟล์ไว้ในโฟลเดอร์ data/ แล้วเก็บที่อยู่ในตัวแปร ${CURDIR} คือโฟลเดอร์ของไฟล์ .robot ที่เขียนบรรทัดนี้ จึงหาไฟล์เจอไม่ว่าจะรันจากโฟลเดอร์ไหน"
+source = "tests/robot/examples/send_files.robot"
+code = '''${CSV_FILE}         ${CURDIR}/../data/import_products.csv'''
+[[route.step]]
+path = ["send", "common", "sapi", "requests", "api"]
+title = "login เป็น admin"
+send = "ชื่อและรหัสผ่านของ ADMIN"
+text = "หน้า import เปิดได้เฉพาะ admin common.resource จึงขอ token ผ่าน API แล้วใส่เป็น cookie ให้ browser ไม่ต้องกรอกหน้า login"
+source = "tests/robot/examples/send_files.robot"
+code = '''Open Page As User    ${ADMIN}    /admin
+Click    id=tab-products'''
+[[route.step]]
+path = ["send", "browser", "web"]
+title = "เลือกไฟล์ในช่องอัปโหลด"
+send = "ที่อยู่ของไฟล์ในเครื่อง"
+text = "ชี้ไปที่ช่อง input type=file แล้วบอกที่อยู่ของไฟล์ ไม่ต้องเปิดหน้าต่างเลือกไฟล์ของระบบ ถึงขั้นนี้ไฟล์ยังไม่ถูกส่งไปที่ server"
+source = "tests/robot/examples/send_files.robot"
+code = '''Upload File By Selector    id=import-file    ${CSV_FILE}'''
+[[route.step]]
+path = ["browser", "web", "api", "sql"]
+title = "กดปุ่ม ไฟล์จึงถูกส่ง"
+send = "เนื้อไฟล์ CSV"
+text = "หน้าเว็บส่งไฟล์ไปที่ API แอปตรวจทีละแถว แล้วบันทึกแถวที่ถูกลงฐานข้อมูล"
+source = "tests/robot/examples/send_files.robot"
+code = '''Click    data-testid=import-button'''
+[[route.step]]
+path = ["api", "web", "browser", "send"]
+title = "ตรวจข้อความที่หน้าเว็บตอบ"
+send = "จำนวนที่เข้า และบรรทัดที่ผิด"
+text = "ไฟล์นี้มีแถวผิดหนึ่งแถวโดยตั้งใจ test จึงพิสูจน์ได้ทั้งแถวที่เข้าและแถวที่ถูกปฏิเสธ Get Text รอให้ข้อความตรงเอง ไม่ต้องใส่ Sleep"
+source = "tests/robot/examples/send_files.robot"
+code = '''Get Text    data-testid=import-result    ==    Created 2, updated 0, errors 1: line 4 Invalid SKU'''
+
+[[route]]
+id = "upload-api"
+name = "ส่งและรับไฟล์ผ่าน API"
+about = "เร็วกว่า เพราะไม่เปิด browser"
+[[route.step]]
+path = ["send", "sapi", "requests", "api"]
+title = "login แล้วเก็บ token"
+send = "ชื่อและรหัสผ่านของ ADMIN"
+text = "alias=admin คือชื่อของ session คำสั่งต่อไปที่ใช้ชื่อนี้จะแนบ token ไปให้เอง"
+source = "tests/robot/examples/send_files.robot"
+code = '''Login Via API    ${ADMIN}    alias=admin'''
+[[route.step]]
+path = ["icsv", "send"]
+title = "เปิดไฟล์จากเครื่อง"
+send = "ไฟล์ที่เปิดไว้พร้อมส่ง"
+text = "ชื่อ file ใน dictionary คือชื่อช่องที่ API รอรับ ถ้าตั้งชื่ออื่น ShopLab จะตอบว่า Unexpected file field"
+source = "tests/robot/examples/send_files.robot"
+code = '''${file}=    Get File For Streaming Upload    ${CSV_FILE}
+${files}=    Create Dictionary    file=${file}'''
+[[route.step]]
+path = ["send", "requests", "api", "sql"]
+title = "ส่งไฟล์ด้วย POST"
+send = "multipart/form-data"
+text = "ใส่ไฟล์ใน files= ไม่ใช่ json= หรือ data= RequestsLibrary จะตั้ง Content-Type ให้เอง ไม่ต้องใส่ header"
+source = "tests/robot/examples/send_files.robot"
+code = '''${resp}=    POST On Session    admin    /api/admin/products/import    files=${files}    expected_status=200'''
+[[route.step]]
+path = ["api", "requests", "send"]
+title = "ตรวจคำตอบ"
+send = "JSON ที่มี created, updated, errors"
+text = "อ่านค่าจาก JSON ได้ตรงๆ จึงตรวจละเอียดกว่าข้อความบนหน้าเว็บ ที่นี่ตรวจว่าแถวที่ผิดคือบรรทัดที่ 4"
+source = "tests/robot/examples/send_files.robot"
+code = '''Should Be Equal As Integers    ${resp.json()}[errors][0][line]    4'''
+[[route.step]]
+path = ["sql", "api", "requests", "send"]
+title = "รับไฟล์กลับมาเก็บ"
+send = "products.csv"
+text = "ใช้ resp.content ซึ่งเป็นข้อมูลดิบ แล้วบันทึกลงโฟลเดอร์ผลการรัน ไฟล์นี้มี BOM อยู่ต้นไฟล์ จึงต้องอ่านด้วย UTF-8-SIG"
+source = "tests/robot/examples/send_files.robot"
+code = '''Create Binary File    ${OUTPUT_DIR}/products.csv    ${resp.content}
+${text}=    Get File    ${OUTPUT_DIR}/products.csv    encoding=UTF-8-SIG'''
+
+[[route]]
+id = "load"
+name = "Robot อ่านไฟล์ไหนก่อน"
+about = "ตั้งแต่พิมพ์คำสั่งจนพร้อมรัน test แรก"
+[[route.step]]
+path = ["req", "robot"]
+title = "ติดตั้ง library ครั้งแรก"
+send = "รายชื่อ package"
+text = "ทำครั้งเดียวต่อเครื่อง ถ้าข้ามขั้นนี้จะเจอข้อความ Importing library failed และ No keyword with name"
+source = "requirements.txt"
+code = '''robotframework>=7.3
+robotframework-browser>=19.0
+robotframework-requests>=0.9.7'''
+[[route.step]]
+path = ["init", "robot"]
+title = "เตรียมทั้งโฟลเดอร์"
+send = "Suite Setup"
+text = "เมื่อรันทั้งโฟลเดอร์ tests ไฟล์ __init__.robot ทำงานก่อนเสมอ ที่นี่ใช้ล้างข้อมูลหนึ่งครั้ง ถ้ารันไฟล์เดียวตรงๆ ไฟล์นี้จะไม่ถูกใช้"
+source = "tests/robot/tests/__init__.robot"
+code = '''Suite Setup         Prepare Test Environment'''
+[[route.step]]
+path = ["common", "u1", "robot"]
+title = "เปิดไฟล์ test และดู Settings"
+send = "รายชื่อไฟล์ที่ต้อง import"
+text = "Resource บอกว่าต้องใช้ไฟล์ไหน ที่อยู่นับจากไฟล์ที่เขียนบรรทัดนี้ จาก tests/ui/ จึงต้องถอยสองชั้น"
+source = "tests/robot/tests/ui/01_login.robot"
+code = '''Resource            ../../resources/common.resource
+Resource            ../../resources/pages/login_page.resource'''
+[[route.step]]
+path = ["vars", "sapi", "common"]
+title = "common.resource ดึงไฟล์ต่ออีกชั้น"
+send = "keyword, library และตัวแปร"
+text = "import หนึ่งบรรทัดในไฟล์ test ได้ของทั้งสี่อย่างนี้มาด้วย Resource ใช้กับ .resource ส่วน Library ใช้กับ Python และ Variables ใช้กับไฟล์ค่าตั้ง"
+source = "tests/robot/resources/common.resource"
+code = '''Resource            browser.resource
+Library             ../libraries/ShopLabLibrary.py
+Resource            api/shoplab_api.resource
+Variables           variables.py'''
+[[route.step]]
+path = ["browser", "bres", "common"]
+title = "เชื่อมกับ Browser library"
+send = "keyword อย่าง Click และ Get Text"
+text = "เก็บบรรทัดนี้ไว้ไฟล์เดียว ถ้าหลายไฟล์ import เองด้วยค่าต่างกัน จะเดายากว่าใช้ค่าของใคร"
+source = "tests/robot/resources/browser.resource"
+code = '''Library             Browser    timeout=10s    auto_closing_level=SUITE    run_on_failure=Take Screenshot \ EMBED'''
+
+[[route]]
+id = "login"
+name = "test หนึ่งตัวใช้ไฟล์ไหนบ้าง"
+about = "ตาม test login จากบรรทัดแรกถึงผล"
+[[route.step]]
+path = ["u1", "sapi", "requests", "api", "sql"]
+title = "สร้างผู้ใช้ใหม่"
+send = "POST /api/test/users"
+text = "ทุก test ได้ผู้ใช้ของตัวเอง จึงรันพร้อมกันได้โดยไม่ชนกัน"
+source = "tests/robot/tests/ui/01_login.robot"
+code = '''${user}=    Create Test User'''
+[[route.step]]
+path = ["u1", "plog"]
+title = "test เรียก keyword ของหน้า login"
+send = "ชื่อผู้ใช้และรหัสผ่าน"
+text = "ไฟล์ test บอกแค่ว่าทำอะไร ไม่มี locator อยู่ในนี้เลย"
+source = "tests/robot/tests/ui/01_login.robot"
+code = '''Submit Credentials    ${user}[username]    ${user}[password]'''
+[[route.step]]
+path = ["plog", "browser", "web"]
+title = "ไฟล์ของหน้ารู้ว่าต้องกดตรงไหน"
+send = "locator และค่าที่จะกรอก"
+text = "ถ้าหน้าเว็บเปลี่ยน id ของช่อง คุณแก้ตัวแปรในไฟล์นี้ที่เดียว Fill Secret ทำให้รหัสผ่านไม่ไปโผล่ใน log.html"
+source = "tests/robot/resources/pages/login_page.resource"
+code = '''Fill Text    ${LOGIN_USERNAME}    ${username}
+Fill Secret    ${LOGIN_PASSWORD}    $password
+Click    ${LOGIN_BUTTON}'''
+[[route.step]]
+path = ["web", "browser", "plog", "u1"]
+title = "ตรวจชื่อบนหน้าเว็บ"
+send = "ข้อความที่เห็นบนหน้าจอ"
+text = "keyword ที่ตรวจผลตั้งชื่อว่า ...Should Be อ่านแล้วรู้ทันทีว่าบรรทัดนี้คือการตรวจ"
+source = "tests/robot/resources/pages/login_page.resource"
+code = '''Get Text    ${NAV_USERNAME}    contains    ${username}'''
+
+[[route]]
+id = "pricing"
+name = "ข้อมูลเป็นตารางและคำตอบจาก Python"
+about = "หนึ่งแถวคือหนึ่ง test และมีตัวคำนวณไว้เทียบ"
+[[route.step]]
+path = ["u3", "robot"]
+title = "แต่ละแถวกลายเป็น test"
+send = "ค่าในตาราง"
+text = "Test Template บอกว่าให้ส่งค่าทุกแถวเข้า keyword เดียวกัน เพิ่มกรณีใหม่ได้โดยเพิ่มแถว"
+source = "tests/robot/tests/ui/03_cart_pricing.robot"
+code = '''Test Template       Cart Total Should Follow Pricing Rules
+R1 Below Free Shipping Threshold            BOOK-002    1      ${NONE}      standard    0           False       ${NONE}'''
+[[route.step]]
+path = ["u3", "sapi", "requests", "api"]
+title = "ใส่ตะกร้าผ่าน API"
+send = "SKU และจำนวน"
+text = "สิ่งที่ไม่ได้ทดสอบในไฟล์นี้ทำผ่าน API ให้เสร็จเร็ว แล้วค่อยเปิดหน้าเว็บ"
+source = "tests/robot/tests/ui/03_cart_pricing.robot"
+code = '''${resp}=    Add To Cart Via API    ${sku}    ${qty}'''
+[[route.step]]
+path = ["web", "browser", "pcart", "slib"]
+title = "อ่านยอดจากหน้าเว็บเป็นตัวเลข"
+send = "ข้อความอย่าง ฿1,016.50"
+text = "หน้าตะกร้าให้ข้อความ ShopLabLibrary.py แปลงเป็นตัวเลขเพื่อให้เทียบได้"
+source = "tests/robot/resources/pages/cart_checkout_page.resource"
+code = '''${text}=    Get Text    data-testid=summary-${field}
+${value}=    Parse Money    ${text}'''
+[[route.step]]
+path = ["slib", "u3"]
+title = "คำนวณยอดที่ควรได้ แล้วเทียบ"
+send = "subtotal, discount, shipping, vat, total"
+text = "Python คำนวณเองโดยไม่ใช้โค้ดของแอป ถ้าแอปคิดผิด ตัวเลขสองชุดจะไม่ตรงกันและ test จะแดง"
+source = "tests/robot/tests/ui/03_cart_pricing.robot"
+code = '''${expected}=    Expected Quote    ${subtotal}    ${discount}    ${shipping}    ${free_ship}
+${actual}=    Read Cart Summary
+Dictionaries Should Be Equal    ${actual}    ${expected}'''
+
+[[route]]
+id = "results"
+name = "ผลการรันกลายเป็นรายงาน"
+about = "ไฟล์ผลแต่ละตัวมาจากไหน และใช้ต่ออย่างไร"
+[[route.step]]
+path = ["robot", "oxml"]
+title = "จดผลลงไฟล์เดียวก่อน"
+send = "ผลของทุก keyword"
+text = "Robot เขียน output.xml ระหว่างรัน --outputdir กำหนดโฟลเดอร์ ถ้าไม่ใส่ ไฟล์ผลจะไปกองในโฟลเดอร์ที่คุณยืนอยู่"
+code = '''robot --outputdir results tests'''
+[[route.step]]
+path = ["oxml", "log", "report"]
+title = "สร้างหน้า HTML ให้เอง"
+send = "ข้อมูลจาก output.xml"
+text = "เมื่อรันจบ Robot สร้าง log.html และ report.html ถ้าไฟล์หาย สร้างใหม่ได้ด้วย rebot โดยไม่ต้องรัน test ซ้ำ"
+code = '''rebot --outputdir results results/output.xml'''
+[[route.step]]
+path = ["browser", "bdir"]
+title = "เก็บหลักฐานเมื่อไม่ผ่าน"
+send = "trace ของ browser"
+text = "ภาพหน้าจอฝังอยู่ใน log.html แล้ว ส่วน trace ย้อนดูได้ทุกจังหวะ เก็บเฉพาะ test ที่ไม่ผ่าน"
+source = "tests/robot/resources/common.resource"
+code = '''New Context    baseURL=${BASE_URL}    locale=en-US    tracing=retain-on-failure'''
+[[route.step]]
+path = ["oxml", "slow", "log"]
+title = "ติดป้าย test ที่ช้า"
+send = "เวลาของแต่ละ test"
+text = "ตัวเลขหลังเครื่องหมาย : คือจำนวนวินาที ผลผ่านหรือไม่ผ่านไม่เปลี่ยน และ output.xml เดิมไม่ถูกแก้"
+code = '''rebot --prerebotmodifier reporting/FlagSlowTests.py:2 --outputdir results/slow results/output.xml'''
+[[route.step]]
+path = ["oxml", "export", "json"]
+title = "ส่งผลต่อให้ระบบอื่น"
+send = "ผลต่อ requirement"
+text = "สคริปต์อ่าน tag อย่าง REQ-PRC-03 แล้วสรุปว่า requirement ไหนผ่าน"
+code = '''python reporting/export_results.py results/output.xml results/requirements.json'''
+
+# ---------------------------------------------------------------- how to use
+[[use]]
+title = "รันตัวอย่างส่งไฟล์"
+note = "เปิด ShopLab และ venv ไว้ก่อน แล้วเริ่มที่โฟลเดอร์หลักของ repo"
+code = '''
+cd tests/robot
+robot --outputdir results examples/send_files.robot'''
+[[use]]
+title = "รันทั้งชุด"
+note = "ยืนอยู่ใน tests/robot ผลอยู่ใน results/"
+code = '''robot --outputdir results --exclude legacy tests'''
+[[use]]
+title = "รันไฟล์เดียว"
+note = "ใช้ --suite กับชื่อไฟล์ โดยเปลี่ยน _ เป็นเว้นวรรค วิธีนี้ __init__.robot ยังล้างข้อมูลให้"
+code = '''robot --outputdir results --suite "01 Login" tests'''
+[[use]]
+title = "รันตาม tag หรือตามชื่อ test"
+note = "tag เขียนไว้ใน Settings หรือใต้ชื่อ test"
+code = '''
+robot --outputdir results --include smoke tests
+robot --outputdir results --test "Upload Files" tests'''
+[[use]]
+title = "ตรวจชื่อไฟล์และ keyword โดยไม่รันจริง"
+note = "เจอ import ผิดและ keyword สะกดผิดได้ก่อนเปิด browser"
+code = '''robot --dryrun --outputdir results tests'''
+[[use]]
+title = "ดูหน้า browser ตอนรัน"
+note = "ค่าจากบรรทัดคำสั่งชนะค่าใน variables.py"
+code = '''robot --variable HEADLESS:False --outputdir results --suite "01 Login" tests'''
+
+[[edit]]
+want = "ส่งไฟล์ของตัวเองเข้าแอป"
+open = "icsv"
+[[edit]]
+want = "ปุ่มหรือช่องบนหน้า login เปลี่ยน"
+open = "plog"
+[[edit]]
+want = "เพิ่มกฎราคาอีกหนึ่งข้อ"
+open = "aquote"
+[[edit]]
+want = "ทุก test ต้องเตรียมข้อมูลแบบเดียวกันก่อนเริ่ม"
+open = "init"
+[[edit]]
+want = "เพิ่ม keyword ที่เรียก API"
+open = "sapi"
+[[edit]]
+want = "ต้องคำนวณหรือแปลงข้อมูล"
+open = "slib"
+[[edit]]
+want = "เปลี่ยน URL หรือบัญชีทดสอบ"
+open = "vars"
+
+[[quiz]]
+ask = "ปุ่ม login เปลี่ยน id ควรแก้ไฟล์ไหน"
+options = ["01_login.robot", "login_page.resource", "browser.resource"]
+answer = 1
+why = "locator ของแต่ละหน้าอยู่ในไฟล์ของหน้านั้นที่เดียว"
+part = "plog"
+[[quiz]]
+ask = "Upload File By Selector ทำงานเสร็จแล้ว ไฟล์อยู่ที่ไหน"
+options = ["บันทึกในฐานข้อมูลแล้ว", "อยู่ในช่องของหน้าเว็บ รอกดปุ่มส่ง", "อยู่ใน results/"]
+answer = 1
+why = "keyword นี้แค่เลือกไฟล์ ไฟล์ถูกส่งเมื่อกด Upload"
+part = "web"
+[[quiz]]
+ask = "ส่งไฟล์ด้วย POST On Session ต้องใส่ไฟล์ในช่องไหน"
+options = ["json=", "files=", "headers="]
+answer = 1
+why = "files= ทำให้ RequestsLibrary ส่งแบบ multipart/form-data"
+part = "requests"
+[[quiz]]
+ask = "ใส่ Test Cases ในไฟล์ .resource ได้ไหม"
+options = ["ได้ ถ้าชื่อไม่ซ้ำ", "ไม่ได้"]
+answer = 1
+why = "ไฟล์ .resource มีได้แค่ของที่ใช้ร่วมกัน test ต้องอยู่ในไฟล์ .robot"
+part = "common"
+[[quiz]]
+ask = "test แดง ควรเปิดไฟล์ไหนก่อน"
+options = ["log.html", "output.xml", "requirements.txt"]
+answer = 0
+why = "log.html บอก keyword ที่ล้ม ค่าที่ส่ง และมีภาพหน้าจอ"
+part = "log"

@@ -19,6 +19,7 @@ STEPS = [
     ("Links", ["check_links.py"], True),
     ("Handbook copies (no source identifiers left)", ["sanitize_handbooks.py", "--check-only"], False),
     ("Course website (curriculum data, build, links, no lost text)", ["build_course_site.py"], False),
+    ("3D file pages (paths, code excerpts, pages up to date)", ["build_flow_pages.py", "--check"], False),
     ("Text lint", ["text_lint.py"], True),
     ("Fact-check queue", ["extract_claims.py"], True),
     ("Final exam bank", ["exam_bank.py", "check"], False),

@@ -1,0 +1,4 @@
+sku,name,category,price,stock
+HOME-901,Import Mug,home,250,10
+HOME-902,Import Lamp,home,690,5
+bad-sku,Broken Row,home,10,1
